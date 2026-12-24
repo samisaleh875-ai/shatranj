@@ -40,7 +40,7 @@
       var x2 = 20 + 17 * Math.cos(a2), y2 = 20 + 17 * Math.sin(a2);
       return '<path fill="' + color + '" d="M20 20L' + x1.toFixed(3) + ' ' + y1.toFixed(3) + 'A17 17 0 0 1 ' + x2.toFixed(3) + ' ' + y2.toFixed(3) + 'Z"/>';
     }).join("");
-    btn.innerHTML = '<svg class="sc-wheel-icon" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#101b2b"/>' + slices + '<circle cx="20" cy="20" r="7.2" fill="#f8fbff" stroke="#18283a" stroke-width="1.2"/><circle cx="20" cy="20" r="3.2" fill="#dce8f2"/><circle cx="20" cy="20" r="18" fill="none" stroke="#fff" stroke-opacity=".75" stroke-width="1.1"/></svg>';
+    btn.innerHTML = '<svg class="sc-wheel-icon" viewBox="0 0 40 40" fill="none" aria-hidden="true"><rect x="4" y="5" width="32" height="30" rx="9" fill="#102a3a" stroke="#55c8e8" stroke-width="1.4"/><path d="M11 14h18M11 20h18M11 26h18" stroke="#d9eaf3" stroke-width="2" stroke-linecap="round"/><circle cx="17" cy="14" r="3.1" fill="#f1c96d" stroke="#102a3a" stroke-width="1.3"/><circle cx="25" cy="20" r="3.1" fill="#56d5d0" stroke="#102a3a" stroke-width="1.3"/><circle cx="15" cy="26" r="3.1" fill="#62bdf2" stroke="#102a3a" stroke-width="1.3"/><path d="M29 8.5l.8 1.7 1.7.8-1.7.8-.8 1.7-.8-1.7-1.7-.8 1.7-.8z" fill="#f1c96d"/></svg>';
     var menu = document.createElement("div");
     menu.className = "sc-menu"; menu.hidden = true;
     var grid = document.createElement("div"); grid.className = "sc-grid";
