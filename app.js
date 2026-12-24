@@ -423,9 +423,7 @@
       btn.setAttribute('aria-label', dark ? 'التبديل إلى الوضع النهاري' : 'التبديل إلى الوضع الليلي');
       btn.setAttribute('title', dark ? 'الوضع الليلي — اضغط للنهاري' : 'الوضع النهاري — اضغط لليلي');
       btn.setAttribute('aria-pressed', String(dark));
-      btn.innerHTML = dark
-        ? '<svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.8"/><path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>'
-        : '<svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5 8.8 8.8 0 1 0 20.5 14.2Z"/></svg>';
+      btn.innerHTML = '<svg class="sh-theme-icon" viewBox="0 0 32 32" fill="none" aria-hidden="true"><path class="sh-theme-moon" d="M14.1 4.3a11.5 11.5 0 1 0 13.6 13.6A10.1 10.1 0 0 1 14.1 4.3Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle class="sh-theme-sun" cx="21.8" cy="10.2" r="4.1" stroke="currentColor" stroke-width="1.7"/><path class="sh-theme-rays" d="M21.8 2v2M21.8 16.4v2M13.6 10.2h2M28 10.2h2M16 4.4l1.4 1.4M26.2 14.6l1.4 1.4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>';
     }
     window.__themeLabel = function () {};
   }
@@ -501,7 +499,7 @@
       var hit = null;
       for (var i = 0; i < LANGS.length; i++) { if (LANGS[i].code === lang) { hit = LANGS[i]; break; } }
       var nm = hit ? hit.name : (lang || 'ar').toUpperCase().slice(0, 2);
-      quick.innerHTML = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c2.6 2.6 2.6 15.4 0 18"/><path d="M12 3c-2.6 2.6-2.6 15.4 0 18"/></svg>';
+      quick.innerHTML = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5h10a3 3 0 0 1 3 3v3a3 3 0 0 1-3 3H9l-4 3v-3.3a3 3 0 0 1-1-2.2v-3a3 3 0 0 1 3-3Z"/><path d="M8 11l2-4 2 4M8.8 9.5h2.4"/><path d="M15.5 14.5h2.2a3 3 0 0 1 3 3v1l-2.4-1.2h-2.8"/></svg>';
       var _ln = window.T ? window.T('lang_aria') : '';
       quick.setAttribute('aria-label', ((_ln && _ln !== 'lang_aria') ? _ln : '\u0627\u0644\u0644\u063a\u0629') + ': ' + nm);
       quick.title = nm;
