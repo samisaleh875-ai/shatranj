@@ -1,0 +1,29 @@
+name: copy-lang-once
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  copy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: samisaleh875-ai/mawso3at-alshatranj
+          ref: f73847b0e40b65ccce99b9fa49865df2511b93c0
+          path: src
+      - name: copy merged lang and locale pages
+        run: |
+          set -euo pipefail
+          cp src/lang/ar.json lang/ar.json
+          cp src/lang/en.json lang/en.json
+          cp src/lang/es.json lang/es.json
+          cp src/en/index.html en/index.html
+          cp src/es/index.html es/index.html
+          git config user.name "site-sync"
+          git config user.email "site-sync@users.noreply.github.com"
+          git add lang/ar.json lang/en.json lang/es.json en/index.html es/index.html
+          if git diff --cached --quiet; then echo "no changes"; exit 0; fi
+          git commit -m "sync: lang + en/es pages (one-time)"
+          git push
