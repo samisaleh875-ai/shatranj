@@ -233,7 +233,9 @@
     if (!S.log.length) {
       var empty = document.createElement('li');
       empty.className = 'muted';
-      empty.textContent = T('play_no_moves');
+      var emptyText = T('play_no_moves');
+      if (!emptyText || emptyText === 'play_no_moves') emptyText = 'لم تُسجّل أي نقلة بعد.';
+      empty.textContent = emptyText;
       elMoveList.appendChild(empty);
       return;
     }
