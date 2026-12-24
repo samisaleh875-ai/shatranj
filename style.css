@@ -1480,3 +1480,46 @@ html[data-jqt] .sc-inline-row .sc-wrap .sc-menu .sc-foot{border-top:1px solid #4
   .tabs.tier-tabs{flex-wrap:nowrap!important;gap:6px!important}
   .tabs.tier-tabs .tab{flex:1 1 0!important;min-width:0!important;padding:9px 4px!important;font-size:14px!important;white-space:nowrap!important}
 }
+
+/* ===== Chessboard palette harmony — experimental, palette-aware only =====
+   The board keeps a readable light/dark contrast while its wood/stone tint
+   follows the selected site identity. Game rules and board state are untouched. */
+html[data-jqt]{
+  --chess-square-light:#eee4cf;
+  --chess-square-dark:#8a987e;
+  --chess-square-label-light:#59634f;
+  --chess-square-label-dark:#f4f5e9;
+  --chess-square-select:rgba(239,190,76,.58);
+  --chess-square-last:rgba(24,132,105,.34);
+  --chess-square-hint:rgba(239,190,76,.92);
+  --chess-board-frame:#233b45;
+}
+html[data-jqt="bronze"]{--chess-square-light:#f0e2cb;--chess-square-dark:#9b7650;--chess-board-frame:#493322}
+html[data-jqt="gold"]{--chess-square-light:#f5e9ce;--chess-square-dark:#a58a52;--chess-board-frame:#59431e}
+html[data-jqt="emerald"]{--chess-square-light:#e7efe3;--chess-square-dark:#67917b;--chess-board-frame:#173f34}
+html[data-jqt="sky"]{--chess-square-light:#e5f1f7;--chess-square-dark:#719bad;--chess-board-frame:#17475c}
+html[data-jqt="sand"]{--chess-square-light:#f3e8d1;--chess-square-dark:#aa8b59;--chess-board-frame:#514128}
+html[data-jqt="olive"]{--chess-square-light:#edf0df;--chess-square-dark:#929968;--chess-board-frame:#424a27}
+html[data-jqt="rose"]{--chess-square-light:#f7e7e9;--chess-square-dark:#b77f8e;--chess-board-frame:#542b38}
+html[data-jqt="amber"]{--chess-square-light:#f7ead5;--chess-square-dark:#b9894f;--chess-board-frame:#57391c}
+html[data-jqt="turquoise"]{--chess-square-light:#e3f1ed;--chess-square-dark:#639b94;--chess-board-frame:#174c49}
+html[data-jqt="navy"]{--chess-square-light:#e0e9f4;--chess-square-dark:#617da0;--chess-board-frame:#1b2c49}
+html[data-jqt="violet"]{--chess-square-light:#eee8f6;--chess-square-dark:#8b7aa9;--chess-board-frame:#382b58}
+html[data-jqt="charcoal"]{--chess-square-light:#e2e5e7;--chess-square-dark:#78838b;--chess-board-frame:#30383e}
+html[data-jqt="night"]{--chess-square-light:#dce4eb;--chess-square-dark:#53677b;--chess-board-frame:#172535}
+html[data-jqt] .board{
+  border-color:var(--chess-board-frame)!important;
+  box-shadow:0 14px 34px rgba(0,0,0,.28),0 0 0 3px rgba(35,59,69,.22);
+}
+html[data-jqt] .sq.light{background:var(--chess-square-light)!important}
+html[data-jqt] .sq.dark{background:var(--chess-square-dark)!important}
+html[data-jqt] .sq.sel::after{background:var(--chess-square-select)!important}
+html[data-jqt] .sq.last::after{background:var(--chess-square-last)!important}
+html[data-jqt] .sq.hint::after{box-shadow:inset 0 0 0 4px var(--chess-square-hint)!important}
+html[data-jqt] .sq.light .coords{color:var(--chess-square-label-light)!important}
+html[data-jqt] .sq.dark .coords{color:var(--chess-square-label-dark)!important}
+html[data-jqt] .sq .dot{background:rgba(20,35,32,.42)}
+html[data-jqt] .sq .ring{border-color:rgba(20,35,32,.38)}
+@media(prefers-reduced-motion:no-preference){
+  html[data-jqt] .sq{transition:background-color .18s ease}
+}
