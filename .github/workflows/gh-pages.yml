@@ -48,7 +48,7 @@ jobs:
               # 3) السيرفس وركر تحت المسار الفرعي
               s = s.replace("register('/sw.js', { scope: '/',", "register('/shatranj/sw.js', { scope: '/shatranj/',")
               # 4) راوتر اللغات يقبل /shatranj/en
-              s = s.replace(r'match(/^\/(en|es)(?=\/|$)/)', r'match(/^\/(?:shatranj\/)?(en|es)(?=\/|$)/')
+              s = s.replace(r'match(/^\/(en|es)(?=\/|$)/)', r'match(/^\/(?:shatranj\/)?(en|es)(?=\/|$)/)')
               # 1) الدومين القديم الأول (canonical / og:url / أي لينك مطلق) يروح للينك النهائي
               if OLD in s:
                   s = s.replace(OLD, NEW)
@@ -142,6 +142,14 @@ jobs:
           touch out/.nojekyll
           echo "ملفات: $(find out -type f | wc -l)"
           test -f out/index.html
+      - name: فحص صياغة كل JS قبل النشر
+        run: |
+          set -euo pipefail
+          fail=0
+          while IFS= read -r f; do
+            if ! node --check "$f" >/dev/null 2>&1; then echo "::error::JS syntax error: $f"; node --check "$f" 2>&1 | head -3; fail=1; fi
+          done < <(find out -name '*.js' -type f)
+          exit $fail
       - uses: actions/upload-pages-artifact@v3
         with:
           path: out
