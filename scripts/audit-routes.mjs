@@ -30,7 +30,7 @@ function existsLocal(urlPath, fromFile, kind) {
   // GitHub Pages project sites are served beneath /shatranj/ even though
   // the repository source tree begins at the project root. Normalize that
   // deployment prefix before resolving root-absolute local references.
-  if (clean.startsWith('/shatranj/')) clean = clean.slice('/shatranj/'.length);
+  if (clean.startsWith('/shatranj/')) clean = '/' + clean.slice('/shatranj/'.length);
   else if (clean === '/shatranj') clean = '/';
   const base = clean.startsWith('/')
     ? path.join(ROOT, clean.slice(1))
