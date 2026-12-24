@@ -43,8 +43,10 @@ function attrs(tag) {
 function routeExists(urlValue, expectedLocale, pages) {
   let url;
   try { url = new URL(urlValue, SITE_ORIGIN); } catch { return false; }
-  if (url.origin !== SITE_ORIGIN) return false;
-  let path = decodeURIComponent(url.pathname).replace(/^\/+/, '');
+  if (!ALLOWED_ORIGINS.has(url.origin)) return false;
+  let path = decodeURIComponent(url.pathname).replace(/^\\/+/, '');
+  if (url.origin === 'https://samisaleh875-ai.github.io' && path.startsWith('shatranj/')) path = path.slice('shatranj/'.length);
+  else if (url.origin === 'https://samisaleh875-ai.github.io' && path === 'shatranj') path = '';
   let locale = 'ar';
   if (path.startsWith('en/')) { locale = 'en'; path = path.slice(3); }
   else if (path === 'en') { locale = 'en'; path = ''; }
