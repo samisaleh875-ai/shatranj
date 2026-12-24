@@ -29,8 +29,8 @@
     display:none;
     position:absolute;top:calc(100% + 6px);inset-inline-start:0;
     z-index:80;
-    background:#0d2129;border:1px solid var(--line);border-radius:14px;
-    padding:10px;box-shadow:0 18px 40px rgba(0,0,0,.55);
+    background:var(--ui-panel,var(--panel,#0d2129));color:var(--ui-ink,var(--ink,#eef6f8));border:1px solid var(--ui-line,var(--line));border-radius:14px;
+    padding:10px;box-shadow:var(--ui-shadow,0 18px 40px rgba(0,0,0,.42));
     grid-template-columns:repeat(2,minmax(170px,1fr));gap:2px;
     min-width:min(420px,86vw);
   }
@@ -39,7 +39,7 @@
     display:block;padding:10px 12px;border-radius:8px;font-size:.97rem;
     border:0;white-space:nowrap;text-align:start
   }
-  nav.main .navg-list a:hover{background:rgba(255,255,255,.07)}
+  nav.main .navg-list a:hover,nav.main .navg-list a:focus-visible{background:color-mix(in srgb,var(--ui-cyan,#46c8ff) 12%,transparent);outline:2px solid var(--ui-cyan,#46c8ff);outline-offset:-2px}
   nav.main .navg-list a[aria-current="page"]{background:rgba(224,181,82,.12);color:var(--gold)}
   nav.main .navg-extra{display:flex;align-items:center;gap:6px;flex:0 0 auto}
   nav.main .navhome{flex:0 0 auto}
@@ -78,4 +78,16 @@
   nav.main a.live-link.on{color:#e8564f}
   html[data-theme="light"] nav.main a.live-link.on{color:#c0392b}
 
+}
+
+
+/* Keyboard-visible focus for grouped navigation. */
+nav.main .navg-b:focus-visible,
+nav.main .navg-list a:focus-visible,
+nav.main .navhome a:focus-visible{
+  outline:2px solid var(--ui-cyan,#46c8ff);
+  outline-offset:2px;
+}
+@media(prefers-reduced-motion:reduce){
+  nav.main .navg-list,nav.main .navg-list a{transition:none!important;scroll-behavior:auto!important}
 }

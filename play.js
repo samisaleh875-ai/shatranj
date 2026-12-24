@@ -225,6 +225,37 @@
     S.board.render(S.pos, marks);
   }
 
+  /* ---------- readable move history ---------- */
+  var elMoveList = document.getElementById('playMoveList');
+  function renderMoveList() {
+    if (!elMoveList) return;
+    elMoveList.textContent = '';
+    if (!S.log.length) {
+      var empty = document.createElement('li');
+      empty.className = 'muted';
+      empty.textContent = T('play_no_moves');
+      elMoveList.appendChild(empty);
+      return;
+    }
+    for (var i = 0; i < S.log.length; i += 2) {
+      var row = document.createElement('li');
+      var number = document.createElement('span');
+      number.className = 'move-number';
+      number.textContent = String(Math.floor(i / 2) + 1) + '.';
+      row.appendChild(number);
+      var white = document.createElement('span');
+      white.textContent = S.log[i].slice(0,2) + '–' + S.log[i].slice(2,4) + (S.log[i].length > 4 ? '=' + S.log[i].slice(4).toUpperCase() : '');
+      row.appendChild(white);
+      if (S.log[i + 1]) {
+        var black = document.createElement('span');
+        black.textContent = S.log[i + 1].slice(0,2) + '–' + S.log[i + 1].slice(2,4) + (S.log[i + 1].length > 4 ? '=' + S.log[i + 1].slice(4).toUpperCase() : '');
+        row.appendChild(black);
+      }
+      elMoveList.appendChild(row);
+    }
+    elMoveList.scrollTop = elMoveList.scrollHeight;
+  }
+
   /* ---------- game flow ---------- */
   function variant() { try { return localStorage.getItem('sc_variant') === '960' ? '960' : 'classic'; } catch (e) { return 'classic'; } }
   function pieces() { try { return localStorage.getItem('sc_pieces') === 'vip' ? 'vip' : 'classic'; } catch (e) { return 'classic'; } }
@@ -237,9 +268,11 @@
     S.over = false;
     S.thinking = false;
     S.started = false;
+    var oldResult = document.getElementById('playResult'); if (oldResult) oldResult.hidden = true;
     S.promo = null;
     S.reps = {};
     S.log = [];
+    renderMoveList();
     S.hist = [];
     S.undone = false;
     S.reps[posKey(S.pos)] = 1;
@@ -270,10 +303,24 @@
     } catch (e) {}
   }
 
+  function renderGameResult(key) {
+    var box = document.getElementById('playResult');
+    var outcome = document.getElementById('playResultOutcome');
+    var count = document.getElementById('playResultMoves');
+    if (!box || !outcome || !count) return;
+    var win = key === 'play_mate_win' || key === 'play_timeout_win';
+    var lose = key === 'play_mate_lose' || key === 'play_timeout_lose' || key === 'play_resigned';
+    outcome.textContent = T(key);
+    outcome.dataset.outcome = win ? 'win' : lose ? 'loss' : 'draw';
+    count.textContent = String(Math.ceil(S.log.length / 2));
+    box.hidden = false;
+  }
+
   function setOver(key, kind) {
     if (window.Sound) Sound.play('end');
     if (!S.undone) { reportToAccount(key); adapt(key); }
     S.over = true;
+    renderGameResult(key);
     S.thinking = false;
     S.sel = -1;
     S.targets = [];
@@ -289,6 +336,7 @@
     var snap = S.hist[S.hist.length - 2];
     S.hist.length -= 2;
     S.pos = snap.pos; S.last = snap.last; S.reps = snap.reps; S.log = S.log.slice(0, snap.logLen);
+    renderMoveList();
     S.sel = -1; S.targets = []; S.undone = true;
     draw();
     setStatus('play_undone', 'info');
@@ -300,6 +348,7 @@
     var rc = {}, rk; for (rk in S.reps) rc[rk] = S.reps[rk];
     S.hist.push({ pos: S.pos, last: S.last, reps: rc, logLen: S.log.length });
     S.log.push(C.sqName(mv.from) + C.sqName(mv.to) + (mv.promo || ''));
+    renderMoveList();
     S.pos = C.makeMove(S.pos, mv);
     S.last = mv;
     S.sel = -1;
@@ -421,6 +470,33 @@
       S.targets = [];
       draw();
     }
+  });
+
+  /* Keyboard operation for the live game board: arrows move by visible squares; Enter/Space selects. */
+  boardEl.setAttribute('tabindex', '0');
+  boardEl.setAttribute('aria-label', 'لوحة الشطرنج. استخدم الأسهم للتنقل بين المربعات، ثم Enter أو المسافة للاختيار.');
+  boardEl.addEventListener('keydown', function (e) {
+    var keys = ['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Enter', ' '];
+    if (keys.indexOf(e.key) < 0) return;
+    var cells = Array.prototype.slice.call(boardEl.querySelectorAll('.sq'));
+    if (!cells.length) return;
+    var active = e.target && e.target.closest ? e.target.closest('.sq') : null;
+    var at = active ? cells.indexOf(active) : -1;
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      if (active) active.click();
+      else cells[S.human === 'w' ? 60 : 3].focus();
+      return;
+    }
+    if (at < 0) at = S.human === 'w' ? 60 : 3;
+    var row = Math.floor(at / 8), col = at % 8;
+    if (e.key === 'ArrowUp') row--;
+    if (e.key === 'ArrowDown') row++;
+    if (e.key === 'ArrowLeft') col--;
+    if (e.key === 'ArrowRight') col++;
+    if (row < 0 || row > 7 || col < 0 || col > 7) return;
+    e.preventDefault();
+    cells[row * 8 + col].focus();
   });
 
   /* ---------- clock ---------- */

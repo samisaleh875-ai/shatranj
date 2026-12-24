@@ -37,7 +37,7 @@
 <link rel="stylesheet" href="/navgroups.css">
 <script>try{var _k='sami.a11y.v1';if(!localStorage.getItem(_k)){var f=parseInt(localStorage.getItem('sc_fs')||'0',10)||0;var c=localStorage.getItem('sc_hc')==='1';if(f||c){localStorage.setItem(_k,JSON.stringify({index:Math.min(6,f+1),contrast:c}));}}var _t=localStorage.getItem('sc_theme');if((_t==='light'||_t==='dark')&&!localStorage.getItem('sh_theme')){localStorage.setItem('sh_theme',JSON.stringify(_t));}}catch(e){}</script><script src="/colors-bridge.js?v=2"></script><script defer src="/sami-a11y.js?v=3.0" data-mount="accessibility-slot" data-side="start"></script>
 <link rel="alternate" hreflang="ar" href="https://samisaleh875-ai.github.io/shatranj/"><link rel="alternate" hreflang="en" href="https://samisaleh875-ai.github.io/shatranj/en/"><link rel="alternate" hreflang="es" href="https://samisaleh875-ai.github.io/shatranj/es/"><link rel="alternate" hreflang="x-default" href="https://samisaleh875-ai.github.io/shatranj/"><link rel="stylesheet" href="/sami-color-icon.css?v=9">
-<link rel="stylesheet" href="/digital-hub.css?v=1">
+<link rel="stylesheet" href="/digital-hub.css?v=6">
 </head>
 <body data-page="index">
 <a class="skip" href="#main" data-i18n="skip">تخطَّ إلى المحتوى</a>
@@ -51,11 +51,10 @@
       </a>
       <div class="spacer"></div>
       <a class="themebtn apk-hdr" id="apkHdr" href="/download/latest.apk" download data-i18n-aria="apk_btn" aria-label="تحميل التطبيق (APK)" title="تحميل التطبيق (APK) — الإصدار 1.28.1 · 3.8 ميجا"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v10"/><path d="M8 11l4 4 4-4"/><path d="M5 19h14"/></svg><span class="apk-hdr-t">تحميل</span></a><a class="themebtn ac-hdr" href="/account" data-i18n-aria="nav_account" aria-label="حسابي"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8.5" r="4"/><path d="M4.5 20c.9-3.6 4-5.5 7.5-5.5s6.6 1.9 7.5 5.5"/></svg></a>
-      <span id="accessibility-slot"></span><span class="langwrap" style="display:inline-flex;align-items:center;gap:4px"><select id="lang" class="langsel" data-i18n-aria="lang_aria" aria-label="اللغة"></select><span id="colorsSlot" class="colorslot"></span><div class="sc-wrap"><button class="sc-btn" type="button" aria-label="تغيير الألوان"></button></div></span>
+      <span id="accessibility-slot"></span><span class="langwrap" style="display:inline-flex;align-items:center;gap:4px"><span class="lang-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></span><select id="lang" class="langsel" data-i18n-aria="lang_aria" aria-label="اللغة"></select><span id="colorsSlot" class="colorslot"></span><div class="sc-wrap"><button class="sc-btn" type="button" aria-label="تغيير الألوان"></button></div></span>
     </div>
     <nav class="main" data-i18n-aria="menu" aria-label="القائمة">
 <div class="navhome"><a href="/" data-page="index" data-i18n="nav_home">الرئيسية</a></div>
-<div class="navhome"><a href="/mystats" data-page="mystats">إحصائياتي</a></div>
 <div class="navg" data-navgrp="play">
 <button type="button" class="navg-b" data-navg="play" data-i18n="navg_play" aria-expanded="false">شطرنج برو</button>
 <div class="navg-list">
@@ -91,7 +90,6 @@
 <a href="/endgames" data-page="endgames" data-i18n="nav_endgames">النهايات</a>
 <a href="/encyclopedia" data-page="enc" data-i18n="nav_enc">الموسوعة</a>
 <a href="/glossary" data-page="glossary" data-i18n="nav_glossary">مصطلحات</a>
-<a href="/videos" data-page="videos">دروس فيديو</a>
 </div></div>
 <div class="navg" data-navgrp="watch">
 <button type="button" class="navg-b" data-navg="watch" data-i18n="navg_watch" aria-expanded="false">المتابعة</button>
@@ -138,11 +136,11 @@
      <a class="btn btn-ghost" href="/vip-lab" data-dh-lab data-i18n="hub_vip">استكشف مختبر VIP</a>
     </div>
    </div>
-   <aside class="dh-console" data-i18n-aria="hub_console_aria" aria-label="الوقت المحلي وحالة المعاينة">
-    <div class="dh-console-top"><span data-i18n="hub_live_console">لوحة مباشرة</span><span class="dh-state"><i class="dh-pulse" aria-hidden="true"></i> <span data-i18n="hub_interactive">واجهة تفاعلية</span></span></div>
+   <aside class="dh-console" data-i18n-aria="hub_console_aria" aria-label="الوقت المحلي ولوحة العرض التفاعلية">
+    <div class="dh-console-top"><span data-i18n="hub_live_console">الوقت المحلي</span><span class="dh-state"><i class="dh-pulse" aria-hidden="true"></i> <span data-i18n="hub_interactive">لوحة قابلة للتدوير</span></span></div>
     <div class="dh-clock" data-dh-clock>--:--:--</div>
     <div class="dh-date" data-dh-date data-i18n="hub_loading_date">جارٍ تحميل التاريخ…</div>
-    <div class="dh-board" aria-hidden="true"><i>♜</i><i>♞</i><i>♝</i><i>♛</i><i>♟</i><i>♚</i><i>♟</i><i>♜</i><i>♞</i><i>♟</i><i>♙</i><i>♝</i><i>♕</i><i>♙</i><i>♘</i><i>♖</i></div>
+    <div class="dh-board" data-dh-mini-board></div>
    </aside>
   </div>
   <div class="dh-tabs" role="group" data-i18n-aria="hub_tabs_aria" aria-label="مجموعات الأقسام">
@@ -151,19 +149,19 @@
    <button class="dh-tab" type="button" data-dh-tab="discover" aria-pressed="false" data-i18n="hub_tab_discover">المعرفة والتحليل</button>
   </div>
   <div class="dh-grid" data-dh-panel="play">
-   <a class="dh-card" href="#play"><span class="dh-ico">♟</span><span><b data-i18n="hub_play_now">العب الآن</b><small data-i18n="hub_play_now_desc">ابدأ مباراة ضد الحاسب أو لاعب حقيقي.</small></span></a>
-   <a class="dh-card" href="/duel" data-dh-route="/duel"><span class="dh-ico">⚔</span><span><b data-i18n="hub_duel">مواجهة لاعب</b><small data-i18n="hub_duel_desc">انتقل إلى تجربة اللعب المباشر.</small></span></a>
-   <a class="dh-card" href="/tournaments" data-dh-route="/tournaments"><span class="dh-ico">♜</span><span><b data-i18n="hub_tournaments">البطولات</b><small data-i18n="hub_tournaments_desc">تعرّف على البطولات ومحتواها.</small></span></a>
+   <a class="dh-card" href="#play"><span class="dh-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a3 3 0 1 0 0 6 3 3 0 0 0 0-6Z"/><path d="M8 11h8l2 7H6l2-7Zm-3 10h14"/></svg></span><span><b data-i18n="hub_play_now">العب الآن</b><small data-i18n="hub_play_now_desc">ابدأ مباراة ضد الحاسب أو لاعب حقيقي.</small></span></a>
+   <a class="dh-card" href="/duel" data-dh-route="/duel"><span class="dh-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 3 12 12M8 5l-3 3m11 7 3-3M18 3 6 15m10-10 3 3M5 16l3 3m-5 2 5-5m8-8 5-5"/></svg></span><span><b data-i18n="hub_duel">مواجهة لاعب</b><small data-i18n="hub_duel_desc">انتقل إلى تجربة اللعب المباشر.</small></span></a>
+   <a class="dh-card" href="/tournaments" data-dh-route="/tournaments"><span class="dh-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21h14M7 18h10l-1-3H8zM8 15V8h8v7M6 8h12V5H6zM8 5V3h2v2m4 0V3h2v2"/></svg></span><span><b data-i18n="hub_tournaments">البطولات</b><small data-i18n="hub_tournaments_desc">تعرّف على البطولات ومحتواها.</small></span></a>
   </div>
   <div class="dh-grid" data-dh-panel="train" hidden>
-   <a class="dh-card" href="/puzzles" data-dh-route="/puzzles"><span class="dh-ico">✦</span><span><b data-i18n="hub_puzzle_lab">مختبر الألغاز</b><small data-i18n="hub_puzzle_lab_desc">تدرّب على الأنماط التكتيكية.</small></span></a>
-   <a class="dh-card" href="/coach" data-dh-route="/coach"><span class="dh-ico">◈</span><span><b data-i18n="hub_coach">المدرّب</b><small data-i18n="hub_coach_desc">واصل التعلّم من قسم التدريب.</small></span></a>
-   <a class="dh-card" href="/plan" data-dh-route="/plan"><span class="dh-ico">▦</span><span><b data-i18n="hub_plan">خطة التدريب</b><small data-i18n="hub_plan_desc">نظّم جلساتك التدريبية.</small></span></a>
+   <a class="dh-card" href="/puzzles" data-dh-route="/puzzles"><span class="dh-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 2.1 7.9L22 12l-7.9 2.1L12 22l-2.1-7.9L2 12l7.9-2.1L12 2Z"/><path d="m19 2 .8 2.2L22 5l-2.2.8L19 8l-.8-2.2L16 5l2.2-.8L19 2Z"/></svg></span><span><b data-i18n="hub_puzzle_lab">مختبر الألغاز</b><small data-i18n="hub_puzzle_lab_desc">تدرّب على الأنماط التكتيكية.</small></span></a>
+   <a class="dh-card" href="/coach" data-dh-route="/coach"><span class="dh-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 9 10-9 10L3 12 12 2Z"/><path d="m12 7 4.5 5-4.5 5-4.5-5L12 7Z"/></svg></span><span><b data-i18n="hub_coach">المدرّب</b><small data-i18n="hub_coach_desc">واصل التعلّم من قسم التدريب.</small></span></a>
+   <a class="dh-card" href="/plan" data-dh-route="/plan"><span class="dh-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M3 9h18M3 15h18M9 3v18m6-18v18"/></svg></span><span><b data-i18n="hub_plan">خطة التدريب</b><small data-i18n="hub_plan_desc">نظّم جلساتك التدريبية.</small></span></a>
   </div>
   <div class="dh-grid" data-dh-panel="discover" hidden>
-   <a class="dh-card" href="/analyze" data-dh-route="/analyze"><span class="dh-ico">⌁</span><span><b data-i18n="hub_analyze">تحليل المواقف</b><small data-i18n="hub_analyze_desc">افتح أدوات التحليل المتاحة.</small></span></a>
-   <a class="dh-card" href="/openings" data-dh-route="/openings"><span class="dh-ico">♘</span><span><b data-i18n="hub_openings">موسوعة الافتتاحيات</b><small data-i18n="hub_openings_desc">اكتشف الخطط والأفكار الافتتاحية.</small></span></a>
-   <a class="dh-card" href="/champions" data-dh-route="/champions"><span class="dh-ico">♔</span><span><b data-i18n="hub_champions">أبطال الشطرنج</b><small data-i18n="hub_champions_desc">تعرّف على اللاعبين وتاريخ اللعبة.</small></span></a>
+   <a class="dh-card" href="/analyze" data-dh-route="/analyze"><span class="dh-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17c3-10 6-10 9 0s6 10 9 0"/><path d="M3 7h18"/></svg></span><span><b data-i18n="hub_analyze">تحليل المواقف</b><small data-i18n="hub_analyze_desc">افتح أدوات التحليل المتاحة.</small></span></a>
+   <a class="dh-card" href="/openings" data-dh-route="/openings"><span class="dh-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 21h13M7 18h11l-1-4-3-2 1-5-4-4-5 3 2 4-3 3 2 5Z"/><path d="m11 7 2 1m-5 5 4-1"/></svg></span><span><b data-i18n="hub_openings">موسوعة الافتتاحيات</b><small data-i18n="hub_openings_desc">اكتشف الخطط والأفكار الافتتاحية.</small></span></a>
+   <a class="dh-card" href="/champions" data-dh-route="/champions"><span class="dh-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v6m-3-3h6M7 10h10l2 8H5l2-8Zm-3 11h16"/></svg></span><span><b data-i18n="hub_champions">أبطال الشطرنج</b><small data-i18n="hub_champions_desc">تعرّف على اللاعبين وتاريخ اللعبة.</small></span></a>
   </div>
   <div class="dh-bottom"><span data-i18n="hub_footer_note">واجهة تجريبية مضافة دون تغيير محرك اللعب أو محتوى الأقسام.</span><a href="/vip-lab" data-dh-lab><span data-i18n="hub_footer_vip">عرض تجربة العضوية المميزة</span> <span aria-hidden="true">←</span></a></div>
  </div>
@@ -286,6 +284,8 @@
         </div>
         <div class="panel">
           <p id="playStatus" class="status info" role="status" aria-live="polite" data-i18n="play_loading">جارٍ تحميل المحرك…</p>
+          <section id="playResult" class="play-result panel" hidden aria-live="polite" aria-labelledby="playResultTitle"><h3 id="playResultTitle" data-i18n="play_result_title">ملخص المباراة</h3><p id="playResultOutcome"></p><div><span data-i18n="play_result_moves">عدد النقلات</span>: <b id="playResultMoves">0</b></div></section>
+          <section class="play-moves panel" aria-labelledby="playMovesTitle"><h3 id="playMovesTitle" data-i18n="play_move_history">سجل النقلات</h3><ol id="playMoveList" class="play-move-list" aria-live="polite" aria-relevant="additions text"><li class="muted" data-i18n="play_no_moves">لم تبدأ أي نقلة بعد</li></ol></section>
           <div class="rowbtns">
             <button class="btn btn-ghost" type="button" id="playNew" data-i18n="play_new">لعبة جديدة</button>
             <button class="btn btn-ghost" type="button" id="playUndo" data-i18n="play_undo">تراجع</button>
@@ -482,14 +482,14 @@
   <nav class="langlinks" style="display:none" aria-label="اللغة"><span class="cur" aria-current="page" lang="ar">العربية</span><a href="/en/" hreflang="en" lang="en">English</a><a href="/es/" hreflang="es" lang="es">Español</a></nav>
 </footer>
 
-<script src="engine.js?v=3"></script>
+<script src="engine.js?v=4"></script>
 <script src="ai.js"></script>
 <script src="/auth.js?v=2"></script>
 <script src="release.js"></script>
 <script src="daily.js"></script>
 <script src="dailymove-data.js"></script>
 <script src="dailymove.js?v=4"></script>
-<script src="play.js?v=11"></script>
+<script src="play.js?v=14"></script>
 <script src="/presence.js"></script>
 <script>
 /* عدّاد المتصلين على الرئيسية: رقم حقيقي من نبضة الحضور، ومش بيظهر لو لسه مفيش */
@@ -544,6 +544,6 @@ setTimeout(function () {
 
 <script src="/update.js?v=298" defer></script>
   <script src="/sami-colors.js?v=103" data-site="shatranj" data-name="موسوعة الشطرنج" data-icon="/brand/shatranj-v1/header.webp" defer></script><script src="/sami-color-icon.js?v=10" defer></script>
-<script src="/digital-hub.js?v=1" defer></script>
+<script src="/digital-hub.js?v=5" defer></script>
 </body>
 </html>

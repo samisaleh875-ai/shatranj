@@ -24,12 +24,16 @@
     else if (r.right > vw - pad) dx = (vw - pad) - r.right;
     if (dx) list.style.transform = 'translateX(' + Math.round(dx) + 'px)';
   }
-  function open(g) {
+  function open(g, focusFirst) {
     closeAll(g);
     g.classList.add('open');
     var b = g.querySelector('.navg-b');
     if (b) b.setAttribute('aria-expanded', 'true');
     clampPanel(g);
+    if (focusFirst) {
+      var first = g.querySelector('.navg-list a');
+      if (first) first.focus();
+    }
   }
   function toggle(g) {
     if (g.classList.contains('open')) {
@@ -47,6 +51,28 @@
     b.addEventListener('click', function (e) {
       e.preventDefault();
       toggle(g);
+    });
+    b.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowDown' || e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault(); open(g, true);
+      } else if (e.key === 'Escape') {
+        closeAll(null); b.focus();
+      }
+    });
+    g.addEventListener('keydown', function (e) {
+      var links = [].slice.call(g.querySelectorAll('.navg-list a'));
+      if (!links.length) return;
+      var at = links.indexOf(document.activeElement);
+      if (e.key === 'Escape') {
+        e.preventDefault(); closeAll(null); b.focus();
+      } else if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+        if (at < 0) return;
+        e.preventDefault(); links[(at + (e.key === 'ArrowDown' ? 1 : links.length - 1)) % links.length].focus();
+      } else if (e.key === 'Home' && at >= 0) {
+        e.preventDefault(); links[0].focus();
+      } else if (e.key === 'End' && at >= 0) {
+        e.preventDefault(); links[links.length - 1].focus();
+      }
     });
     g.addEventListener('mouseenter', function () {
       if (window.matchMedia('(pointer:fine)').matches) open(g);

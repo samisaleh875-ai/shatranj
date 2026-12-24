@@ -28,8 +28,10 @@
 
   function build(wrap){
     var btn = wrap.querySelector(".sc-btn");
-    btn.setAttribute("title", "لوحة الألوان والسمات");
-    btn.setAttribute("aria-label", "فتح لوحة الألوان والسمات");
+    btn.setAttribute("title", "منظومة الألوان الرقمية الذكية");
+    btn.setAttribute("aria-label", "فتح منظومة الألوان الرقمية");
+    btn.setAttribute("aria-haspopup", "dialog");
+    btn.setAttribute("aria-expanded", "false");
     if (btn.dataset.built) { sync(wrap); return; }
     var _lk = document.querySelector('link[rel="apple-touch-icon"]');
     var ICON = wrap.getAttribute("data-icon") || (_lk && _lk.getAttribute("href")) || "";
@@ -43,6 +45,9 @@
     btn.innerHTML = '<svg class="sc-wheel-icon" viewBox="0 0 40 40" fill="none" aria-hidden="true"><rect x="4" y="5" width="32" height="30" rx="9" fill="#102a3a" stroke="#55c8e8" stroke-width="1.4"/><path d="M11 14h18M11 20h18M11 26h18" stroke="#d9eaf3" stroke-width="2" stroke-linecap="round"/><circle cx="17" cy="14" r="3.1" fill="#f1c96d" stroke="#102a3a" stroke-width="1.3"/><circle cx="25" cy="20" r="3.1" fill="#56d5d0" stroke="#102a3a" stroke-width="1.3"/><circle cx="15" cy="26" r="3.1" fill="#62bdf2" stroke="#102a3a" stroke-width="1.3"/><path d="M29 8.5l.8 1.7 1.7.8-1.7.8-.8 1.7-.8-1.7-1.7-.8 1.7-.8z" fill="#f1c96d"/></svg>';
     var menu = document.createElement("div");
     menu.className = "sc-menu"; menu.hidden = true;
+    menu.setAttribute("role","dialog"); menu.setAttribute("aria-label","منظومة الألوان الرقمية الذكية");
+    menu.innerHTML = '<div class="sc-menu-head"><span class="sc-menu-mark" aria-hidden="true">◈</span><span><b>منظومة ألوان الموقع</b><small>لوحات متناسقة بإضاءة رقمية — ١٦ سمة</small></span></div>';
+    wrap._scMenu = menu;
     var grid = document.createElement("div"); grid.className = "sc-grid";
     THEMES.forEach(function(t){
       var b = document.createElement("button");
@@ -92,27 +97,51 @@
       if (wrap.dataset.open === "1") close(wrap); else open(wrap);
     });
     document.addEventListener("click", function(e){
-      if (wrap.dataset.open === "1" && !wrap.contains(e.target)) close(wrap);
+      if (wrap.dataset.open === "1" && !wrap.contains(e.target) && !(wrap._scMenu && wrap._scMenu.contains(e.target))) close(wrap);
     });
     document.addEventListener("keydown", function(e){ if (e.key === "Escape") close(wrap); });
+    window.addEventListener("scroll",function(){if(wrap.dataset.open==="1")close(wrap);});
+    window.addEventListener("resize",function(){if(wrap.dataset.open==="1")close(wrap);});
     sync(wrap);
   }
   function open(w){
-    w.dataset.open="1"; w.removeAttribute("data-up");
-    var m=w.querySelector(".sc-menu"); m.hidden=false; m.style.maxHeight="";
-    w.querySelector(".sc-btn").setAttribute("aria-expanded","true");
-    /* ٢٣ ديسمبر: القايمة تفضل جوّه الشاشة — تحت الزر، ولو مفيش مساحة تحت تفتح فوق بحد أقصى */
-    try{
-      var r=w.getBoundingClientRect();
-      var below=window.innerHeight-r.bottom-14, above=r.top-14, need=m.offsetHeight;
-      if(below<need && above>below){ w.setAttribute("data-up","1"); m.style.maxHeight=Math.max(160,Math.min(420,above))+"px"; }
-      else { m.style.maxHeight=Math.max(160,Math.min(420,below))+"px"; }
-    }catch(e){}
+    var m=w._scMenu||w.querySelector(".sc-menu"),btn=w.querySelector(".sc-btn");
+    if(!m)return;
+    w.dataset.open="1";m.hidden=false;
+    if(m.parentNode!==document.body)document.body.appendChild(m);
+    var r=btn.getBoundingClientRect(),vw=document.documentElement.clientWidth||window.innerWidth,vh=window.innerHeight;
+    var width=Math.min(286,Math.max(236,vw-20));
+    var left=Math.max(10,Math.min(vw-width-10,r.right-width));
+    m.style.position="fixed";m.style.width=width+"px";m.style.left=left+"px";m.style.right="auto";m.style.bottom="auto";
+    m.style.maxHeight=Math.floor(vh*.62)+"px";m.style.overflowY="auto";
+    var height=Math.min(m.scrollHeight,Math.floor(vh*.62));
+    var below=vh-r.bottom-12,above=r.top-12;
+    var top=(below>=Math.min(height,220)||below>=above)?r.bottom+8:Math.max(10,r.top-height-8);
+    top=Math.max(10,Math.min(top,vh-height-10));
+    m.style.top=top+"px";
+    btn.setAttribute("aria-expanded","true");
   }
-  function close(w){ w.dataset.open="0"; w.querySelector(".sc-menu").hidden=true; w.querySelector(".sc-btn").setAttribute("aria-expanded","false"); }
+  function close(w){
+    var m=w._scMenu||w.querySelector(".sc-menu");
+    w.dataset.open="0";
+    if(m){m.hidden=true;m.style.position="";m.style.left="";m.style.right="";m.style.top="";m.style.bottom="";m.style.width="";m.style.maxHeight="";m.style.overflowY="";if(m.parentNode!==w)w.appendChild(m);}
+    w.querySelector(".sc-btn").setAttribute("aria-expanded","false");
+  }
   function sync(w){
-    var cur = get();
-    w.querySelectorAll(".sc-sw").forEach(function(b){ b.setAttribute("aria-checked", b.dataset.k === cur ? "true":"false"); });
+    var cur=get(),m=w._scMenu||w.querySelector(".sc-menu");
+    if(!m)return;
+    m.querySelectorAll(".sc-sw").forEach(function(b){b.setAttribute("aria-checked",b.dataset.k===cur?"true":"false");});
+  }
+  function init(){
+    document.querySelectorAll(".sc-wrap").forEach(build);
+    var saved=null,current=document.documentElement.getAttribute("data-jqt")||"";
+    try{saved=localStorage.getItem("sami:theme");}catch(e){}
+    if(!saved){
+      var reverse={navy:"ocean",violet:"lavender",charcoal:"graphite",emerald:"forest",gold:"cream",turquoise:"mint",amber:"peach",sky:"sky",rose:"rose",sand:"sand",bronze:"cream",olive:"forest",night:"night"};
+      var initial=reverse[current]||"ocean";
+      set(initial);
+      document.dispatchEvent(new CustomEvent("sami:theme",{detail:{theme:initial,name:"محيطي"}}));
+    }
   }
   function init(){
     /* المصدر هو data-jqt/sami.color؛ الجسر بيطبّقه في <head> بدري، وهنا بس نزامن الحالة */

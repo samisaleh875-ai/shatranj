@@ -331,6 +331,8 @@
      لكن this.squares بيفضل مفهرس برقم المربع الحقيقي عشان الرسم يشتغل زي ما هو. */
   Board.prototype.build = function () {
     this.el.innerHTML = '';
+    this.el.setAttribute('role', 'grid');
+    this.el.setAttribute('aria-label', 'Chessboard');
     this.squares = new Array(64);
     for (var j = 0; j < 64; j++) {
       var i = this.flip ? (63 - j) : j;
@@ -339,6 +341,9 @@
       var vrow = Math.floor(j / 8), vcol = j % 8;
       d.className = 'sq ' + ((f + r) % 2 === 0 ? 'light' : 'dark');
       d.dataset.sq = String(i);
+      d.setAttribute('role', 'gridcell');
+      d.setAttribute('tabindex', '-1');
+      d.setAttribute('aria-label', sqName(i));
       if (vrow === 7) {
         var cf = document.createElement('span');
         cf.className = 'coords f'; cf.textContent = FILES[f];
@@ -376,6 +381,7 @@
       var p = pos.b[i];
       var pc = d.querySelector('.pc');
       var txt = p ? GLYPH[p.t] : '';
+      d.setAttribute('aria-label', sqName(i) + (p ? ' ' + txt : ' empty'));
       if (pc.textContent !== txt) pc.textContent = txt;
       pc.className = 'pc' + (p ? ' ' + p.c : '');
       d.classList.toggle('sel', marks.sel === i);

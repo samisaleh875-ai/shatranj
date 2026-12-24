@@ -10,6 +10,46 @@ var panels=Array.prototype.slice.call(root.querySelectorAll('[data-dh-panel]'));
 var linkRevision=0;
 var timer=0;
 
+function buildMiniBoard(){
+ var board=root.querySelector('[data-dh-mini-board]');
+ if(!board||board.dataset.built==='1')return;
+ var rows=[
+  ['♜','♞','♝','♛','♚','♝','♞','♜'],
+  ['♟','♟','♟','♟','♟','♟','♟','♟'],
+  ['','','','','','','',''],
+  ['','','','','','','',''],
+  ['','','','','','','',''],
+  ['','','','','','','',''],
+  ['♙','♙','♙','♙','♙','♙','♙','♙'],
+  ['♖','♘','♗','♕','♔','♗','♘','♖']
+ ];
+ var fragment=document.createDocumentFragment();
+ rows.forEach(function(row,r){
+  row.forEach(function(piece,c){
+   var square=document.createElement('span');
+   square.className='dh-square '+((r+c)%2===0?'is-light':'is-dark')+(piece?' is-piece':' is-empty');
+   square.textContent=piece;
+   square.setAttribute('data-square',String(r*8+c));
+   fragment.appendChild(square);
+  });
+ });
+ board.appendChild(fragment);
+ board.dataset.built='1';
+ var flip=function(){
+  var flipped=board.classList.toggle('is-flipped');
+  board.setAttribute('aria-pressed',flipped?'true':'false');
+  board.setAttribute('aria-label',flipped?'لوحة العرض — الاتجاه الأبيض':'لوحة العرض — الاتجاه الأسود');
+ };
+ board.setAttribute('role','button');
+ board.setAttribute('tabindex','0');
+ board.setAttribute('aria-pressed','false');
+ board.setAttribute('aria-label','لوحة العرض — الاتجاه الأسود');
+ board.setAttribute('title','اضغط لتدوير اتجاه لوحة العرض');
+ board.addEventListener('click',flip);
+ board.addEventListener('keydown',function(event){
+  if(event.key==='Enter'||event.key===' '){event.preventDefault();flip();}
+ });
+}
 function currentLanguage(){
  var code=(window.getLang&&window.getLang())||document.documentElement.lang||'ar';
  return /^(ar|en|es)$/.test(code)?code:'ar';
@@ -79,6 +119,7 @@ tabs.forEach(function(button,index){
   activate(tabs[next].getAttribute('data-dh-tab'),true);
  });
 });
+buildMiniBoard();
 activate('play',false);
 localizeLinks();
 startClock();
