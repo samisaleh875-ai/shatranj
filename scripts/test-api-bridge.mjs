@@ -27,6 +27,9 @@ await window.fetch('https://example.com/data.json');
 assert.equal(calls[3][0], 'https://example.com/data.json');
 
 const builder = fs.readFileSync(new URL('./build-github-pages-preview.mjs', import.meta.url), 'utf8');
+const sw = fs.readFileSync(new URL('../sw.js', import.meta.url), 'utf8');
 assert.match(builder, /api-bridge\.js/);
 assert.match(builder, /apiBridgePages/);
+assert.match(sw, /sc-v378/);
+assert.match(sw, /api-bridge\\.js/);
 console.log('API bridge routing, credential forwarding, and preview injection tests passed.');
