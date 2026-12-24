@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head><script>try{var s=localStorage.getItem("sami.a11y.v2"),p=null;if(s){try{p=(JSON.parse(s)||{}).palette}catch(e){}}if(!p)p=localStorage.getItem("jq_theme");if(p&&/^(bronze|sky|gold|emerald)$/.test(p))document.documentElement.setAttribute("data-jqt",p);}catch(e){}</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>كيف تلعب مباراة كاملة من أول نقلة إلى آخرها؟ | موسوعة الشطرنج</title>
+<meta name="description" content="مباراة كاملة مشروحة نقلة بنقلة: الفكرة وراء كل نقلة، وكيفية الانتقال من الافتتاح إلى وسط المباراة ثم النهاية.">
+<!-- preview build: remove the next line when the site goes public -->
+<meta name="robots" content="index,follow">
+<meta name="theme-color" content="#0a171d">
+<link rel="manifest" href="/manifest.webmanifest?v=3">
+<link rel="apple-touch-icon" href="/brand/shatranj-v1/apple-touch-icon.png?v=2">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="شطرنج">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="icon" href="/brand/shatranj-v1/favicon.ico?v=2" sizes="16x16 32x32 48x48 64x64"><link rel="icon" type="image/png" sizes="192x192" href="/brand/shatranj-v1/icon-192.png?v=2">
+<link rel="stylesheet" href="/style.css?v=94">
+<link rel="stylesheet" href="/install-app.css">
+<!--seo-->
+<link rel="canonical" href="https://mawso3at-alshatranj.pages.dev/encyclopedia/full-game">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="موسوعة الشطرنج">
+<meta property="og:locale" content="ar_AR">
+<meta property="og:title" content="الدرس 8: مباراة كاملة مشروحة من أول نقلة لآخر نقلة | موسوعة الشطرنج">
+<meta property="og:description" content="مباراة كاملة مشروحة نقلة بنقلة: التطوير والهجوم على الملك وسلسلة تضحيات تنتهي بكش مات، مع عارض تفاعلي للنقلات وتمارين على المواقف الحاسمة.">
+<meta property="og:url" content="https://mawso3at-alshatranj.pages.dev/encyclopedia/full-game">
+<meta property="og:image" content="https://mawso3at-alshatranj.pages.dev/og-image.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="موسوعة الشطرنج: دروس وألغاز ولعب شطرنج">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="الدرس 8: مباراة كاملة مشروحة من أول نقلة لآخر نقلة | موسوعة الشطرنج">
+<meta name="twitter:description" content="مباراة كاملة مشروحة نقلة بنقلة: التطوير والهجوم على الملك وسلسلة تضحيات تنتهي بكش مات، مع عارض تفاعلي للنقلات وتمارين على المواقف الحاسمة.">
+<meta name="twitter:image" content="https://mawso3at-alshatranj.pages.dev/og-image.png">
+<!--/seo-->
+<link rel="stylesheet" href="/navgroups.css">
+
+<style>
+.enc-wrap{max-width:820px;margin:0 auto;padding:0 16px 200px}
+.enc-h1{font-size:2.05rem;line-height:1.5;margin:18px 0 10px;color:#f6ecd0}
+.enc-lead{font-size:1.24rem;line-height:2;color:#e8e2d4;margin:0 0 18px}
+.enc-sec{margin:30px 0;scroll-margin-top:104px}
+.enc-sec h2{scroll-margin-top:104px}
+.enc-board,.enc-q,.enc-note{scroll-margin-top:104px}
+.enc-sec h2{font-size:26px;font-weight:800;line-height:1.55;margin:0 0 12px;color:#f0c96a}
+.enc-sec h3{font-size:20px;font-weight:700;margin:20px 0 8px;color:#e9dcb8}
+.enc-p{font-size:1.26rem;line-height:2.1;margin:0 0 14px;color:#ece7db}
+.enc-moves{direction:ltr;text-align:left;background:#101a22;border:1px solid #24343f;border-radius:10px;padding:12px 16px;margin:0 0 14px;font-size:1.12rem;line-height:2;color:#f2ece0;letter-spacing:.01em}
+
+.enc-pgn{max-width:420px;margin:18px auto 6px}
+.enc-pgn .enc-board{max-width:360px;margin:0 auto}
+.enc-pgn .pgn-bar{display:flex;gap:8px;justify-content:center;margin:10px 0 6px;flex-wrap:wrap}
+.enc-pgn .pgn-bar button{font:inherit;font-size:1rem;padding:8px 12px;border-radius:8px;border:1px solid #e0b552;background:#12232b;color:#f2ece0;cursor:pointer;min-width:52px}
+.enc-pgn .pgn-bar button:active{background:#1d3a46}
+.enc-pgn .pgn-state{direction:ltr;text-align:center;font-size:.98rem;color:#cfc7b6;margin:0 0 6px;letter-spacing:.02em}
+.enc-pgn .pgn-pl{display:flex;justify-content:space-between;font-size:.92rem;color:#b9b1a0;max-width:360px;margin:0 auto 4px}
+.enc-back{margin:0 0 10px}
+.enc-back a{display:inline-flex;align-items:center;gap:8px;font-size:1.02rem;color:#e0b552;text-decoration:none}
+.enc-back .arw{flex:none}
+.enc-note{background:#12232b;border-inline-start:4px solid #e0b552;border-radius:8px;padding:14px 16px;margin:16px 0;font-size:1.14rem;line-height:1.95;color:#efe9dc}
+.enc-list{margin:0 0 16px;padding-inline-start:22px;font-size:1.18rem;line-height:2}
+.enc-list li{margin:6px 0}
+.enc-board{direction:ltr;display:grid;grid-template-columns:repeat(9,1fr);gap:0;max-width:360px;margin:16px auto 8px;border:3px solid #e0b552;border-radius:8px;overflow:hidden;background:#0a171d}
+.enc-sq{aspect-ratio:1/1;display:flex;align-items:center;justify-content:center;font-size:clamp(20px,5.4vw,30px);line-height:1;user-select:none}
+.enc-sq.l{background:#efe3c4;color:#0d1a20}
+.enc-sq.hl{box-shadow:inset 0 0 0 3px #ffcf4d}
+.enc-sq.d{background:#4c6b48;color:#fff}
+.enc-sq .wp{color:#fff;text-shadow:0 0 2px #000,0 0 2px #000,1px 1px 1px #000,-1px -1px 1px #000}
+.enc-sq .bp{color:#0b0f12;text-shadow:0 0 2px #fff,0 0 2px #fff,1px 1px 1px rgba(255,255,255,.85),-1px -1px 1px rgba(255,255,255,.85)}
+.enc-lbl{aspect-ratio:1/1;display:flex;align-items:center;justify-content:center;font-size:.8rem;color:#9fb3ad;background:#0a171d}
+.enc-file{aspect-ratio:1/1;display:flex;align-items:center;justify-content:center;font-size:.72rem;color:#9fb3ad;background:#0a171d;font-weight:700}
+.enc-cap{text-align:center;font-size:16px;color:#a9b8b3;margin:0 0 18px}
+.enc-q{background:#101f26;border:1px solid #23414a;border-radius:10px;padding:12px 14px;margin:10px 0;font-size:1.02rem;line-height:1.9}
+.enc-q summary{cursor:pointer;font-weight:700;color:#f0c96a}
+.enc-q p{margin:10px 0 0;color:#e7e1d4;line-height:1.95}
+.enc-vol{background:#101f26;border:1px solid #23414a;border-radius:12px;padding:16px 18px;margin:16px 0}
+.enc-vol h2{margin:0 0 4px;font-size:1.2rem;color:#f0c96a}
+.enc-vol p{margin:0 0 10px;color:#b9c7c2;font-size:16px}
+.enc-vol ol{margin:0;padding-inline-start:20px;line-height:2;font-size:1.03rem;color:#e7e1d4}
+.enc-vol .soon{color:#8fa39d;font-size:16px}
+.enc-tag{display:inline-block;background:#1b8a6b;color:#04120d;font-weight:700;font-size:15px;border-radius:6px;padding:2px 8px;margin-inline-start:8px}
+.enc-cta{display:inline-block;background:#e0b552;color:#111;font-weight:700;border-radius:10px;padding:12px 20px;margin:8px 0 4px;text-decoration:none;font-size:1.05rem}
+.enc-by{margin:28px 0 8px;font-size:16px;color:#b9c7c2}
+bdi.mv{direction:ltr;unicode-bidi:isolate-override;font-variant-numeric:tabular-nums}
+.navpad,.si-fab{transition:opacity .22s ease,transform .22s ease}
+body.enc-hide .navpad,body.enc-hide .si-fab{opacity:0;transform:translateY(16px);pointer-events:none}
+
+.hdr-dl{display:inline-flex;align-items:center;gap:6px;background:#1b8a6b;color:#fff;font-weight:800;font-size:15px;padding:9px 14px;border-radius:999px;text-decoration:none;white-space:nowrap;box-shadow:0 2px 10px rgba(27,138,107,.35)}
+.hdr-dl:hover{background:#22a37e}
+.enc-prog{position:fixed;top:0;left:0;right:0;height:4px;background:transparent;z-index:60;pointer-events:none}
+.enc-prog span{display:block;height:100%;width:0;background:linear-gradient(90deg,#1b8a6b,#e0b552)}
+.enc-layout{display:grid;grid-template-columns:250px minmax(0,1fr);gap:26px;max-width:1120px;margin:0 auto;padding:0 16px}
+.enc-layout .enc-main{min-width:0}
+.enc-layout .enc-wrap{max-width:760px;margin:0;padding-left:0;padding-right:0}
+.enc-side{position:sticky;top:96px;align-self:start;max-height:calc(100vh - 120px);overflow:auto;padding:14px 0 20px;font-size:15px}
+.enc-side h2{font-size:15px;margin:0 0 10px;color:#f0c96a;font-weight:800}
+.enc-side ol{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+.enc-side a{display:block;padding:8px 10px;border-radius:8px;color:#ddd6c6;text-decoration:none;line-height:1.5;border-right:3px solid transparent}
+.enc-side a:hover{background:rgba(224,181,82,.10);color:#fff}
+.enc-side a.on{background:rgba(224,181,82,.16);border-right-color:#e0b552;color:#fff}
+.enc-lead-dl{margin:6px 0 20px}
+.enc-lead-dl a{display:inline-flex;align-items:center;gap:8px;background:#1b8a6b;color:#fff;font-weight:800;font-size:17px;padding:12px 20px;border-radius:12px;text-decoration:none}
+.enc-lead-dl a:hover{background:#22a37e}
+.enc-nav2{display:flex;gap:12px;flex-wrap:wrap;justify-content:space-between;margin:34px 0 10px}
+.enc-nav2 a{flex:1 1 220px;display:block;padding:14px 16px;border:1px solid rgba(224,181,82,.3);border-radius:12px;text-decoration:none;color:inherit;background:rgba(255,255,255,.03)}
+.enc-nav2 a:hover{border-color:rgba(224,181,82,.65)}
+.enc-nav2 b{display:block;font-size:13px;opacity:.7;margin-bottom:4px}
+.enc-nav2 span{font-size:16px;font-weight:700;color:#f0c96a}
+.enc-ask{margin:10px 0 0}
+.enc-ask a{display:inline-flex;align-items:center;gap:8px;padding:11px 18px;border-radius:12px;border:1px solid rgba(224,181,82,.45);color:#f0c96a;text-decoration:none;font-weight:700;font-size:16px}
+.enc-ask a:hover{background:rgba(224,181,82,.1)}
+@media(max-width:900px){.enc-layout{grid-template-columns:minmax(0,1fr);padding:0 14px}.enc-side{position:static;max-height:none;order:2;border-top:1px solid rgba(255,255,255,.08);margin-top:18px}.enc-layout .enc-main{order:1}}
+@media(max-width:520px){.hdr-dl{font-size:14px;padding:8px 11px}}
+@media(max-width:420px){.enc-h1{font-size:1.6rem}.enc-p{font-size:1.2rem}.enc-sec h2{font-size:22px}.enc-sec h3{font-size:18px}.enc-tag{font-size:16px}}
+html[data-theme="light"] .enc-h1{color:#12232b}
+html[data-theme="light"] .enc-lead{color:#33424b}
+html[data-theme="light"] .enc-sec h2{color:#8a5a00}
+html[data-theme="light"] .enc-sec h3{color:#12232b}
+html[data-theme="light"] .enc-p{color:#22303a}
+html[data-theme="light"] .enc-pgn .pgn-state{color:#4b4636}
+.enc-jump{display:grid;grid-template-columns:1fr;gap:10px;margin:6px 0 26px}
+@media(min-width:700px){.enc-jump{grid-template-columns:1fr 1fr}}
+.enc-jump-a{display:block;padding:15px 18px;border:2px solid #2c4650;border-radius:12px;background:#16272f;color:#e8e2d6;font-size:1.1rem;font-weight:700;line-height:1.7;text-decoration:none}
+.enc-jump-a:hover,.enc-jump-a:focus-visible{border-color:#ffd76a;color:#ffd76a}
+.enc-jump-a.live{border-color:#d92f2f}
+.enc-jump-a.live::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:#d92f2f;margin-inline-end:8px;vertical-align:middle}
+html[data-theme="light"] .enc-jump-a{background:#fff;color:#12232b;border-color:#cfd8dc}
+html[data-theme="light"] .enc-jump-a:hover,html[data-theme="light"] .enc-jump-a:focus-visible{border-color:#8a5a00;color:#8a5a00}
+html[data-theme="light"] .enc-pgn .pgn-pl{color:#4b4636}
+html[data-theme="light"] .enc-cap{color:#4b4636}
+html[data-theme="light"] .enc-by{color:#4b4636}
+html[data-theme="light"] .enc-list{color:#22303a}
+</style>
+
+<script>(function(){try{var l=localStorage.getItem('sc_lang');var p=location.pathname;
+var onEn=(p==='/en'||p.indexOf('/en/')===0);
+if(l==='en'&&!onEn&&p.indexOf('/encyclopedia')===0){location.replace('/en'+p);return;}
+if(l&&l!=='en'&&onEn&&p.indexOf('/en/encyclopedia')===0){location.replace(p.replace(/^\/en/,'')+'?lang='+l);}
+}catch(e){}})();</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"كيف تلعب مباراة كاملة من أول نقلة إلى آخرها؟","description":"مباراة كاملة مشروحة نقلة بنقلة: التطوير والهجوم على الملك وسلسلة تضحيات تنتهي بكش مات، مع عارض تفاعلي للنقلات وتمارين على المواقف الحاسمة.","inLanguage":"ar","url":"https://mawso3at-alshatranj.pages.dev/encyclopedia/full-game","author":{"@type":"Person","name":"سامي صالح"},"publisher":{"@type":"Organization","name":"موسوعة الشطرنج","url":"https://mawso3at-alshatranj.pages.dev/"},"isPartOf":{"@type":"WebSite","name":"موسوعة الشطرنج","url":"https://mawso3at-alshatranj.pages.dev/"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://mawso3at-alshatranj.pages.dev/encyclopedia/full-game"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "الرئيسية", "item": "https://mawso3at-alshatranj.pages.dev/"}, {"@type": "ListItem", "position": 2, "name": "موسوعة الشطرنج", "item": "https://mawso3at-alshatranj.pages.dev/encyclopedia"}, {"@type": "ListItem", "position": 3, "name": "الدرس 8: مباراة كاملة من النقلة الأولى إلى الأخيرة", "item": "https://mawso3at-alshatranj.pages.dev/encyclopedia/full-game"}]}</script>
+<script>try{var _k='sami.a11y.v1';if(!localStorage.getItem(_k)){var f=parseInt(localStorage.getItem('sc_fs')||'0',10)||0;var c=localStorage.getItem('sc_hc')==='1';if(f||c){localStorage.setItem(_k,JSON.stringify({index:Math.min(6,f+1),contrast:c}));}}var _t=localStorage.getItem('sc_theme');if((_t==='light'||_t==='dark')&&!localStorage.getItem('sh_theme')){localStorage.setItem('sh_theme',JSON.stringify(_t));}}catch(e){}</script><script src="/colors-bridge.js"></script><script defer src="/sami-a11y.js?v=3.0" data-mount="accessibility-slot" data-side="start"></script>
+<link rel="alternate" hreflang="ar" href="https://mawso3at-alshatranj.pages.dev/encyclopedia/full-game"><link rel="alternate" hreflang="en" href="https://mawso3at-alshatranj.pages.dev/en/encyclopedia/full-game"><link rel="alternate" hreflang="x-default" href="https://mawso3at-alshatranj.pages.dev/encyclopedia/full-game"><link rel="alternate" hreflang="es" href="https://mawso3at-alshatranj.pages.dev/es/encyclopedia/full-game">
+<link rel="stylesheet" href="/sami-color-icon.css?v=3">
+</head>
+<body data-page="encyclopedia">
+<a class="skip" href="#main" data-i18n="skip">تخطَّ إلى المحتوى</a>
+
+<header class="site">
+  <div class="wrap">
+    <div class="bar">
+      <a class="brand" href="/">
+        <img class="logo" src="/brand/shatranj-v1/header.webp" alt="" width="34" height="34" decoding="async">
+        <span data-i18n="brand">موسوعة الشطرنج</span>
+      </a>
+      <div class="spacer"></div>
+      <a class="themebtn apk-hdr" id="apkHdr" href="/download/latest.apk" download data-i18n-aria="apk_btn" aria-label="تحميل التطبيق (APK)" title="تحميل التطبيق (APK) — الإصدار 1.28.1 · 3.8 ميجا"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v10"/><path d="M8 11l4 4 4-4"/><path d="M5 19h14"/></svg><span class="apk-hdr-t">تحميل</span></a><a class="themebtn ac-hdr" href="/account" data-i18n-aria="nav_account" aria-label="حسابي"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8.5" r="4"/><path d="M4.5 20c.9-3.6 4-5.5 7.5-5.5s6.6 1.9 7.5 5.5"/></svg></a>
+      <span id="accessibility-slot"></span><span class="langwrap" style="display:inline-flex;align-items:center;gap:4px"><select id="lang" class="langsel" data-i18n-aria="lang_aria" aria-label="اللغة"></select><span id="colorsSlot" class="colorslot"></span><div class="sc-wrap"><button class="sc-btn" type="button" aria-label="تغيير الألوان"></button></div></span>
+    </div>
+    <nav class="main" data-i18n-aria="menu" aria-label="القائمة">
+<div class="navhome"><a href="/" data-page="index" data-i18n="nav_home">الرئيسية</a></div>
+<div class="navhome"><a href="/mystats" data-page="mystats">إحصائياتي</a></div>
+<div class="navg" data-navgrp="play">
+<button type="button" class="navg-b" data-navg="play" data-i18n="navg_play" aria-expanded="false">شطرنج برو</button>
+<div class="navg-list">
+<a href="/pro" data-page="pro" data-i18n="nav_pro">قسم شطرنج برو</a>
+<a href="/#play" data-page="play" data-i18n="nav_play">العب</a>
+<a href="/replay" data-page="replay" data-i18n="nav_replay">مشغّل الأدوار</a>
+<a href="/games" data-page="games" data-i18n="nav_games">ألعاب</a>
+<a href="/duel" data-page="duel" data-i18n="nav_duel">لاعب ضد لاعب</a>
+<a href="/speed" data-page="speed" data-i18n="nav_speed">مسابقة السرعة</a>
+<a href="/rush" data-page="rush" data-i18n="nav_rush">تحدي الدقيقة</a>
+<a href="/impossible" data-page="impossible" data-i18n="nav_impossible">موقف مستحيل</a>
+<a href="/level" data-page="level" data-i18n="nav_level">مستواي</a>
+</div></div>
+<div class="navg" data-navgrp="puzzles">
+<button type="button" class="navg-b" data-navg="puzzles" data-i18n="navg_puzzles" aria-expanded="false">الألغاز</button>
+<div class="navg-list">
+<a href="/tactics" data-page="tactics" data-i18n="nav_tactics">تكتيكات الأبطال</a>
+<a href="/mate3" data-page="mate3" data-i18n="nav_mate3">كش مات في 3</a>
+<a href="/coords" data-page="coords" data-i18n="nav_coords">مدرّب الإحداثيات</a>
+<a href="/quiz" data-page="quiz" data-i18n="nav_quiz">اختبار القطع</a>
+<a href="/puzzles" data-page="puzzles" data-i18n="nav_puzzles">ألغاز</a><a href="/levels" data-page="levels">مستويات الألغاز</a><a href="/daily" data-page="daily" data-i18n="nav_daily">تحدي اليوم</a>
+<a href="/opening-quiz" data-page="opening-quiz" data-i18n="nav_oquiz">خمّن الافتتاح</a>
+</div></div>
+<div class="navg" data-navgrp="learn">
+<button type="button" class="navg-b" data-navg="learn" data-i18n="navg_learn" aria-expanded="false">التعلّم</button>
+<div class="navg-list">
+<a href="/rules" data-page="rules" data-i18n="nav_rules">قواعد</a>
+<a href="/mistakes" data-page="mistakes" data-i18n="nav_mistakes">أخطاء شائعة</a>
+<a href="/museum" data-page="museum" data-i18n="nav_museum">المتحف</a>
+<a href="/opening-tree" data-page="opening-tree" data-i18n="nav_opening_tree">شجرة الافتتاحيات</a>
+<a href="/openings" data-page="openings" data-i18n="nav_openings">موسوعة الافتتاحيات</a><a href="/opening-explorer" data-page="opening-explorer">عارض الافتتاحيات</a><a href="/puzzle-trainer" data-page="puzzle-trainer">مدرب الألغاز</a>
+<a href="/coach" data-page="coach" data-i18n="nav_coach">المدرّب</a>
+<a href="/endgames" data-page="endgames" data-i18n="nav_endgames">النهايات</a>
+<a href="/encyclopedia" data-page="enc" data-i18n="nav_enc">الموسوعة</a>
+<a href="/glossary" data-page="glossary" data-i18n="nav_glossary">مصطلحات</a>
+<a href="/videos" data-page="videos">دروس فيديو</a>
+</div></div>
+<div class="navg" data-navgrp="watch">
+<button type="button" class="navg-b" data-navg="watch" data-i18n="navg_watch" aria-expanded="false">المتابعة</button>
+<div class="navg-list">
+<a href="/news" data-page="news" data-i18n="nav_news">أخبار</a>
+<a href="/history" data-page="history" data-i18n="nav_history">تاريخ</a>
+<a href="/champions" data-page="champions" data-i18n="nav_champions">أبطال</a>
+<a href="/legends" data-page="legends" data-i18n="nav_legends">أسطورية</a>
+<a href="/tournaments" data-page="tournaments" data-i18n="nav_tournaments">البطولات</a>
+<a href="/channels" data-page="channels" data-i18n="nav_channels">قنوات</a>
+<a href="/videos" data-page="videos">دروس فيديو</a>
+</div></div>
+<div class="navg" data-navgrp="tools">
+<button type="button" class="navg-b" data-navg="tools" data-i18n="navg_tools" aria-expanded="false">الأدوات</button>
+<div class="navg-list">
+<a href="/tools" data-page="tools" data-i18n="nav_tools">كل الأدوات</a>
+<a href="/wallpapers" data-page="wallpapers" data-i18n="nav_wallpapers">خلفيات</a>
+<a href="/analyze" data-page="analyze" data-i18n="nav_analyze">تحليل</a>
+<a href="/game-review" data-page="game-review" data-i18n="nav_review">مراجعة مباراة</a>
+<a href="/leaderboard" data-page="leaderboard" data-i18n="nav_leaderboard">لوحة الصدارة</a>
+<a href="/download" data-page="download" data-i18n="nav_download">تحميل التطبيق</a>
+</div></div>
+<div class="navg" data-navgrp="account">
+<button type="button" class="navg-b" data-navg="account" data-i18n="navg_account" aria-expanded="false">الحساب</button>
+<div class="navg-list">
+<a href="/account" data-page="account" data-i18n="nav_account">حسابي</a>
+<a href="/vip" data-page="vip" data-i18n="nav_vip">VIP</a>
+<a href="/mystats" data-page="mystats">إحصائياتي</a>
+</div></div>
+    </nav>
+  </div>
+</header>
+<div class="enc-prog"><span id="encProgBar"></span></div>
+<div class="enc-layout">
+  <aside class="enc-side" id="encSide" aria-label="محتويات الدرس"></aside>
+  <div class="enc-main"><main id="main" dir="rtl">
+<div class="enc-wrap">
+<p class="enc-back"><a href="/encyclopedia"><svg class="arw" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M4 12h15M13 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>الموسوعة</span></a></p>
+<p class="lesson-crumb">المجلد الأول: الأساسيات · الدرس 8 من 46</p>
+<h1 class="enc-h1">مباراة كاملة من النقلة الأولى إلى الأخيرة</h1>
+<p class="enc-lead">تناولت الدروس السابقة القطع والقواعد والقيمة والتبادل. يجمع هذا الدرس تلك المفاهيم في مباراة واحدة: من نقلة البيدق الأولى إلى كش مات، مع توضيح سبب كل نقلة. اقرأ المباراة بالتدوين أولًا، ثم استعرضها باستخدام الأزرار، وبعد ذلك أجب عن التمارين قبل الاطلاع على الحل.</p>
+<div class="enc-sec">
+<h2>1. المباراة: بول مورفي — باريس 1858</h2>
+<p class="enc-p">تُعد هذه المباراة من أشهر المباريات في تاريخ الشطرنج، وتُعرف باسم «مباراة الأوبرا» لأنها أُقيمت في دار الأوبرا بباريس. لعب بول مورفي بالأبيض أمام الكونت إيزورد والدوق كارل، وكانا لاعبين هاويين قويين.</p>
+<p class="enc-p">اخترناها لسببين: قصرها (17 نقلة)، واشتمالها على مفاهيم متعددة، منها سرعة التطوير، واستغلال العمود المفتوح، والتضحيات المحسوبة، والكش مات. والأهم أن لكل نقلة فيها وظيفة واضحة، فلا توجد نقلة بلا هدف.</p>
+<div class="enc-pgn" data-fens='["rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1", "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq e3 0 1", "rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq e6 0 1", "rnbqkbnr/pppp1ppp/8/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R b KQkq - 0 1", "rnbqkbnr/ppp2ppp/3p4/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 0 1", "rnbqkbnr/ppp2ppp/3p4/4p3/3PP3/5N2/PPP2PPP/RNBQKB1R b KQkq d3 0 1", "rn1qkbnr/ppp2ppp/3p4/4p3/3PP1b1/5N2/PPP2PPP/RNBQKB1R w KQkq - 0 1", "rn1qkbnr/ppp2ppp/3p4/4P3/4P1b1/5N2/PPP2PPP/RNBQKB1R b KQkq - 0 1", "rn1qkbnr/ppp2ppp/3p4/4P3/4P3/5b2/PPP2PPP/RNBQKB1R w KQkq - 0 1", "rn1qkbnr/ppp2ppp/3p4/4P3/4P3/5Q2/PPP2PPP/RNB1KB1R b KQkq - 0 1", "rn1qkbnr/ppp2ppp/8/4p3/4P3/5Q2/PPP2PPP/RNB1KB1R w KQkq - 0 1", "rn1qkbnr/ppp2ppp/8/4p3/2B1P3/5Q2/PPP2PPP/RNB1K2R b KQkq - 0 1", "rn1qkb1r/ppp2ppp/5n2/4p3/2B1P3/5Q2/PPP2PPP/RNB1K2R w KQkq - 0 1", "rn1qkb1r/ppp2ppp/5n2/4p3/2B1P3/1Q6/PPP2PPP/RNB1K2R b KQkq - 0 1", "rn2kb1r/ppp1qppp/5n2/4p3/2B1P3/1Q6/PPP2PPP/RNB1K2R w KQkq - 0 1", "rn2kb1r/ppp1qppp/5n2/4p3/2B1P3/1QN5/PPP2PPP/R1B1K2R b KQkq - 0 1", "rn2kb1r/pp2qppp/2p2n2/4p3/2B1P3/1QN5/PPP2PPP/R1B1K2R w KQkq - 0 1", "rn2kb1r/pp2qppp/2p2n2/4p1B1/2B1P3/1QN5/PPP2PPP/R3K2R b KQkq - 0 1", "rn2kb1r/p3qppp/2p2n2/1p2p1B1/2B1P3/1QN5/PPP2PPP/R3K2R w KQkq b6 0 1", "rn2kb1r/p3qppp/2p2n2/1N2p1B1/2B1P3/1Q6/PPP2PPP/R3K2R b KQkq - 0 1", "rn2kb1r/p3qppp/5n2/1p2p1B1/2B1P3/1Q6/PPP2PPP/R3K2R w KQkq - 0 1", "rn2kb1r/p3qppp/5n2/1B2p1B1/4P3/1Q6/PPP2PPP/R3K2R b KQkq - 0 1", "r3kb1r/p2nqppp/5n2/1B2p1B1/4P3/1Q6/PPP2PPP/R3K2R w KQkq - 0 1", "r3kb1r/p2nqppp/5n2/1B2p1B1/4P3/1Q6/PPP2PPP/2KR3R b kq - 0 1", "3rkb1r/p2nqppp/5n2/1B2p1B1/4P3/1Q6/PPP2PPP/2KR3R w k - 0 1", "3rkb1r/p2Rqppp/5n2/1B2p1B1/4P3/1Q6/PPP2PPP/2K4R b k - 0 1", "4kb1r/p2rqppp/5n2/1B2p1B1/4P3/1Q6/PPP2PPP/2K4R w k - 0 1", "4kb1r/p2rqppp/5n2/1B2p1B1/4P3/1Q6/PPP2PPP/2KR4 b k - 0 1", "4kb1r/p2r1ppp/4qn2/1B2p1B1/4P3/1Q6/PPP2PPP/2KR4 w k - 0 1", "4kb1r/p2B1ppp/4qn2/4p1B1/4P3/1Q6/PPP2PPP/2KR4 b k - 0 1", "4kb1r/p2n1ppp/4q3/4p1B1/4P3/1Q6/PPP2PPP/2KR4 w k - 0 1", "1Q2kb1r/p2n1ppp/4q3/4p1B1/4P3/8/PPP2PPP/2KR4 b k - 0 1", "1n2kb1r/p4ppp/4q3/4p1B1/4P3/8/PPP2PPP/2KR4 w k - 0 1", "1n1Rkb1r/p4ppp/4q3/4p1B1/4P3/8/PPP2PPP/2K5 b k - 0 1"]' data-sans='["e4", "e5", "Nf3", "d6", "d4", "Bg4", "dxe5", "Bxf3", "Qxf3", "dxe5", "Bc4", "Nf6", "Qb3", "Qe7", "Nc3", "c6", "Bg5", "b5", "Nxb5", "cxb5", "Bxb5+", "Nbd7", "O-O-O", "Rd8", "Rxd7", "Rxd7", "Rd1", "Qe6", "Bxd7+", "Nxd7", "Qb8+", "Nxb8", "Rd8#"]'>
+<div class="pgn-board enc-board"></div>
+<p class="pgn-state"></p>
+<div class="pgn-bar" style="direction:ltr"><button type="button" data-go="start">⏮</button><button type="button" data-go="prev">◀</button><button type="button" data-go="next">▶</button><button type="button" data-go="end">⏭</button></div>
+</div>
+<p class="enc-cap">المباراة كاملة. اضغط ⏭ للانتقال إلى النهاية مباشرة، أو ▶ لاستعراض النقلات واحدة تلو الأخرى.</p>
+</div>
+<div class="enc-sec">
+<h2>2. الافتتاح: التطوير قبل الهجوم (نقلات 1–8)</h2>
+<p class="enc-p"><b>1.e4 e5 2.Nf3 d6</b>: لعب الأسود دفاع فيلادورف، وهو دفاع هادئ يسمح له بالتطوير دون ضغط مباشر. <b>3.d4</b>: يفتح الأبيض المركز فورًا، وهو قرار مناسب لتقدمه في التطوير.</p>
+<p class="enc-p"><b>3...Bg4</b>: يثبّت الفيل الحصان على f3، ويزيد الضغط على e4. <b>4.dxe5 Bxf3 5.Qxf3 dxe5</b>: تحدث سلسلة من التبادلات: يأخذ الأبيض بيدقًا، ثم يأخذ الأسود الحصان، ويسترد الأبيض بالفيل، ثم يستعيد الأسود البيدق. النتيجة: أصبح للفيل الأبيض موقع نشط في المركز، بينما لم يطوّر الأسود حصانه بعد.</p>
+<p class="enc-p"><b>6.Bc4 Nf6 7.Qb3 Qe7</b>: يضغط الأبيض على المربعين f7 وb7. ويحمي الأسود f7 بالوزير، لكنه يضع وزيره في موضع محدود الحركة.</p>
+<p class="enc-p"><b>8.Nc3 c6</b>: يطوّر الأبيض آخر قطعه الصغرى، بينما يحاول الأسود منع النقلة Nd5. حتى هذه المرحلة، أكمل الأبيض تطوير قطعه، بينما بقي حصان الأسود على b8 وفيله على f8.</p>
+<div class="enc-board" role="img" aria-label="الموقف بعد 8...c6: أكمل الأبيض تطوير قطعه، بينما بقيت قطعتان لدى الأسود في موضعيهما الأصليين.">
+<div class="enc-lbl">8</div>
+<div class="enc-sq l"><span class="bp">♜</span></div>
+<div class="enc-sq d"></div>
+<div class="enc-sq l"></div>
+<div class="enc-sq d"></div>
+<div class="enc-sq l"><span class="bp">♚</span></div>
+<div class="enc-sq d"><span class="bp">♝</span></div>
+<div class="enc-sq l"></div>
+<div class="enc-sq d"><span class="bp">♜</span></div>
+<div class="enc-lbl">7</div>
+<div class="enc-sq d"><span class="bp">♟</span></div>
+<div class="enc-sq l"><span class="bp">♟</span></div>
+<div class="enc-sq d"></div>
+<div class="enc-sq l"></div>
+<div class="enc-sq d"><span class="bp">♛</span></div>
+<div class="enc-sq l"><span class="bp">♟</span></div>
+<div class="enc-sq d"><span class="bp">♟</span></div>
+<div class="enc-sq l"><span class="bp">♟</span></div>
+<div class="enc-lbl">6</div>
+<div class="enc-sq l"></div>
+<div class="enc-sq d"></div>
+<div class="enc-sq l"><span class="bp">♟</span></div>
+<div class="enc-sq d"></div>
+<div class="enc-sq l"></div>
+<div class="enc-sq d"><span class="bp">♞</span></div>
+<div class="enc-sq l"></div>
+<div class="enc-sq d"></div>
+<div class="enc-lbl">5</div>
+<div class="enc-sq d"></div>
+<div class="enc-sq l"></div>
+<div class="enc-sq d"></div>
+<div class="enc-sq l"></div>
+<div class="enc-sq d"><span class="bp">♟</span></div>
+<div class="enc-sq l"></div>
+<div class="enc-sq d"><span class="wp">♗</span></div>
+<div class="enc-sq l"></div>
+<div class="enc-lbl">4</div>
+<div class="enc-sq l"></div>
+<div class="enc-sq d"></div>
+<div class="enc-sq l"><span class="wp">♗</span></div>
+<div class="enc-sq d"></div>
+<div class="enc-sq l"><span class="wp">♙</span></div>
+<div class="enc-sq d"></div>
+<div class="enc-sq l"></div>
+<div class="enc-sq d"></div>
+<div class="enc-lbl">3</div>
+<div class="enc-sq d"></div>
+<div class="enc-sq l"></div>
+<div class="enc-sq d"><span class="wp">♘</span></div>
+<div class="enc-sq l"></div>
+<div class="enc-sq d"></div>
+<div class="enc-sq l"><span class="wp">♕</span></div>
+<div class="enc-sq d"></div>
+<div class="enc-sq l"></div>
+<div class="enc-lbl">2</div>
+<div class="enc-sq l"><span class="wp">♙</span></div>
+<div class="enc-sq d"><span class="wp">♙</span></div>
+<div class="enc-sq l"><span class="wp">♙</span></div>
+<div class="enc-sq d"></div>
+<div class="enc-sq l"></div>
+<div class="enc-sq d"><span class="wp">♙</span></div>
+<div class="enc-sq l"><span class="wp">♙</span></div>
+<div class="enc-sq d"><span class="wp">♙</span></div>
+<div class="enc-lbl">1</div>
+<div class="enc-sq d"></div>
+<div class="enc-sq l"></div>
+<div class="enc-sq d"><span class="wp">♔</span></div>
+<div class="enc-sq l"><span class="wp">♖</span></div>
+<div class="enc-sq d"></div>
+<div class="enc-sq l"></div>
+<div class="enc-sq d"></div>
+<div class="enc-sq l"><span class="wp">♖</span></div>
+<div class="enc-lbl"></div>
+<div class="enc-file">a</div>
+<div class="enc-file">b</div>
+<div class="enc-file">c</div>
+<div class="enc-file">d</div>
+<div class="enc-file">e</div>
+<div class="enc-file">f</div>
+<div class="enc-file">g</div>
+<div class="enc-file">h</div>
+</div>
+<p class="enc-cap">الموقف بعد 8...c6: أكمل الأبيض تطوير قطعه، بينما بقيت قطعتان لدى الأسود في موضعيهما الأصليين.</p>
+</div>
+<div class="enc-sec">
+<h2>3. الهجوم: فتح الملفات (نقلات 9–13)</h2>
+<p class="enc-p"><b>9.Bg5</b>: يخرج الفيل ويثبّت الحصان f6 على الوزير الموجود في e7، لا على الملك. يحمي هذا الحصان المربعين e4 وd5، ويقلل تثبيته على الوزير من سيطرة الأسود على المركز ويحد من حركة الوزير.</p>
+<p class="enc-p"><b>9...b5</b>: يحاول الأسود إبعاد الفيل الموجود على c4 بواسطة بيدق b5. يمنحه ذلك مساحة على جناح الوزير، لكنه يضعف بنية بيادقه.</p>
+<p class="enc-p"><b>10.Nxb5</b>: يأخذ الأبيض البيدق. <b>10...cxb5 11.Bxb5+</b>: يأخذ الأسود الحصان، ثم يستعيد الأبيض البيدق بالفيل مع توجيه كش. لاحظ: ضحّى الأبيض بحصان (3) مقابل بيدقين (2) وكش وفتح أعمدة. وتعتمد التضحية هنا على سرعة التطوير، لا على المكسب المادي المباشر.</p>
+<p class="enc-p"><b>11...Nbd7 12.O-O-O</b>: نفّذ الأبيض التبييت الطويل، ودخل الرخ إلى اللعب عبر العمود d. ومن هذه اللحظة تركز الهجوم على الملك الموجود في e8.</p>
+<p class="enc-p"><b>12...Rd8</b>: يحاول الأسود مبادلة الرخ وإغلاق العمود. <b>13.Rxd7</b>: يأخذ الأبيض الحصان بالرخ! وهذه تضحية أخرى، لكن فكرتها أن قطع الأسود منشغلة بمهام دفاعية، بينما لا يزال ملكه في المركز.</p>
+</div>
+<div class="enc-sec">
+<h2>4. النهاية: التضحيات الأخيرة (نقلات 14–17)</h2>
+<p class="enc-p"><b>13...Rxd7 14.Rd1</b>: يدخل الرخ الأبيض الثاني إلى العمود نفسه. لدى الأسود رخ على d7، لكن العمود مفتوح وقطعتا الأبيض تواصلان الضغط.</p>
+<p class="enc-p"><b>14...Qe6</b>: يحمي الأسود الحصان f6 ويحاول السيطرة على العمود. <b>15.Bxd7+</b>: يأخذ الأبيض الرخ بالفيل مع توجيه كش جديد. <b>15...Nxd7</b>: يأخذ الأسود الفيل بالحصان، لا بالفيل. بعد هذه السلسلة، يملك الأبيض وزيرًا ورخًا وفيلًا وسبعة بيادق، بينما يملك الأسود وزيرًا وفيلًا وحصانًا وخمسة بيادق. أي إن الأسود يملك قطعتين صغيرتين مقابل رخ، مع بيدقين أقل؛ لكن قطعه منشغلة بالدفاع وملكه لا يزال في المركز.</p>
+<p class="enc-p"><b>16.Qb8+</b>: تضحية بالوزير! ويضطر الأسود إلى أخذه: <b>16...Nxb8</b>. وإذا لم يأخذه، يبقى الملك في كش ولا يتوفر رد مناسب.</p>
+<p class="enc-p"><b>17.Rd8#</b>: كش مات بالرخ. حُصر الملك الأسود في e8. ويجب التمييز بين المربع الذي تشغله قطعة، والمربع الذي تسيطر عليه قطعة للخصم: f7 فيها بيدق أسود، وd8 فيها الرخ الأبيض ومحمي بالفيل على g5 (قطر g5–f6–e7–d8)، ولذلك لا يستطيع الملك أخذه. أما d7 وe7 فالمربعين فاضيين، لكن d7 مغطى بالرخ على d8، وe7 مغطى بالفيل على g5 (انتقل الوزير إلى e6 في النقلة 14، فأصبح المربع خاليًا لكنه ظل تحت السيطرة). لا يوجد مربع هروب أو رد قانوني، ولذلك انتهت المباراة بالكش مات.</p>
+<div class="enc-note"><p>تتكون المباراة من 17 نقلة، وتتضمن أربع تضحيات. والتضحية ليست إهدارًا للقطع؛ فكل تضحية هنا تهدف إلى إبعاد قطعة مدافعة، أو فتح عمود، أو دفع الملك إلى وضع أقل أمانًا.</p></div>
+</div>
+<div class="enc-sec">
+<h2>5. الدروس المستفادة من المباراة</h2>
+<p class="enc-p">تلخص هذه المباراة عددًا من المفاهيم التي تناولتها الدروس السابقة في 17 نقلة:</p>
+<ul class="enc-list"><li>التطوير الأول: الأبيض طوّر كل قطعه قبل ما يبدأ الهجوم. الأسود لأ.</li><li>الملك في المركز خطر: الأسود ما بيّتش، وملكه فضل في e8 طول المباراة، وده اللي خلّى الملف المفتوح قاتل.</li><li>التضحية لازم تكون محسوبة: كل تضحية هنا ليها هدف محدد، مش مغامرة.</li><li>الرخ محتاج ملف مفتوح: الرخين دخلوا على ملف d، والملف ده هو اللي كسب المباراة.</li><li>القطع المشغولة بتخسر: كل قطعة سوداء كانت مشغولة بحماية حاجة، ومحدش كان فاضي يدافع عن الملك.</li></ul>
+</div>
+<div class="enc-sec">
+<h2>6. موقف حاسم: قبل المات بنقلة</h2>
+<p class="enc-p">تأمل هذه الوضعية: ضحّى الأبيض بالوزير، وأخذه الأسود. الدور للأبيض، ولا يزال ملك الأسود في المركز، بينما يستعد الرخ الأبيض للتوغل إلى الصف الثامن.</p>
+<p class="enc-p">هذا نمط شائع في مباريات كثيرة: يبقى الملك في المركز، وتنشغل قطعه بحماية أهداف أخرى، بينما ينفتح عمود باتجاهه. وقد تكون النقلة التالية كش مات.</p>
+<p class="enc-p">للتدرب، وقبل الاطلاع على الحل، احصر مربعات هروب الملك الأسود. فإذا كانت جميعها مشغولة أو واقعة تحت سيطرة قطع الخصم، فقد أصبح الكش مات ممكنًا.</p>
+<div class="enc-board" role="img" aria-label="نفس موقف النهاية، لكن الدور على الأبيض: Rd8 مات.">
+<div class="enc-lbl">8</div>
+<div class="enc-sq l"></div>
+<div class="enc-sq d"><span class="bp">♞</span></div>
+<div class="enc-sq l"></div>
+<div class="enc-sq d"></div>
+<div class="enc-sq l"><span class="bp">♚</span></div>
+<div class="enc-sq d"><span class="bp">♝</span></div>
+<div class="enc-sq l"></div>
+<div class="enc-sq d"><span class="bp">♜</span></div>
+<div class="enc-lbl">7</div>
+<div class="enc-sq d"><span class="bp">♟</span></div>
+<div class="enc-sq l"></div>
+<div class="enc-sq d"></div>
+<div class="enc-sq l"></div>
+<div class="enc-sq d"></div>
+<div class="enc-sq l"><span class="bp">♟</span></div>
+<div class="enc-sq d"><span class="bp">♟</span></div>
+<div class="enc-sq l"><span class="bp">♟</span></div>
+<div class="enc-lbl">6</div>
+<div class="enc-sq l"></div>
+<div class="enc-sq d"></div>
+<div class="enc-sq l"></div>
+<div class="enc-sq d"></div>
+<div class="enc-sq l"><span class="bp">♛</span></div>
+<div class="enc-sq d"></div>
+<div class="enc-sq l"></div>
+<div class="enc-sq d"></div>
+<div class="enc-lbl">5</div>
+<div class="enc-sq d"></div>
+<div class="enc-sq l"></div>
+<div class="enc-sq d"></div>
+<div class="enc-sq l"></div>
+<div class="enc-sq d"><span class="bp">♟</span></div>
+<div class="enc-sq l"></div>
+<div class="enc-sq d"><span class="wp">♗</span></div>
+<div class="enc-sq l"></div>
+<div class="enc-lbl">4</div>
+<div class="enc-sq l"></div>
+<div class="enc-sq d"></div>
+<div class="enc-sq l"></div>
+<div class="enc-sq d"></div>
+<div class="enc-sq l"><span class="wp">♙</span></div>
+<div class="enc-sq d"></div>
+<div class="enc-sq l"></div>
+<div class="enc-sq d"></div>
+<div class="enc-lbl">3</div>
+<div class="enc-sq d"></div>
+<div class="enc-sq l"></div>
+<div class="enc-sq d"></div>
+<div class="enc-sq l"></div>
+<div class="enc-sq d"></div>
+<div class="enc-sq l"></div>
+<div class="enc-sq d"></div>
+<div class="enc-sq l"></div>
+<div class="enc-lbl">2</div>
+<div class="enc-sq l"><span class="wp">♙</span></div>
+<div class="enc-sq d"><span class="wp">♙</span></div>
+<div class="enc-sq l"><span class="wp">♙</span></div>
+<div class="enc-sq d"></div>
+<div class="enc-sq l"></div>
+<div class="enc-sq d"><span class="wp">♙</span></div>
+<div class="enc-sq l"><span class="wp">♙</span></div>
+<div class="enc-sq d"><span class="wp">♙</span></div>
+<div class="enc-lbl">1</div>
+<div class="enc-sq d"></div>
+<div class="enc-sq l"></div>
+<div class="enc-sq d"><span class="wp">♔</span></div>
+<div class="enc-sq l"><span class="wp">♖</span></div>
+<div class="enc-sq d"></div>
+<div class="enc-sq l"></div>
+<div class="enc-sq d"></div>
+<div class="enc-sq l"></div>
+<div class="enc-lbl"></div>
+<div class="enc-file">a</div>
+<div class="enc-file">b</div>
+<div class="enc-file">c</div>
+<div class="enc-file">d</div>
+<div class="enc-file">e</div>
+<div class="enc-file">f</div>
+<div class="enc-file">g</div>
+<div class="enc-file">h</div>
+</div>
+<p class="enc-cap">الوضعية النهائية نفسها، لكن الدور للأبيض: Rd8 كش مات.</p>
+</div>
+<div class="enc-sec">
+<h2>7. إذا أردت لعب المباراة بنفسك</h2>
+<p class="enc-p">أفضل تمرين بعد قراءة المباراة هو إعادة لعبها على الرقعة من بدايتها دون النظر إلى سجل النقلات. اختر نقلة الأبيض في كل دور، ثم قارن اختيارك بالنقلة التي حدثت فعلًا.</p>
+<p class="enc-p">إذا اخترت نقلة مختلفة، فلا يعني ذلك بالضرورة أنها خاطئة؛ فقد يكون اختيارك جيدًا أيضًا. والفائدة أنك ستفهم سبب اختيار مورفي للنقلة الأخرى، والعناصر التي لاحظها في الوضعية.</p>
+<p class="enc-p">والتمرين الثاني: العب بالأَسود وحاول العثور على أفضل دفاع في النقلات الحاسمة. لم تكن المباراة مثالية من جانب الأسود، لكنها توضح كيف تتراكم الأخطاء الصغيرة.</p>
+</div>
+<div class="enc-sec"><h2>أخطاء المبتدئين الشائعة</h2>
+<p class="enc-p"><b>1. الهجوم قبل التطوير.</b> لو هاجم الأبيض قبل إكمال تطوير قطعه، لتحولت التضحيات إلى خسارة مادية صافية. ينجح الهجوم عندما تكون القطع مستعدة للمشاركة، لا عندما يظل نصفها خارج اللعب.</p>
+<p class="enc-p"><b>2. تأخير التبييت.</b> لم ينفذ الأسود التبييت، فظل ملكه في المركز. وهذا ليس تفصيلًا ثانويًا؛ فالعمود المفتوح باتجاه ملك لم يبت قد يكون عاملًا حاسمًا في مباريات قصيرة كثيرة.</p>
+<p class="enc-p"><b>3. أخذ القطع دون حساب.</b> أخذ الأسود الحصان في النقلة 10، والرخ في النقلة 13، والوزير في النقلة 16؛ لكن كل عملية أخذ قادته إلى وضع أسوأ. يجب حساب الأخذ مثل أي نقلة أخرى: ما الخطوط أو التهديدات التي ستنكشف ضدي بعد ذلك؟</p>
+</div>
+<div class="enc-sec"><h2>تمارين</h2>
+<div class="enc-q"><p><b>تمرين 1.</b> لماذا ضحّى الأبيض بالحصان في النقلة 10 (Nxb5)؟</p>
+<details><summary>الجواب</summary><p>لفتح الأعمدة على جناح الوزير وكسب الوقت: أخذ الأبيض بيدقين ووجّه كشًا، وأبقى ملك الأسود في المركز، بينما كانت القطع السوداء منشغلة بالدفاع. واعتمدت التضحية على سرعة التطوير، لا على المكسب المادي المباشر.</p></details></div>
+<div class="enc-q"><p><b>تمرين 2.</b> ما البديل الذي كان ينبغي للأسود دراسته بدلًا من 12...Rd8؟</p>
+<details><summary>الجواب</summary><p>كان ينبغي أن يعطي الأولوية لأمان الملك، وأن يدرس إمكان التبييت أو تحريك الملك إلى موضع أكثر أمانًا. فالنقلة 12...Rd8 تحاول مبادلة الرخ، لكنها تُبقي الملك في المركز وتسمح باستمرار الهجوم.</p></details></div>
+<div class="enc-q"><p><b>تمرين 3.</b> كيف يحقق الرخ على d8 الكش مات، ولماذا لا يستطيع الملك أخذه؟</p>
+<details><summary>الجواب</summary><p>يحمي الفيل الموجود على g5 المربع d8 عبر القطر g5–f6–e7–d8؛ فإذا أخذ الملك الرخ، تعرض للكش من الفيل. أما f7 فيشغله بيدق أسود، وd7 يسيطر عليه الرخ، وe7 يسيطر عليه الفيل. لذلك لا يستطيع الملك التحرك أو أخذ الرخ.</p></details></div>
+<div class="enc-q"><p><b>تمرين 4.</b> كم تضحية في المباراة، وما الهدف من كل واحدة؟</p>
+<details><summary>الجواب</summary><p>أربع تضحيات: الحصان على b5 لفتح الأعمدة وتوجيه كش؛ والرخ على d7 لإزالة الحصان المدافع؛ والفيل على d7 للتخلص من الرخ؛ والوزير على b8 لإبعاد الحصان وتهيئة الطريق للكش مات.</p></details></div>
+<div class="enc-q"><p><b>تمرين 5.</b> ما أهم درس يستفيده المبتدئ من المباراة؟</p>
+<details><summary>الجواب</summary><p>طوّر كل قطعك قبل ما تهاجم، وبيّت بدري. الأبيض كسب لأنه كان كامل التطوير وملكه آمن، والأسود خسر لأنه كان ناقص التطوير وملكه في المركز.</p></details></div>
+<div class="enc-q"><p><b>تمرين 6.</b> لماذا يكون الملك في المركز أكثر عرضة للهجوم من الملك الذي نفّذ التبييت؟</p>
+<details><summary>الجواب</summary><p>لأن الملك في المركز قد يتعرض لعدد أكبر من الأعمدة والأقطار المفتوحة، وقد تنشغل قطعه بحمايته بدلًا من أداء أدوارها. أما بعد التبييت، فيكون الملك غالبًا خلف بنية بيادق توفر له قدرًا أكبر من الحماية.</p></details></div>
+<div class="enc-q"><p><b>تمرين 7.</b> إيه أول حاجة تفحصها لو الخصم بدأ يهاجم ملكك في الافتتاح؟</p>
+<details><summary>الجواب</summary><p>هل ملكي لسه في المركز؟ لو أيوه، أولوية أولى هي التبييت أو نقل الملك لمكان آمن، وبعدها الرد على الهجوم. الهجوم على ملك في المركز بيكسب عادة قبل ما يكمل.</p></details></div>
+<div class="enc-q"><p><b>تمرين 8.</b> إيه أفضل طريقة تتمرن بيها على مباراة مشروحة؟</p>
+<details><summary>الجواب</summary><p>تلعبها من الأول بنفسك من غير ما تبص على النقلات، وتقارن اختيارك باختيار اللاعب. بعد كده ترجع للمواقف الحرجة وتحاول تلاقي بديل أفضل للطرف الخسران.</p></details></div>
+</div>
+<div class="enc-sec enc-rel"><h2>مواضيع قريبة</h2><ul style="list-style:none;padding:0;margin:0;display:grid;gap:10px">
+<li style="margin:0"><a href="/encyclopedia/world-championship" style="color:inherit;text-decoration:none;border-bottom:1px solid rgba(224,181,82,.35)">الدرس 8: تاريخ بطولة العالم</a></li>
+<li style="margin:0"><a href="/encyclopedia/notation" style="color:inherit;text-decoration:none;border-bottom:1px solid rgba(224,181,82,.35)">الدرس 4: تسجيل النقلات وقراءة المباريات</a></li>
+<li style="margin:0"><a href="/encyclopedia/thinking-checklist" style="color:inherit;text-decoration:none;border-bottom:1px solid rgba(224,181,82,.35)">الدرس 6: إزاي تفكر في نقلة</a></li>
+<li style="margin:0"><a href="/encyclopedia/board-and-pieces" style="color:inherit;text-decoration:none;border-bottom:1px solid rgba(224,181,82,.35)">الدرس 1: الرقعة والقطع</a></li>
+</ul></div>
+<nav class="lesson-nav" aria-label="التنقل بين الدروس">
+<a class="ln-prev" href="/encyclopedia/trading-pieces"><span class="ln-dir" aria-hidden="true">→</span> <span class="ln-lbl">الدرس 7</span> <span class="ln-title">التبادل: إمتى تبدّل وإمتى ترفض</span></a>
+<a class="ln-up" href="/encyclopedia#vol-1">كل دروس الأساسيات</a>
+<a class="ln-next" href="/encyclopedia/world-championship"><span class="ln-lbl">الدرس 9</span> <span class="ln-title">تاريخ بطولة العالم في الشطرنج</span> <span class="ln-dir" aria-hidden="true">←</span></a>
+</nav>
+<p class="enc-by">موسوعة الشطرنج. المحتوى أصلي مكتوب لهذا الموقع، وجميع حقوقه محفوظة.</p>
+</div>
+</main></div>
+</div>
+<script>(function(){var last=window.pageYOffset||0,t=null;
+document.body.classList.add('enc-hide');
+function show(){document.body.classList.remove('enc-hide');clearTimeout(t);t=setTimeout(function(){document.body.classList.add('enc-hide');},2600);}
+window.addEventListener('scroll',function(){var y=window.pageYOffset||0;
+if(y>last+3){document.body.classList.add('enc-hide');clearTimeout(t);}
+else if(y<last-3){show();}
+last=y;},{passive:true});
+document.addEventListener('touchstart',function(){clearTimeout(t);},{passive:true});
+})();</script>
+
+<script>(function(){
+var GLY={K:'\u2654',Q:'\u2655',R:'\u2656',B:'\u2657',N:'\u2658',P:'\u2659'};
+function grid(fen){var rows=[],p=fen.split(' ')[0].split('/'),i,j;
+for(i=0;i<8;i++){var r='',s=p[i];for(j=0;j<s.length;j++){var c=s[j];r+=(c>='1'&&c<='9')?new Array(parseInt(c,10)+1).join('.'):c;}rows.push(r);}return rows;}
+function draw(el,fens,k){var rows=grid(fens[k]),files='abcdefgh',h='',r,c;
+for(r=0;r<8;r++){h+='<div class="enc-lbl">'+(8-r)+'</div>';
+for(c=0;c<8;c++){var ch=rows[r][c],cls=(((r+c)%2===0)?'l':'d');
+if(ch==='.'){h+='<div class="enc-sq '+cls+'"></div>';}
+else{var up=ch===ch.toUpperCase();h+='<div class="enc-sq '+cls+'"><span class="'+(up?'wp':'bp')+'">'+(GLY[ch.toUpperCase()]||ch)+'</span></div>';}}}
+h+='<div class="enc-lbl"></div>';
+for(c=0;c<8;c++){h+='<div class="enc-lbl">'+files[c]+'</div>';}
+h+='<div class="enc-lbl"></div>';
+el.innerHTML=h;}
+function text(sans,k){var n=Math.ceil(k/2),out='';
+if(k===0){return 'وضع البداية';}
+for(var i=0;i<k;i++){out+=((i%2===0)?(' '+((i/2)+1)+'. '):' ')+sans[i];}
+return out;}
+document.querySelectorAll('.enc-pgn').forEach(function(root){
+var fens=JSON.parse(root.getAttribute('data-fens')),sans=JSON.parse(root.getAttribute('data-sans'));
+var boardEl=root.querySelector('.pgn-board'),stateEl=root.querySelector('.pgn-state');
+var k=0;
+function upd(){draw(boardEl,fens,k);stateEl.textContent=text(sans,k);}
+root.querySelectorAll('button').forEach(function(b){b.addEventListener('click',function(){
+var a=b.getAttribute('data-go');
+if(a==='start'){k=0;}else if(a==='prev'){k=Math.max(0,k-1);}else if(a==='next'){k=Math.min(sans.length,k+1);}else{k=sans.length;}
+upd();});});
+root.tabIndex=0;
+root.addEventListener('keydown',function(e){
+if(e.key==='ArrowLeft'){k=Math.max(0,k-1);upd();e.preventDefault();}
+if(e.key==='ArrowRight'){k=Math.min(sans.length,k+1);upd();e.preventDefault();}});
+upd();});
+})();</script>
+
+<footer class="site">
+  <div class="wrap">
+    <p class="small" data-i18n="footer_tagline">موسوعة الشطرنج — مجاني بالكامل</p>
+    <p class="small muted mt-note" data-i18n="mt_note"></p>
+    <p class="small ftr-rights">© <span id="year">2026</span> سامي صالح — جميع الحقوق محفوظة.</p>
+    <div class="flinks">
+      <a href="https://sami-apps.pages.dev">تطبيقاتي</a>
+      <a class="foot-one" href="https://rawabti.pages.dev" rel="noopener">كل روابطي</a>
+      <a href="/about" data-i18n="nav_about">عن التطبيق</a>
+      <a href="/rights" data-i18n="nav_rights">حقوق الملكية</a>
+      <a href="/privacy" data-i18n="nav_privacy">الخصوصية</a>
+      <a href="/terms" data-i18n="nav_terms">الشروط</a>
+      <a href="/contact" data-i18n="nav_contact">تواصل</a>
+    </div>
+  </div>
+  <nav class="langlinks" aria-label="اللغة"><span class="cur" aria-current="page" lang="ar">العربية</span><a href="/en/" hreflang="en" lang="en">English</a><a href="/es/" hreflang="es" lang="es">Español</a></nav>
+</footer>
+
+<script src="/engine.js?v=3"></script>
+<script src="/release.js"></script>
+<script src="/rules.js"></script>
+<script src="/busy.js?v=2"></script>
+<script src="/app.js?v=67"></script><script src="/pagelang.js?v=21"></script>
+<script src="/histnav.js?v=4" defer></script>
+
+<script src="/ar-numerals.js" defer></script>
+<script src="/counter.js?v=13" defer></script>
+<script src="/share.js" defer></script>
+<script>window.SAMI_INSTALL={name:'موسوعة الشطرنج',apk:'/download/latest.apk',manifest:'/manifest.webmanifest',sw:'/sw.js'};</script>
+<script src="/install-app.js?v=67" defer></script>
+<script>window.addEventListener('load',function(){if(window.SamiInstall){SamiInstall.auto();}});</script>
+<script src="/navgroups.js" defer></script>
+<script src="/update.js?v=298" defer></script>
+
+<script>(function(){
+var ORDER=[["board-and-pieces","الرقعة والقطع"],["check-mate-castling","الكش والمات والتبييت"],["draws-and-rules","التعادل وقواعد المباراة"],["notation","تسجيل النقلات"],["piece-values","قيمة القطع"],["thinking-checklist","إزاي تفكر في نقلة"],["trading-pieces","التبادل"],["full-game","مباراة كاملة"],["world-championship","تاريخ بطولة العالم"],["opening-principles","مبادئ الافتتاح"],["open-games","الافتتاحيات المفتوحة"],["semi-open","الصقلية ونصف المفتوحة"],["closed-openings","المواقف المغلقة"],["traps","الأفخاخ المشهورة"],["opening-mistakes","أخطاء الافتتاح"],["repertoire","بناء مجموعة افتتاحيات"],["tactics-fork-pin","الشوكة والتثبيت"],["sacrifices","التضحيات"],["pawns","البيادق والبنية"],["open-files","العمود المفتوح"],["bishop-pair","زوج الأسقفة"],["king-attack","الهجوم على الملك"],["outpost","المربع الأمامي"]];
+var wrap=document.querySelector('.enc-wrap'); if(!wrap) return;
+var slug=(location.pathname.split('/').pop()||'').replace('.html','');
+// فهرس جانبي
+var hs=[].slice.call(wrap.querySelectorAll('.enc-sec h2'));
+var side=document.getElementById('encSide');
+if(side&&hs.length){
+  var h=document.createElement('h2'); h.textContent='محتويات الدرس'; side.appendChild(h);
+  var ol=document.createElement('ol');
+  hs.forEach(function(el,i){ if(!el.id) el.id='sec'+i;
+    var li=document.createElement('li'), a=document.createElement('a');
+    a.href='#'+el.id; a.textContent=el.textContent.trim(); li.appendChild(a); ol.appendChild(li); });
+  side.appendChild(ol);
+}
+// شريط التقدم + تظليل الفهرس
+var bar=document.getElementById('encProgBar');
+function onScroll(){
+  var doc=document.documentElement, max=(doc.scrollHeight-doc.clientHeight)||1;
+  if(bar) bar.style.width=Math.min(100,Math.max(0,(doc.scrollTop||window.pageYOffset)/max*100))+'%';
+  var links=side?[].slice.call(side.querySelectorAll('a')):[];
+  var cur=null; hs.forEach(function(el,i){ if(el.getBoundingClientRect().top<160) cur=i; });
+  links.forEach(function(a,i){ a.classList.toggle('on', i===cur); });
+}
+window.addEventListener('scroll',onScroll,{passive:true}); window.addEventListener('resize',onScroll); onScroll();
+// تنقل بين الدروس + اسأل عن الدرس
+var idx=-1; ORDER.forEach(function(p,i){ if(p[0]===slug) idx=i; });
+var ask=document.createElement('p'); ask.className='enc-ask';
+ask.innerHTML='<a href="/feedback?topic=lesson&lesson='+encodeURIComponent(slug)+'">💬 اسأل عن الدرس</a>';
+wrap.appendChild(ask);
+})();</script>
+  <script src="/sami-colors.js?v=94" data-site="shatranj" data-name="موسوعة الشطرنج" data-icon="/brand/shatranj-v1/header.webp" defer></script>
+<script src="/sami-color-icon.js?v=4" defer></script>
+</body>
+</html>

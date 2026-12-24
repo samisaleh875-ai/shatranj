@@ -1,0 +1,24 @@
+# ---- لغات اتشالت من قائمة اللغات: أي لينك قديم يروح للرئيسية ----
+/de/*  /  301
+/de    /  301
+/fr/*  /  301
+/fr    /  301
+/tr/*  /  301
+/tr    /  301
+/id/*  /  301
+/id    /  301
+/ru/*  /  301
+/ru    /  301
+/ur/*  /  301
+/ur    /  301
+# ---- المسارات القديمة للأيقونات: كانت ٤٠٤ ----
+/icon-192.png     /brand/shatranj-v1/icon-192.png          200
+/icon-512.png     /brand/shatranj-v1/icon-512.png          200
+/maskable-192.png /brand/shatranj-v1/icon-192.png         200
+/maskable-512.png /brand/shatranj-v1/icon-maskable-512.png 200
+/og.jpg           /brand/shatranj-v1/og.jpg                200
+
+/pro/     /pro    301
+/login    /account   301
+/register /account   301
+/dm/      /          302

@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-force-lang="en">
+<head><script>try{var s=localStorage.getItem("sami.a11y.v2"),p=null;if(s){try{p=(JSON.parse(s)||{}).palette}catch(e){}}if(!p)p=localStorage.getItem("jq_theme");if(p&&/^(bronze|sky|gold|emerald)$/.test(p))document.documentElement.setAttribute("data-jqt",p);}catch(e){}</script><script>try{var _q=(location.search.match(/[?&]lang=([a-z]{2})/)||[])[1];var _f=document.documentElement.getAttribute("data-force-lang");var _d=(document.documentElement.getAttribute("lang")||"ar").slice(0,2);var _l=_f||_q||localStorage.getItem("sc_lang")||_d;window.__langReady=function(){document.documentElement.removeAttribute("data-i18n-pending");};if(_l&&_l!=="ar"&&_l!==_d){document.documentElement.setAttribute("data-i18n-pending","1");var _st=document.createElement("style");_st.textContent="html[data-i18n-pending] body>*:not(script):not(style){visibility:hidden}"+"html[data-i18n-pending] body::before{content:\"\";position:fixed;left:50%;top:45%;width:34px;height:34px;margin:-17px 0 0 -17px;border:3px solid rgba(128,128,128,.28);border-top-color:var(--gold,#e0b552);border-radius:50%;animation:lspin .8s linear infinite;z-index:9999}"+"@keyframes lspin{to{transform:rotate(360deg)}}";(document.head||document.documentElement).appendChild(_st);window.__LANG_PRELOAD_P=fetch("/lang/"+_l+".json").then(function(r){return r.ok?r.json():null;}).then(function(j){return j?{code:_l,dict:j}:null;}).catch(function(){return null;});setTimeout(function(){try{window.__langReady();}catch(e){}},3000);}}catch(e){}</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How do you play queen endgames? | Chess Encyclopedia</title>
+<meta name="description" content="Queen endgames: how to win with a queen against less, the danger of perpetual check, and how to avoid the draw.">
+<!-- preview build: remove the next line when the site goes public -->
+<meta name="robots" content="index,follow">
+<meta name="theme-color" content="#0a171d">
+<link rel="manifest" href="/manifest.webmanifest?v=3">
+<link rel="apple-touch-icon" href="/brand/shatranj-v1/apple-touch-icon.png?v=2">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Chess">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="icon" href="/brand/shatranj-v1/favicon.ico?v=2" sizes="16x16 32x32 48x48 64x64"><link rel="icon" type="image/png" sizes="192x192" href="/brand/shatranj-v1/icon-192.png?v=2">
+<link rel="stylesheet" href="/style.css?v=83">
+<link rel="stylesheet" href="/install-app.css">
+<!--seo-->
+<link rel="canonical" href="https://mawso3at-alshatranj.pages.dev/en/encyclopedia/queen-endgames">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Shatranj Encyclopedia">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Queen endgames: how to win a queen against less | Chess encyclopedia">
+<meta property="og:description" content="Volume 4: the steps to win with a queen, the fifty move rule, and the danger of endless checks and stalemate.">
+<meta property="og:url" content="https://mawso3at-alshatranj.pages.dev/en/encyclopedia/queen-endgames">
+<meta property="og:image" content="https://mawso3at-alshatranj.pages.dev/og-image.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Shatranj Encyclopedia: lessons, puzzles and online chess">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Queen endgames: how to win a queen against less | Chess encyclopedia">
+<meta name="twitter:description" content="Volume 4: the steps to win with a queen, the fifty move rule, and the danger of endless checks and stalemate.">
+<meta name="twitter:image" content="https://mawso3at-alshatranj.pages.dev/og-image.png">
+<!--/seo-->
+<link rel="stylesheet" href="/navgroups.css">
+
+<style>
+.enc-wrap{max-width:820px;margin:0 auto;padding:0 16px 200px}
+.enc-h1{font-size:1.85rem;line-height:1.5;margin:18px 0 10px;color:#f6ecd0}
+.enc-lead{font-size:1.24rem;line-height:2;color:#e8e2d4;margin:0 0 18px}
+.enc-sec{margin:30px 0;scroll-margin-top:104px}
+.enc-sec h2{scroll-margin-top:104px}
+.enc-board,.enc-q,.enc-note{scroll-margin-top:104px}
+.enc-sec h2{font-size:26px;font-weight:800;line-height:1.55;margin:0 0 12px;color:#f0c96a}
+.enc-sec h3{font-size:20px;font-weight:700;margin:20px 0 8px;color:#e9dcb8}
+.enc-p{font-size:1.2rem;line-height:2.05;margin:0 0 14px;color:#ece7db}
+.enc-moves{direction:ltr;text-align:left;background:#101a22;border:1px solid #24343f;border-radius:10px;padding:12px 16px;margin:0 0 14px;font-size:1.12rem;line-height:2;color:#f2ece0;letter-spacing:.01em}
+
+.enc-pgn{max-width:420px;margin:18px auto 6px}
+.enc-pgn .enc-board{max-width:360px;margin:0 auto}
+.enc-pgn .pgn-bar{display:flex;gap:8px;justify-content:center;margin:10px 0 6px;flex-wrap:wrap}
+.enc-pgn .pgn-bar button{font:inherit;font-size:1rem;padding:8px 12px;border-radius:8px;border:1px solid #e0b552;background:#12232b;color:#f2ece0;cursor:pointer;min-width:52px}
+.enc-pgn .pgn-bar button:active{background:#1d3a46}
+.enc-pgn .pgn-state{direction:ltr;text-align:center;font-size:.98rem;color:#cfc7b6;margin:0 0 6px;letter-spacing:.02em}
+.enc-pgn .pgn-pl{display:flex;justify-content:space-between;font-size:.92rem;color:#b9b1a0;max-width:360px;margin:0 auto 4px}
+.enc-back{margin:0 0 10px}
+.enc-back a{display:inline-flex;align-items:center;gap:8px;font-size:1.02rem;color:#e0b552;text-decoration:none}
+.enc-back .arw{flex:none}
+.enc-note{background:#12232b;border-inline-start:4px solid #e0b552;border-radius:8px;padding:14px 16px;margin:16px 0;font-size:1.14rem;line-height:1.95;color:#efe9dc}
+.enc-list{margin:0 0 16px;padding-inline-start:22px;font-size:1.18rem;line-height:2}
+.enc-list li{margin:6px 0}
+.enc-board{direction:ltr;display:grid;grid-template-columns:repeat(9,1fr);gap:0;max-width:360px;margin:16px auto 8px;border:3px solid #e0b552;border-radius:8px;overflow:hidden;background:#0a171d}
+.enc-sq{aspect-ratio:1/1;display:flex;align-items:center;justify-content:center;font-size:clamp(18px,5vw,26px);line-height:1;user-select:none}
+.enc-sq.l{background:#efe3c4;color:#0d1a20}
+.enc-sq.hl{box-shadow:inset 0 0 0 3px #ffcf4d}
+.enc-sq.d{background:#4c6b48;color:#fff}
+.enc-sq .wp{color:#fff;text-shadow:0 0 2px #000,0 0 2px #000,1px 1px 1px #000,-1px -1px 1px #000}
+.enc-sq .bp{color:#0b0f12;text-shadow:0 0 2px #fff,0 0 2px #fff,1px 1px 1px rgba(255,255,255,.85),-1px -1px 1px rgba(255,255,255,.85)}
+.enc-lbl{aspect-ratio:1/1;display:flex;align-items:center;justify-content:center;font-size:.8rem;color:#9fb3ad;background:#0a171d}
+.enc-cap{text-align:center;font-size:16px;color:#a9b8b3;margin:0 0 18px}
+.enc-q{background:#101f26;border:1px solid #23414a;border-radius:10px;padding:12px 14px;margin:10px 0;font-size:1.02rem;line-height:1.9}
+.enc-q summary{cursor:pointer;font-weight:700;color:#f0c96a}
+.enc-q p{margin:10px 0 0;color:#e7e1d4;line-height:1.95}
+.enc-vol{background:#101f26;border:1px solid #23414a;border-radius:12px;padding:16px 18px;margin:16px 0}
+.enc-vol h2{margin:0 0 4px;font-size:1.2rem;color:#f0c96a}
+.enc-vol p{margin:0 0 10px;color:#b9c7c2;font-size:16px}
+.enc-vol ol{margin:0;padding-inline-start:20px;line-height:2;font-size:1.03rem;color:#e7e1d4}
+.enc-vol .soon{color:#8fa39d;font-size:16px}
+.enc-tag{display:inline-block;background:#1b8a6b;color:#04120d;font-weight:700;font-size:15px;border-radius:6px;padding:2px 8px;margin-inline-start:8px}
+.enc-cta{display:inline-block;background:#e0b552;color:#111;font-weight:700;border-radius:10px;padding:12px 20px;margin:8px 0 4px;text-decoration:none;font-size:1.05rem}
+.enc-by{margin:28px 0 8px;font-size:16px;color:#b9c7c2}
+bdi.mv{direction:ltr;unicode-bidi:isolate-override;font-variant-numeric:tabular-nums}
+.navpad,.si-fab{transition:opacity .22s ease,transform .22s ease}
+body.enc-hide .navpad,body.enc-hide .si-fab{opacity:0;transform:translateY(16px);pointer-events:none}
+@media(max-width:420px){.enc-h1{font-size:1.6rem}.enc-p{font-size:1.2rem}.enc-sec h2{font-size:22px}.enc-sec h3{font-size:18px}.enc-tag{font-size:16px}}
+html[data-theme="light"] .enc-h1{color:#12232b}
+html[data-theme="light"] .enc-lead{color:#33424b}
+html[data-theme="light"] .enc-sec h2{color:#8a5a00}
+html[data-theme="light"] .enc-sec h3{color:#12232b}
+html[data-theme="light"] .enc-p{color:#22303a}
+html[data-theme="light"] .enc-pgn .pgn-state{color:#4b4636}
+.enc-jump{display:grid;grid-template-columns:1fr;gap:10px;margin:6px 0 26px}
+@media(min-width:700px){.enc-jump{grid-template-columns:1fr 1fr}}
+.enc-jump-a{display:block;padding:15px 18px;border:2px solid #2c4650;border-radius:12px;background:#16272f;color:#e8e2d6;font-size:1.1rem;font-weight:700;line-height:1.7;text-decoration:none}
+.enc-jump-a:hover,.enc-jump-a:focus-visible{border-color:#ffd76a;color:#ffd76a}
+.enc-jump-a.live{border-color:#d92f2f}
+.enc-jump-a.live::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:#d92f2f;margin-inline-end:8px;vertical-align:middle}
+html[data-theme="light"] .enc-jump-a{background:#fff;color:#12232b;border-color:#cfd8dc}
+html[data-theme="light"] .enc-jump-a:hover,html[data-theme="light"] .enc-jump-a:focus-visible{border-color:#8a5a00;color:#8a5a00}
+html[data-theme="light"] .enc-pgn .pgn-pl{color:#4b4636}
+html[data-theme="light"] .enc-cap{color:#4b4636}
+html[data-theme="light"] .enc-by{color:#4b4636}
+html[data-theme="light"] .enc-list{color:#22303a}
+</style>
+
+<script>(function(){try{var l=localStorage.getItem('sc_lang');var p=location.pathname;
+var onEn=(p==='/en'||p.indexOf('/en/')===0);
+if(l==='en'&&!onEn&&p.indexOf('/encyclopedia')===0){location.replace('/en'+p);return;}
+if(l&&l!=='en'&&onEn&&p.indexOf('/en/encyclopedia')===0){location.replace(p.replace(/^\/en/,'')+'?lang='+l);}
+}catch(e){}})();</script>
+<script>try{var _k='sami.a11y.v1';if(!localStorage.getItem(_k)){var f=parseInt(localStorage.getItem('sc_fs')||'0',10)||0;var c=localStorage.getItem('sc_hc')==='1';if(f||c){localStorage.setItem(_k,JSON.stringify({index:Math.min(6,f+1),contrast:c}));}}var _t=localStorage.getItem('sc_theme');if((_t==='light'||_t==='dark')&&!localStorage.getItem('sh_theme')){localStorage.setItem('sh_theme',JSON.stringify(_t));}}catch(e){}</script><script src="/colors-bridge.js"></script><script defer src="/sami-a11y.js?v=3.0" data-mount="accessibility-slot" data-side="start"></script>
+<link rel="alternate" hreflang="ar" href="https://mawso3at-alshatranj.pages.dev/encyclopedia/queen-endgames"><link rel="alternate" hreflang="en" href="https://mawso3at-alshatranj.pages.dev/en/encyclopedia/queen-endgames"><link rel="alternate" hreflang="x-default" href="https://mawso3at-alshatranj.pages.dev/encyclopedia/queen-endgames"><link rel="alternate" hreflang="es" href="https://mawso3at-alshatranj.pages.dev/es/encyclopedia/queen-endgames">
+</head>
+<body data-page="encyclopedia">
+<a class="skip" href="#main" data-i18n="skip">Skip to content</a>
+
+<header class="site">
+  <div class="wrap">
+    <div class="bar">
+      <a class="brand" href="/en/">
+        <img class="logo" src="/brand/shatranj-v1/header.webp" alt="" width="34" height="34" decoding="async">
+        <span data-i18n="brand">Shatranj Encyclopedia</span>
+      </a>
+      <div class="spacer"></div>
+      <a class="themebtn apk-hdr" id="apkHdr" href="/download/latest.apk" download data-i18n-aria="apk_btn" aria-label="Download the app (APK)" title="Download the app (APK) — version 1.28.1 · 3.8 MB"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v10"/><path d="M8 11l4 4 4-4"/><path d="M5 19h14"/></svg><span class="apk-hdr-t">Download</span></a><a class="themebtn ac-hdr" href="/en/account" data-i18n-aria="nav_account" aria-label="My account"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8.5" r="4"/><path d="M4.5 20c.9-3.6 4-5.5 7.5-5.5s6.6 1.9 7.5 5.5"/></svg></a>
+      <span id="accessibility-slot"></span><span class="langwrap" style="display:inline-flex;align-items:center;gap:4px"><select id="lang" class="langsel" data-i18n-aria="lang_aria" aria-label="Change language"></select><span id="colorsSlot" class="colorslot"></span></span>
+    </div>
+    <nav class="main" data-i18n-aria="menu" aria-label="Menu">
+<div class="navhome"><a href="/en/" data-page="index" data-i18n="nav_home">Home</a></div>
+<div class="navhome"><a href="/mystats" data-page="mystats">إحصائياتي</a></div>
+<div class="navhome"><a href="/mystats" data-page="mystats">إحصائياتي</a></div>
+<div class="navg" data-navgrp="play">
+<button type="button" class="navg-b" data-navg="play" data-i18n="navg_play" aria-expanded="false">Play</button>
+<div class="navg-list">
+<a href="/en/pro" data-page="pro" data-i18n="nav_pro">Pro Chess section</a>
+<a href="/en/#play" data-page="play" data-i18n="nav_play">Play now</a>
+<a href="/en/replay" data-page="replay" data-i18n="nav_replay">Game replayer</a>
+<a href="/en/games" data-page="games" data-i18n="nav_games">Games</a>
+<a href="/en/duel" data-page="duel" data-i18n="nav_duel">Two players</a>
+<a href="/en/speed" data-page="speed" data-i18n="nav_speed">Speed run</a>
+<a href="/en/rush" data-page="rush" data-i18n="nav_rush">Puzzle Rush</a>
+<a href="/en/impossible" data-page="impossible" data-i18n="nav_impossible">Impossible Position</a>
+<a href="/en/level" data-page="level" data-i18n="nav_level">My level</a>
+</div></div>
+<div class="navg" data-navgrp="puzzles">
+<button type="button" class="navg-b" data-navg="puzzles" data-i18n="navg_puzzles" aria-expanded="false">Puzzles</button>
+<div class="navg-list">
+<a href="/en/tactics" data-page="tactics" data-i18n="nav_tactics">Champions' Tactics</a>
+<a href="/en/mate3" data-page="mate3" data-i18n="nav_mate3">Mate in 3</a>
+<a href="/en/coords" data-page="coords" data-i18n="nav_coords">Coordinate trainer</a>
+<a href="/en/quiz" data-page="quiz" data-i18n="nav_quiz">Piece Quiz</a>
+<a href="/en/puzzles" data-page="puzzles" data-i18n="nav_puzzles">Puzzles</a>
+<a href="/en/opening-quiz" data-page="opening-quiz" data-i18n="nav_oquiz">Guess the opening</a>
+</div></div>
+<div class="navg" data-navgrp="learn">
+<button type="button" class="navg-b" data-navg="learn" data-i18n="navg_learn" aria-expanded="false">Learn</button>
+<div class="navg-list">
+<a href="/en/rules" data-page="rules" data-i18n="nav_rules">Rules</a>
+<a href="/en/mistakes" data-page="mistakes" data-i18n="nav_mistakes">Common Mistakes</a>
+<a href="/en/museum" data-page="museum" data-i18n="nav_museum">Museum</a>
+<a href="/en/opening-tree" data-page="opening-tree" data-i18n="nav_opening_tree">Opening tree</a>
+<a href="/en/openings" data-page="openings" data-i18n="nav_openings">Openings encyclopedia</a>
+<a href="/en/coach" data-page="coach" data-i18n="nav_coach">Coach</a>
+<a href="/en/endgames" data-page="endgames" data-i18n="nav_endgames">Endgames</a>
+<a href="/en/encyclopedia" data-page="enc" data-i18n="nav_enc">Encyclopedia</a>
+<a href="/en/glossary" data-page="glossary" data-i18n="nav_glossary">Glossary</a>
+<a href="/videos" data-page="videos">دروس فيديو</a>
+</div></div>
+<div class="navg" data-navgrp="watch">
+<button type="button" class="navg-b" data-navg="watch" data-i18n="navg_watch" aria-expanded="false">Watch</button>
+<div class="navg-list">
+<a href="/en/news" data-page="news" data-i18n="nav_news">News</a>
+<a href="/en/history" data-page="history" data-i18n="nav_history">History</a>
+<a href="/en/champions" data-page="champions" data-i18n="nav_champions">Champions</a>
+<a href="/en/legends" data-page="legends" data-i18n="nav_legends">Legends</a>
+<a href="/en/tournaments" data-page="tournaments" data-i18n="nav_tournaments">Tournaments</a>
+<a href="/en/channels" data-page="channels" data-i18n="nav_channels">Channels</a>
+</div></div>
+<div class="navg" data-navgrp="tools">
+<button type="button" class="navg-b" data-navg="tools" data-i18n="navg_tools" aria-expanded="false">Tools</button>
+<div class="navg-list">
+<a href="/en/tools" data-page="tools" data-i18n="nav_tools">All tools</a>
+<a href="/en/wallpapers" data-page="wallpapers" data-i18n="nav_wallpapers">Wallpapers</a>
+<a href="/en/analyze" data-page="analyze" data-i18n="nav_analyze">Analysis</a>
+<a href="/en/game-review" data-page="game-review" data-i18n="nav_review">Game review</a>
+<a href="/en/leaderboard" data-page="leaderboard" data-i18n="nav_leaderboard">Leaderboard</a>
+<a href="/en/download" data-page="download" data-i18n="nav_download">Download the app</a>
+</div></div>
+<div class="navg" data-navgrp="account">
+<button type="button" class="navg-b" data-navg="account" data-i18n="navg_account" aria-expanded="false">Account</button>
+<div class="navg-list">
+<a href="/en/account" data-page="account" data-i18n="nav_account">My account</a>
+<a href="/en/vip" data-page="vip" data-i18n="nav_vip">VIP</a>
+</div></div>
+    </nav>
+  </div>
+</header>
+<main id="main" dir="ltr"><div class="enc-wrap">
+<p class="enc-back"><a href="/en/encyclopedia"><span class="arw">←</span> Back to the encyclopedia</a></p>
+<h1 class="enc-h1">The queen endgame: how to win with a queen against less material</h1>
+<p class="enc-lead">The queen endgame is harder than it looks: a queen alone cannot mate, and it can become a target. This chapter explains the correct method step by step.</p>
+
+<div class="enc-sec">
+<h2>1. The idea</h2>
+<p class="enc-p">The queen wins when it works with the king. The queen drives, and the king closes the squares. Without the king, the queen circles around itself.</p>
+<p class="enc-p">The reason a queen alone is not enough: to mate it has to cover many squares in one move, and the enemy king can escape from the area it covers. Once the king comes in, the space is closed from two sides.</p>
+</div>
+
+<div class="enc-sec">
+<h2>2. The position that shows it</h2>
+<div class="enc-board" role="img" aria-label="The white king on e3 and the queen on e2, with the black king on e6. If the queen moves alone, the black king finds squares. If the king comes closer, the space closes.">
+<div class="enc-lbl">8</div>
+<div class="enc-sq l"></div>
+<div class="enc-sq d"></div>
+<div class="enc-sq l"></div>
+<div class="enc-sq d"></div>
+<div class="enc-sq l"></div>
+<div class="enc-sq d"></div>
+<div class="enc-sq l"></div>
+<div class="enc-sq d"></div>
+<div class="enc-lbl">7</div>
+<div class="enc-sq d"></div>
+<div class="enc-sq l"></div>
+<div class="enc-sq d"></div>
+<div class="enc-sq l"></div>
+<div class="enc-sq d"></div>
+<div class="enc-sq l"></div>
+<div class="enc-sq d"></div>
+<div class="enc-sq l"></div>
+<div class="enc-lbl">6</div>
+<div class="enc-sq l"></div>
+<div class="enc-sq d"></div>
+<div class="enc-sq l"></div>
+<div class="enc-sq d"></div>
+<div class="enc-sq l"><span class="bp">K</span></div>
+<div class="enc-sq d"></div>
+<div class="enc-sq l"></div>
+<div class="enc-sq d"></div>
+<div class="enc-lbl">5</div>
+<div class="enc-sq d"></div>
+<div class="enc-sq l"></div>
+<div class="enc-sq d"></div>
+<div class="enc-sq l"></div>
+<div class="enc-sq d"></div>
+<div class="enc-sq l"></div>
+<div class="enc-sq d"></div>
+<div class="enc-sq l"></div>
+<div class="enc-lbl">4</div>
+<div class="enc-sq l"></div>
+<div class="enc-sq d"></div>
+<div class="enc-sq l"></div>
+<div class="enc-sq d"></div>
+<div class="enc-sq l"></div>
+<div class="enc-sq d"></div>
+<div class="enc-sq l"></div>
+<div class="enc-sq d"></div>
+<div class="enc-lbl">3</div>
+<div class="enc-sq d"></div>
+<div class="enc-sq l"></div>
+<div class="enc-sq d"></div>
+<div class="enc-sq l"></div>
+<div class="enc-sq d"><span class="wp">K</span></div>
+<div class="enc-sq l"></div>
+<div class="enc-sq d"></div>
+<div class="enc-sq l"></div>
+<div class="enc-lbl">2</div>
+<div class="enc-sq l"></div>
+<div class="enc-sq d"></div>
+<div class="enc-sq l"></div>
+<div class="enc-sq d"></div>
+<div class="enc-sq l"><span class="wp">Q</span></div>
+<div class="enc-sq d"></div>
+<div class="enc-sq l"></div>
+<div class="enc-sq d"></div>
+<div class="enc-lbl">1</div>
+<div class="enc-sq d"></div>
+<div class="enc-sq l"></div>
+<div class="enc-sq d"></div>
+<div class="enc-sq l"></div>
+<div class="enc-sq d"></div>
+<div class="enc-sq l"></div>
+<div class="enc-sq d"></div>
+<div class="enc-sq l"></div>
+<div class="enc-lbl"></div>
+<div class="enc-lbl">a</div>
+<div class="enc-lbl">b</div>
+<div class="enc-lbl">c</div>
+<div class="enc-lbl">d</div>
+<div class="enc-lbl">e</div>
+<div class="enc-lbl">f</div>
+<div class="enc-lbl">g</div>
+<div class="enc-lbl">h</div>
+<div class="enc-lbl"></div></div>
+<p class="enc-cap">The white king on e3 and the queen on e2, with the black king on e6. If the queen moves alone, the black king finds squares. If the king comes closer, the space closes.</p>
+<p class="enc-p">The white king stands on e3 and the queen on e2, with the black king on e6. If the queen moves alone, the black king finds squares to escape to. If the king comes closer, the space closes move by move.</p>
+<p class="enc-p">Notice that the difference between the two positions is not in the queen, it is in the king. The queen marks the limits for the black king, and the white king takes over the space that has been closed.</p>
+</div>
+
+<div class="enc-sec">
+<h2>3. The steps of the win</h2>
+<p class="enc-p">Bring your king up until it stands a knight's move away from the enemy king.</p>
+<p class="enc-p">Use the queen to reduce the enemy king to a single rank.</p>
+<p class="enc-p">Watch out for stalemate: a queen alone does not mate.</p>
+<p class="enc-p">The order matters. If you bring the queen first, before the king, the opponent finds new squares and escapes. The king builds the wall, and the queen circles around the wall.</p>
+<p class="enc-p">A practical rule to remember: the knight's distance is safe. With your king a knight's move from the enemy king, he cannot drive you away, and at the same time you are taking squares away from him.</p>
+</div>
+
+<div class="enc-sec">
+<h2>4. The fifty-move rule</h2>
+<p class="enc-p">If the position does not change for fifty moves, the game is drawn. So every move must either reduce the opponent's space or bring your king closer.</p>
+<p class="enc-p">That rule turns this endgame from a game of patience into a matter of counting. If every move takes a square away, you are on the right road. If some moves leave the position as it was, you are spending your credit.</p>
+<p class="enc-p">One detail matters here: the queen should be on the side where your king is, not on the far side. A queen far from its king leaves the king alone facing the enemy king, and the opponent uses that to escape the box.</p>
+</div>
+
+<div class="enc-sec">
+<h2>5. The danger of repeated checks</h2>
+<p class="enc-p">If the opponent keeps checking from a distance without coming closer, the position becomes a draw. The solution is to protect your king first while you close the box, not to run after the checks.</p>
+<p class="enc-p">The method: place the queen where it covers the possible checks before you bring the king. The queen that protects its king from checks and reduces the opponent's space at the same time is the working queen.</p>
+<p class="enc-p">Before you bring your king one square closer, ask: if the opponent checks me now, where does my king go? If the answer is "nowhere", bring the king only after you have adjusted the queen.</p>
+</div>
+
+<div class="enc-sec">
+<h2>6. Queen against a pawn close to promotion</h2>
+<p class="enc-p">The most common practical position: a queen against a pawn on the seventh rank. The rule is that the queen stands in front of the pawn on the file, and keeps the enemy king in front of its own pawn. If the king steps forward, the queen checks from behind until the king goes back.</p>
+<p class="enc-p">The result is usually a draw, because the pawn is stopped on the seventh rank and the enemy king finds no way to promote. And if you are the one with the queen and you are the stronger side, your king has to be close, otherwise the checks are not enough.</p>
+<p class="enc-p">And if the opponent has the queen and you are the weaker side, your plan is the opposite: bring your king up and keep it near the pawn, because the further the enemy king is, the more the checks work for you.</p>
+</div>
+
+<div class="enc-sec">
+<h2>7. How to move the queen without leaving a square</h2>
+<p class="enc-p">In this endgame the queen moves in small steps, not big jumps. Every big move leaves empty squares, and the black king goes into them at once.</p>
+<p class="enc-p">The practical method: keep the queen a knight's move from the enemy king, and let it also cover the rank beyond. When the king moves, you move the queen one small step that keeps the same relationship.</p>
+<p class="enc-p">And if your opponent has a minor piece with his king, the position changes: a queen against a knight or bishop with the king is not a guaranteed win. The minor piece builds a fortress, and the queen alone cannot break it without its king's help. The rule: break the fortress first, then return to the queen-against-king plan.</p>
+</div>
+
+<div class="enc-sec">
+<h2>8. The mate at the end</h2>
+<p class="enc-p">The mate comes when the black king is on the edge of the board, your king is a knight's move away from it, and the queen gives check on the rank just inside. This shape repeats in all these endgames, and it does not need memorising; it needs understanding that the king has to be on the edge.</p>
+<p class="enc-p">And if the king is not on the edge, the mate does not exist. So all the work before the mate is driving the king to the edge, not hunting for a check.</p>
+<p class="enc-p">Remember that the check that drives the enemy king away from its own pawn is the useful check, not the check that drives it away from you. The difference between the two is the difference between a win and a draw in this endgame.</p>
+</div>
+
+<div class="enc-sec">
+<h2>9. A common mistake</h2>
+<p class="enc-p">The mistake is playing many checks without a plan. A check that does not bring the king closer does not win time, and it leaves your king far away.</p>
+<p class="enc-p">The second mistake is forgetting that the queen can be taken if it comes too close. A queen that stands beside the enemy king unprotected loses the whole game in one move.</p>
+<p class="enc-p">In fast games this endgame is decided by the clock more than the board. The queen gives many checking chances, and every check costs the opponent time. If you have the queen, the checks here are not only for wasting the opponent's time, they also buy you the moves to bring your king up.</p>
+</div>
+
+<div class="enc-sec">
+<h2>Exercises</h2>
+<details class="enc-q"><summary>You have a queen against a pawn on the seventh rank. What do you do?</summary><p>Put the queen in front of the pawn on the file, keep the enemy king in front of its own pawn, and use checks from behind if the king steps forward. The result is usually a draw if your king is far away.</p></details>
+<details class="enc-q"><summary>When does a queen alone draw instead of win?</summary><p>When its king is far away and cannot close the space, or when the opponent finds repeated checks. A queen alone does not mate, and that is the cause of all these draws.</p></details>
+<details class="enc-q"><summary>What is the first thing you do in a queen against a lone king?</summary><p>Bring your king up. The queen reduces the space and the king closes it, and the correct order is the king close before the queen starts squeezing.</p></details>
+<details class="enc-q"><summary>Why is a big queen move wrong in this endgame?</summary><p>Because it leaves empty squares for the black king to escape into. The queen moves in small steps that keep the same relationship with the king.</p></details>
+<details class="enc-q"><summary>What do you do when the enemy king has a bishop or knight with it?</summary><p>Break the fortress first, with the king's help, and only then return to the queen-against-king plan. A queen alone cannot break a minor piece fortress.</p></details>
+</div>
+
+<div class="enc-vol"><h2>Where this chapter sits</h2><p>Volume 4: endgames, after the chapter on queen against a pawn.</p><ol><li><a href="/en/encyclopedia/queen-endgames">The queen endgame: how to win with a queen against less material</a></li></ol></div>
+</div>
+</main>
+<script>(function(){var last=window.pageYOffset||0,t=null;
+document.body.classList.add('enc-hide');
+function show(){document.body.classList.remove('enc-hide');clearTimeout(t);t=setTimeout(function(){document.body.classList.add('enc-hide');},2600);}
+window.addEventListener('scroll',function(){var y=window.pageYOffset||0;
+if(y>last+3){document.body.classList.add('enc-hide');clearTimeout(t);}
+else if(y<last-3){show();}
+last=y;},{passive:true});
+document.addEventListener('touchstart',function(){clearTimeout(t);},{passive:true});
+})();</script>
+
+<script>(function(){
+function grid(fen){var rows=[],p=fen.split(' ')[0].split('/'),i,j;
+for(i=0;i<8;i++){var r='',s=p[i];for(j=0;j<s.length;j++){var c=s[j];r+=(c>='1'&&c<='9')?new Array(parseInt(c,10)+1).join('.'):c;}rows.push(r);}return rows;}
+function draw(el,fens,k){var rows=grid(fens[k]),files='abcdefgh',h='',r,c;
+for(r=0;r<8;r++){h+='<div class="enc-lbl">'+(8-r)+'</div>';
+for(c=0;c<8;c++){var ch=rows[r][c],cls=(((r+c)%2===0)?'l':'d');
+if(ch==='.'){h+='<div class="enc-sq '+cls+'"></div>';}
+else{var up=ch===ch.toUpperCase();h+='<div class="enc-sq '+cls+'"><span class="'+(up?'wp':'bp')+'">'+(up?ch:ch.toUpperCase())+'</span></div>';}}}
+h+='<div class="enc-lbl"></div>';
+for(c=0;c<8;c++){h+='<div class="enc-lbl">'+files[c]+'</div>';}
+h+='<div class="enc-lbl"></div>';
+el.innerHTML=h;}
+function text(sans,k){var n=Math.ceil(k/2),out='';
+if(k===0){return 'وضع البداية';}
+for(var i=0;i<k;i++){out+=((i%2===0)?(' '+((i/2)+1)+'. '):' ')+sans[i];}
+return out;}
+document.querySelectorAll('.enc-pgn').forEach(function(root){
+var fens=JSON.parse(root.getAttribute('data-fens')),sans=JSON.parse(root.getAttribute('data-sans'));
+var boardEl=root.querySelector('.pgn-board'),stateEl=root.querySelector('.pgn-state');
+var k=0;
+function upd(){draw(boardEl,fens,k);stateEl.textContent=text(sans,k);}
+root.querySelectorAll('button').forEach(function(b){b.addEventListener('click',function(){
+var a=b.getAttribute('data-go');
+if(a==='start'){k=0;}else if(a==='prev'){k=Math.max(0,k-1);}else if(a==='next'){k=Math.min(sans.length,k+1);}else{k=sans.length;}
+upd();});});
+root.tabIndex=0;
+root.addEventListener('keydown',function(e){
+if(e.key==='ArrowLeft'){k=Math.max(0,k-1);upd();e.preventDefault();}
+if(e.key==='ArrowRight'){k=Math.min(sans.length,k+1);upd();e.preventDefault();}});
+upd();});
+})();</script>
+
+<footer class="site">
+  <div class="wrap">
+    <p class="small" data-i18n="footer_tagline">Shatranj Encyclopedia — completely free</p>
+    <p class="small muted mt-note" data-i18n="mt_note"></p>
+    <a class="foot-one" href="https://rawabti.pages.dev" rel="noopener">All my links</a>
+    <p class="small ftr-rights">© <span id="year">2026</span> Sami Saleh — All rights reserved.</p>
+    <div class="flinks">
+      <a href="https://sami-apps.pages.dev">تطبيقاتي</a>
+      <a class="foot-one" href="https://rawabti.pages.dev" rel="noopener">كل روابطي</a>
+      <a href="/en/about" data-i18n="nav_about">About the app</a>
+      <a href="/en/rights" data-i18n="nav_rights">Copyright</a>
+      <a href="/en/privacy" data-i18n="nav_privacy">Privacy</a>
+      <a href="/en/terms" data-i18n="nav_terms">Terms</a>
+      <a href="/en/contact" data-i18n="nav_contact">Contact</a>
+    </div>
+  </div>
+  <nav class="langlinks" aria-label="Language"><a href="/" hreflang="ar" lang="ar">Arabic</a><span class="cur" aria-current="page" lang="en">English</span><a href="/es/" hreflang="es" lang="es">Español</a></nav>
+</footer>
+
+<script src="/engine.js?v=3"></script>
+<script src="/release.js"></script>
+<script src="/rules.js"></script>
+<script src="/busy.js?v=2"></script>
+<script src="/app.js?v=61"></script><script src="/pagelang.js?v=21"></script>
+<script src="/histnav.js?v=4" defer></script>
+
+<script src="/ar-numerals.js" defer></script>
+<script src="/counter.js?v=13" defer></script>
+<script src="/share.js" defer></script>
+<script>window.SAMI_INSTALL={name:'Shatranj Encyclopedia',apk:'/download/latest.apk',manifest:'/manifest.webmanifest',sw:'/sw.js'};</script>
+<script src="/install-app.js?v=58" defer></script>
+<script>window.addEventListener('load',function(){if(window.SamiInstall){SamiInstall.auto();}});</script>
+<script src="/navgroups.js" defer></script>
+<script src="/update.js?v=298" defer></script>
+  <script src="/sami-colors.js" data-site="shatranj" data-name="موسوعة الشطرنج" data-icon="/brand/shatranj-v1/header.webp" defer></script>
+</body>
+</html>

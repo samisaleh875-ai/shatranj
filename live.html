@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head><script>try{var s=localStorage.getItem("sami.a11y.v2"),p=null;if(s){try{p=(JSON.parse(s)||{}).palette}catch(e){}}if(!p)p=localStorage.getItem("jq_theme");if(p&&/^(bronze|sky|gold|emerald)$/.test(p))document.documentElement.setAttribute("data-jqt",p);}catch(e){}</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>لعب حي بين لاعبين | موسوعة الشطرنج</title>
+<meta name="description" content="اعمل غرفة بلينك وابعت اللينك لصاحبك، والعبوا لايف مع شات وساعة واستسلام.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://mawso3at-alshatranj.pages.dev/live">
+<meta name="theme-color" content="#0a171d">
+<link rel="icon" href="/brand/shatranj-v1/favicon.ico?v=2" sizes="16x16 32x32 48x48 64x64"><link rel="icon" type="image/png" sizes="192x192" href="/brand/shatranj-v1/icon-192.png?v=2">
+<link rel="stylesheet" href="/style.css?v=94">
+<style>
+#liveRoom .puzzle-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;align-items:start}
+#liveRoom .puzzle-grid>.panel{min-width:0;max-width:100%}
+#liveRoom .board-wrap{max-width:100%}
+#liveRoom .board{width:100%;max-width:100%}
+html,body{overflow-x:hidden;max-width:100%}
+#liveRoom{max-width:100%;overflow-x:clip}
+#roomLink{overflow-wrap:anywhere;word-break:break-all;display:inline-block;max-width:100%}
+#liveRoom p{overflow-wrap:anywhere}
+#liveRoom .clocks{display:flex;gap:10px;flex-wrap:wrap;justify-content:space-between;margin-bottom:8px}
+#liveRoom .clk{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:8px 12px;display:flex;flex-direction:column;gap:2px;min-width:110px}
+#liveRoom .clk b{font-size:1.3rem}
+@media(min-width:900px){#liveRoom .puzzle-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+</style>
+<script>try{var _k='sami.a11y.v1';if(!localStorage.getItem(_k)){var f=parseInt(localStorage.getItem('sc_fs')||'0',10)||0;var c=localStorage.getItem('sc_hc')==='1';if(f||c){localStorage.setItem(_k,JSON.stringify({index:Math.min(6,f+1),contrast:c}));}}var _t=localStorage.getItem('sc_theme');if((_t==='light'||_t==='dark')&&!localStorage.getItem('sh_theme')){localStorage.setItem('sh_theme',JSON.stringify(_t));}}catch(e){}</script><script src="/colors-bridge.js"></script><script defer src="/sami-a11y.js?v=3.0" data-mount="accessibility-slot" data-side="start"></script>
+<link rel="alternate" hreflang="ar" href="https://mawso3at-alshatranj.pages.dev/live"><link rel="alternate" hreflang="en" href="https://mawso3at-alshatranj.pages.dev/en/live"><link rel="alternate" hreflang="x-default" href="https://mawso3at-alshatranj.pages.dev/live">
+<link rel="stylesheet" href="/sami-color-icon.css?v=3">
+</head>
+<body data-page="live">
+<main id="main">
+  <section class="band">
+    <div class="wrap">
+      <p class="small muted"><a href="/">← الرئيسية</a></p>
+      <h1>لعب حي بين لاعبين</h1>
+<div class="sc-inline-row"><div class="sc-wrap"><button class="sc-btn" type="button" aria-label="تغيير الألوان"></button></div></div>
+      <p class="lead">اعمل غرفة، ابعت اللينك لصاحبك، والعبوا على طول. النقلات بتظهر عند الاتنين في ثانية تقريبًا.</p>
+
+      <p class="small" style="margin-top:10px"><a href="/lobby">شوف اللوبي: كل التحديات المفتوحة واللاعبين المتاحين ←</a></p>
+      <div id="liveStart">
+      <div class="card" id="qCard" style="margin-top:18px;border-color:#2f6f5e">
+        <h2 style="margin-top:0">العب دلوقتي — ابحث عن خصم</h2>
+        <p class="small muted">اختار الوقت ودوس «العب دلوقتي». أول ما لاعب تاني يدوس على نفس الوقت هتتقابلوا وتلعبوا على طول.</p>
+        <div class="rowbtns" style="display:flex;gap:10px;flex-wrap:wrap">
+          <label class="small muted">الدقايق
+            <select id="qMin" style="font:inherit;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--text)">
+              <option value="1">1</option><option value="3">3</option><option value="5" selected>5</option><option value="10">10</option>
+            </select>
+          </label>
+          <label class="small muted">الزيادة بالثانية
+            <select id="qInc" style="font:inherit;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--text)">
+              <option value="0" selected>0</option><option value="2">2</option><option value="5">5</option>
+            </select>
+          </label>
+        </div>
+        <p style="margin-top:14px"><button class="btn btn-primary btn-xl" id="qSearch" type="button">العب دلوقتي</button></p>
+        <div id="qWait" hidden>
+          <p class="status info" id="qWaitTxt" role="status" aria-live="polite">بنستنى خصم…</p>
+          <button class="btn btn-ghost" id="qCancel" type="button">إلغاء البحث</button>
+        </div>
+        <div id="qNone" hidden>
+          <p class="status bad" style="margin-bottom:8px">مفيش لاعب متاح دلوقتي على الوقت ده.</p>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <button class="btn btn-primary" id="qCpu" type="button">العب ضد الحاسب</button>
+            <button class="btn btn-ghost" id="qLink" type="button">ابعت لينك لصاحبك</button>
+          </div>
+        </div>
+      </div>
+        <div class="card" style="margin-top:18px">
+          <h2 style="margin-top:0">غرفة جديدة</h2>
+          <div class="rowbtns" style="display:flex;gap:10px;flex-wrap:wrap">
+            <label class="small muted">اسمك <input id="liveName" type="text" maxlength="20" placeholder="اسمك" style="font:inherit;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--text)"></label>
+            <label class="small muted">الدقايق
+              <select id="liveMin" style="font:inherit;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--text)">
+                <option value="1">1</option><option value="3" selected>3</option><option value="5">5</option><option value="10">10</option>
+              </select>
+            </label>
+            <label class="small muted">الزيادة بالثانية
+              <select id="liveInc" style="font:inherit;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--text)">
+                <option value="0">0</option><option value="2" selected>2</option><option value="5">5</option>
+              </select>
+            </label>
+          </div>
+          <p style="margin-top:14px"><button class="btn btn-primary" id="liveCreate" type="button">اعمل غرفة</button></p>
+        </div>
+
+        <div class="card" style="margin-top:18px">
+          <h2 style="margin-top:0">دخول بكود</h2>
+          <p class="small muted">لو صاحبك بعتلك كود الغرفة، اكتبه هنا.</p>
+          <div style="display:flex;gap:10px;flex-wrap:wrap">
+            <input id="liveCode" type="text" maxlength="5" placeholder="الكود" dir="ltr" style="font:inherit;font-size:1.1rem;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--text);text-transform:uppercase;letter-spacing:.15em;text-align:center">
+            <button class="btn btn-ghost" id="liveJoinBtn" type="button">ادخل الغرفة</button>
+          </div>
+        </div>
+        <p id="liveStartMsg" class="status info" role="status" style="margin-top:12px"></p>
+      </div>
+
+      <div id="liveRoom" hidden>
+        <p class="small muted">كود الغرفة: <b id="roomCode" dir="ltr"></b> — ابعت اللينك ده لصاحبك: <span id="roomLink" dir="ltr" class="small"></span>
+          <button class="btn btn-ghost" id="copyLink" type="button" style="padding:6px 10px">انسخ</button></p>
+        <div class="puzzle-grid">
+          <div class="panel">
+            <div class="clocks" style="display:flex;justify-content:space-between;margin-bottom:8px">
+              <div class="clk"><span class="small muted" id="topName">الخصم</span> <b id="topClock" dir="ltr">3:00</b></div>
+              <div class="clk"><span class="small muted" id="botName">أنت</span> <b id="botClock" dir="ltr">3:00</b></div>
+            </div>
+            <div class="board-wrap"><div class="board" id="liveBoard"></div></div>
+            <p id="liveStatus" class="status info" role="status" aria-live="polite">بنجهّز الغرفة…</p>
+            <div class="rowbtns" style="display:flex;gap:8px;flex-wrap:wrap">
+              <button class="btn btn-ghost" id="liveResign" type="button">استسلام</button>
+              <button class="btn btn-ghost" id="liveLeave" type="button">خروج</button>
+            </div>
+          </div>
+          <div class="panel">
+            <h2 style="margin-top:0;font-size:1.1rem">الشات</h2>
+            <div id="liveChat" style="max-height:260px;overflow:auto;display:flex;flex-direction:column;gap:6px;margin-bottom:10px"></div>
+            <div style="display:flex;gap:8px">
+              <input id="chatText" type="text" maxlength="200" placeholder="اكتب رسالة" style="flex:1;font:inherit;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--text)">
+              <button class="btn btn-primary" id="chatSend" type="button">ابعت</button>
+            </div>
+            <p class="small muted" style="margin-top:14px">المباريات بين اللاعبين المسجّلين بتتحفظ في الحساب وبتأثر على التقييم بعد نهاية المباراة.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="site-footer"><div class="wrap"><a class="foot-one" href="https://rawabti.pages.dev" rel="noopener">كل روابطي</a><p>© 2026 سامي صالح — جميع الحقوق محفوظة</p></div><nav class="langlinks" aria-label="اللغة"><span class="cur" aria-current="page" lang="ar">العربية</span><a href="/en/" hreflang="en" lang="en">English</a><a href="/es/" hreflang="es" lang="es">Español</a></nav>
+</footer>
+<script src="/engine.js?v=3"></script>
+<script src="/auth.js?v=2"></script>
+<script src="/live.js?v=8"></script>
+<script src="/busy.js?v=2" defer></script>
+  <script src="/sami-colors.js?v=94" data-site="shatranj" data-name="موسوعة الشطرنج" data-icon="/brand/shatranj-v1/header.webp" defer></script>
+<script src="/sami-color-icon.js?v=4" defer></script>
+</body>
+</html>

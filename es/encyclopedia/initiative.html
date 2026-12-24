@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="es" dir="ltr" data-force-lang="es">
+<head><script>try{var s=localStorage.getItem("sami.a11y.v2"),p=null;if(s){try{p=(JSON.parse(s)||{}).palette}catch(e){}}if(!p)p=localStorage.getItem("jq_theme");if(p&&/^(bronze|sky|gold|emerald)$/.test(p))document.documentElement.setAttribute("data-jqt",p);}catch(e){}</script><script>try{var _q=(location.search.match(/[?&]lang=([a-z]{2})/)||[])[1];var _f=document.documentElement.getAttribute("data-force-lang");var _d=(document.documentElement.getAttribute("lang")||"ar").slice(0,2);var _l=_f||_q||localStorage.getItem("sc_lang")||_d;window.__langReady=function(){document.documentElement.removeAttribute("data-i18n-pending");};if(_l&&_l!=="ar"&&_l!==_d){document.documentElement.setAttribute("data-i18n-pending","1");var _st=document.createElement("style");_st.textContent="html[data-i18n-pending] body>*:not(script):not(style){visibility:hidden}"+"html[data-i18n-pending] body::before{content:\"\";position:fixed;left:50%;top:45%;width:34px;height:34px;margin:-17px 0 0 -17px;border:3px solid rgba(128,128,128,.28);border-top-color:var(--gold,#e0b552);border-radius:50%;animation:lspin .8s linear infinite;z-index:9999}"+"@keyframes lspin{to{transform:rotate(360deg)}}";(document.head||document.documentElement).appendChild(_st);window.__LANG_PRELOAD_P=fetch("/lang/"+_l+".json").then(function(r){return r.ok?r.json():null;}).then(function(j){return j?{code:_l,dict:j}:null;}).catch(function(){return null;});setTimeout(function(){try{window.__langReady();}catch(e){}},3000);}}catch(e){}</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>¿Qué es la iniciativa en el ajedrez? | Enciclopedia de ajedrez</title>
+<meta name="description" content="La iniciativa: quién fuerza las jugadas, cómo tomarla y cómo una sola jugada tranquila se la entrega a tu rival.">
+<!-- preview build: remove the next line when the site goes public -->
+<meta name="robots" content="index,follow">
+<meta name="theme-color" content="#0a171d">
+<link rel="manifest" href="/manifest.webmanifest?v=3">
+<link rel="apple-touch-icon" href="/brand/shatranj-v1/apple-touch-icon.png?v=2">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Chess">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="icon" href="/brand/shatranj-v1/favicon.ico?v=2" sizes="16x16 32x32 48x48 64x64"><link rel="icon" type="image/png" sizes="192x192" href="/brand/shatranj-v1/icon-192.png?v=2">
+<link rel="stylesheet" href="/style.css?v=83">
+<link rel="stylesheet" href="/install-app.css">
+<!--seo-->
+<link rel="canonical" href="https://mawso3at-alshatranj.pages.dev/es/encyclopedia/initiative">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Shatranj Encyclopedia">
+<meta property="og:locale" content="es_ES">
+<meta property="og:title" content="La iniciativa: quien pregunta, gana | Enciclopedia de ajedrez">
+<meta property="og:description" content="Volumen 3: qué significa la iniciativa, cómo tomarla con desarrollo y clavadas, cómo mantenerla y cuándo venderla por material.">
+<meta property="og:url" content="https://mawso3at-alshatranj.pages.dev/es/encyclopedia/initiative">
+<meta property="og:image" content="https://mawso3at-alshatranj.pages.dev/og-image.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Shatranj Encyclopedia: lessons, puzzles and online chess">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="La iniciativa: quien pregunta, gana | Enciclopedia de ajedrez">
+<meta name="twitter:description" content="Volumen 3: qué significa la iniciativa, cómo tomarla con desarrollo y clavadas, cómo mantenerla y cuándo venderla por material.">
+<meta name="twitter:image" content="https://mawso3at-alshatranj.pages.dev/og-image.png">
+<!--/seo-->
+<link rel="stylesheet" href="/navgroups.css">
+
+<style>
+.enc-wrap{max-width:820px;margin:0 auto;padding:0 16px 200px}
+.enc-h1{font-size:1.85rem;line-height:1.5;margin:18px 0 10px;color:#f6ecd0}
+.enc-lead{font-size:1.24rem;line-height:2;color:#e8e2d4;margin:0 0 18px}
+.enc-sec{margin:30px 0;scroll-margin-top:104px}
+.enc-sec h2{scroll-margin-top:104px}
+.enc-board,.enc-q,.enc-note{scroll-margin-top:104px}
+.enc-sec h2{font-size:26px;font-weight:800;line-height:1.55;margin:0 0 12px;color:#f0c96a}
+.enc-sec h3{font-size:20px;font-weight:700;margin:20px 0 8px;color:#e9dcb8}
+.enc-p{font-size:1.2rem;line-height:2.05;margin:0 0 14px;color:#ece7db}
+.enc-moves{direction:ltr;text-align:left;background:#101a22;border:1px solid #24343f;border-radius:10px;padding:12px 16px;margin:0 0 14px;font-size:1.12rem;line-height:2;color:#f2ece0;letter-spacing:.01em}
+
+.enc-pgn{max-width:420px;margin:18px auto 6px}
+.enc-pgn .enc-board{max-width:360px;margin:0 auto}
+.enc-pgn .pgn-bar{display:flex;gap:8px;justify-content:center;margin:10px 0 6px;flex-wrap:wrap}
+.enc-pgn .pgn-bar button{font:inherit;font-size:1rem;padding:8px 12px;border-radius:8px;border:1px solid #e0b552;background:#12232b;color:#f2ece0;cursor:pointer;min-width:52px}
+.enc-pgn .pgn-bar button:active{background:#1d3a46}
+.enc-pgn .pgn-state{direction:ltr;text-align:center;font-size:.98rem;color:#cfc7b6;margin:0 0 6px;letter-spacing:.02em}
+.enc-pgn .pgn-pl{display:flex;justify-content:space-between;font-size:.92rem;color:#b9b1a0;max-width:360px;margin:0 auto 4px}
+.enc-back{margin:0 0 10px}
+.enc-back a{display:inline-flex;align-items:center;gap:8px;font-size:1.02rem;color:#e0b552;text-decoration:none}
+.enc-back .arw{flex:none}
+.enc-note{background:#12232b;border-inline-start:4px solid #e0b552;border-radius:8px;padding:14px 16px;margin:16px 0;font-size:1.14rem;line-height:1.95;color:#efe9dc}
+.enc-list{margin:0 0 16px;padding-inline-start:22px;font-size:1.18rem;line-height:2}
+.enc-list li{margin:6px 0}
+.enc-board{direction:ltr;display:grid;grid-template-columns:repeat(9,1fr);gap:0;max-width:360px;margin:16px auto 8px;border:3px solid #e0b552;border-radius:8px;overflow:hidden;background:#0a171d}
+.enc-sq{aspect-ratio:1/1;display:flex;align-items:center;justify-content:center;font-size:clamp(18px,5vw,26px);line-height:1;user-select:none}
+.enc-sq.l{background:#efe3c4;color:#0d1a20}
+.enc-sq.hl{box-shadow:inset 0 0 0 3px #ffcf4d}
+.enc-sq.d{background:#4c6b48;color:#fff}
+.enc-sq .wp{color:#fff;text-shadow:0 0 2px #000,0 0 2px #000,1px 1px 1px #000,-1px -1px 1px #000}
+.enc-sq .bp{color:#0b0f12;text-shadow:0 0 2px #fff,0 0 2px #fff,1px 1px 1px rgba(255,255,255,.85),-1px -1px 1px rgba(255,255,255,.85)}
+.enc-lbl{aspect-ratio:1/1;display:flex;align-items:center;justify-content:center;font-size:.8rem;color:#9fb3ad;background:#0a171d}
+.enc-cap{text-align:center;font-size:16px;color:#a9b8b3;margin:0 0 18px}
+.enc-q{background:#101f26;border:1px solid #23414a;border-radius:10px;padding:12px 14px;margin:10px 0;font-size:1.02rem;line-height:1.9}
+.enc-q summary{cursor:pointer;font-weight:700;color:#f0c96a}
+.enc-q p{margin:10px 0 0;color:#e7e1d4;line-height:1.95}
+.enc-vol{background:#101f26;border:1px solid #23414a;border-radius:12px;padding:16px 18px;margin:16px 0}
+.enc-vol h2{margin:0 0 4px;font-size:1.2rem;color:#f0c96a}
+.enc-vol p{margin:0 0 10px;color:#b9c7c2;font-size:16px}
+.enc-vol ol{margin:0;padding-inline-start:20px;line-height:2;font-size:1.03rem;color:#e7e1d4}
+.enc-vol .soon{color:#8fa39d;font-size:16px}
+.enc-tag{display:inline-block;background:#1b8a6b;color:#04120d;font-weight:700;font-size:15px;border-radius:6px;padding:2px 8px;margin-inline-start:8px}
+.enc-cta{display:inline-block;background:#e0b552;color:#111;font-weight:700;border-radius:10px;padding:12px 20px;margin:8px 0 4px;text-decoration:none;font-size:1.05rem}
+.enc-by{margin:28px 0 8px;font-size:16px;color:#b9c7c2}
+bdi.mv{direction:ltr;unicode-bidi:isolate-override;font-variant-numeric:tabular-nums}
+.navpad,.si-fab{transition:opacity .22s ease,transform .22s ease}
+body.enc-hide .navpad,body.enc-hide .si-fab{opacity:0;transform:translateY(16px);pointer-events:none}
+@media(max-width:420px){.enc-h1{font-size:1.6rem}.enc-p{font-size:1.2rem}.enc-sec h2{font-size:22px}.enc-sec h3{font-size:18px}.enc-tag{font-size:16px}}
+html[data-theme="light"] .enc-h1{color:#12232b}
+html[data-theme="light"] .enc-lead{color:#33424b}
+html[data-theme="light"] .enc-sec h2{color:#8a5a00}
+html[data-theme="light"] .enc-sec h3{color:#12232b}
+html[data-theme="light"] .enc-p{color:#22303a}
+html[data-theme="light"] .enc-pgn .pgn-state{color:#4b4636}
+.enc-jump{display:grid;grid-template-columns:1fr;gap:10px;margin:6px 0 26px}
+@media(min-width:700px){.enc-jump{grid-template-columns:1fr 1fr}}
+.enc-jump-a{display:block;padding:15px 18px;border:2px solid #2c4650;border-radius:12px;background:#16272f;color:#e8e2d6;font-size:1.1rem;font-weight:700;line-height:1.7;text-decoration:none}
+.enc-jump-a:hover,.enc-jump-a:focus-visible{border-color:#ffd76a;color:#ffd76a}
+.enc-jump-a.live{border-color:#d92f2f}
+.enc-jump-a.live::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:#d92f2f;margin-inline-end:8px;vertical-align:middle}
+html[data-theme="light"] .enc-jump-a{background:#fff;color:#12232b;border-color:#cfd8dc}
+html[data-theme="light"] .enc-jump-a:hover,html[data-theme="light"] .enc-jump-a:focus-visible{border-color:#8a5a00;color:#8a5a00}
+html[data-theme="light"] .enc-pgn .pgn-pl{color:#4b4636}
+html[data-theme="light"] .enc-cap{color:#4b4636}
+html[data-theme="light"] .enc-by{color:#4b4636}
+html[data-theme="light"] .enc-list{color:#22303a}
+</style>
+
+<script>(function(){try{var l=localStorage.getItem('sc_lang');var p=location.pathname;
+var onEn=(p==='/en'||p.indexOf('/en/')===0);
+if(l==='en'&&!onEn&&p.indexOf('/encyclopedia')===0){location.replace('/en'+p);return;}
+if(l&&l!=='en'&&onEn&&p.indexOf('/en/encyclopedia')===0){location.replace(p.replace(/^\/en/,'')+'?lang='+l);}
+}catch(e){}})();</script>
+<script>try{var _k='sami.a11y.v1';if(!localStorage.getItem(_k)){var f=parseInt(localStorage.getItem('sc_fs')||'0',10)||0;var c=localStorage.getItem('sc_hc')==='1';if(f||c){localStorage.setItem(_k,JSON.stringify({index:Math.min(6,f+1),contrast:c}));}}var _t=localStorage.getItem('sc_theme');if((_t==='light'||_t==='dark')&&!localStorage.getItem('sh_theme')){localStorage.setItem('sh_theme',JSON.stringify(_t));}}catch(e){}</script><script src="/colors-bridge.js"></script><script defer src="/sami-a11y.js?v=3.0" data-mount="accessibility-slot" data-side="start"></script>
+<link rel="alternate" hreflang="ar" href="https://mawso3at-alshatranj.pages.dev/encyclopedia/initiative"><link rel="alternate" hreflang="es" href="https://mawso3at-alshatranj.pages.dev/es/encyclopedia/initiative"><link rel="alternate" hreflang="x-default" href="https://mawso3at-alshatranj.pages.dev/encyclopedia/initiative">
+</head>
+<body data-page="encyclopedia">
+<a class="skip" href="#main" data-i18n="skip">Skip to content</a>
+
+<header class="site">
+  <div class="wrap">
+    <div class="bar">
+      <a class="brand" href="/en/">
+        <img class="logo" src="/brand/shatranj-v1/header.webp" alt="" width="34" height="34" decoding="async">
+        <span data-i18n="brand">Shatranj Encyclopedia</span>
+      </a>
+      <div class="spacer"></div>
+      <a class="themebtn apk-hdr" id="apkHdr" href="/download/latest.apk" download data-i18n-aria="apk_btn" aria-label="Download the app (APK)" title="Download the app (APK) — version 1.28.1 · 3.8 MB"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v10"/><path d="M8 11l4 4 4-4"/><path d="M5 19h14"/></svg><span class="apk-hdr-t">Download</span></a><a class="themebtn ac-hdr" href="/en/account" data-i18n-aria="nav_account" aria-label="My account"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8.5" r="4"/><path d="M4.5 20c.9-3.6 4-5.5 7.5-5.5s6.6 1.9 7.5 5.5"/></svg></a>
+      <span id="accessibility-slot"></span><span class="langwrap" style="display:inline-flex;align-items:center;gap:4px"><select id="lang" class="langsel" data-i18n-aria="lang_aria" aria-label="Change language"></select><span id="colorsSlot" class="colorslot"></span></span>
+    </div>
+    <nav class="main" data-i18n-aria="menu" aria-label="Menu">
+<div class="navhome"><a href="/en/" data-page="index" data-i18n="nav_home">Home</a></div>
+<div class="navhome"><a href="/mystats" data-page="mystats">إحصائياتي</a></div>
+<div class="navhome"><a href="/mystats" data-page="mystats">إحصائياتي</a></div>
+<div class="navg" data-navgrp="play">
+<button type="button" class="navg-b" data-navg="play" data-i18n="navg_play" aria-expanded="false">Play</button>
+<div class="navg-list">
+<a href="/en/pro" data-page="pro" data-i18n="nav_pro">Pro Chess section</a>
+<a href="/en/#play" data-page="play" data-i18n="nav_play">Play now</a>
+<a href="/en/replay" data-page="replay" data-i18n="nav_replay">Game replayer</a>
+<a href="/en/games" data-page="games" data-i18n="nav_games">Games</a>
+<a href="/en/duel" data-page="duel" data-i18n="nav_duel">Two players</a>
+<a href="/en/speed" data-page="speed" data-i18n="nav_speed">Speed run</a>
+<a href="/en/rush" data-page="rush" data-i18n="nav_rush">Puzzle Rush</a>
+<a href="/en/impossible" data-page="impossible" data-i18n="nav_impossible">Impossible Position</a>
+<a href="/en/level" data-page="level" data-i18n="nav_level">My level</a>
+</div></div>
+<div class="navg" data-navgrp="puzzles">
+<button type="button" class="navg-b" data-navg="puzzles" data-i18n="navg_puzzles" aria-expanded="false">Puzzles</button>
+<div class="navg-list">
+<a href="/en/tactics" data-page="tactics" data-i18n="nav_tactics">Champions' Tactics</a>
+<a href="/en/mate3" data-page="mate3" data-i18n="nav_mate3">Mate in 3</a>
+<a href="/en/coords" data-page="coords" data-i18n="nav_coords">Coordinate trainer</a>
+<a href="/en/quiz" data-page="quiz" data-i18n="nav_quiz">Piece Quiz</a>
+<a href="/en/puzzles" data-page="puzzles" data-i18n="nav_puzzles">Puzzles</a>
+<a href="/en/opening-quiz" data-page="opening-quiz" data-i18n="nav_oquiz">Guess the opening</a>
+</div></div>
+<div class="navg" data-navgrp="learn">
+<button type="button" class="navg-b" data-navg="learn" data-i18n="navg_learn" aria-expanded="false">Learn</button>
+<div class="navg-list">
+<a href="/en/rules" data-page="rules" data-i18n="nav_rules">Rules</a>
+<a href="/en/mistakes" data-page="mistakes" data-i18n="nav_mistakes">Common Mistakes</a>
+<a href="/en/museum" data-page="museum" data-i18n="nav_museum">Museum</a>
+<a href="/en/opening-tree" data-page="opening-tree" data-i18n="nav_opening_tree">Opening tree</a>
+<a href="/en/openings" data-page="openings" data-i18n="nav_openings">Openings encyclopedia</a>
+<a href="/en/coach" data-page="coach" data-i18n="nav_coach">Coach</a>
+<a href="/en/endgames" data-page="endgames" data-i18n="nav_endgames">Endgames</a>
+<a href="/en/encyclopedia" data-page="enc" data-i18n="nav_enc">Encyclopedia</a>
+<a href="/en/glossary" data-page="glossary" data-i18n="nav_glossary">Glossary</a>
+<a href="/videos" data-page="videos">دروس فيديو</a>
+</div></div>
+<div class="navg" data-navgrp="watch">
+<button type="button" class="navg-b" data-navg="watch" data-i18n="navg_watch" aria-expanded="false">Watch</button>
+<div class="navg-list">
+<a href="/en/news" data-page="news" data-i18n="nav_news">News</a>
+<a href="/en/history" data-page="history" data-i18n="nav_history">History</a>
+<a href="/en/champions" data-page="champions" data-i18n="nav_champions">Champions</a>
+<a href="/en/legends" data-page="legends" data-i18n="nav_legends">Legends</a>
+<a href="/en/tournaments" data-page="tournaments" data-i18n="nav_tournaments">Tournaments</a>
+<a href="/en/channels" data-page="channels" data-i18n="nav_channels">Channels</a>
+</div></div>
+<div class="navg" data-navgrp="tools">
+<button type="button" class="navg-b" data-navg="tools" data-i18n="navg_tools" aria-expanded="false">Tools</button>
+<div class="navg-list">
+<a href="/en/tools" data-page="tools" data-i18n="nav_tools">All tools</a>
+<a href="/en/wallpapers" data-page="wallpapers" data-i18n="nav_wallpapers">Wallpapers</a>
+<a href="/en/analyze" data-page="analyze" data-i18n="nav_analyze">Analysis</a>
+<a href="/en/game-review" data-page="game-review" data-i18n="nav_review">Game review</a>
+<a href="/en/leaderboard" data-page="leaderboard" data-i18n="nav_leaderboard">Leaderboard</a>
+<a href="/en/download" data-page="download" data-i18n="nav_download">Download the app</a>
+</div></div>
+<div class="navg" data-navgrp="account">
+<button type="button" class="navg-b" data-navg="account" data-i18n="navg_account" aria-expanded="false">Account</button>
+<div class="navg-list">
+<a href="/en/account" data-page="account" data-i18n="nav_account">My account</a>
+<a href="/en/vip" data-page="vip" data-i18n="nav_vip">VIP</a>
+</div></div>
+    </nav>
+  </div>
+</header>
+<main id="main" dir="ltr"><div class="enc-wrap">
+<p class="enc-back"><a href="/en/encyclopedia"><span class="arw">←</span> Volver a la enciclopedia</a></p>
+<h1 class="enc-h1">La iniciativa: quien pregunta, gana</h1>
+<p class="enc-lead">Tener la iniciativa significa que tu rival está respondiendo a tus jugadas en vez de jugar su propio plan. Este capítulo muestra cómo tomarla, cómo mantenerla y cuándo venderla.</p>
+
+<div class="enc-sec">
+<h2>1. Qué es la iniciativa</h2>
+<p class="enc-p">La iniciativa no es una cuenta de piezas ni de espacio, es la pregunta simple: ¿quién plantea los problemas y quién los resuelve? El que resuelve todo el rato está reaccionando, y reaccionar es el camino más rápido al error.</p>
+<p class="enc-p">En la posición de abajo las blancas tienen una amenaza directa contra dama y alfil, así que las negras tienen que responder, y eso es lo que parece la iniciativa.</p>
+<p class="enc-p">Una diferencia importa: la iniciativa no es el ataque. El ataque apunta al rey. La iniciativa apunta a seguir siendo el que pregunta. Muchas partidas se ganan con una pequeña iniciativa y ningún ataque, porque el rival gasta quince jugadas defendiendo y luego falla él solo.</p>
+</div>
+
+<div class="enc-sec">
+<h2>2. Cómo se ve en el tablero</h2>
+<div class="enc-board" role="img" aria-label="After 1.e4 e5 2.Nf3 Nc6 3.Bc4 Bc5 4.d3 Nf6 5.O-O d6 6.Bg5: White pins the f6 knight against the queen, so Black must decide at once.">
+<div class="enc-lbl">8</div>
+<div class="enc-sq l"><span class="bp">R</span></div>
+<div class="enc-sq d"></div>
+<div class="enc-sq l"><span class="bp">B</span></div>
+<div class="enc-sq d"><span class="bp">Q</span></div>
+<div class="enc-sq l"><span class="bp">K</span></div>
+<div class="enc-sq d"></div>
+<div class="enc-sq l"></div>
+<div class="enc-sq d"><span class="bp">R</span></div>
+<div class="enc-lbl">7</div>
+<div class="enc-sq d"><span class="bp">P</span></div>
+<div class="enc-sq l"><span class="bp">P</span></div>
+<div class="enc-sq d"><span class="bp">P</span></div>
+<div class="enc-sq l"></div>
+<div class="enc-sq d"></div>
+<div class="enc-sq l"><span class="bp">P</span></div>
+<div class="enc-sq d"><span class="bp">P</span></div>
+<div class="enc-sq l"><span class="bp">P</span></div>
+<div class="enc-lbl">6</div>
+<div class="enc-sq l"></div>
+<div class="enc-sq d"></div>
+<div class="enc-sq l"><span class="bp">N</span></div>
+<div class="enc-sq d"><span class="bp">P</span></div>
+<div class="enc-sq l"></div>
+<div class="enc-sq d"><span class="bp">N</span></div>
+<div class="enc-sq l"></div>
+<div class="enc-sq d"></div>
+<div class="enc-lbl">5</div>
+<div class="enc-sq d"></div>
+<div class="enc-sq l"></div>
+<div class="enc-sq d"><span class="bp">B</span></div>
+<div class="enc-sq l"></div>
+<div class="enc-sq d"><span class="bp">P</span></div>
+<div class="enc-sq l"></div>
+<div class="enc-sq d"><span class="wp">B</span></div>
+<div class="enc-sq l"></div>
+<div class="enc-lbl">4</div>
+<div class="enc-sq l"></div>
+<div class="enc-sq d"></div>
+<div class="enc-sq l"><span class="wp">B</span></div>
+<div class="enc-sq d"></div>
+<div class="enc-sq l"><span class="wp">P</span></div>
+<div class="enc-sq d"></div>
+<div class="enc-sq l"></div>
+<div class="enc-sq d"></div>
+<div class="enc-lbl">3</div>
+<div class="enc-sq d"></div>
+<div class="enc-sq l"></div>
+<div class="enc-sq d"></div>
+<div class="enc-sq l"><span class="wp">P</span></div>
+<div class="enc-sq d"></div>
+<div class="enc-sq l"><span class="wp">N</span></div>
+<div class="enc-sq d"></div>
+<div class="enc-sq l"></div>
+<div class="enc-lbl">2</div>
+<div class="enc-sq l"><span class="wp">P</span></div>
+<div class="enc-sq d"><span class="wp">P</span></div>
+<div class="enc-sq l"><span class="wp">P</span></div>
+<div class="enc-sq d"></div>
+<div class="enc-sq l"></div>
+<div class="enc-sq d"><span class="wp">P</span></div>
+<div class="enc-sq l"><span class="wp">P</span></div>
+<div class="enc-sq d"><span class="wp">P</span></div>
+<div class="enc-lbl">1</div>
+<div class="enc-sq d"><span class="wp">R</span></div>
+<div class="enc-sq l"><span class="wp">N</span></div>
+<div class="enc-sq d"></div>
+<div class="enc-sq l"><span class="wp">Q</span></div>
+<div class="enc-sq d"></div>
+<div class="enc-sq l"><span class="wp">R</span></div>
+<div class="enc-sq d"><span class="wp">K</span></div>
+<div class="enc-sq l"></div>
+<div class="enc-lbl"></div>
+<div class="enc-lbl">a</div>
+<div class="enc-lbl">b</div>
+<div class="enc-lbl">c</div>
+<div class="enc-lbl">d</div>
+<div class="enc-lbl">e</div>
+<div class="enc-lbl">f</div>
+<div class="enc-lbl">g</div>
+<div class="enc-lbl">h</div>
+<div class="enc-lbl"></div></div>
+<p class="enc-cap">Tras 1.e4 e5 2.Nf3 Nc6 3.Bc4 Bc5 4.d3 Nf6 5.O-O d6 6.Bg5: las blancas clavan el caballo de f6 contra la dama, así que las negras tienen que decidir al momento.</p>
+<p class="enc-p">Mira la diferencia entre los dos bandos. Las blancas han desarrollado todas sus piezas y están presionando. Las negras todavía tienen un alfil en c8 y un caballo en c6 haciendo trabajo defensivo. Las negras no tienen ninguna jugada cómoda, y eso es lo que significa de verdad la iniciativa.</p>
+<p class="enc-p">Fíjate en que las blancas no amenazan mate ni ganan material. Solo hacen preguntas, y las negras se ven obligadas a contestarlas. La siguiente jugada volverá a ser de las blancas.</p>
+</div>
+
+<div class="enc-sec">
+<h2>3. De dónde sale la iniciativa</h2>
+<p class="enc-p">La mayor parte de la iniciativa en un medio juego no se planifica. Es el resultado natural de desarrollar más rápido. Cuando tus piezas salen y golpean algo, el rival juega para defender en vez de desarrollar, así que la diferencia crece sola, jugada a jugada.</p>
+<p class="enc-p">La regla de trabajo: en las primeras diez jugadas, cada jugada debería hacer una de tres cosas. Desarrollar una pieza, hacer más seguro a tu rey o plantear una amenaza. Una jugada que no hace ninguna de las tres le entrega la iniciativa a tu rival gratis.</p>
+<div class="enc-note">Los peones protegen la iniciativa que empiezas. Si abres una línea de ataque, comprueba que los peones de detrás están sólidos, porque el primer jaque que encuentre tu rival te devuelve la iniciativa.</div>
+</div>
+
+<div class="enc-sec">
+<h2>4. Las herramientas: la clavada, la horquilla y el jaque</h2>
+<ul class="enc-list">
+<li><b>La clavada.</b> Una pieza sujeta a otra, y la pieza sujeta no puede moverse sin pérdida. Es lo peor que le puedes hacer a un rival, porque defiende con una pieza que no trabaja.</li>
+<li><b>La horquilla.</b> Una pieza amenaza dos, así que el rival tiene que elegir qué perder. Una horquilla convierte una sola jugada en dos problemas.</li>
+<li><b>El jaque.</b> La amenaza más barata que existe. Un jaque que no cuesta material obliga al rey a moverse, y un rey que se ha movido está más lejos de la defensa.</li>
+</ul>
+<p class="enc-p">El orden que más duele: primero la clavada, después la horquilla, después los jaques. Una clavada sigue en el tablero después de la jugada. Un jaque se acaba pronto.</p>
+<p class="enc-p">Ojo con el tipo peligroso: una horquilla que golpea dos piezas y una de ellas es el rey. Esa no da elección, porque el rival tiene que contestar el jaque primero y perder la segunda pieza después.</p>
+</div>
+
+<div class="enc-sec">
+<h2>5. La iniciativa en una columna o una diagonal</h2>
+<p class="enc-p">Una columna abierta le da la iniciativa a quien la ocupa, sin necesidad de táctica. El primer bando que pone una torre en ella decide la dirección de la partida, y el otro gasta las siguientes jugadas repartiendo entre defender y escapar.</p>
+<p class="enc-p">Lo mismo vale para una diagonal larga. Un alfil en una diagonal abierta presiona muchas casillas a la vez, y el rival tiene que comprobar en cada jugada si se la abre.</p>
+<p class="enc-p">Si tienes una columna abierta sin punto de entrada, créalo. Un peón en la sexta fila, o un caballo en la quinta, sirven. Una columna vacía no es una iniciativa, es una carretera por la que todavía tiene que pasar algo.</p>
+</div>
+
+<div class="enc-sec">
+<h2>6. Cómo mantenerla</h2>
+<p class="enc-p">Lo más peligroso para una iniciativa es la jugada tranquila. Cada jugada sin amenaza le da tiempo al rival para arreglar su posición y alcanzarte.</p>
+<p class="enc-p">Cuando se acaban tus amenazas, la iniciativa no se ha ido. Significa que tienes que renovarla. Mejora la pieza que sigue dormida, lleva una pieza a una casilla mejor, o abre una columna nueva. Renovar es una amenaza pequeña, y una amenaza pequeña basta para que el rival siga contestando.</p>
+<div class="enc-note">Si no encuentras una amenaza, busca una mejora. Mover una pieza pasiva a una casilla mejor cuenta como amenaza pequeña.</div>
+<p class="enc-p">Hay una señal de aviso que conviene conocer. Cuando tus buenas jugadas se contestan con facilidad, la iniciativa se ha convertido en igualdad. Ese es el momento de decidir: subir la presión, o aceptar que tu turno ha terminado y trabajar en otra cosa.</p>
+</div>
+
+<div class="enc-sec">
+<h2>7. Cuándo vender la iniciativa</h2>
+<p class="enc-p">La iniciativa no es un objetivo en sí misma. Si puedes convertirla en un peón de más o en un final cómodo, véndela. Una iniciativa que no lleva a ninguna parte se apaga sola en diez jugadas.</p>
+<p class="enc-p">Una venta de verdad tiene forma. Cambias una pieza activa por una pasiva, o ganas un peón y aceptas que el rival tenga algunas amenazas un rato. Eso es una ganancia real, porque el material no se apaga.</p>
+<p class="enc-p">Y al revés: si tu rival tiene la iniciativa, la manera más fácil de romperla es cambiar una pieza activa o cerrar la línea de ataque. Un cambio no es huir, es una herramienta defensiva reconocida.</p>
+</div>
+
+<div class="enc-sec">
+<h2>8. La iniciativa y la seguridad del rey</h2>
+<p class="enc-p">Antes de cualquier jugada de iniciativa, hazte una pregunta: si mi rival me da jaque ahora, ¿qué tengo? Una iniciativa que abre tu propio rey es una derrota más rápida que cualquier ganancia que ofrezca.</p>
+<p class="enc-p">El orden es: seguridad del rey, después la iniciativa, después el material. Los principiantes lo invierten, ganan un peón y pierden la partida.</p>
+<p class="enc-p">Si el que amenaza a tu rey es el rival, deja de hacer jugadas decorativas. Lleva tu rey a un sitio seguro, cambia la pieza que presiona, y solo entonces vuelve a pensar en la iniciativa.</p>
+</div>
+
+<div class="enc-sec">
+<h2>9. La iniciativa en el final</h2>
+<p class="enc-p">En el final la iniciativa importa menos, porque hay pocas piezas y el rey se vuelve activo. Ahí lo que decide es el rey activo y el peón pasado exterior, no quién pregunta.</p>
+<p class="enc-p">Hay un caso en el que la iniciativa sigue ganando el final: cuando el rival tiene un peón débil que necesita defensa constante. Entonces tu rey trabaja y tu pieza amenaza, y el rival defiende con su rey en vez de empujar su propio peón.</p>
+</div>
+
+<div class="enc-sec">
+<h2>10. El error común</h2>
+<p class="enc-p">El error común es perseguir amenazas pequeñas mientras tu propio rey está en el centro. Una iniciativa comprada con la seguridad del rey es una derrota rápida.</p>
+<p class="enc-p">Un error menor que se repite todo el tiempo: creer que la iniciativa tiene que durar hasta el final. No es así. Seis jugadas de iniciativa y un peón de más ganan a veinte jugadas de iniciativa sin resultado.</p>
+</div>
+
+<div class="enc-sec">
+<h2>11. Ejercicios</h2>
+<details class="enc-q"><summary>Tu rival contesta a todas tus jugadas. ¿Qué te falta?</summary><p>La iniciativa. Reaccionar significa que tus piezas no hacen amenazas reales. Encuentra tu pieza más pasiva y mejórala, o abre una columna hacia el rey enemigo.</p></details>
+<details class="enc-q"><summary>¿Cuándo renuncias a la iniciativa?</summary><p>Cuando puedas convertirla en material o en un final mejor. No cuando te canses, y no solo porque te ofrezcan un cambio.</p></details>
+<details class="enc-q"><summary>Tienes una clavada sobre el caballo enemigo. ¿Cuál es su mejor uso?</summary><p>Añadir presión a la pieza clavada, o atacarla con un peón. Una pieza clavada no puede huir, así que la presión sobre ella gana sin táctica complicada.</p></details>
+<details class="enc-q"><summary>Tu rival tiene la iniciativa contra ti. ¿Cuál es el orden del trabajo?</summary><p>Primero revisa la seguridad de tu rey, después cambia la pieza activa que te presiona, y después cierra la línea en la que juega. Cambiar aquí no es debilidad, es ajustar cuentas.</p></details>
+</div>
+
+<div class="enc-vol"><h2>Dónde encaja este capítulo</h2><p>Volumen 3: el medio juego, después del capítulo del ataque al rey.</p><ol><li><a href="/es/encyclopedia/initiative">La iniciativa: quien pregunta, gana</a></li></ol></div>
+</div>
+</main>
+<script>(function(){var last=window.pageYOffset||0,t=null;
+document.body.classList.add('enc-hide');
+function show(){document.body.classList.remove('enc-hide');clearTimeout(t);t=setTimeout(function(){document.body.classList.add('enc-hide');},2600);}
+window.addEventListener('scroll',function(){var y=window.pageYOffset||0;
+if(y>last+3){document.body.classList.add('enc-hide');clearTimeout(t);}
+else if(y<last-3){show();}
+last=y;},{passive:true});
+document.addEventListener('touchstart',function(){clearTimeout(t);},{passive:true});
+})();</script>
+
+<script>(function(){
+function grid(fen){var rows=[],p=fen.split(' ')[0].split('/'),i,j;
+for(i=0;i<8;i++){var r='',s=p[i];for(j=0;j<s.length;j++){var c=s[j];r+=(c>='1'&&c<='9')?new Array(parseInt(c,10)+1).join('.'):c;}rows.push(r);}return rows;}
+function draw(el,fens,k){var rows=grid(fens[k]),files='abcdefgh',h='',r,c;
+for(r=0;r<8;r++){h+='<div class="enc-lbl">'+(8-r)+'</div>';
+for(c=0;c<8;c++){var ch=rows[r][c],cls=(((r+c)%2===0)?'l':'d');
+if(ch==='.'){h+='<div class="enc-sq '+cls+'"></div>';}
+else{var up=ch===ch.toUpperCase();h+='<div class="enc-sq '+cls+'"><span class="'+(up?'wp':'bp')+'">'+(up?ch:ch.toUpperCase())+'</span></div>';}}}
+h+='<div class="enc-lbl"></div>';
+for(c=0;c<8;c++){h+='<div class="enc-lbl">'+files[c]+'</div>';}
+h+='<div class="enc-lbl"></div>';
+el.innerHTML=h;}
+function text(sans,k){var n=Math.ceil(k/2),out='';
+if(k===0){return 'وضع البداية';}
+for(var i=0;i<k;i++){out+=((i%2===0)?(' '+((i/2)+1)+'. '):' ')+sans[i];}
+return out;}
+document.querySelectorAll('.enc-pgn').forEach(function(root){
+var fens=JSON.parse(root.getAttribute('data-fens')),sans=JSON.parse(root.getAttribute('data-sans'));
+var boardEl=root.querySelector('.pgn-board'),stateEl=root.querySelector('.pgn-state');
+var k=0;
+function upd(){draw(boardEl,fens,k);stateEl.textContent=text(sans,k);}
+root.querySelectorAll('button').forEach(function(b){b.addEventListener('click',function(){
+var a=b.getAttribute('data-go');
+if(a==='start'){k=0;}else if(a==='prev'){k=Math.max(0,k-1);}else if(a==='next'){k=Math.min(sans.length,k+1);}else{k=sans.length;}
+upd();});});
+root.tabIndex=0;
+root.addEventListener('keydown',function(e){
+if(e.key==='ArrowLeft'){k=Math.max(0,k-1);upd();e.preventDefault();}
+if(e.key==='ArrowRight'){k=Math.min(sans.length,k+1);upd();e.preventDefault();}});
+upd();});
+})();</script>
+
+<footer class="site">
+  <div class="wrap">
+    <p class="small" data-i18n="footer_tagline">Shatranj Encyclopedia — completely free</p>
+    <p class="small muted mt-note" data-i18n="mt_note"></p>
+    <a class="foot-one" href="https://rawabti.pages.dev" rel="noopener">All my links</a>
+    <p class="small ftr-rights">© <span id="year">2026</span> Sami Saleh — All rights reserved.</p>
+    <div class="flinks">
+      <a href="https://sami-apps.pages.dev">تطبيقاتي</a>
+      <a class="foot-one" href="https://rawabti.pages.dev" rel="noopener">كل روابطي</a>
+      <a href="/en/about" data-i18n="nav_about">About the app</a>
+      <a href="/en/rights" data-i18n="nav_rights">Copyright</a>
+      <a href="/en/privacy" data-i18n="nav_privacy">Privacy</a>
+      <a href="/en/terms" data-i18n="nav_terms">Terms</a>
+      <a href="/en/contact" data-i18n="nav_contact">Contact</a>
+    </div>
+  </div>
+  <nav class="langlinks" aria-label="Language"><a href="/" hreflang="ar" lang="ar">Arabic</a><span class="cur" aria-current="page" lang="en">English</span><a href="/es/" hreflang="es" lang="es">Español</a></nav>
+</footer>
+
+<script src="/engine.js?v=3"></script>
+<script src="/release.js"></script>
+<script src="/rules.js"></script>
+<script src="/busy.js?v=2"></script>
+<script src="/app.js?v=61"></script><script src="/pagelang.js?v=21"></script>
+<script src="/histnav.js?v=4" defer></script>
+
+<script src="/ar-numerals.js" defer></script>
+<script src="/counter.js?v=13" defer></script>
+<script src="/share.js" defer></script>
+<script>window.SAMI_INSTALL={name:'Shatranj Encyclopedia',apk:'/download/latest.apk',manifest:'/manifest.webmanifest',sw:'/sw.js'};</script>
+<script src="/install-app.js?v=58" defer></script>
+<script>window.addEventListener('load',function(){if(window.SamiInstall){SamiInstall.auto();}});</script>
+<script src="/navgroups.js" defer></script>
+<script src="/update.js?v=298" defer></script>
+  <script src="/sami-colors.js" data-site="shatranj" data-name="موسوعة الشطرنج" data-icon="/brand/shatranj-v1/header.webp" defer></script>
+</body>
+</html>

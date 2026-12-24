@@ -1,0 +1,13 @@
+# شطرنج برو: كل حاجة بتروح للموقع الرئيسي — ما عدا أيقوناته، بتتخدم من نفس الدومين
+/icon-192.png     /brand/shatranj-pro-v1/icon-192.png          200
+/icon-512.png     /brand/shatranj-pro-v1/icon-512.png          200
+/maskable-192.png /brand/shatranj-pro-v1/icon-maskable-192.png 200
+/maskable-512.png /brand/shatranj-pro-v1/icon-maskable-512.png 200
+/og.jpg           /brand/shatranj-pro-v1/og.jpg                200
+/favicon.ico          /brand/shatranj-pro-v1/favicon.ico          200
+/apple-touch-icon.png /brand/shatranj-pro-v1/apple-touch-icon.png 200
+/manifest.webmanifest /manifest.webmanifest 200
+
+/ https://mawso3at-alshatranj.pages.dev/pro 301
+/index.html https://mawso3at-alshatranj.pages.dev/pro 301
+/* https://mawso3at-alshatranj.pages.dev/:splat 301

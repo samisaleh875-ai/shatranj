@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="es" dir="ltr" data-force-lang="es">
+<head><script>try{var s=localStorage.getItem("sami.a11y.v2"),p=null;if(s){try{p=(JSON.parse(s)||{}).palette}catch(e){}}if(!p)p=localStorage.getItem("jq_theme");if(p&&/^(bronze|sky|gold|emerald)$/.test(p))document.documentElement.setAttribute("data-jqt",p);}catch(e){}</script><script>try{var _q=(location.search.match(/[?&]lang=([a-z]{2})/)||[])[1];var _f=document.documentElement.getAttribute("data-force-lang");var _d=(document.documentElement.getAttribute("lang")||"ar").slice(0,2);var _l=_f||_q||localStorage.getItem("sc_lang")||_d;window.__langReady=function(){document.documentElement.removeAttribute("data-i18n-pending");};if(_l&&_l!=="ar"&&_l!==_d){document.documentElement.setAttribute("data-i18n-pending","1");var _st=document.createElement("style");_st.textContent="html[data-i18n-pending] body>*:not(script):not(style){visibility:hidden}"+"html[data-i18n-pending] body::before{content:\"\";position:fixed;left:50%;top:45%;width:34px;height:34px;margin:-17px 0 0 -17px;border:3px solid rgba(128,128,128,.28);border-top-color:var(--gold,#e0b552);border-radius:50%;animation:lspin .8s linear infinite;z-index:9999}"+"@keyframes lspin{to{transform:rotate(360deg)}}";(document.head||document.documentElement).appendChild(_st);window.__LANG_PRELOAD_P=fetch("/lang/"+_l+".json").then(function(r){return r.ok?r.json():null;}).then(function(j){return j?{code:_l,dict:j}:null;}).catch(function(){return null;});setTimeout(function(){try{window.__langReady();}catch(e){}},3000);}}catch(e){}</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>¿Cómo se leen y se escriben las jugadas de ajedrez? | Enciclopedia de ajedrez</title>
+<meta name="description" content="La notación algebraica explicada: las letras de cada pieza, los símbolos de jaque, mate y enroque, y cómo leer una partida anotada entera.">
+<!-- preview build: remove the next line when the site goes public -->
+<meta name="robots" content="index,follow">
+<meta name="theme-color" content="#0a171d">
+<link rel="manifest" href="/manifest.webmanifest?v=3">
+<link rel="apple-touch-icon" href="/brand/shatranj-v1/apple-touch-icon.png?v=2">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Chess">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="icon" href="/brand/shatranj-v1/favicon.ico?v=2" sizes="16x16 32x32 48x48 64x64"><link rel="icon" type="image/png" sizes="192x192" href="/brand/shatranj-v1/icon-192.png?v=2">
+<link rel="stylesheet" href="/style.css?v=83">
+<link rel="stylesheet" href="/install-app.css">
+<!--seo-->
+<link rel="canonical" href="https://mawso3at-alshatranj.pages.dev/es/encyclopedia/notation">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Shatranj Encyclopedia">
+<meta property="og:locale" content="es_ES">
+<meta property="og:title" content="Lección 4: notación y lectura de partidas | Enciclopedia de ajedrez">
+<meta property="og:description" content="La cuarta lección: cómo se escribe una jugada de ajedrez (piezas, capturas, jaque, enroque, coronación) y cómo leer una partida anotada línea por línea.">
+<meta property="og:url" content="https://mawso3at-alshatranj.pages.dev/es/encyclopedia/notation">
+<meta property="og:image" content="https://mawso3at-alshatranj.pages.dev/og-image.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Shatranj Encyclopedia: lessons, puzzles and online chess">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Lección 4: notación y lectura de partidas | Enciclopedia de ajedrez">
+<meta name="twitter:description" content="La cuarta lección: cómo se escribe una jugada de ajedrez (piezas, capturas, jaque, enroque, coronación) y cómo leer una partida anotada línea por línea.">
+<meta name="twitter:image" content="https://mawso3at-alshatranj.pages.dev/og-image.png">
+<!--/seo-->
+<link rel="stylesheet" href="/navgroups.css">
+
+<style>
+.enc-wrap{max-width:820px;margin:0 auto;padding:0 16px 200px}
+.enc-h1{font-size:1.85rem;line-height:1.5;margin:18px 0 10px;color:#f6ecd0}
+.enc-lead{font-size:1.24rem;line-height:2;color:#e8e2d4;margin:0 0 18px}
+.enc-sec{margin:30px 0;scroll-margin-top:104px}
+.enc-sec h2{scroll-margin-top:104px}
+.enc-board,.enc-q,.enc-note{scroll-margin-top:104px}
+.enc-sec h2{font-size:26px;font-weight:800;line-height:1.55;margin:0 0 12px;color:#f0c96a}
+.enc-sec h3{font-size:20px;font-weight:700;margin:20px 0 8px;color:#e9dcb8}
+.enc-p{font-size:1.2rem;line-height:2.05;margin:0 0 14px;color:#ece7db}
+.enc-moves{direction:ltr;text-align:left;background:#101a22;border:1px solid #24343f;border-radius:10px;padding:12px 16px;margin:0 0 14px;font-size:1.12rem;line-height:2;color:#f2ece0;letter-spacing:.01em}
+
+.enc-pgn{max-width:420px;margin:18px auto 6px}
+.enc-pgn .enc-board{max-width:360px;margin:0 auto}
+.enc-pgn .pgn-bar{display:flex;gap:8px;justify-content:center;margin:10px 0 6px;flex-wrap:wrap}
+.enc-pgn .pgn-bar button{font:inherit;font-size:1rem;padding:8px 12px;border-radius:8px;border:1px solid #e0b552;background:#12232b;color:#f2ece0;cursor:pointer;min-width:52px}
+.enc-pgn .pgn-bar button:active{background:#1d3a46}
+.enc-pgn .pgn-state{direction:ltr;text-align:center;font-size:.98rem;color:#cfc7b6;margin:0 0 6px;letter-spacing:.02em}
+.enc-pgn .pgn-pl{display:flex;justify-content:space-between;font-size:.92rem;color:#b9b1a0;max-width:360px;margin:0 auto 4px}
+.enc-back{margin:0 0 10px}
+.enc-back a{display:inline-flex;align-items:center;gap:8px;font-size:1.02rem;color:#e0b552;text-decoration:none}
+.enc-back .arw{flex:none}
+.enc-note{background:#12232b;border-inline-start:4px solid #e0b552;border-radius:8px;padding:14px 16px;margin:16px 0;font-size:1.14rem;line-height:1.95;color:#efe9dc}
+.enc-list{margin:0 0 16px;padding-inline-start:22px;font-size:1.18rem;line-height:2}
+.enc-list li{margin:6px 0}
+.enc-board{direction:ltr;display:grid;grid-template-columns:repeat(9,1fr);gap:0;max-width:360px;margin:16px auto 8px;border:3px solid #e0b552;border-radius:8px;overflow:hidden;background:#0a171d}
+.enc-sq{aspect-ratio:1/1;display:flex;align-items:center;justify-content:center;font-size:clamp(18px,5vw,26px);line-height:1;user-select:none}
+.enc-sq.l{background:#efe3c4;color:#0d1a20}
+.enc-sq.hl{box-shadow:inset 0 0 0 3px #ffcf4d}
+.enc-sq.d{background:#4c6b48;color:#fff}
+.enc-sq .wp{color:#fff;text-shadow:0 0 2px #000,0 0 2px #000,1px 1px 1px #000,-1px -1px 1px #000}
+.enc-sq .bp{color:#0b0f12;text-shadow:0 0 2px #fff,0 0 2px #fff,1px 1px 1px rgba(255,255,255,.85),-1px -1px 1px rgba(255,255,255,.85)}
+.enc-lbl{aspect-ratio:1/1;display:flex;align-items:center;justify-content:center;font-size:.8rem;color:#9fb3ad;background:#0a171d}
+.enc-cap{text-align:center;font-size:16px;color:#a9b8b3;margin:0 0 18px}
+.enc-q{background:#101f26;border:1px solid #23414a;border-radius:10px;padding:12px 14px;margin:10px 0;font-size:1.02rem;line-height:1.9}
+.enc-q summary{cursor:pointer;font-weight:700;color:#f0c96a}
+.enc-q p{margin:10px 0 0;color:#e7e1d4;line-height:1.95}
+.enc-vol{background:#101f26;border:1px solid #23414a;border-radius:12px;padding:16px 18px;margin:16px 0}
+.enc-vol h2{margin:0 0 4px;font-size:1.2rem;color:#f0c96a}
+.enc-vol p{margin:0 0 10px;color:#b9c7c2;font-size:16px}
+.enc-vol ol{margin:0;padding-inline-start:20px;line-height:2;font-size:1.03rem;color:#e7e1d4}
+.enc-vol .soon{color:#8fa39d;font-size:16px}
+.enc-tag{display:inline-block;background:#1b8a6b;color:#04120d;font-weight:700;font-size:15px;border-radius:6px;padding:2px 8px;margin-inline-start:8px}
+.enc-cta{display:inline-block;background:#e0b552;color:#111;font-weight:700;border-radius:10px;padding:12px 20px;margin:8px 0 4px;text-decoration:none;font-size:1.05rem}
+.enc-by{margin:28px 0 8px;font-size:16px;color:#b9c7c2}
+bdi.mv{direction:ltr;unicode-bidi:isolate-override;font-variant-numeric:tabular-nums}
+.navpad,.si-fab{transition:opacity .22s ease,transform .22s ease}
+body.enc-hide .navpad,body.enc-hide .si-fab{opacity:0;transform:translateY(16px);pointer-events:none}
+@media(max-width:420px){.enc-h1{font-size:1.6rem}.enc-p{font-size:1.2rem}.enc-sec h2{font-size:22px}.enc-sec h3{font-size:18px}.enc-tag{font-size:16px}}
+html[data-theme="light"] .enc-h1{color:#12232b}
+html[data-theme="light"] .enc-lead{color:#33424b}
+html[data-theme="light"] .enc-sec h2{color:#8a5a00}
+html[data-theme="light"] .enc-sec h3{color:#12232b}
+html[data-theme="light"] .enc-p{color:#22303a}
+html[data-theme="light"] .enc-pgn .pgn-state{color:#4b4636}
+.enc-jump{display:grid;grid-template-columns:1fr;gap:10px;margin:6px 0 26px}
+@media(min-width:700px){.enc-jump{grid-template-columns:1fr 1fr}}
+.enc-jump-a{display:block;padding:15px 18px;border:2px solid #2c4650;border-radius:12px;background:#16272f;color:#e8e2d6;font-size:1.1rem;font-weight:700;line-height:1.7;text-decoration:none}
+.enc-jump-a:hover,.enc-jump-a:focus-visible{border-color:#ffd76a;color:#ffd76a}
+.enc-jump-a.live{border-color:#d92f2f}
+.enc-jump-a.live::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:#d92f2f;margin-inline-end:8px;vertical-align:middle}
+html[data-theme="light"] .enc-jump-a{background:#fff;color:#12232b;border-color:#cfd8dc}
+html[data-theme="light"] .enc-jump-a:hover,html[data-theme="light"] .enc-jump-a:focus-visible{border-color:#8a5a00;color:#8a5a00}
+html[data-theme="light"] .enc-pgn .pgn-pl{color:#4b4636}
+html[data-theme="light"] .enc-cap{color:#4b4636}
+html[data-theme="light"] .enc-by{color:#4b4636}
+html[data-theme="light"] .enc-list{color:#22303a}
+</style>
+
+<script>(function(){try{var l=localStorage.getItem('sc_lang');var p=location.pathname;
+var onEn=(p==='/en'||p.indexOf('/en/')===0);
+if(l==='en'&&!onEn&&p.indexOf('/encyclopedia')===0){location.replace('/en'+p);return;}
+if(l&&l!=='en'&&onEn&&p.indexOf('/en/encyclopedia')===0){location.replace(p.replace(/^\/en/,'')+'?lang='+l);}
+}catch(e){}})();</script>
+<script>try{var _k='sami.a11y.v1';if(!localStorage.getItem(_k)){var f=parseInt(localStorage.getItem('sc_fs')||'0',10)||0;var c=localStorage.getItem('sc_hc')==='1';if(f||c){localStorage.setItem(_k,JSON.stringify({index:Math.min(6,f+1),contrast:c}));}}var _t=localStorage.getItem('sc_theme');if((_t==='light'||_t==='dark')&&!localStorage.getItem('sh_theme')){localStorage.setItem('sh_theme',JSON.stringify(_t));}}catch(e){}</script><script src="/colors-bridge.js"></script><script defer src="/sami-a11y.js?v=3.0" data-mount="accessibility-slot" data-side="start"></script>
+<link rel="alternate" hreflang="ar" href="https://mawso3at-alshatranj.pages.dev/encyclopedia/notation"><link rel="alternate" hreflang="es" href="https://mawso3at-alshatranj.pages.dev/es/encyclopedia/notation"><link rel="alternate" hreflang="x-default" href="https://mawso3at-alshatranj.pages.dev/encyclopedia/notation">
+</head>
+<body data-page="encyclopedia">
+<a class="skip" href="#main" data-i18n="skip">Skip to content</a>
+
+<header class="site">
+  <div class="wrap">
+    <div class="bar">
+      <a class="brand" href="/en/">
+        <img class="logo" src="/brand/shatranj-v1/header.webp" alt="" width="34" height="34" decoding="async">
+        <span data-i18n="brand">Shatranj Encyclopedia</span>
+      </a>
+      <div class="spacer"></div>
+      <a class="themebtn apk-hdr" id="apkHdr" href="/download/latest.apk" download data-i18n-aria="apk_btn" aria-label="Descargar la app (APK)" title="Descargar la app (APK) — versión 1.28.1 · 3.8 MB"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v10"/><path d="M8 11l4 4 4-4"/><path d="M5 19h14"/></svg><span class="apk-hdr-t">Descargar</span></a><a class="themebtn ac-hdr" href="/en/account" data-i18n-aria="nav_account" aria-label="My account"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8.5" r="4"/><path d="M4.5 20c.9-3.6 4-5.5 7.5-5.5s6.6 1.9 7.5 5.5"/></svg></a>
+      <span id="accessibility-slot"></span><span class="langwrap" style="display:inline-flex;align-items:center;gap:4px"><select id="lang" class="langsel" data-i18n-aria="lang_aria" aria-label="Change language"></select><span id="colorsSlot" class="colorslot"></span></span>
+    </div>
+    <nav class="main" data-i18n-aria="menu" aria-label="Menu">
+<div class="navhome"><a href="/en/" data-page="index" data-i18n="nav_home">Home</a></div>
+<div class="navhome"><a href="/mystats" data-page="mystats">إحصائياتي</a></div>
+<div class="navhome"><a href="/mystats" data-page="mystats">إحصائياتي</a></div>
+<div class="navg" data-navgrp="play">
+<button type="button" class="navg-b" data-navg="play" data-i18n="navg_play" aria-expanded="false">Play</button>
+<div class="navg-list">
+<a href="/en/pro" data-page="pro" data-i18n="nav_pro">Pro Chess section</a>
+<a href="/en/#play" data-page="play" data-i18n="nav_play">Play now</a>
+<a href="/en/replay" data-page="replay" data-i18n="nav_replay">Game replayer</a>
+<a href="/en/games" data-page="games" data-i18n="nav_games">Games</a>
+<a href="/en/duel" data-page="duel" data-i18n="nav_duel">Two players</a>
+<a href="/en/speed" data-page="speed" data-i18n="nav_speed">Speed run</a>
+<a href="/en/rush" data-page="rush" data-i18n="nav_rush">Puzzle Rush</a>
+<a href="/en/impossible" data-page="impossible" data-i18n="nav_impossible">Impossible Position</a>
+<a href="/en/level" data-page="level" data-i18n="nav_level">My level</a>
+</div></div>
+<div class="navg" data-navgrp="puzzles">
+<button type="button" class="navg-b" data-navg="puzzles" data-i18n="navg_puzzles" aria-expanded="false">Puzzles</button>
+<div class="navg-list">
+<a href="/en/tactics" data-page="tactics" data-i18n="nav_tactics">Champions' Tactics</a>
+<a href="/en/mate3" data-page="mate3" data-i18n="nav_mate3">Mate in 3</a>
+<a href="/en/coords" data-page="coords" data-i18n="nav_coords">Coordinate trainer</a>
+<a href="/en/quiz" data-page="quiz" data-i18n="nav_quiz">Piece Quiz</a>
+<a href="/en/puzzles" data-page="puzzles" data-i18n="nav_puzzles">Puzzles</a>
+<a href="/en/opening-quiz" data-page="opening-quiz" data-i18n="nav_oquiz">Guess the opening</a>
+</div></div>
+<div class="navg" data-navgrp="learn">
+<button type="button" class="navg-b" data-navg="learn" data-i18n="navg_learn" aria-expanded="false">Learn</button>
+<div class="navg-list">
+<a href="/en/rules" data-page="rules" data-i18n="nav_rules">Rules</a>
+<a href="/en/mistakes" data-page="mistakes" data-i18n="nav_mistakes">Common Mistakes</a>
+<a href="/en/museum" data-page="museum" data-i18n="nav_museum">Museum</a>
+<a href="/en/opening-tree" data-page="opening-tree" data-i18n="nav_opening_tree">Opening tree</a>
+<a href="/en/openings" data-page="openings" data-i18n="nav_openings">Openings encyclopedia</a>
+<a href="/en/coach" data-page="coach" data-i18n="nav_coach">Coach</a>
+<a href="/en/endgames" data-page="endgames" data-i18n="nav_endgames">Endgames</a>
+<a href="/en/encyclopedia" data-page="enc" data-i18n="nav_enc">Encyclopedia</a>
+<a href="/en/glossary" data-page="glossary" data-i18n="nav_glossary">Glossary</a>
+<a href="/videos" data-page="videos">دروس فيديو</a>
+</div></div>
+<div class="navg" data-navgrp="watch">
+<button type="button" class="navg-b" data-navg="watch" data-i18n="navg_watch" aria-expanded="false">Watch</button>
+<div class="navg-list">
+<a href="/en/news" data-page="news" data-i18n="nav_news">News</a>
+<a href="/en/history" data-page="history" data-i18n="nav_history">History</a>
+<a href="/en/champions" data-page="champions" data-i18n="nav_champions">Champions</a>
+<a href="/en/legends" data-page="legends" data-i18n="nav_legends">Legends</a>
+<a href="/en/tournaments" data-page="tournaments" data-i18n="nav_tournaments">Tournaments</a>
+<a href="/en/channels" data-page="channels" data-i18n="nav_channels">Channels</a>
+</div></div>
+<div class="navg" data-navgrp="tools">
+<button type="button" class="navg-b" data-navg="tools" data-i18n="navg_tools" aria-expanded="false">Tools</button>
+<div class="navg-list">
+<a href="/en/tools" data-page="tools" data-i18n="nav_tools">All tools</a>
+<a href="/en/wallpapers" data-page="wallpapers" data-i18n="nav_wallpapers">Wallpapers</a>
+<a href="/en/analyze" data-page="analyze" data-i18n="nav_analyze">Analysis</a>
+<a href="/en/game-review" data-page="game-review" data-i18n="nav_review">Game review</a>
+<a href="/en/leaderboard" data-page="leaderboard" data-i18n="nav_leaderboard">Leaderboard</a>
+<a href="/en/download" data-page="download" data-i18n="nav_download">Download the app</a>
+</div></div>
+<div class="navg" data-navgrp="account">
+<button type="button" class="navg-b" data-navg="account" data-i18n="navg_account" aria-expanded="false">Account</button>
+<div class="navg-list">
+<a href="/en/account" data-page="account" data-i18n="nav_account">My account</a>
+<a href="/en/vip" data-page="vip" data-i18n="nav_vip">VIP</a>
+</div></div>
+    </nav>
+  </div>
+</header>
+<main id="main" dir="ltr"><div class="enc-wrap">
+<p class="enc-back"><a href="/en/encyclopedia"><span class="arw">←</span> Volver a la enciclopedia</a></p>
+<h1 class="enc-h1">Notación y lectura de partidas</h1>
+<p class="enc-lead">Todas las partidas del mundo se escriben en un mismo idioma: la notación algebraica. Sin ella no puedes leer un libro de ajedrez, seguir una lección, anotar tus partidas ni analizarlas. Este capítulo enseña ese idioma desde cero.</p>
+
+<div class="enc-sec">
+<h2>1. La forma de una jugada: pieza más casilla</h2>
+<p class="enc-p">Cada jugada se escribe en dos partes: el número de jugada, luego la jugada de las blancas y luego la de las negras. Así, 1.e4 e5 significa que las blancas llevaron el peón a e4 y después las negras llevaron el peón a e5.</p>
+<p class="enc-p">Una jugada de pieza se escribe con su letra seguida de la casilla a la que fue. Nf3 significa que el caballo fue a f3. Fíjate en que no escribimos de dónde salió, porque la pieza se identifica por su letra y por la casilla a la que llegó.</p>
+<p class="enc-p">El peón es la única pieza que se escribe sin letra. e4 significa que el peón fue a e4. Si dos peones pudieran llegar a la misma casilla, escribes la columna del peón que se movió.</p>
+<ul class="enc-list">
+<li>Rey = K, dama = Q, torre = R, alfil = B, caballo = N, porque la K ya la usa el rey.</li>
+<li>Peón = sin ninguna letra.</li>
+<li>Las columnas van de a a h, las filas del 1 al 8.</li>
+</ul>
+</div>
+
+<div class="enc-sec">
+<h2>2. Los símbolos que cambian el significado</h2>
+<p class="enc-p">Junto a una jugada van símbolos pequeños que cambian su significado por completo. Si se te escapan, lees mal la partida.</p>
+<ul class="enc-list">
+<li>x = captura. Nxe5 significa que el caballo comió algo en e5.</li>
+<li>+ = jaque. Bb5+ significa que el alfil fue a b5 y dio jaque.</li>
+<li># = jaque mate. Qh5 mate significa que la dama dio mate en h5.</li>
+<li>O-O = enroque corto, O-O-O = enroque largo.</li>
+<li>=Q = el peón corona dama, y lo mismo con =R, =B o =N.</li>
+<li>e.p. = al paso, que solo algunos libros se molestan en escribir.</li>
+</ul>
+</div>
+
+<div class="enc-sec">
+<h2>3. Cuando dos piezas pueden llegar a la misma casilla</h2>
+<p class="enc-p">Si tienes dos caballos que pueden llegar a la misma casilla, tienes que decir cuál se movió. El método es escribir la columna o la fila de la pieza que se movió.</p>
+<p class="enc-p">Nbd2 significa que el caballo de la columna b fue a d2, y Nfd2 el de la columna f. Si los dos están en la misma columna, escribes la fila: N1d2. Si necesitas más claridad, escribes las dos cosas.</p>
+<p class="enc-p">Y en un caso raro verás tres puntos después del número de jugada, como en 3...a6. Esos puntos significan que la jugada es de las negras, y se escriben en los artículos para que el lector sepa a quién le toca.</p>
+</div>
+
+<div class="enc-sec">
+<h2>4. Símbolos de valoración: no son parte de la jugada, pero importan</h2>
+<p class="enc-p">En libros y artículos encontrarás junto a las jugadas símbolos que las valoran. No forman parte de la partida, pero te muestran la opinión del autor.</p>
+<ul class="enc-list">
+<li>! una jugada fuerte.</li>
+<li>? un error.</li>
+<li>!! una jugada muy fuerte.</li>
+<li>?? un error grave, normalmente el que pierde la partida.</li>
+<li>!? una jugada interesante, sin estar seguro.</li>
+<li>?! una jugada dudosa.</li>
+</ul>
+</div>
+
+<div class="enc-sec">
+<h2>5. Una partida corta escrita en notación</h2>
+<p class="enc-p">Aquí tienes una partida corta de enseñanza. Léela primero en notación y luego represéntala en un tablero para asegurarte de que entendiste cada jugada.</p>
+<div class="enc-moves">1.e4 e5 2.Nf3 Nc6 3.Bc4 Bc5 4.d3 Nf6 5.O-O d6 6.Bg5 h6 7.Bxf6 Qxf6 8.Nc3 Bg4 9.Nd5 Qd8 10.c3 exd4 11.cxd4 Bb4+ 12.Bd2 Bxd2 13.Qxd2 O-O</div>
+<p class="enc-p">Fíjate en 10...exd4: la letra x significa que el peón comió algo. En 11...Bb4+ el alfil fue a b4 y dio jaque, y por eso se escribe el +. En 13...O-O las negras enrocaron corto, y el rey fue a g8 y la torre a f8 en una sola jugada.</p>
+<p class="enc-p">Si representas la partida en un tablero sin mirar las jugadas, verás que cada jugada tiene un motivo: desarrollar una pieza, responder a una amenaza o poner el rey a salvo. La notación registra el resultado, pero el motivo lo tienes que encontrar tú en la posición.</p>
+</div>
+
+<div class="enc-sec">
+<h2>6. Escribir tu propia jugada: un ejercicio práctico</h2>
+<p class="enc-p">La forma más fácil de dominar la notación es escribir tú una partida. Toma una posición sencilla, elige una jugada y escríbela en la forma correcta: la letra de la pieza, la casilla y el signo de jaque o de captura si lo hay.</p>
+<p class="enc-p">Por ejemplo, si el alfil blanco de b5 come el caballo negro de c6, la jugada se escribe Bxc6. Si además da jaque, le añades el +.</p>
+<p class="enc-p">Y fíjate en que una captura no siempre es una ganancia. Antes de escribir la jugada tienes que haberla calculado. La notación registra tu decisión, no la toma por ti.</p>
+</div>
+
+<div class="enc-sec">
+<h2>7. Leer una partida de un libro, paso a paso</h2>
+<p class="enc-p">Cuando abras un libro de ajedrez, la partida estará escrita en dos columnas o en una línea continua. La forma correcta de leerla: ve jugada a jugada, representa cada una en un tablero real y no mires la siguiente antes de entender la anterior.</p>
+<p class="enc-p">Si una jugada no tiene sentido, vuelve una jugada atrás y pregúntate qué cambió. ¿Está ahora atacada esa pieza? ¿Se abrió esa columna? Casi todas las jugadas raras tienen un motivo sencillo, solo tienes que ver la posición anterior.</p>
+<p class="enc-p">Y ojo con los símbolos de valoración. Una jugada marcada con ! no es automáticamente la mejor de la posición, es la opinión del autor. Hay libros antiguos que llaman brillante a lo que el análisis moderno muestra como un error.</p>
+<p class="enc-p">Por último: no leas una partida entera de una sentada mientras sigas siendo principiante. Toma diez jugadas, entiéndelas y luego sigue. Entender despacio vale más que leer rápido.</p>
+</div>
+
+<div class="enc-sec">
+<h2>8. Un ejercicio práctico de notación</h2>
+<p class="enc-p">Toma cualquier partida corta del sitio y escribe sus jugadas en papel sin mirar la notación que aparece. Al terminar, compara. Casi todos tus errores estarán en las capturas, en los jaques o en saber qué pieza se movió.</p>
+<p class="enc-p">Luego haz lo contrario: toma la notación y representa las jugadas en un tablero vacío hasta llegar a la posición final. Si la posición final coincide con la imagen, tu lectura es correcta.</p>
+</div>
+
+<div class="enc-sec">
+<h2>Errores frecuentes de principiante</h2>
+<p class="enc-p">1. Leer una jugada sin su signo de jaque. Bb5 y Bb5+ son jugadas completamente distintas. Si se te escapa el jaque, puedes creer que la posición es segura cuando no lo es.</p>
+<p class="enc-p">2. Confundir N de caballo con K de rey. El caballo es N y el rey es K. Ese error invierte el significado de la jugada, sobre todo en finales donde hay un rey y un caballo en el tablero.</p>
+<p class="enc-p">3. Ignorar el número de jugada. Nf3 en la jugada uno no es Nf3 en la jugada veinte. Sin los números no puedes seguir el orden de las jugadas ni volver a una posición.</p>
+</div>
+
+<div class="enc-sec">
+<h2>Ejercicios</h2>
+<details class="enc-q"><summary>¿Qué te dice Nxe5+?</summary><p>Que un caballo comió algo en e5 y que la jugada dio jaque. Tres informaciones en cuatro caracteres.</p></details>
+<details class="enc-q"><summary>¿Cómo se escribe cuando dos caballos pueden llegar a la misma casilla?</summary><p>Añades la columna del caballo que se movió, como en Nbd2. Si los dos están en la misma columna, añades la fila en su lugar.</p></details>
+<details class="enc-q"><summary>¿Por qué el peón no tiene letra?</summary><p>Porque es la única pieza sin letra, así que la casilla sola identifica la jugada. Cualquier letra al principio de una jugada significa una pieza.</p></details>
+<details class="enc-q"><summary>¿Qué significa el símbolo ?!?</summary><p>Una jugada dudosa: al autor le parece que probablemente no es buena, pero no está seguro. Es una opinión, no un hecho.</p></details>
+</div>
+
+<div class="enc-vol"><h2>Dónde encaja este capítulo</h2><p>Volumen 1: los fundamentos, después del capítulo de las tablas y las reglas de la partida.</p><ol><li><a href="/es/encyclopedia/notation">Notación y lectura de partidas</a></li></ol></div>
+</div>
+</main>
+<script>(function(){var last=window.pageYOffset||0,t=null;
+document.body.classList.add('enc-hide');
+function show(){document.body.classList.remove('enc-hide');clearTimeout(t);t=setTimeout(function(){document.body.classList.add('enc-hide');},2600);}
+window.addEventListener('scroll',function(){var y=window.pageYOffset||0;
+if(y>last+3){document.body.classList.add('enc-hide');clearTimeout(t);}
+else if(y<last-3){show();}
+last=y;},{passive:true});
+document.addEventListener('touchstart',function(){clearTimeout(t);},{passive:true});
+})();</script>
+
+<script>(function(){
+function grid(fen){var rows=[],p=fen.split(' ')[0].split('/'),i,j;
+for(i=0;i<8;i++){var r='',s=p[i];for(j=0;j<s.length;j++){var c=s[j];r+=(c>='1'&&c<='9')?new Array(parseInt(c,10)+1).join('.'):c;}rows.push(r);}return rows;}
+function draw(el,fens,k){var rows=grid(fens[k]),files='abcdefgh',h='',r,c;
+for(r=0;r<8;r++){h+='<div class="enc-lbl">'+(8-r)+'</div>';
+for(c=0;c<8;c++){var ch=rows[r][c],cls=(((r+c)%2===0)?'l':'d');
+if(ch==='.'){h+='<div class="enc-sq '+cls+'"></div>';}
+else{var up=ch===ch.toUpperCase();h+='<div class="enc-sq '+cls+'"><span class="'+(up?'wp':'bp')+'">'+(up?ch:ch.toUpperCase())+'</span></div>';}}}
+h+='<div class="enc-lbl"></div>';
+for(c=0;c<8;c++){h+='<div class="enc-lbl">'+files[c]+'</div>';}
+h+='<div class="enc-lbl"></div>';
+el.innerHTML=h;}
+function text(sans,k){var n=Math.ceil(k/2),out='';
+if(k===0){return 'وضع البداية';}
+for(var i=0;i<k;i++){out+=((i%2===0)?(' '+((i/2)+1)+'. '):' ')+sans[i];}
+return out;}
+document.querySelectorAll('.enc-pgn').forEach(function(root){
+var fens=JSON.parse(root.getAttribute('data-fens')),sans=JSON.parse(root.getAttribute('data-sans'));
+var boardEl=root.querySelector('.pgn-board'),stateEl=root.querySelector('.pgn-state');
+var k=0;
+function upd(){draw(boardEl,fens,k);stateEl.textContent=text(sans,k);}
+root.querySelectorAll('button').forEach(function(b){b.addEventListener('click',function(){
+var a=b.getAttribute('data-go');
+if(a==='start'){k=0;}else if(a==='prev'){k=Math.max(0,k-1);}else if(a==='next'){k=Math.min(sans.length,k+1);}else{k=sans.length;}
+upd();});});
+root.tabIndex=0;
+root.addEventListener('keydown',function(e){
+if(e.key==='ArrowLeft'){k=Math.max(0,k-1);upd();e.preventDefault();}
+if(e.key==='ArrowRight'){k=Math.min(sans.length,k+1);upd();e.preventDefault();}});
+upd();});
+})();</script>
+
+<footer class="site">
+  <div class="wrap">
+    <p class="small" data-i18n="footer_tagline">Shatranj Encyclopedia — completely free</p>
+    <p class="small muted mt-note" data-i18n="mt_note"></p>
+    <a class="foot-one" href="https://rawabti.pages.dev" rel="noopener">All my links</a>
+    <p class="small ftr-rights">© <span id="year">2026</span> Sami Saleh — All rights reserved.</p>
+    <div class="flinks">
+      <a href="https://sami-apps.pages.dev">تطبيقاتي</a>
+      <a class="foot-one" href="https://rawabti.pages.dev" rel="noopener">كل روابطي</a>
+      <a href="/en/about" data-i18n="nav_about">About the app</a>
+      <a href="/en/rights" data-i18n="nav_rights">Copyright</a>
+      <a href="/en/privacy" data-i18n="nav_privacy">Privacy</a>
+      <a href="/en/terms" data-i18n="nav_terms">Terms</a>
+      <a href="/en/contact" data-i18n="nav_contact">Contact</a>
+    </div>
+  </div>
+  <nav class="langlinks" aria-label="Language"><a href="/" hreflang="ar" lang="ar">Árabe</a><span class="cur" aria-current="page" lang="en">English</span><a href="/es/" hreflang="es" lang="es">Español</a></nav>
+</footer>
+
+<script src="/engine.js?v=3"></script>
+<script src="/release.js"></script>
+<script src="/rules.js"></script>
+<script src="/busy.js?v=2"></script>
+<script src="/app.js?v=61"></script><script src="/pagelang.js?v=21"></script>
+<script src="/histnav.js?v=4" defer></script>
+
+<script src="/ar-numerals.js" defer></script>
+<script src="/counter.js?v=13" defer></script>
+<script src="/share.js" defer></script>
+<script>window.SAMI_INSTALL={name:'Shatranj Encyclopedia',apk:'/download/latest.apk',manifest:'/manifest.webmanifest',sw:'/sw.js'};</script>
+<script src="/install-app.js?v=58" defer></script>
+<script>window.addEventListener('load',function(){if(window.SamiInstall){SamiInstall.auto();}});</script>
+<script src="/navgroups.js" defer></script>
+<script src="/update.js?v=298" defer></script>
+  <script src="/sami-colors.js" data-site="shatranj" data-name="موسوعة الشطرنج" data-icon="/brand/shatranj-v1/header.webp" defer></script>
+</body>
+</html>

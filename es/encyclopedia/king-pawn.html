@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="es" dir="ltr" data-force-lang="es">
+<head><script>try{var s=localStorage.getItem("sami.a11y.v2"),p=null;if(s){try{p=(JSON.parse(s)||{}).palette}catch(e){}}if(!p)p=localStorage.getItem("jq_theme");if(p&&/^(bronze|sky|gold|emerald)$/.test(p))document.documentElement.setAttribute("data-jqt",p);}catch(e){}</script><script>try{var _q=(location.search.match(/[?&]lang=([a-z]{2})/)||[])[1];var _f=document.documentElement.getAttribute("data-force-lang");var _d=(document.documentElement.getAttribute("lang")||"ar").slice(0,2);var _l=_f||_q||localStorage.getItem("sc_lang")||_d;window.__langReady=function(){document.documentElement.removeAttribute("data-i18n-pending");};if(_l&&_l!=="ar"&&_l!==_d){document.documentElement.setAttribute("data-i18n-pending","1");var _st=document.createElement("style");_st.textContent="html[data-i18n-pending] body>*:not(script):not(style){visibility:hidden}"+"html[data-i18n-pending] body::before{content:\"\";position:fixed;left:50%;top:45%;width:34px;height:34px;margin:-17px 0 0 -17px;border:3px solid rgba(128,128,128,.28);border-top-color:var(--gold,#e0b552);border-radius:50%;animation:lspin .8s linear infinite;z-index:9999}"+"@keyframes lspin{to{transform:rotate(360deg)}}";(document.head||document.documentElement).appendChild(_st);window.__LANG_PRELOAD_P=fetch("/lang/"+_l+".json").then(function(r){return r.ok?r.json():null;}).then(function(j){return j?{code:_l,dict:j}:null;}).catch(function(){return null;});setTimeout(function(){try{window.__langReady();}catch(e){}},3000);}}catch(e){}</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>¿Cómo se gana con rey y peón contra rey? | Enciclopedia de ajedrez</title>
+<meta name="description" content="El final más importante del ajedrez: la regla del cuadrado, la oposición y las casillas clave, decididos desde la primera jugada.">
+<!-- preview build: remove the next line when the site goes public -->
+<meta name="robots" content="index,follow">
+<meta name="theme-color" content="#0a171d">
+<link rel="manifest" href="/manifest.webmanifest?v=3">
+<link rel="apple-touch-icon" href="/brand/shatranj-v1/apple-touch-icon.png?v=2">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Chess">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="icon" href="/brand/shatranj-v1/favicon.ico?v=2" sizes="16x16 32x32 48x48 64x64"><link rel="icon" type="image/png" sizes="192x192" href="/brand/shatranj-v1/icon-192.png?v=2">
+<link rel="stylesheet" href="/style.css?v=83">
+<link rel="stylesheet" href="/install-app.css">
+<!--seo-->
+<link rel="canonical" href="https://mawso3at-alshatranj.pages.dev/es/encyclopedia/king-pawn">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Shatranj Encyclopedia">
+<meta property="og:locale" content="es_ES">
+<meta property="og:title" content="Rey y peón contra rey | Enciclopedia de ajedrez">
+<meta property="og:description" content="El primer capítulo del volumen cuatro: el rey como pieza que lucha, las tres casillas clave, la oposición y por qué un peón de torre entabla.">
+<meta property="og:url" content="https://mawso3at-alshatranj.pages.dev/es/encyclopedia/king-pawn">
+<meta property="og:image" content="https://mawso3at-alshatranj.pages.dev/og-image.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Shatranj Encyclopedia: lessons, puzzles and online chess">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Rey y peón contra rey | Enciclopedia de ajedrez">
+<meta name="twitter:description" content="El primer capítulo del volumen cuatro: el rey como pieza que lucha, las tres casillas clave, la oposición y por qué un peón de torre entabla.">
+<meta name="twitter:image" content="https://mawso3at-alshatranj.pages.dev/og-image.png">
+<!--/seo-->
+<link rel="stylesheet" href="/navgroups.css">
+
+<style>
+.enc-wrap{max-width:820px;margin:0 auto;padding:0 16px 200px}
+.enc-h1{font-size:1.85rem;line-height:1.5;margin:18px 0 10px;color:#f6ecd0}
+.enc-lead{font-size:1.24rem;line-height:2;color:#e8e2d4;margin:0 0 18px}
+.enc-sec{margin:30px 0;scroll-margin-top:104px}
+.enc-sec h2{scroll-margin-top:104px}
+.enc-board,.enc-q,.enc-note{scroll-margin-top:104px}
+.enc-sec h2{font-size:26px;font-weight:800;line-height:1.55;margin:0 0 12px;color:#f0c96a}
+.enc-sec h3{font-size:20px;font-weight:700;margin:20px 0 8px;color:#e9dcb8}
+.enc-p{font-size:1.2rem;line-height:2.05;margin:0 0 14px;color:#ece7db}
+.enc-moves{direction:ltr;text-align:left;background:#101a22;border:1px solid #24343f;border-radius:10px;padding:12px 16px;margin:0 0 14px;font-size:1.12rem;line-height:2;color:#f2ece0;letter-spacing:.01em}
+
+.enc-pgn{max-width:420px;margin:18px auto 6px}
+.enc-pgn .enc-board{max-width:360px;margin:0 auto}
+.enc-pgn .pgn-bar{display:flex;gap:8px;justify-content:center;margin:10px 0 6px;flex-wrap:wrap}
+.enc-pgn .pgn-bar button{font:inherit;font-size:1rem;padding:8px 12px;border-radius:8px;border:1px solid #e0b552;background:#12232b;color:#f2ece0;cursor:pointer;min-width:52px}
+.enc-pgn .pgn-bar button:active{background:#1d3a46}
+.enc-pgn .pgn-state{direction:ltr;text-align:center;font-size:.98rem;color:#cfc7b6;margin:0 0 6px;letter-spacing:.02em}
+.enc-pgn .pgn-pl{display:flex;justify-content:space-between;font-size:.92rem;color:#b9b1a0;max-width:360px;margin:0 auto 4px}
+.enc-back{margin:0 0 10px}
+.enc-back a{display:inline-flex;align-items:center;gap:8px;font-size:1.02rem;color:#e0b552;text-decoration:none}
+.enc-back .arw{flex:none}
+.enc-note{background:#12232b;border-inline-start:4px solid #e0b552;border-radius:8px;padding:14px 16px;margin:16px 0;font-size:1.14rem;line-height:1.95;color:#efe9dc}
+.enc-list{margin:0 0 16px;padding-inline-start:22px;font-size:1.18rem;line-height:2}
+.enc-list li{margin:6px 0}
+.enc-board{direction:ltr;display:grid;grid-template-columns:repeat(9,1fr);gap:0;max-width:360px;margin:16px auto 8px;border:3px solid #e0b552;border-radius:8px;overflow:hidden;background:#0a171d}
+.enc-sq{aspect-ratio:1/1;display:flex;align-items:center;justify-content:center;font-size:clamp(18px,5vw,26px);line-height:1;user-select:none}
+.enc-sq.l{background:#efe3c4;color:#0d1a20}
+.enc-sq.hl{box-shadow:inset 0 0 0 3px #ffcf4d}
+.enc-sq.d{background:#4c6b48;color:#fff}
+.enc-sq .wp{color:#fff;text-shadow:0 0 2px #000,0 0 2px #000,1px 1px 1px #000,-1px -1px 1px #000}
+.enc-sq .bp{color:#0b0f12;text-shadow:0 0 2px #fff,0 0 2px #fff,1px 1px 1px rgba(255,255,255,.85),-1px -1px 1px rgba(255,255,255,.85)}
+.enc-lbl{aspect-ratio:1/1;display:flex;align-items:center;justify-content:center;font-size:.8rem;color:#9fb3ad;background:#0a171d}
+.enc-cap{text-align:center;font-size:16px;color:#a9b8b3;margin:0 0 18px}
+.enc-q{background:#101f26;border:1px solid #23414a;border-radius:10px;padding:12px 14px;margin:10px 0;font-size:1.02rem;line-height:1.9}
+.enc-q summary{cursor:pointer;font-weight:700;color:#f0c96a}
+.enc-q p{margin:10px 0 0;color:#e7e1d4;line-height:1.95}
+.enc-vol{background:#101f26;border:1px solid #23414a;border-radius:12px;padding:16px 18px;margin:16px 0}
+.enc-vol h2{margin:0 0 4px;font-size:1.2rem;color:#f0c96a}
+.enc-vol p{margin:0 0 10px;color:#b9c7c2;font-size:16px}
+.enc-vol ol{margin:0;padding-inline-start:20px;line-height:2;font-size:1.03rem;color:#e7e1d4}
+.enc-vol .soon{color:#8fa39d;font-size:16px}
+.enc-tag{display:inline-block;background:#1b8a6b;color:#04120d;font-weight:700;font-size:15px;border-radius:6px;padding:2px 8px;margin-inline-start:8px}
+.enc-cta{display:inline-block;background:#e0b552;color:#111;font-weight:700;border-radius:10px;padding:12px 20px;margin:8px 0 4px;text-decoration:none;font-size:1.05rem}
+.enc-by{margin:28px 0 8px;font-size:16px;color:#b9c7c2}
+bdi.mv{direction:ltr;unicode-bidi:isolate-override;font-variant-numeric:tabular-nums}
+.navpad,.si-fab{transition:opacity .22s ease,transform .22s ease}
+body.enc-hide .navpad,body.enc-hide .si-fab{opacity:0;transform:translateY(16px);pointer-events:none}
+@media(max-width:420px){.enc-h1{font-size:1.6rem}.enc-p{font-size:1.2rem}.enc-sec h2{font-size:22px}.enc-sec h3{font-size:18px}.enc-tag{font-size:16px}}
+html[data-theme="light"] .enc-h1{color:#12232b}
+html[data-theme="light"] .enc-lead{color:#33424b}
+html[data-theme="light"] .enc-sec h2{color:#8a5a00}
+html[data-theme="light"] .enc-sec h3{color:#12232b}
+html[data-theme="light"] .enc-p{color:#22303a}
+html[data-theme="light"] .enc-pgn .pgn-state{color:#4b4636}
+.enc-jump{display:grid;grid-template-columns:1fr;gap:10px;margin:6px 0 26px}
+@media(min-width:700px){.enc-jump{grid-template-columns:1fr 1fr}}
+.enc-jump-a{display:block;padding:15px 18px;border:2px solid #2c4650;border-radius:12px;background:#16272f;color:#e8e2d6;font-size:1.1rem;font-weight:700;line-height:1.7;text-decoration:none}
+.enc-jump-a:hover,.enc-jump-a:focus-visible{border-color:#ffd76a;color:#ffd76a}
+.enc-jump-a.live{border-color:#d92f2f}
+.enc-jump-a.live::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:#d92f2f;margin-inline-end:8px;vertical-align:middle}
+html[data-theme="light"] .enc-jump-a{background:#fff;color:#12232b;border-color:#cfd8dc}
+html[data-theme="light"] .enc-jump-a:hover,html[data-theme="light"] .enc-jump-a:focus-visible{border-color:#8a5a00;color:#8a5a00}
+html[data-theme="light"] .enc-pgn .pgn-pl{color:#4b4636}
+html[data-theme="light"] .enc-cap{color:#4b4636}
+html[data-theme="light"] .enc-by{color:#4b4636}
+html[data-theme="light"] .enc-list{color:#22303a}
+</style>
+
+<script>(function(){try{var l=localStorage.getItem('sc_lang');var p=location.pathname;
+var onEn=(p==='/en'||p.indexOf('/en/')===0);
+if(l==='en'&&!onEn&&p.indexOf('/encyclopedia')===0){location.replace('/en'+p);return;}
+if(l&&l!=='en'&&onEn&&p.indexOf('/en/encyclopedia')===0){location.replace(p.replace(/^\/en/,'')+'?lang='+l);}
+}catch(e){}})();</script>
+<script>try{var _k='sami.a11y.v1';if(!localStorage.getItem(_k)){var f=parseInt(localStorage.getItem('sc_fs')||'0',10)||0;var c=localStorage.getItem('sc_hc')==='1';if(f||c){localStorage.setItem(_k,JSON.stringify({index:Math.min(6,f+1),contrast:c}));}}var _t=localStorage.getItem('sc_theme');if((_t==='light'||_t==='dark')&&!localStorage.getItem('sh_theme')){localStorage.setItem('sh_theme',JSON.stringify(_t));}}catch(e){}</script><script src="/colors-bridge.js"></script><script defer src="/sami-a11y.js?v=3.0" data-mount="accessibility-slot" data-side="start"></script>
+<link rel="alternate" hreflang="ar" href="https://mawso3at-alshatranj.pages.dev/encyclopedia/king-pawn"><link rel="alternate" hreflang="es" href="https://mawso3at-alshatranj.pages.dev/es/encyclopedia/king-pawn"><link rel="alternate" hreflang="x-default" href="https://mawso3at-alshatranj.pages.dev/encyclopedia/king-pawn">
+</head>
+<body data-page="encyclopedia">
+<a class="skip" href="#main" data-i18n="skip">Skip to content</a>
+
+<header class="site">
+  <div class="wrap">
+    <div class="bar">
+      <a class="brand" href="/en/">
+        <img class="logo" src="/brand/shatranj-v1/header.webp" alt="" width="34" height="34" decoding="async">
+        <span data-i18n="brand">Shatranj Encyclopedia</span>
+      </a>
+      <div class="spacer"></div>
+      <a class="themebtn apk-hdr" id="apkHdr" href="/download/latest.apk" download data-i18n-aria="apk_btn" aria-label="Download the app (APK)" title="Download the app (APK) — version 1.28.1 · 3.8 MB"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v10"/><path d="M8 11l4 4 4-4"/><path d="M5 19h14"/></svg><span class="apk-hdr-t">Download</span></a><a class="themebtn ac-hdr" href="/en/account" data-i18n-aria="nav_account" aria-label="My account"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8.5" r="4"/><path d="M4.5 20c.9-3.6 4-5.5 7.5-5.5s6.6 1.9 7.5 5.5"/></svg></a>
+      <span id="accessibility-slot"></span><span class="langwrap" style="display:inline-flex;align-items:center;gap:4px"><select id="lang" class="langsel" data-i18n-aria="lang_aria" aria-label="Change language"></select><span id="colorsSlot" class="colorslot"></span></span>
+    </div>
+    <nav class="main" data-i18n-aria="menu" aria-label="Menu">
+<div class="navhome"><a href="/en/" data-page="index" data-i18n="nav_home">Home</a></div>
+<div class="navhome"><a href="/mystats" data-page="mystats">إحصائياتي</a></div>
+<div class="navhome"><a href="/mystats" data-page="mystats">إحصائياتي</a></div>
+<div class="navg" data-navgrp="play">
+<button type="button" class="navg-b" data-navg="play" data-i18n="navg_play" aria-expanded="false">Play</button>
+<div class="navg-list">
+<a href="/en/pro" data-page="pro" data-i18n="nav_pro">Pro Chess section</a>
+<a href="/en/#play" data-page="play" data-i18n="nav_play">Play now</a>
+<a href="/en/replay" data-page="replay" data-i18n="nav_replay">Game replayer</a>
+<a href="/en/games" data-page="games" data-i18n="nav_games">Games</a>
+<a href="/en/duel" data-page="duel" data-i18n="nav_duel">Two players</a>
+<a href="/en/speed" data-page="speed" data-i18n="nav_speed">Speed run</a>
+<a href="/en/rush" data-page="rush" data-i18n="nav_rush">Puzzle Rush</a>
+<a href="/en/impossible" data-page="impossible" data-i18n="nav_impossible">Impossible Position</a>
+<a href="/en/level" data-page="level" data-i18n="nav_level">My level</a>
+</div></div>
+<div class="navg" data-navgrp="puzzles">
+<button type="button" class="navg-b" data-navg="puzzles" data-i18n="navg_puzzles" aria-expanded="false">Puzzles</button>
+<div class="navg-list">
+<a href="/en/tactics" data-page="tactics" data-i18n="nav_tactics">Champions' Tactics</a>
+<a href="/en/mate3" data-page="mate3" data-i18n="nav_mate3">Mate in 3</a>
+<a href="/en/coords" data-page="coords" data-i18n="nav_coords">Coordinate trainer</a>
+<a href="/en/quiz" data-page="quiz" data-i18n="nav_quiz">Piece Quiz</a>
+<a href="/en/puzzles" data-page="puzzles" data-i18n="nav_puzzles">Puzzles</a>
+<a href="/en/opening-quiz" data-page="opening-quiz" data-i18n="nav_oquiz">Guess the opening</a>
+</div></div>
+<div class="navg" data-navgrp="learn">
+<button type="button" class="navg-b" data-navg="learn" data-i18n="navg_learn" aria-expanded="false">Learn</button>
+<div class="navg-list">
+<a href="/en/rules" data-page="rules" data-i18n="nav_rules">Rules</a>
+<a href="/en/mistakes" data-page="mistakes" data-i18n="nav_mistakes">Common Mistakes</a>
+<a href="/en/museum" data-page="museum" data-i18n="nav_museum">Museum</a>
+<a href="/en/opening-tree" data-page="opening-tree" data-i18n="nav_opening_tree">Opening tree</a>
+<a href="/en/openings" data-page="openings" data-i18n="nav_openings">Openings encyclopedia</a>
+<a href="/en/coach" data-page="coach" data-i18n="nav_coach">Coach</a>
+<a href="/en/endgames" data-page="endgames" data-i18n="nav_endgames">Endgames</a>
+<a href="/en/encyclopedia" data-page="enc" data-i18n="nav_enc">Encyclopedia</a>
+<a href="/en/glossary" data-page="glossary" data-i18n="nav_glossary">Glossary</a>
+<a href="/videos" data-page="videos">دروس فيديو</a>
+</div></div>
+<div class="navg" data-navgrp="watch">
+<button type="button" class="navg-b" data-navg="watch" data-i18n="navg_watch" aria-expanded="false">Watch</button>
+<div class="navg-list">
+<a href="/en/news" data-page="news" data-i18n="nav_news">News</a>
+<a href="/en/history" data-page="history" data-i18n="nav_history">History</a>
+<a href="/en/champions" data-page="champions" data-i18n="nav_champions">Champions</a>
+<a href="/en/legends" data-page="legends" data-i18n="nav_legends">Legends</a>
+<a href="/en/tournaments" data-page="tournaments" data-i18n="nav_tournaments">Tournaments</a>
+<a href="/en/channels" data-page="channels" data-i18n="nav_channels">Channels</a>
+</div></div>
+<div class="navg" data-navgrp="tools">
+<button type="button" class="navg-b" data-navg="tools" data-i18n="navg_tools" aria-expanded="false">Tools</button>
+<div class="navg-list">
+<a href="/en/tools" data-page="tools" data-i18n="nav_tools">All tools</a>
+<a href="/en/wallpapers" data-page="wallpapers" data-i18n="nav_wallpapers">Wallpapers</a>
+<a href="/en/analyze" data-page="analyze" data-i18n="nav_analyze">Analysis</a>
+<a href="/en/game-review" data-page="game-review" data-i18n="nav_review">Game review</a>
+<a href="/en/leaderboard" data-page="leaderboard" data-i18n="nav_leaderboard">Leaderboard</a>
+<a href="/en/download" data-page="download" data-i18n="nav_download">Download the app</a>
+</div></div>
+<div class="navg" data-navgrp="account">
+<button type="button" class="navg-b" data-navg="account" data-i18n="navg_account" aria-expanded="false">Account</button>
+<div class="navg-list">
+<a href="/en/account" data-page="account" data-i18n="nav_account">My account</a>
+<a href="/en/vip" data-page="vip" data-i18n="nav_vip">VIP</a>
+</div></div>
+    </nav>
+  </div>
+</header>
+<main id="main" dir="ltr"><div class="enc-wrap">
+<p class="enc-back"><a href="/en/encyclopedia"><span class="arw">←</span> Volver a la enciclopedia</a></p>
+<h1 class="enc-h1">Rey y peón contra rey</h1>
+<p class="enc-lead">Es el final más sencillo del ajedrez, y la base de todos los demás. Quien lo entiende sabe si gana o entabla antes de llegar a él, y por eso todos los libros de finales empiezan aquí.</p>
+
+<div class="enc-sec">
+<h2>1. El rey lucha como una pieza</h2>
+<p class="enc-p">Cuando solo quedan el rey y el peón, el rey se convierte en la pieza más importante del tablero. El peón solo no puede avanzar sin cobertura, y el rey es lo que le abre el camino y echa al defensor.</p>
+<p class="enc-p">La primera regla: trae tu rey antes que tu peón. Un peón que avanza sin el rey se para, y un rey que avanza antes que el peón le abre el camino.</p>
+<p class="enc-p">Por eso el jugador que tiene miedo de adelantar a su rey en el final pierde medios puntos sin motivo. En el final el rey no es una pieza que hay que proteger, es la pieza que protege.</p>
+</div>
+
+<div class="enc-sec">
+<h2>2. Las casillas clave</h2>
+<div class="enc-board" role="img" aria-label="White pawn on d4: the key squares are c6, d6 and e6. Whoever reaches them first decides the endgame.">
+<div class="enc-lbl">8</div>
+<div class="enc-sq l"></div>
+<div class="enc-sq d"></div>
+<div class="enc-sq l"></div>
+<div class="enc-sq d"></div>
+<div class="enc-sq l"></div>
+<div class="enc-sq d"></div>
+<div class="enc-sq l"></div>
+<div class="enc-sq d"></div>
+<div class="enc-lbl">7</div>
+<div class="enc-sq d"></div>
+<div class="enc-sq l"></div>
+<div class="enc-sq d"></div>
+<div class="enc-sq l"></div>
+<div class="enc-sq d"><span class="bp">K</span></div>
+<div class="enc-sq l"></div>
+<div class="enc-sq d"></div>
+<div class="enc-sq l"></div>
+<div class="enc-lbl">6</div>
+<div class="enc-sq l"></div>
+<div class="enc-sq d"></div>
+<div class="enc-sq l"></div>
+<div class="enc-sq d"></div>
+<div class="enc-sq l"></div>
+<div class="enc-sq d"></div>
+<div class="enc-sq l"></div>
+<div class="enc-sq d"></div>
+<div class="enc-lbl">5</div>
+<div class="enc-sq d"></div>
+<div class="enc-sq l"></div>
+<div class="enc-sq d"></div>
+<div class="enc-sq l"><span class="wp">K</span></div>
+<div class="enc-sq d"></div>
+<div class="enc-sq l"></div>
+<div class="enc-sq d"></div>
+<div class="enc-sq l"></div>
+<div class="enc-lbl">4</div>
+<div class="enc-sq l"></div>
+<div class="enc-sq d"></div>
+<div class="enc-sq l"></div>
+<div class="enc-sq d"><span class="wp">P</span></div>
+<div class="enc-sq l"></div>
+<div class="enc-sq d"></div>
+<div class="enc-sq l"></div>
+<div class="enc-sq d"></div>
+<div class="enc-lbl">3</div>
+<div class="enc-sq d"></div>
+<div class="enc-sq l"></div>
+<div class="enc-sq d"></div>
+<div class="enc-sq l"></div>
+<div class="enc-sq d"></div>
+<div class="enc-sq l"></div>
+<div class="enc-sq d"></div>
+<div class="enc-sq l"></div>
+<div class="enc-lbl">2</div>
+<div class="enc-sq l"></div>
+<div class="enc-sq d"></div>
+<div class="enc-sq l"></div>
+<div class="enc-sq d"></div>
+<div class="enc-sq l"></div>
+<div class="enc-sq d"></div>
+<div class="enc-sq l"></div>
+<div class="enc-sq d"></div>
+<div class="enc-lbl">1</div>
+<div class="enc-sq d"></div>
+<div class="enc-sq l"></div>
+<div class="enc-sq d"></div>
+<div class="enc-sq l"></div>
+<div class="enc-sq d"></div>
+<div class="enc-sq l"></div>
+<div class="enc-sq d"></div>
+<div class="enc-sq l"></div>
+<div class="enc-lbl"></div>
+<div class="enc-lbl">a</div>
+<div class="enc-lbl">b</div>
+<div class="enc-lbl">c</div>
+<div class="enc-lbl">d</div>
+<div class="enc-lbl">e</div>
+<div class="enc-lbl">f</div>
+<div class="enc-lbl">g</div>
+<div class="enc-lbl">h</div>
+<div class="enc-lbl"></div></div>
+<p class="enc-cap">Peón blanco en d4: las casillas clave son c6, d6 y e6. Quien llegue antes a ellas decide el final.</p>
+<p class="enc-p">Cada peón tiene tres casillas clave en la fila que tiene delante. Si tu rey llega a una de ellas, el peón corona sea cual sea el orden de las jugadas. Si no llega, el resultado son tablas en la mayoría de los casos.</p>
+<p class="enc-p">Fíjate en que las casillas marcadas no están justo delante del peón, sino en la fila de más allá. Por eso no basta con que el rey llegue a la quinta fila; tiene que llegar a la sexta.</p>
+<p class="enc-p">Este punto es justo lo que separa al jugador que cuenta jugadas del que cuenta casillas. La cuenta correcta empieza por las casillas clave, no por el número de jugadas que quedan.</p>
+<p class="enc-p">Y antes que nada, este final enseña paciencia: el rey da un paso, el peón espera, luego el rey da otro paso. El que tiene prisa aquí es el que entabla una posición que estaba ganando.</p>
+</div>
+
+<div class="enc-sec">
+<h2>3. La oposición: quién está delante de quién</h2>
+<p class="enc-p">La oposición significa los dos reyes en la misma columna con una casilla entre ellos. El rey al que no le toca mover puede impedir que el rey enemigo avance, y esa es el arma del defensor en todo final de peones.</p>
+<p class="enc-p">Si el peón está en el borde del tablero, el resultado suele ser tablas, porque el rey defensor se queda en la esquina y no hay manera de sacarlo de ahí.</p>
+<div class="enc-board" role="img" aria-label="White king on a6, pawn on a5, black king on a8: an edge pawn does not promote while the black king stays in front of it.">
+<div class="enc-lbl">8</div>
+<div class="enc-sq l"><span class="bp">K</span></div>
+<div class="enc-sq d"></div>
+<div class="enc-sq l"></div>
+<div class="enc-sq d"></div>
+<div class="enc-sq l"></div>
+<div class="enc-sq d"></div>
+<div class="enc-sq l"></div>
+<div class="enc-sq d"></div>
+<div class="enc-lbl">7</div>
+<div class="enc-sq d"></div>
+<div class="enc-sq l"></div>
+<div class="enc-sq d"></div>
+<div class="enc-sq l"></div>
+<div class="enc-sq d"></div>
+<div class="enc-sq l"></div>
+<div class="enc-sq d"></div>
+<div class="enc-sq l"></div>
+<div class="enc-lbl">6</div>
+<div class="enc-sq l"><span class="wp">K</span></div>
+<div class="enc-sq d"></div>
+<div class="enc-sq l"></div>
+<div class="enc-sq d"></div>
+<div class="enc-sq l"></div>
+<div class="enc-sq d"></div>
+<div class="enc-sq l"></div>
+<div class="enc-sq d"></div>
+<div class="enc-lbl">5</div>
+<div class="enc-sq d"><span class="wp">P</span></div>
+<div class="enc-sq l"></div>
+<div class="enc-sq d"></div>
+<div class="enc-sq l"></div>
+<div class="enc-sq d"></div>
+<div class="enc-sq l"></div>
+<div class="enc-sq d"></div>
+<div class="enc-sq l"></div>
+<div class="enc-lbl">4</div>
+<div class="enc-sq l"></div>
+<div class="enc-sq d"></div>
+<div class="enc-sq l"></div>
+<div class="enc-sq d"></div>
+<div class="enc-sq l"></div>
+<div class="enc-sq d"></div>
+<div class="enc-sq l"></div>
+<div class="enc-sq d"></div>
+<div class="enc-lbl">3</div>
+<div class="enc-sq d"></div>
+<div class="enc-sq l"></div>
+<div class="enc-sq d"></div>
+<div class="enc-sq l"></div>
+<div class="enc-sq d"></div>
+<div class="enc-sq l"></div>
+<div class="enc-sq d"></div>
+<div class="enc-sq l"></div>
+<div class="enc-lbl">2</div>
+<div class="enc-sq l"></div>
+<div class="enc-sq d"></div>
+<div class="enc-sq l"></div>
+<div class="enc-sq d"></div>
+<div class="enc-sq l"></div>
+<div class="enc-sq d"></div>
+<div class="enc-sq l"></div>
+<div class="enc-sq d"></div>
+<div class="enc-lbl">1</div>
+<div class="enc-sq d"></div>
+<div class="enc-sq l"></div>
+<div class="enc-sq d"></div>
+<div class="enc-sq l"></div>
+<div class="enc-sq d"></div>
+<div class="enc-sq l"></div>
+<div class="enc-sq d"></div>
+<div class="enc-sq l"></div>
+<div class="enc-lbl"></div>
+<div class="enc-lbl">a</div>
+<div class="enc-lbl">b</div>
+<div class="enc-lbl">c</div>
+<div class="enc-lbl">d</div>
+<div class="enc-lbl">e</div>
+<div class="enc-lbl">f</div>
+<div class="enc-lbl">g</div>
+<div class="enc-lbl">h</div>
+<div class="enc-lbl"></div></div>
+<p class="enc-cap">Rey blanco en a6, peón en a5, rey negro en a8: un peón de torre no corona mientras el rey negro se quede delante de él.</p>
+<p class="enc-p">La razón es que el rey atacante no encuentra ninguna casilla desde la que rodear al rey enemigo, porque el tablero se acaba en el borde. Así que un peón de torre necesita otra pieza que lo ayude, y eso es lo que lo hace más débil que un peón en el centro.</p>
+<p class="enc-p">Si el peón está en la misma columna que el rey defensor, la pregunta se reduce a una casilla: quién llega antes a la casilla decisiva. Así que lo primero que haces en este final es contar las tres casillas clave, decidir cuál está más cerca de tu rey y dirigirte a ella sin dudar.</p>
+</div>
+
+<div class="enc-sec">
+<h2>4. Cuándo gana el atacante</h2>
+<p class="enc-p">El atacante gana si su rey llega a una de las casillas clave antes de que el defensor alcance la oposición. El método es llevar al rey directo a la casilla, no empujar el peón y luego buscarle una ruta al rey.</p>
+<p class="enc-p">Si la oposición ya está establecida, el método son las jugadas de espera: empuja el peón una casilla cuando el rey esté en la casilla correcta, y el defensor se ve obligado a ceder la oposición. Por eso el peón tiene que estar una casilla detrás, no delante.</p>
+</div>
+
+<div class="enc-sec">
+<h2>5. Cuándo entabla el defensor</h2>
+<p class="enc-p">El defensor entabla si alcanza la oposición delante del peón, o si el peón está en el borde con su rey delante, o si su rey llega a la casilla en la que queda el peón después de avanzar.</p>
+<p class="enc-p">La regla de oro del defensor: no muevas si no hace falta, y quédate delante del peón. Cada jugada lateral que haces le abre el camino al atacante.</p>
+<p class="enc-p">Hay un error de cálculo muy común: contar las jugadas que necesita tu rey para llegar y olvidar que el orden de las jugadas añade una jugada entera. La diferencia entre "llega en tres" y "llega en cuatro" es a menudo la diferencia entre ganar y entablar, y por eso se cuenta primero la jugada, antes de contar el camino.</p>
+</div>
+
+<div class="enc-sec">
+<h2>6. El error que pierde el final</h2>
+<p class="enc-p">El error más común es empujar el peón a la sexta o la séptima fila demasiado pronto; después el rey defensor se pone delante y el atacante no encuentra casilla desde la que rodear.</p>
+<p class="enc-p">El segundo error es llegar tarde con el rey, alcanzar solo la quinta fila y creer que ya ha llegado. La quinta fila no basta; llegar de verdad es alcanzar la casilla clave.</p>
+</div>
+
+<div class="enc-sec">
+<h2>7. Qué recordar de este final</h2>
+<p class="enc-p">Trae al rey primero, y no empujes el peón hasta que tu rey haya llegado a una casilla útil.</p>
+<p class="enc-p">Cuenta casillas, no jugadas: mira las tres casillas clave y pregunta quién llega antes.</p>
+<p class="enc-p">El defensor se pone delante del peón, mueve solo cuando le obligan e intenta alcanzar la oposición.</p>
+<p class="enc-p">Un peón de torre suele ser tablas, así que si tu peón está en el borde, sabe que el camino es más difícil.</p>
+<p class="enc-p">Vale la pena recordar que este final se juega sin reloj en el análisis y con reloj en la partida. En una partida no vas a contar perfecto, así que el hábito de ir directo a la casilla clave es lo que te salva cuando corre el reloj.</p>
+</div>
+
+<div class="enc-sec">
+<h2>8. Por qué este final importa más allá de sí mismo</h2>
+<p class="enc-p">El valor de esta lección no está solo en jugar rey y peón con confianza; está en saber a qué posiciones dirigirse y de cuáles huir. El jugador que conoce este final lo gana cuando aparece, y lo evita cuando es tablas.</p>
+<p class="enc-p">Más aún, el principio se repite en todos los finales. El rey activo, la casilla decisiva y contar por casillas en vez de por jugadas. Quien entiende esta lección se encuentra entendiendo la mitad del volumen cuatro sin esfuerzo extra.</p>
+<p class="enc-p">El resumen práctico: el jugador que conoce este final también sabe cuándo cambiar hacia rey y peón y cuándo evitarlo, y esa sola decisión separa al jugador que pierde muchos medios puntos del que convierte cada pequeña ventaja en un punto entero.</p>
+</div>
+
+<div class="enc-sec">
+<h2>Ejercicios</h2>
+<details class="enc-q"><summary>¿Rey y peón ganan siempre?</summary><p>No. Ganan si el rey llega a una casilla clave o si el defensor no alcanza la oposición. Si el peón está en el borde, lo más probable son tablas.</p></details>
+<details class="enc-q"><summary>¿Por qué es más débil un peón de torre?</summary><p>Porque el rey atacante no encuentra casilla desde la que rodear al rey enemigo, ya que el tablero se acaba en el borde. Por eso un peón de torre necesita otra pieza que lo ayude.</p></details>
+<details class="enc-q"><summary>¿Qué valor tiene este final en una partida práctica?</summary><p>Decide tu elección antes del último cambio: si cambias hacia un final ganado o hacia uno entablado. El jugador que sabe el resultado de antemano no pierde medios puntos por error de juicio.</p></details>
+<details class="enc-q"><summary>¿Qué haces si el peón está avanzado y el rey se ha quedado atrás?</summary><p>Parar el peón y reorganizar el rey. Un peón avanzado sin rey se convierte en una carga, y el rey es lo que le abre el camino.</p></details>
+<details class="enc-q"><summary>¿Qué significa la oposición?</summary><p>Los dos reyes en la misma columna con una casilla entre ellos. El bando al que no le toca mover puede impedir que el rey enemigo avance.</p></details>
+<details class="enc-q"><summary>¿Por qué contar casillas en vez de jugadas?</summary><p>Porque el resultado lo decide quién llega antes a una casilla clave, no cuántas jugadas necesita cada rey. Contar jugadas sin contar el orden de las jugadas es la manera clásica de juzgar mal la posición.</p></details>
+</div>
+
+<div class="enc-vol"><h2>Dónde encaja este capítulo</h2><p>Volumen 4: finales, el primer capítulo.</p><ol><li><a href="/es/encyclopedia/king-pawn">Rey y peón contra rey</a></li></ol></div>
+</div>
+</main>
+<script>(function(){var last=window.pageYOffset||0,t=null;
+document.body.classList.add('enc-hide');
+function show(){document.body.classList.remove('enc-hide');clearTimeout(t);t=setTimeout(function(){document.body.classList.add('enc-hide');},2600);}
+window.addEventListener('scroll',function(){var y=window.pageYOffset||0;
+if(y>last+3){document.body.classList.add('enc-hide');clearTimeout(t);}
+else if(y<last-3){show();}
+last=y;},{passive:true});
+document.addEventListener('touchstart',function(){clearTimeout(t);},{passive:true});
+})();</script>
+
+<script>(function(){
+function grid(fen){var rows=[],p=fen.split(' ')[0].split('/'),i,j;
+for(i=0;i<8;i++){var r='',s=p[i];for(j=0;j<s.length;j++){var c=s[j];r+=(c>='1'&&c<='9')?new Array(parseInt(c,10)+1).join('.'):c;}rows.push(r);}return rows;}
+function draw(el,fens,k){var rows=grid(fens[k]),files='abcdefgh',h='',r,c;
+for(r=0;r<8;r++){h+='<div class="enc-lbl">'+(8-r)+'</div>';
+for(c=0;c<8;c++){var ch=rows[r][c],cls=(((r+c)%2===0)?'l':'d');
+if(ch==='.'){h+='<div class="enc-sq '+cls+'"></div>';}
+else{var up=ch===ch.toUpperCase();h+='<div class="enc-sq '+cls+'"><span class="'+(up?'wp':'bp')+'">'+(up?ch:ch.toUpperCase())+'</span></div>';}}}
+h+='<div class="enc-lbl"></div>';
+for(c=0;c<8;c++){h+='<div class="enc-lbl">'+files[c]+'</div>';}
+h+='<div class="enc-lbl"></div>';
+el.innerHTML=h;}
+function text(sans,k){var n=Math.ceil(k/2),out='';
+if(k===0){return 'وضع البداية';}
+for(var i=0;i<k;i++){out+=((i%2===0)?(' '+((i/2)+1)+'. '):' ')+sans[i];}
+return out;}
+document.querySelectorAll('.enc-pgn').forEach(function(root){
+var fens=JSON.parse(root.getAttribute('data-fens')),sans=JSON.parse(root.getAttribute('data-sans'));
+var boardEl=root.querySelector('.pgn-board'),stateEl=root.querySelector('.pgn-state');
+var k=0;
+function upd(){draw(boardEl,fens,k);stateEl.textContent=text(sans,k);}
+root.querySelectorAll('button').forEach(function(b){b.addEventListener('click',function(){
+var a=b.getAttribute('data-go');
+if(a==='start'){k=0;}else if(a==='prev'){k=Math.max(0,k-1);}else if(a==='next'){k=Math.min(sans.length,k+1);}else{k=sans.length;}
+upd();});});
+root.tabIndex=0;
+root.addEventListener('keydown',function(e){
+if(e.key==='ArrowLeft'){k=Math.max(0,k-1);upd();e.preventDefault();}
+if(e.key==='ArrowRight'){k=Math.min(sans.length,k+1);upd();e.preventDefault();}});
+upd();});
+})();</script>
+
+<footer class="site">
+  <div class="wrap">
+    <p class="small" data-i18n="footer_tagline">Shatranj Encyclopedia — completely free</p>
+    <p class="small muted mt-note" data-i18n="mt_note"></p>
+    <a class="foot-one" href="https://rawabti.pages.dev" rel="noopener">All my links</a>
+    <p class="small ftr-rights">© <span id="year">2026</span> Sami Saleh — All rights reserved.</p>
+    <div class="flinks">
+      <a href="https://sami-apps.pages.dev">تطبيقاتي</a>
+      <a class="foot-one" href="https://rawabti.pages.dev" rel="noopener">كل روابطي</a>
+      <a href="/en/about" data-i18n="nav_about">About the app</a>
+      <a href="/en/rights" data-i18n="nav_rights">Copyright</a>
+      <a href="/en/privacy" data-i18n="nav_privacy">Privacy</a>
+      <a href="/en/terms" data-i18n="nav_terms">Terms</a>
+      <a href="/en/contact" data-i18n="nav_contact">Contact</a>
+    </div>
+  </div>
+  <nav class="langlinks" aria-label="Language"><a href="/" hreflang="ar" lang="ar">Arabic</a><span class="cur" aria-current="page" lang="en">English</span><a href="/es/" hreflang="es" lang="es">Español</a></nav>
+</footer>
+
+<script src="/engine.js?v=3"></script>
+<script src="/release.js"></script>
+<script src="/rules.js"></script>
+<script src="/busy.js?v=2"></script>
+<script src="/app.js?v=61"></script><script src="/pagelang.js?v=21"></script>
+<script src="/histnav.js?v=4" defer></script>
+
+<script src="/ar-numerals.js" defer></script>
+<script src="/counter.js?v=13" defer></script>
+<script src="/share.js" defer></script>
+<script>window.SAMI_INSTALL={name:'Shatranj Encyclopedia',apk:'/download/latest.apk',manifest:'/manifest.webmanifest',sw:'/sw.js'};</script>
+<script src="/install-app.js?v=58" defer></script>
+<script>window.addEventListener('load',function(){if(window.SamiInstall){SamiInstall.auto();}});</script>
+<script src="/navgroups.js" defer></script>
+<script src="/update.js?v=298" defer></script>
+  <script src="/sami-colors.js" data-site="shatranj" data-name="موسوعة الشطرنج" data-icon="/brand/shatranj-v1/header.webp" defer></script>
+</body>
+</html>

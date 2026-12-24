@@ -1,0 +1,99 @@
+name: gh-pages
+
+# ينشر الصفحات الثابتة لموسوعة الشطرنج على GitHub Pages تحت /shatranj/
+# الـAPI بيفضل على كلاود فلير (mawso3at-alshatranj.pages.dev) — الصفحات بتنادي عليه بعنوان ثابت.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: shatranj-gh-pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: بناء out/ وإعادة كتابة المسارات
+        run: |
+          set -euo pipefail
+          mkdir -p out
+          rsync -a ./ out/ --exclude '.git' --exclude '.github' --exclude 'out' --exclude 'functions'
+          python3 - <<'PY'
+          import glob, re, urllib.parse
+          NEW = 'https://samisaleh875-ai.github.io/shatranj'
+          OLD = 'https://mawso3at-alshatranj.pages.dev'
+          API = 'https://mawso3at-alshatranj.pages.dev/api/'
+          n = {'api':0,'dom':0,'attr':0,'canon':0,'add':0,'dup':0}
+          for f in glob.glob('out/**/*', recursive=True):
+              if not f.lower().endswith(('.html','.js','.css','.json','.webmanifest')):
+                  continue
+              try:
+                  s = open(f, encoding='utf-8').read()
+              except Exception:
+                  continue
+              o = s
+              # 1) نداءات الـAPI تروح لكلاود فلير بعنوان ثابت
+              for q in ("'/api/", '"/api/', '`/api/'):
+                  if q in s:
+                      s = s.replace(q, q[0] + API)
+                      n['api'] += 1
+              # 2) الكوكيز محتاجة include عبر الأصل
+              s = s.replace("credentials: 'same-origin'", "credentials: 'include'")
+              # 3) السيرفس وركر تحت المسار الفرعي
+              s = s.replace("register('/sw.js', { scope: '/',", "register('/shatranj/sw.js', { scope: '/shatranj/',")
+              # 4) راوتر اللغات يقبل /shatranj/en
+              s = s.replace(r'match(/^\/(en|es)(?=\/|$)/)', r'match(/^\/(?:shatranj\/)?(en|es)(?=\/|$)/')
+              # 5) الدومين القديم (canonical / og:url / أي لينك مطلق) يروح للينك النهائي
+              if OLD in s:
+                  s = s.replace(OLD, NEW)
+                  n['dom'] += 1
+              # 6) المسارات المطلقة تبقى تحت /shatranj/
+              s2 = re.sub(r'(href|src|action|content|data-[a-z-]+)="/(?!/)', r'\1="/shatranj/', s)
+              s2 = re.sub(r'url\(/(?!/)', 'url(/shatranj/', s2)
+              if s2 != s:
+                  s = s2
+                  n['attr'] += 1
+              # 7) canonical واحد لكل صفحة + إضافة لو ناقص وصفحة قابلة للفهرسة
+              if f.lower().endswith('.html'):
+                  tags = re.findall(r'<link[^>]+rel=["\']canonical["\'][^>]*>', s, re.I)
+                  if len(tags) > 1:
+                      for t in tags[1:]:
+                          s = s.replace(t, '', 1)
+                      n['dup'] += 1
+                  robots = re.search(r'<meta[^>]+name=["\']robots["\'][^>]+content=["\']([^"\']*)', s, re.I)
+                  if not tags and not (robots and 'noindex' in robots.group(1).lower()) and '</head>' in s:
+                      rel = f[len('out/'):]
+                      if rel.endswith('index.html'):
+                          rel = rel[:-len('index.html')]
+                      s = s.replace('</head>', '<link rel="canonical" href="%s">\n</head>' % (NEW + '/' + urllib.parse.quote(rel, safe='/')), 1)
+                      n['add'] += 1
+              if s != o:
+                  open(f, 'w', encoding='utf-8').write(s)
+          print('إحصاء:', n)
+          PY
+          touch out/.nojekyll
+          echo "ملفات: $(find out -type f | wc -l)"
+          test -f out/index.html
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: out
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

@@ -1,0 +1,112 @@
+/* palette.css — أربع لوحات ألوان لموقع موسوعة الشطرنج. © سامي صالح. بدون أي طلبات شبكة. */
+/* الوضع الأصلي = الحالة الافتراضية (بدون data-jqt). */
+:root{--t-bg1:#0a171d;--t-bg2:#0e2129;--t-p1:#122b34;--t-acc1:#1b8a6b;--t-ink:#eef6f8}
+.btn-primary{color:var(--btn-ink,#fff)}
+/* ذهبي — ليلي */
+html[data-jqt="gold"]{
+  --bg:#241a06;--bg2:#2b2008;--panel:#2e2309;--panel2:#372a0d;
+  --ink:#faf1d9;--muted:#d3bf95;--line:#4d3c1a;
+  --gold:#f0c968;--gold2:#c79a33;--green:#8f6a15;--green2:#6d4f0c;
+  --btn-ink:#241a06;
+  --t-bg1:#241a06;--t-bg2:#2b2008;--t-p1:#2e2309;--t-acc1:#d3a03c;--t-ink:#faf1d9;
+}
+html[data-jqt="gold"] body{background:linear-gradient(180deg,#241a06 0%,#2b2008 55%,#241a06 100%)}
+html[data-jqt="gold"] header.site{background:rgba(69,51,9,.96);border-bottom-color:#5a461c}
+html[data-jqt="gold"] .btn-primary{background:linear-gradient(180deg,#d3a03c,#b98a24);color:#241a06}
+html[data-jqt="gold"] .btn-gold{background:linear-gradient(180deg,#f0c968,var(--gold2));color:#241a06}
+html[data-jqt="gold"] .theme-color-fix{}
+/* ذهبي — نهاري */
+html[data-jqt="gold"][data-theme="light"]{
+  --bg:#f8f1dc;--bg2:#f3e9cd;--panel:#fffaf0;--panel2:#f6edd7;
+  --ink:#241a06;--muted:#6b5a35;--line:#ddceac;
+  --gold:#8a6512;--gold2:#6d4f0c;--green:#8a6512;--green2:#6d4f0c;
+  --btn-ink:#241a06;
+  --t-bg1:#f8f1dc;--t-bg2:#f3e9cd;--t-p1:#fffaf0;--t-acc1:#b8912c;--t-ink:#241a06;
+}
+html[data-jqt="gold"][data-theme="light"] body{background:linear-gradient(180deg,#f8f1dc 0%,#f3e9cd 55%,#f8f1dc 100%)}
+html[data-jqt="gold"][data-theme="light"] header.site{background:rgba(246,235,205,.96);border-bottom-color:#e0cfa4}
+html[data-jqt="gold"][data-theme="light"] .btn-primary{background:linear-gradient(180deg,#b8912c,#a8801c);color:#241a06}
+html[data-jqt="gold"][data-theme="light"] .btn-gold{background:linear-gradient(180deg,#8a6512,var(--gold2));color:#f8f1dc}
+/* زمردي — ليلي */
+html[data-jqt="emerald"]{
+  --bg:#04170e;--bg2:#061d12;--panel:#082416;--panel2:#0b2c1b;
+  --ink:#e9f9f0;--muted:#aacdbb;--line:#154030;
+  --gold:#63dcaa;--gold2:#2fae80;--green:#157a5c;--green2:#0c5844;
+  --btn-ink:#ffffff;
+  --t-bg1:#04170e;--t-bg2:#061d12;--t-p1:#082416;--t-acc1:#157a5c;--t-ink:#e9f9f0;
+}
+html[data-jqt="emerald"] body{background:linear-gradient(180deg,#04170e 0%,#061d12 55%,#04170e 100%)}
+html[data-jqt="emerald"] header.site{background:rgba(10,59,38,.96);border-bottom-color:#145034}
+html[data-jqt="emerald"] .btn-primary{color:var(--btn-ink)}
+html[data-jqt="emerald"] .btn-gold{background:linear-gradient(180deg,#63dcaa,var(--gold2));color:#04170e}
+html[data-jqt="emerald"] .theme-color-fix{}
+/* زمردي — نهاري */
+html[data-jqt="emerald"][data-theme="light"]{
+  --bg:#f0f7f1;--bg2:#e8f2ea;--panel:#ffffff;--panel2:#e9f2ea;
+  --ink:#0f2318;--muted:#4c6558;--line:#cfe0d4;
+  --gold:#0b6a4e;--gold2:#084f3a;--green:#17795e;--green2:#0d5243;
+  --btn-ink:#ffffff;
+  --t-bg1:#f0f7f1;--t-bg2:#e8f2ea;--t-p1:#ffffff;--t-acc1:#17795e;--t-ink:#0f2318;
+}
+html[data-jqt="emerald"][data-theme="light"] body{background:linear-gradient(180deg,#f0f7f1 0%,#e8f2ea 55%,#f0f7f1 100%)}
+html[data-jqt="emerald"][data-theme="light"] header.site{background:rgba(230,241,232,.96);border-bottom-color:#c6dccd}
+html[data-jqt="emerald"][data-theme="light"] .btn-primary{color:var(--btn-ink)}
+html[data-jqt="emerald"][data-theme="light"] .btn-gold{background:linear-gradient(180deg,#0b6a4e,var(--gold2));color:#f0f7f1}
+/* برونزي — ليلي */
+html[data-jqt="bronze"]{
+  --bg:#1a0e08;--bg2:#20120a;--panel:#24150c;--panel2:#2c1a0f;
+  --ink:#faeddf;--muted:#d3b494;--line:#452b1a;
+  --gold:#eda86e;--gold2:#c07a3a;--green:#a35f2c;--green2:#7d431c;
+  --btn-ink:#ffffff;
+  --t-bg1:#1a0e08;--t-bg2:#20120a;--t-p1:#24150c;--t-acc1:#a35f2c;--t-ink:#faeddf;
+}
+html[data-jqt="bronze"] body{background:linear-gradient(180deg,#1a0e08 0%,#20120a 55%,#1a0e08 100%)}
+html[data-jqt="bronze"] header.site{background:rgba(74,34,19,.96);border-bottom-color:#5e2c17}
+html[data-jqt="bronze"] .btn-primary{color:var(--btn-ink)}
+html[data-jqt="bronze"] .btn-gold{background:linear-gradient(180deg,#eda86e,var(--gold2));color:#1a0e08}
+html[data-jqt="bronze"] .theme-color-fix{}
+/* برونزي — نهاري */
+html[data-jqt="bronze"][data-theme="light"]{
+  --bg:#f9f0e6;--bg2:#f4e8db;--panel:#fffdf8;--panel2:#f3e8da;
+  --ink:#241206;--muted:#6b4f39;--line:#e0cdb6;
+  --gold:#8a4f28;--gold2:#6d3d1d;--green:#a35f2c;--green2:#7d431c;
+  --btn-ink:#ffffff;
+  --t-bg1:#f9f0e6;--t-bg2:#f4e8db;--t-p1:#fffdf8;--t-acc1:#a35f2c;--t-ink:#241206;
+}
+html[data-jqt="bronze"][data-theme="light"] body{background:linear-gradient(180deg,#f9f0e6 0%,#f4e8db 55%,#f9f0e6 100%)}
+html[data-jqt="bronze"][data-theme="light"] header.site{background:rgba(244,228,212,.96);border-bottom-color:#dcc4ab}
+html[data-jqt="bronze"][data-theme="light"] .btn-primary{color:var(--btn-ink)}
+html[data-jqt="bronze"][data-theme="light"] .btn-gold{background:linear-gradient(180deg,#8a4f28,var(--gold2));color:#f9f0e6}
+/* سماوي — ليلي */
+html[data-jqt="sky"]{
+  --bg:#05141f;--bg2:#071b29;--panel:#0a2131;--panel2:#0d283b;
+  --ink:#e8f4fd;--muted:#a8c8dc;--line:#16394f;
+  --gold:#6cc0ea;--gold2:#2f8fbf;--green:#2477a8;--green2:#155a83;
+  --btn-ink:#ffffff;
+  --t-bg1:#05141f;--t-bg2:#071b29;--t-p1:#0a2131;--t-acc1:#2477a8;--t-ink:#e8f4fd;
+}
+html[data-jqt="sky"] body{background:linear-gradient(180deg,#05141f 0%,#071b29 55%,#05141f 100%)}
+html[data-jqt="sky"] header.site{background:rgba(11,47,71,.96);border-bottom-color:#12435f}
+html[data-jqt="sky"] .btn-primary{color:var(--btn-ink)}
+html[data-jqt="sky"] .btn-gold{background:linear-gradient(180deg,#6cc0ea,var(--gold2));color:#05141f}
+html[data-jqt="sky"] .theme-color-fix{}
+/* سماوي — نهاري */
+html[data-jqt="sky"][data-theme="light"]{
+  --bg:#eef6fc;--bg2:#e5f1f9;--panel:#ffffff;--panel2:#e3f0f8;
+  --ink:#0b2233;--muted:#47606f;--line:#c9dce8;
+  --gold:#155a83;--gold2:#104867;--green:#2477a8;--green2:#155a83;
+  --btn-ink:#ffffff;
+  --t-bg1:#eef6fc;--t-bg2:#e5f1f9;--t-p1:#ffffff;--t-acc1:#2477a8;--t-ink:#0b2233;
+}
+html[data-jqt="sky"][data-theme="light"] body{background:linear-gradient(180deg,#eef6fc 0%,#e5f1f9 55%,#eef6fc 100%)}
+html[data-jqt="sky"][data-theme="light"] header.site{background:rgba(223,238,248,.96);border-bottom-color:#bcd6e6}
+html[data-jqt="sky"][data-theme="light"] .btn-primary{color:var(--btn-ink)}
+html[data-jqt="sky"][data-theme="light"] .btn-gold{background:linear-gradient(180deg,#155a83,var(--gold2));color:#eef6fc}
+
+/* ===== ربط الأكسنتات المكتوبة بلون ثابت في style.css بألوان اللوحة ===== */
+html[data-jqt] .hero-live a{color:var(--gold);border-color:var(--line)}
+html[data-jqt] .volcard-play{border-color:var(--line);background:var(--panel2)}
+html[data-jqt] .hdr-dl{background:var(--green)}
+html[data-jqt] .sitesbar .is-here{color:var(--gold);border-bottom-color:var(--gold)}
+html[data-jqt] .op-eco{color:var(--gold)}
+html[data-jqt] .volcard:hover,html[data-jqt] .volcard:focus-visible{border-color:var(--gold)}

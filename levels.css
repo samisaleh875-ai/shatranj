@@ -1,0 +1,95 @@
+/* levels.css — مسار مستويات الألغاز. خطوط كبيرة وواضحة، موبايل أولًا. */
+.lv-hero { padding-top: 18px; }
+.lv-hero h1 { font-size: clamp(1.9rem, 6.4vw, 2.7rem); line-height: 1.25; margin: 0 0 10px; }
+.lv-hero .lead { font-size: clamp(1.05rem, 3.4vw, 1.2rem); line-height: 1.8; margin: 0 0 18px; }
+
+.lv-hero-card {
+  background: var(--panel, #fff); border: 1px solid var(--line, #d8d8d8);
+  border-radius: 16px; padding: 18px; display: grid; gap: 14px;
+}
+.lv-hero-main { display: flex; flex-direction: column; gap: 6px; }
+.lv-hero-lab { font-size: 1rem; color: var(--muted, #666); font-weight: 700; }
+.lv-hero-num { display: flex; align-items: baseline; gap: 12px; }
+.lv-hero-num b { font-size: clamp(2.6rem, 10vw, 3.4rem); line-height: 1; color: var(--gold, #b8860b); }
+.lv-hero-num span { font-size: clamp(1.3rem, 4.6vw, 1.6rem); font-weight: 800; }
+
+.lv-hero-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.lv-stat { background: rgba(0,0,0,.03); border-radius: 12px; padding: 10px 12px; display: flex; flex-direction: column; gap: 2px; }
+.lv-stat b { font-size: clamp(1.15rem, 4vw, 1.35rem); }
+.lv-stat span { font-size: .95rem; color: var(--muted, #666); }
+
+.lv-bar-wrap { display: flex; align-items: center; gap: 10px; }
+.lv-bar { flex: 1; height: 16px; background: rgba(0,0,0,.09); border-radius: 999px; overflow: hidden; }
+.lv-bar i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, #1b8a6b, #e0b552); border-radius: 999px; transition: width .35s ease; }
+#lvBarPct { font-weight: 800; font-size: 1.05rem; min-width: 3.4em; text-align: left; }
+
+.lv-h2 { font-size: clamp(1.35rem, 4.6vw, 1.7rem); margin: 0 0 8px; }
+.lv-hint { font-size: 1rem; margin: 0 0 16px; }
+
+.lv-map { display: grid; gap: 14px; }
+@media (min-width: 760px) { .lv-map { grid-template-columns: 1fr 1fr; } }
+@media (min-width: 1100px) { .lv-map { grid-template-columns: 1fr 1fr 1fr; } }
+
+.lv-card {
+  background: var(--panel, #fff); border: 1px solid var(--line, #d8d8d8);
+  border-radius: 16px; padding: 16px; display: flex; flex-direction: column; gap: 10px;
+}
+.lv-card.locked { opacity: .72; background: rgba(0,0,0,.035); }
+.lv-card.done { border-color: #1b8a6b55; }
+.lv-card-head { display: flex; align-items: center; gap: 12px; }
+.lv-num {
+  flex: 0 0 auto; width: 52px; height: 52px; border-radius: 14px; display: grid; place-items: center;
+  background: var(--gold, #b8860b); color: #fff; font-size: 1.6rem; font-weight: 900;
+}
+.lv-card.locked .lv-num { background: #9aa0a6; }
+.lv-card.done .lv-num { background: #1b8a6b; }
+.lv-tt h3 { margin: 0; font-size: 1.25rem; }
+.lv-range { margin: 2px 0 0; font-size: .95rem; color: var(--muted, #666); }
+
+.lv-card-prog { display: flex; align-items: center; gap: 10px; }
+.lv-track { flex: 1; height: 12px; background: rgba(0,0,0,.09); border-radius: 999px; overflow: hidden; }
+.lv-track-big { height: 16px; }
+.lv-fill { display: block; height: 100%; width: 0; background: #1b8a6b; border-radius: 999px; transition: width .3s ease; }
+.lv-count { font-weight: 800; font-size: 1.02rem; min-width: 4.6em; }
+.lv-state { margin: 0; font-size: 1rem; font-weight: 700; color: var(--muted, #666); }
+.lv-card.locked .lv-state { color: #8a6d3b; }
+.lv-card .btn { width: 100%; font-size: 1.05rem; min-height: 52px; }
+
+.lv-back { margin-bottom: 12px; }
+.lv-play { display: grid; gap: 16px; margin-top: 6px; }
+@media (min-width: 900px) { .lv-play { grid-template-columns: minmax(0, 460px) minmax(0, 1fr); align-items: start; } }
+.lv-board-panel { padding: 10px; }
+.lv-side { display: flex; flex-direction: column; gap: 14px; }
+
+.lv-play-top { display: flex; align-items: baseline; justify-content: space-between; font-size: 1.1rem; font-weight: 700; }
+.lv-play-top b { font-size: 1.35rem; }
+
+.lv-dots { display: flex; flex-wrap: wrap; gap: 8px; }
+.lv-dot {
+  width: 46px; height: 46px; border-radius: 12px; border: 1px solid var(--line, #ccc);
+  background: var(--panel, #fff); font-size: 1.05rem; font-weight: 800; cursor: pointer; font-family: inherit;
+}
+.lv-dot.ok { background: #1b8a6b; border-color: #1b8a6b; color: #fff; }
+.lv-dot.cur { outline: 3px solid var(--gold, #b8860b); outline-offset: 2px; }
+
+.lv-status { font-size: 1.15rem; line-height: 1.7; padding: 12px 14px; border-radius: 12px; margin: 0; }
+.lv-btns { display: flex; flex-wrap: wrap; gap: 10px; }
+.lv-btns .btn { flex: 1 1 auto; min-height: 54px; font-size: 1.08rem; }
+
+.lv-done { border: 2px solid #1b8a6b; border-radius: 14px; padding: 16px; display: flex; flex-direction: column; gap: 10px; }
+.lv-done h3 { margin: 0; font-size: 1.35rem; }
+.lv-done p { margin: 0; font-size: 1.05rem; line-height: 1.7; }
+.lv-done .btn { min-height: 54px; font-size: 1.1rem; }
+.lv-note { margin-top: 16px; font-size: .95rem; line-height: 1.7; }
+
+/* الموبايل الضيّق */
+@media (max-width: 420px) {
+  .lv-hero-card { padding: 14px; }
+  .lv-stat b { font-size: 1.1rem; }
+  .lv-dot { width: 42px; height: 42px; }
+  .lv-btns .btn { flex: 1 1 100%; }
+}
+
+/* إخفاء صحيح للعناصر المخفية (display في .btn بيتغلّب على [hidden]) */
+[hidden]{display:none !important}
+.lv-btn-locked, .lv-card .btn[disabled] { background: rgba(0,0,0,.06); color: var(--muted, #777); border: 1px dashed var(--line, #ccc); box-shadow: none; cursor: not-allowed; }

@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head><script>try{var s=localStorage.getItem("sami.a11y.v2"),p=null;if(s){try{p=(JSON.parse(s)||{}).palette}catch(e){}}if(!p)p=localStorage.getItem("jq_theme");if(p&&/^(bronze|sky|gold|emerald)$/.test(p))document.documentElement.setAttribute("data-jqt",p);}catch(e){}</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>قيمة كل قطعة في الشطرنج كام؟ وإمتى تبدّل؟ | موسوعة الشطرنج</title>
+<meta name="description" content="قيم القطع التقليدية (بيدق ١، حصان ٣، فيل ٣، رخ ٥، وزير ٩)، وليه القيمة بتتغير حسب الموقف، وإمتى التبادل يكون في صالحك.">
+<!-- preview build: remove the next line when the site goes public -->
+<meta name="robots" content="index,follow">
+<meta name="theme-color" content="#0a171d">
+<link rel="manifest" href="/manifest.webmanifest?v=3">
+<link rel="apple-touch-icon" href="/brand/shatranj-v1/apple-touch-icon.png?v=2">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="شطرنج">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="icon" href="/brand/shatranj-v1/favicon.ico?v=2" sizes="16x16 32x32 48x48 64x64"><link rel="icon" type="image/png" sizes="192x192" href="/brand/shatranj-v1/icon-192.png?v=2">
+<link rel="stylesheet" href="/style.css?v=94">
+<link rel="stylesheet" href="/install-app.css">
+<!--seo-->
+<link rel="canonical" href="https://mawso3at-alshatranj.pages.dev/encyclopedia/piece-values">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="موسوعة الشطرنج">
+<meta property="og:locale" content="ar_AR">
+<meta property="og:title" content="الدرس 5: قيمة القطع والتبادل — حساب بسيط | موسوعة الشطرنج">
+<meta property="og:description" content="قيمة كل قطعة وسببها، ومتى تتغير القيمة حسب الموقف، وطريقة حساب التبادل خطوة بخطوة، مع أمثلة وتمارين حسابية.">
+<meta property="og:url" content="https://mawso3at-alshatranj.pages.dev/encyclopedia/piece-values">
+<meta property="og:image" content="https://mawso3at-alshatranj.pages.dev/og-image.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="موسوعة الشطرنج: دروس وألغاز ولعب شطرنج">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="الدرس 5: قيمة القطع والتبادل — حساب بسيط | موسوعة الشطرنج">
+<meta name="twitter:description" content="قيمة كل قطعة وسببها، ومتى تتغير القيمة حسب الموقف، وطريقة حساب التبادل خطوة بخطوة، مع أمثلة وتمارين حسابية.">
+<meta name="twitter:image" content="https://mawso3at-alshatranj.pages.dev/og-image.png">
+<!--/seo-->
+<link rel="stylesheet" href="/navgroups.css">
+
+<style>
+.enc-wrap{max-width:820px;margin:0 auto;padding:0 16px 200px}
+.enc-h1{font-size:2.05rem;line-height:1.5;margin:18px 0 10px;color:#f6ecd0}
+.enc-lead{font-size:1.24rem;line-height:2;color:#e8e2d4;margin:0 0 18px}
+.enc-sec{margin:30px 0;scroll-margin-top:104px}
+.enc-sec h2{scroll-margin-top:104px}
+.enc-board,.enc-q,.enc-note{scroll-margin-top:104px}
+.enc-sec h2{font-size:26px;font-weight:800;line-height:1.55;margin:0 0 12px;color:#f0c96a}
+.enc-sec h3{font-size:20px;font-weight:700;margin:20px 0 8px;color:#e9dcb8}
+.enc-p{font-size:1.26rem;line-height:2.1;margin:0 0 14px;color:#ece7db}
+.enc-moves{direction:ltr;text-align:left;background:#101a22;border:1px solid #24343f;border-radius:10px;padding:12px 16px;margin:0 0 14px;font-size:1.12rem;line-height:2;color:#f2ece0;letter-spacing:.01em}
+
+.enc-pgn{max-width:420px;margin:18px auto 6px}
+.enc-pgn .enc-board{max-width:360px;margin:0 auto}
+.enc-pgn .pgn-bar{display:flex;gap:8px;justify-content:center;margin:10px 0 6px;flex-wrap:wrap}
+.enc-pgn .pgn-bar button{font:inherit;font-size:1rem;padding:8px 12px;border-radius:8px;border:1px solid #e0b552;background:#12232b;color:#f2ece0;cursor:pointer;min-width:52px}
+.enc-pgn .pgn-bar button:active{background:#1d3a46}
+.enc-pgn .pgn-state{direction:ltr;text-align:center;font-size:.98rem;color:#cfc7b6;margin:0 0 6px;letter-spacing:.02em}
+.enc-pgn .pgn-pl{display:flex;justify-content:space-between;font-size:.92rem;color:#b9b1a0;max-width:360px;margin:0 auto 4px}
+.enc-back{margin:0 0 10px}
+.enc-back a{display:inline-flex;align-items:center;gap:8px;font-size:1.02rem;color:#e0b552;text-decoration:none}
+.enc-back .arw{flex:none}
+.enc-note{background:#12232b;border-inline-start:4px solid #e0b552;border-radius:8px;padding:14px 16px;margin:16px 0;font-size:1.14rem;line-height:1.95;color:#efe9dc}
+.enc-list{margin:0 0 16px;padding-inline-start:22px;font-size:1.18rem;line-height:2}
+.enc-list li{margin:6px 0}
+.enc-board{direction:ltr;display:grid;grid-template-columns:repeat(9,1fr);gap:0;max-width:360px;margin:16px auto 8px;border:3px solid #e0b552;border-radius:8px;overflow:hidden;background:#0a171d}
+.enc-sq{aspect-ratio:1/1;display:flex;align-items:center;justify-content:center;font-size:clamp(20px,5.4vw,30px);line-height:1;user-select:none}
+.enc-sq.l{background:#efe3c4;color:#0d1a20}
+.enc-sq.hl{box-shadow:inset 0 0 0 3px #ffcf4d}
+.enc-sq.d{background:#4c6b48;color:#fff}
+.enc-sq .wp{color:#fff;text-shadow:0 0 2px #000,0 0 2px #000,1px 1px 1px #000,-1px -1px 1px #000}
+.enc-sq .bp{color:#0b0f12;text-shadow:0 0 2px #fff,0 0 2px #fff,1px 1px 1px rgba(255,255,255,.85),-1px -1px 1px rgba(255,255,255,.85)}
+.enc-lbl{aspect-ratio:1/1;display:flex;align-items:center;justify-content:center;font-size:.8rem;color:#9fb3ad;background:#0a171d}
+.enc-file{aspect-ratio:1/1;display:flex;align-items:center;justify-content:center;font-size:.72rem;color:#9fb3ad;background:#0a171d;font-weight:700}
+.enc-cap{text-align:center;font-size:16px;color:#a9b8b3;margin:0 0 18px}
+.enc-q{background:#101f26;border:1px solid #23414a;border-radius:10px;padding:12px 14px;margin:10px 0;font-size:1.02rem;line-height:1.9}
+.enc-q summary{cursor:pointer;font-weight:700;color:#f0c96a}
+.enc-q p{margin:10px 0 0;color:#e7e1d4;line-height:1.95}
+.enc-vol{background:#101f26;border:1px solid #23414a;border-radius:12px;padding:16px 18px;margin:16px 0}
+.enc-vol h2{margin:0 0 4px;font-size:1.2rem;color:#f0c96a}
+.enc-vol p{margin:0 0 10px;color:#b9c7c2;font-size:16px}
+.enc-vol ol{margin:0;padding-inline-start:20px;line-height:2;font-size:1.03rem;color:#e7e1d4}
+.enc-vol .soon{color:#8fa39d;font-size:16px}
+.enc-tag{display:inline-block;background:#1b8a6b;color:#04120d;font-weight:700;font-size:15px;border-radius:6px;padding:2px 8px;margin-inline-start:8px}
+.enc-cta{display:inline-block;background:#e0b552;color:#111;font-weight:700;border-radius:10px;padding:12px 20px;margin:8px 0 4px;text-decoration:none;font-size:1.05rem}
+.enc-by{margin:28px 0 8px;font-size:16px;color:#b9c7c2}
+bdi.mv{direction:ltr;unicode-bidi:isolate-override;font-variant-numeric:tabular-nums}
+.navpad,.si-fab{transition:opacity .22s ease,transform .22s ease}
+body.enc-hide .navpad,body.enc-hide .si-fab{opacity:0;transform:translateY(16px);pointer-events:none}
+
+.hdr-dl{display:inline-flex;align-items:center;gap:6px;background:#1b8a6b;color:#fff;font-weight:800;font-size:15px;padding:9px 14px;border-radius:999px;text-decoration:none;white-space:nowrap;box-shadow:0 2px 10px rgba(27,138,107,.35)}
+.hdr-dl:hover{background:#22a37e}
+.enc-prog{position:fixed;top:0;left:0;right:0;height:4px;background:transparent;z-index:60;pointer-events:none}
+.enc-prog span{display:block;height:100%;width:0;background:linear-gradient(90deg,#1b8a6b,#e0b552)}
+.enc-layout{display:grid;grid-template-columns:250px minmax(0,1fr);gap:26px;max-width:1120px;margin:0 auto;padding:0 16px}
+.enc-layout .enc-main{min-width:0}
+.enc-layout .enc-wrap{max-width:760px;margin:0;padding-left:0;padding-right:0}
+.enc-side{position:sticky;top:96px;align-self:start;max-height:calc(100vh - 120px);overflow:auto;padding:14px 0 20px;font-size:15px}
+.enc-side h2{font-size:15px;margin:0 0 10px;color:#f0c96a;font-weight:800}
+.enc-side ol{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+.enc-side a{display:block;padding:8px 10px;border-radius:8px;color:#ddd6c6;text-decoration:none;line-height:1.5;border-right:3px solid transparent}
+.enc-side a:hover{background:rgba(224,181,82,.10);color:#fff}
+.enc-side a.on{background:rgba(224,181,82,.16);border-right-color:#e0b552;color:#fff}
+.enc-lead-dl{margin:6px 0 20px}
+.enc-lead-dl a{display:inline-flex;align-items:center;gap:8px;background:#1b8a6b;color:#fff;font-weight:800;font-size:17px;padding:12px 20px;border-radius:12px;text-decoration:none}
+.enc-lead-dl a:hover{background:#22a37e}
+.enc-nav2{display:flex;gap:12px;flex-wrap:wrap;justify-content:space-between;margin:34px 0 10px}
+.enc-nav2 a{flex:1 1 220px;display:block;padding:14px 16px;border:1px solid rgba(224,181,82,.3);border-radius:12px;text-decoration:none;color:inherit;background:rgba(255,255,255,.03)}
+.enc-nav2 a:hover{border-color:rgba(224,181,82,.65)}
+.enc-nav2 b{display:block;font-size:13px;opacity:.7;margin-bottom:4px}
+.enc-nav2 span{font-size:16px;font-weight:700;color:#f0c96a}
+.enc-ask{margin:10px 0 0}
+.enc-ask a{display:inline-flex;align-items:center;gap:8px;padding:11px 18px;border-radius:12px;border:1px solid rgba(224,181,82,.45);color:#f0c96a;text-decoration:none;font-weight:700;font-size:16px}
+.enc-ask a:hover{background:rgba(224,181,82,.1)}
+@media(max-width:900px){.enc-layout{grid-template-columns:minmax(0,1fr);padding:0 14px}.enc-side{position:static;max-height:none;order:2;border-top:1px solid rgba(255,255,255,.08);margin-top:18px}.enc-layout .enc-main{order:1}}
+@media(max-width:520px){.hdr-dl{font-size:14px;padding:8px 11px}}
+@media(max-width:420px){.enc-h1{font-size:1.6rem}.enc-p{font-size:1.2rem}.enc-sec h2{font-size:22px}.enc-sec h3{font-size:18px}.enc-tag{font-size:16px}}
+html[data-theme="light"] .enc-h1{color:#12232b}
+html[data-theme="light"] .enc-lead{color:#33424b}
+html[data-theme="light"] .enc-sec h2{color:#8a5a00}
+html[data-theme="light"] .enc-sec h3{color:#12232b}
+html[data-theme="light"] .enc-p{color:#22303a}
+html[data-theme="light"] .enc-pgn .pgn-state{color:#4b4636}
+.enc-jump{display:grid;grid-template-columns:1fr;gap:10px;margin:6px 0 26px}
+@media(min-width:700px){.enc-jump{grid-template-columns:1fr 1fr}}
+.enc-jump-a{display:block;padding:15px 18px;border:2px solid #2c4650;border-radius:12px;background:#16272f;color:#e8e2d6;font-size:1.1rem;font-weight:700;line-height:1.7;text-decoration:none}
+.enc-jump-a:hover,.enc-jump-a:focus-visible{border-color:#ffd76a;color:#ffd76a}
+.enc-jump-a.live{border-color:#d92f2f}
+.enc-jump-a.live::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:#d92f2f;margin-inline-end:8px;vertical-align:middle}
+html[data-theme="light"] .enc-jump-a{background:#fff;color:#12232b;border-color:#cfd8dc}
+html[data-theme="light"] .enc-jump-a:hover,html[data-theme="light"] .enc-jump-a:focus-visible{border-color:#8a5a00;color:#8a5a00}
+html[data-theme="light"] .enc-pgn .pgn-pl{color:#4b4636}
+html[data-theme="light"] .enc-cap{color:#4b4636}
+html[data-theme="light"] .enc-by{color:#4b4636}
+html[data-theme="light"] .enc-list{color:#22303a}
+</style>
+
+<script>(function(){try{var l=localStorage.getItem('sc_lang');var p=location.pathname;
+var onEn=(p==='/en'||p.indexOf('/en/')===0);
+if(l==='en'&&!onEn&&p.indexOf('/encyclopedia')===0){location.replace('/en'+p);return;}
+if(l&&l!=='en'&&onEn&&p.indexOf('/en/encyclopedia')===0){location.replace(p.replace(/^\/en/,'')+'?lang='+l);}
+}catch(e){}})();</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "الدرس 5: قيمة القطع والتبادل", "description": "قيمة كل قطعة وسببها، ومتى تتغير القيمة حسب الموقف، وطريقة حساب التبادل خطوة بخطوة، مع أمثلة وتمارين حسابية.", "inLanguage": "ar", "url": "https://mawso3at-alshatranj.pages.dev/encyclopedia/board-and-pieces", "author": {"@type": "Person", "name": "سامي صالح"}, "publisher": {"@type": "Organization", "name": "موسوعة الشطرنج", "url": "https://mawso3at-alshatranj.pages.dev/"}, "isPartOf": {"@type": "WebSite", "name": "موسوعة الشطرنج", "url": "https://mawso3at-alshatranj.pages.dev/"}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://mawso3at-alshatranj.pages.dev/encyclopedia/board-and-pieces"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "الرئيسية", "item": "https://mawso3at-alshatranj.pages.dev/"}, {"@type": "ListItem", "position": 2, "name": "موسوعة الشطرنج", "item": "https://mawso3at-alshatranj.pages.dev/encyclopedia"}, {"@type": "ListItem", "position": 3, "name": "الدرس 5: قيمة القطع والتبادل", "item": "https://mawso3at-alshatranj.pages.dev/encyclopedia/board-and-pieces"}]}</script>
+<script>try{var _k='sami.a11y.v1';if(!localStorage.getItem(_k)){var f=parseInt(localStorage.getItem('sc_fs')||'0',10)||0;var c=localStorage.getItem('sc_hc')==='1';if(f||c){localStorage.setItem(_k,JSON.stringify({index:Math.min(6,f+1),contrast:c}));}}var _t=localStorage.getItem('sc_theme');if((_t==='light'||_t==='dark')&&!localStorage.getItem('sh_theme')){localStorage.setItem('sh_theme',JSON.stringify(_t));}}catch(e){}</script><script src="/colors-bridge.js"></script><script defer src="/sami-a11y.js?v=3.0" data-mount="accessibility-slot" data-side="start"></script>
+<link rel="alternate" hreflang="ar" href="https://mawso3at-alshatranj.pages.dev/encyclopedia/piece-values"><link rel="alternate" hreflang="en" href="https://mawso3at-alshatranj.pages.dev/en/encyclopedia/piece-values"><link rel="alternate" hreflang="x-default" href="https://mawso3at-alshatranj.pages.dev/encyclopedia/piece-values"><link rel="alternate" hreflang="es" href="https://mawso3at-alshatranj.pages.dev/es/encyclopedia/piece-values">
+<link rel="stylesheet" href="/sami-color-icon.css?v=3">
+</head>
+<body data-page="encyclopedia">
+<a class="skip" href="#main" data-i18n="skip">تخطَّ إلى المحتوى</a>
+
+<header class="site">
+  <div class="wrap">
+    <div class="bar">
+      <a class="brand" href="/">
+        <img class="logo" src="/brand/shatranj-v1/header.webp" alt="" width="34" height="34" decoding="async">
+        <span data-i18n="brand">موسوعة الشطرنج</span>
+      </a>
+      <div class="spacer"></div>
+      <a class="themebtn apk-hdr" id="apkHdr" href="/download/latest.apk" download data-i18n-aria="apk_btn" aria-label="تحميل التطبيق (APK)" title="تحميل التطبيق (APK) — الإصدار 1.28.1 · 3.8 ميجا"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v10"/><path d="M8 11l4 4 4-4"/><path d="M5 19h14"/></svg><span class="apk-hdr-t">تحميل</span></a><a class="themebtn ac-hdr" href="/account" data-i18n-aria="nav_account" aria-label="حسابي"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8.5" r="4"/><path d="M4.5 20c.9-3.6 4-5.5 7.5-5.5s6.6 1.9 7.5 5.5"/></svg></a>
+      <span id="accessibility-slot"></span><span class="langwrap" style="display:inline-flex;align-items:center;gap:4px"><select id="lang" class="langsel" data-i18n-aria="lang_aria" aria-label="اللغة"></select><span id="colorsSlot" class="colorslot"></span><div class="sc-wrap"><button class="sc-btn" type="button" aria-label="تغيير الألوان"></button></div></span>
+    </div>
+    <nav class="main" data-i18n-aria="menu" aria-label="القائمة">
+<div class="navhome"><a href="/" data-page="index" data-i18n="nav_home">الرئيسية</a></div>
+<div class="navhome"><a href="/mystats" data-page="mystats">إحصائياتي</a></div>
+<div class="navg" data-navgrp="play">
+<button type="button" class="navg-b" data-navg="play" data-i18n="navg_play" aria-expanded="false">شطرنج برو</button>
+<div class="navg-list">
+<a href="/pro" data-page="pro" data-i18n="nav_pro">قسم شطرنج برو</a>
+<a href="/#play" data-page="play" data-i18n="nav_play">العب</a>
+<a href="/replay" data-page="replay" data-i18n="nav_replay">مشغّل الأدوار</a>
+<a href="/games" data-page="games" data-i18n="nav_games">ألعاب</a>
+<a href="/duel" data-page="duel" data-i18n="nav_duel">لاعب ضد لاعب</a>
+<a href="/speed" data-page="speed" data-i18n="nav_speed">مسابقة السرعة</a>
+<a href="/rush" data-page="rush" data-i18n="nav_rush">تحدي الدقيقة</a>
+<a href="/impossible" data-page="impossible" data-i18n="nav_impossible">موقف مستحيل</a>
+<a href="/level" data-page="level" data-i18n="nav_level">مستواي</a>
+</div></div>
+<div class="navg" data-navgrp="puzzles">
+<button type="button" class="navg-b" data-navg="puzzles" data-i18n="navg_puzzles" aria-expanded="false">الألغاز</button>
+<div class="navg-list">
+<a href="/tactics" data-page="tactics" data-i18n="nav_tactics">تكتيكات الأبطال</a>
+<a href="/mate3" data-page="mate3" data-i18n="nav_mate3">كش مات في 3</a>
+<a href="/coords" data-page="coords" data-i18n="nav_coords">مدرّب الإحداثيات</a>
+<a href="/quiz" data-page="quiz" data-i18n="nav_quiz">اختبار القطع</a>
+<a href="/puzzles" data-page="puzzles" data-i18n="nav_puzzles">ألغاز</a><a href="/levels" data-page="levels">مستويات الألغاز</a><a href="/daily" data-page="daily" data-i18n="nav_daily">تحدي اليوم</a>
+<a href="/opening-quiz" data-page="opening-quiz" data-i18n="nav_oquiz">خمّن الافتتاح</a>
+</div></div>
+<div class="navg" data-navgrp="learn">
+<button type="button" class="navg-b" data-navg="learn" data-i18n="navg_learn" aria-expanded="false">التعلّم</button>
+<div class="navg-list">
+<a href="/rules" data-page="rules" data-i18n="nav_rules">قواعد</a>
+<a href="/mistakes" data-page="mistakes" data-i18n="nav_mistakes">أخطاء شائعة</a>
+<a href="/museum" data-page="museum" data-i18n="nav_museum">المتحف</a>
+<a href="/opening-tree" data-page="opening-tree" data-i18n="nav_opening_tree">شجرة الافتتاحيات</a>
+<a href="/openings" data-page="openings" data-i18n="nav_openings">موسوعة الافتتاحيات</a><a href="/opening-explorer" data-page="opening-explorer">عارض الافتتاحيات</a><a href="/puzzle-trainer" data-page="puzzle-trainer">مدرب الألغاز</a>
+<a href="/coach" data-page="coach" data-i18n="nav_coach">المدرّب</a>
+<a href="/endgames" data-page="endgames" data-i18n="nav_endgames">النهايات</a>
+<a href="/encyclopedia" data-page="enc" data-i18n="nav_enc">الموسوعة</a>
+<a href="/glossary" data-page="glossary" data-i18n="nav_glossary">مصطلحات</a>
+<a href="/videos" data-page="videos">دروس فيديو</a>
+</div></div>
+<div class="navg" data-navgrp="watch">
+<button type="button" class="navg-b" data-navg="watch" data-i18n="navg_watch" aria-expanded="false">المتابعة</button>
+<div class="navg-list">
+<a href="/news" data-page="news" data-i18n="nav_news">أخبار</a>
+<a href="/history" data-page="history" data-i18n="nav_history">تاريخ</a>
+<a href="/champions" data-page="champions" data-i18n="nav_champions">أبطال</a>
+<a href="/legends" data-page="legends" data-i18n="nav_legends">أسطورية</a>
+<a href="/tournaments" data-page="tournaments" data-i18n="nav_tournaments">البطولات</a>
+<a href="/channels" data-page="channels" data-i18n="nav_channels">قنوات</a>
+<a href="/videos" data-page="videos">دروس فيديو</a>
+</div></div>
+<div class="navg" data-navgrp="tools">
+<button type="button" class="navg-b" data-navg="tools" data-i18n="navg_tools" aria-expanded="false">الأدوات</button>
+<div class="navg-list">
+<a href="/tools" data-page="tools" data-i18n="nav_tools">كل الأدوات</a>
+<a href="/wallpapers" data-page="wallpapers" data-i18n="nav_wallpapers">خلفيات</a>
+<a href="/analyze" data-page="analyze" data-i18n="nav_analyze">تحليل</a>
+<a href="/game-review" data-page="game-review" data-i18n="nav_review">مراجعة مباراة</a>
+<a href="/leaderboard" data-page="leaderboard" data-i18n="nav_leaderboard">لوحة الصدارة</a>
+<a href="/download" data-page="download" data-i18n="nav_download">تحميل التطبيق</a>
+</div></div>
+<div class="navg" data-navgrp="account">
+<button type="button" class="navg-b" data-navg="account" data-i18n="navg_account" aria-expanded="false">الحساب</button>
+<div class="navg-list">
+<a href="/account" data-page="account" data-i18n="nav_account">حسابي</a>
+<a href="/vip" data-page="vip" data-i18n="nav_vip">VIP</a>
+<a href="/mystats" data-page="mystats">إحصائياتي</a>
+</div></div>
+    </nav>
+  </div>
+</header>
+<div class="enc-prog"><span id="encProgBar"></span></div>
+<div class="enc-layout">
+  <aside class="enc-side" id="encSide" aria-label="محتويات الدرس"></aside>
+  <div class="enc-main"><main id="main" dir="rtl">
+<div class="enc-wrap">
+<p class="enc-back"><a href="/encyclopedia"><svg class="arw" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M4 12h15M13 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>الموسوعة</span></a></p>
+<p class="lesson-crumb">المجلد الأول: الأساسيات · الدرس 5 من 46</p>
+<h1 class="enc-h1">قيمة القطع والتبادل</h1>
+<p class="enc-lead">لو مش عارف قيمة القطع، مش هتعرف تبدّل ولا ما تبدّلش، ومش هتعرف انت كسبان ولا خسران في أي تبادل. الدرس ده بيحط الأرقام اللي بيستخدمها كل لاعبي الشطرنج، وبيوريك إمتى الأرقام دي بتغلط.</p>
+<div class="enc-sec">
+<h2>1. الجدول الأساسي</h2>
+<p class="enc-p">القيم دي بتُحسب بالنسبة للبيدق، والبيدق = 1. الأرقام تقريبية، لكنها بتغطي أغلب المواقف العادية:</p>
+<ul class="enc-list"><li>البيدق = 1</li><li>الحصان = 3</li><li>الفيل = 3</li><li>الرخ = 5</li><li>الوزير = 9</li><li>الملك = لا يُقدّر</li></ul>
+<p class="enc-p">ليه الحصان والفيل نفس القيمة؟ لأن كل واحد فيهم بيغطي جزء من الرقعة بطريقته: الحصان بيغطي ثمانية مربعات بس لكنه بينط، والفيل بيغطي مسافات طويلة لكن على لون واحد. القيمتين متعادلتين تقريبًا.</p>
+<p class="enc-p">وليه الرخ 5؟ لأنه بيسيطر على صفوف وملفات كاملة. والوزير 9 لأنه بيجمع الاتنين مع بعض. وفي معظم المواقف، الوزير أقوى من رخ وفيل (6)، وأضعف من رخين (10).</p>
+</div>
+<div class="enc-sec">
+<h2>2. حساب التبادل خطوة بخطوة</h2>
+<p class="enc-p">التبادل مش تخمين. الطريقة: احسب اللي دخل واللي خرج. لو خدت قطعة بـ3 وخسرت قطعة بـ3، التبادل متساوي. لو خدت 5 وخسرت 3، كسبت 2.</p>
+<p class="enc-p">وأهم من الحساب: هل التبادل بيحسّن موقفك؟ ممكن تبادل متساوي بالأرقام يكون كسبان ليك لأنه بيبسّط الموقف وانت متقدم، أو بيخرّب بيت بيادق قدام ملك الخصم.</p>
+<div class="enc-board" role="img" aria-label="موقف متساوي في القطع. أي تبادل هنا لازم يتحسب بالقطع اللي على الرقعة، مش بالعدد.">
+<div class="enc-lbl">8</div>
+<div class="enc-sq l"><span class="bp">♜</span></div>
+<div class="enc-sq d"></div>
+<div class="enc-sq l"><span class="bp">♝</span></div>
+<div class="enc-sq d"><span class="bp">♛</span></div>
+<div class="enc-sq l"><span class="bp">♚</span></div>
+<div class="enc-sq d"></div>
+<div class="enc-sq l"></div>
+<div class="enc-sq d"><span class="bp">♜</span></div>
+<div class="enc-lbl">7</div>
+<div class="enc-sq d"><span class="bp">♟</span></div>
+<div class="enc-sq l"><span class="bp">♟</span></div>
+<div class="enc-sq d"><span class="bp">♟</span></div>
+<div class="enc-sq l"><span class="bp">♟</span></div>
+<div class="enc-sq d"></div>
+<div class="enc-sq l"><span class="bp">♟</span></div>
+<div class="enc-sq d"><span class="bp">♟</span></div>
+<div class="enc-sq l"><span class="bp">♟</span></div>
+<div class="enc-lbl">6</div>
+<div class="enc-sq l"></div>
+<div class="enc-sq d"></div>
+<div class="enc-sq l"><span class="bp">♞</span></div>
+<div class="enc-sq d"></div>
+<div class="enc-sq l"></div>
+<div class="enc-sq d"><span class="bp">♞</span></div>
+<div class="enc-sq l"></div>
+<div class="enc-sq d"></div>
+<div class="enc-lbl">5</div>
+<div class="enc-sq d"></div>
+<div class="enc-sq l"></div>
+<div class="enc-sq d"><span class="bp">♝</span></div>
+<div class="enc-sq l"></div>
+<div class="enc-sq d"><span class="bp">♟</span></div>
+<div class="enc-sq l"></div>
+<div class="enc-sq d"></div>
+<div class="enc-sq l"></div>
+<div class="enc-lbl">4</div>
+<div class="enc-sq l"></div>
+<div class="enc-sq d"></div>
+<div class="enc-sq l"><span class="wp">♗</span></div>
+<div class="enc-sq d"></div>
+<div class="enc-sq l"><span class="wp">♙</span></div>
+<div class="enc-sq d"></div>
+<div class="enc-sq l"></div>
+<div class="enc-sq d"></div>
+<div class="enc-lbl">3</div>
+<div class="enc-sq d"></div>
+<div class="enc-sq l"></div>
+<div class="enc-sq d"><span class="wp">♘</span></div>
+<div class="enc-sq l"></div>
+<div class="enc-sq d"></div>
+<div class="enc-sq l"><span class="wp">♘</span></div>
+<div class="enc-sq d"></div>
+<div class="enc-sq l"></div>
+<div class="enc-lbl">2</div>
+<div class="enc-sq l"><span class="wp">♙</span></div>
+<div class="enc-sq d"><span class="wp">♙</span></div>
+<div class="enc-sq l"><span class="wp">♙</span></div>
+<div class="enc-sq d"><span class="wp">♙</span></div>
+<div class="enc-sq l"></div>
+<div class="enc-sq d"><span class="wp">♙</span></div>
+<div class="enc-sq l"><span class="wp">♙</span></div>
+<div class="enc-sq d"><span class="wp">♙</span></div>
+<div class="enc-lbl">1</div>
+<div class="enc-sq d"><span class="wp">♖</span></div>
+<div class="enc-sq l"></div>
+<div class="enc-sq d"><span class="wp">♗</span></div>
+<div class="enc-sq l"><span class="wp">♕</span></div>
+<div class="enc-sq d"><span class="wp">♔</span></div>
+<div class="enc-sq l"></div>
+<div class="enc-sq d"></div>
+<div class="enc-sq l"><span class="wp">♖</span></div>
+<div class="enc-lbl"></div>
+<div class="enc-file">a</div>
+<div class="enc-file">b</div>
+<div class="enc-file">c</div>
+<div class="enc-file">d</div>
+<div class="enc-file">e</div>
+<div class="enc-file">f</div>
+<div class="enc-file">g</div>
+<div class="enc-file">h</div>
+</div>
+<p class="enc-cap">موقف متساوي في القطع. أي تبادل هنا لازم يتحسب بالقطع اللي على الرقعة، مش بالعدد.</p>
+</div>
+<div class="enc-sec">
+<h2>3. إمتى القيمة بتتغير</h2>
+<p class="enc-p">الأرقام بتفترض إن القطع بتشتغل بكفاءة. ولما قطعة تبقى عاطلة، قيمتها بتنزل فعليًا:</p>
+<ul class="enc-list"><li><b>الحصان على الحرف</b> بيغطي أربعة مربعات بدل ثمانية، فقيمته بتنزل. القاعدة: «الحصان على الحرف ينام».</li><li><b>الرخ المقفول</b> ورا بيادقه في ملف مقفول قيمته أقل من 5 بكثير. الرخ محتاج ملف مفتوح.</li><li><b>زوج الفيلين</b> في موقف مفتوح بيبقى أقوى من فيل وحصان، لأن الفيلين بيغطوا اللونين.</li><li><b>البيدق المار</b> على الصف السادس أو السابع قيمته بتزيد لحد ما تقرب من الترقية، وساعات بيبقى أغلى من قطعة.</li><li><b>الملك في النهاية</b> بيتحوّل من صفر لقطعة قوية. في الافتتاح بيتخبى، وفي النهاية بيقرب ويشتغل.</li></ul>
+<div class="enc-note"><p>قاعدة عملية: قبل أي تبادل، اسأل «القطعة اللي هتفضل معايا هتشتغل ولا هتبقى عاطلة؟». التبادل اللي بيسيب لك رخ مقفول مش تبادل كسبان.</p></div>
+</div>
+<div class="enc-sec">
+<h2>4. تبادل القطع مش تبادل البيادق</h2>
+<p class="enc-p">لما تبدّل قطعة بقطعة، لازم تفكر في اللي فاضل على الرقعة. لو انت متقدم في القطع، التبادل بيقرّبك من الكسب لأن النهاية بتسهل. ولو انت متأخر، التبادل بيقلل فرصك في التعويض.</p>
+<p class="enc-p">وبيادقك هي أساس موقفك في النهاية. بيدق زيادة في النهاية كفاية للكسب في مواقف كتير، وخصوصًا لو بيدق مار.</p>
+<div class="enc-board" role="img" aria-label="البيادق هي اللي بتحسم النهايات: كل بيدق زيادة بيفرق.">
+<div class="enc-lbl">8</div>
+<div class="enc-sq l"></div>
+<div class="enc-sq d"></div>
+<div class="enc-sq l"></div>
+<div class="enc-sq d"></div>
+<div class="enc-sq l"></div>
+<div class="enc-sq d"></div>
+<div class="enc-sq l"></div>
+<div class="enc-sq d"></div>
+<div class="enc-lbl">7</div>
+<div class="enc-sq d"></div>
+<div class="enc-sq l"></div>
+<div class="enc-sq d"></div>
+<div class="enc-sq l"></div>
+<div class="enc-sq d"></div>
+<div class="enc-sq l"><span class="bp">♟</span></div>
+<div class="enc-sq d"><span class="bp">♟</span></div>
+<div class="enc-sq l"><span class="bp">♟</span></div>
+<div class="enc-lbl">6</div>
+<div class="enc-sq l"></div>
+<div class="enc-sq d"></div>
+<div class="enc-sq l"></div>
+<div class="enc-sq d"></div>
+<div class="enc-sq l"></div>
+<div class="enc-sq d"></div>
+<div class="enc-sq l"></div>
+<div class="enc-sq d"></div>
+<div class="enc-lbl">5</div>
+<div class="enc-sq d"></div>
+<div class="enc-sq l"></div>
+<div class="enc-sq d"></div>
+<div class="enc-sq l"></div>
+<div class="enc-sq d"></div>
+<div class="enc-sq l"></div>
+<div class="enc-sq d"></div>
+<div class="enc-sq l"></div>
+<div class="enc-lbl">4</div>
+<div class="enc-sq l"></div>
+<div class="enc-sq d"></div>
+<div class="enc-sq l"></div>
+<div class="enc-sq d"></div>
+<div class="enc-sq l"></div>
+<div class="enc-sq d"></div>
+<div class="enc-sq l"></div>
+<div class="enc-sq d"></div>
+<div class="enc-lbl">3</div>
+<div class="enc-sq d"></div>
+<div class="enc-sq l"></div>
+<div class="enc-sq d"></div>
+<div class="enc-sq l"></div>
+<div class="enc-sq d"></div>
+<div class="enc-sq l"></div>
+<div class="enc-sq d"></div>
+<div class="enc-sq l"></div>
+<div class="enc-lbl">2</div>
+<div class="enc-sq l"></div>
+<div class="enc-sq d"></div>
+<div class="enc-sq l"></div>
+<div class="enc-sq d"></div>
+<div class="enc-sq l"></div>
+<div class="enc-sq d"><span class="wp">♙</span></div>
+<div class="enc-sq l"><span class="wp">♙</span></div>
+<div class="enc-sq d"><span class="wp">♙</span></div>
+<div class="enc-lbl">1</div>
+<div class="enc-sq d"></div>
+<div class="enc-sq l"></div>
+<div class="enc-sq d"></div>
+<div class="enc-sq l"></div>
+<div class="enc-sq d"></div>
+<div class="enc-sq l"></div>
+<div class="enc-sq d"></div>
+<div class="enc-sq l"></div>
+<div class="enc-lbl"></div>
+<div class="enc-file">a</div>
+<div class="enc-file">b</div>
+<div class="enc-file">c</div>
+<div class="enc-file">d</div>
+<div class="enc-file">e</div>
+<div class="enc-file">f</div>
+<div class="enc-file">g</div>
+<div class="enc-file">h</div>
+</div>
+<p class="enc-cap">البيادق هي اللي بتحسم النهايات: كل بيدق زيادة بيفرق.</p>
+</div>
+<div class="enc-sec">
+<h2>5. مثال مشروح: سلسلة تبادلات</h2>
+<p class="enc-p">في المواقف الحقيقية، التبادل مش بيبقى نقلة واحدة، بيبقى سلسلة: أخذ، ورد، وأخذ تاني. اللي بيحسب السلسلة صح هو اللي بيكسب القطعة، واللي بيوقف في النص بيخسرها.</p>
+<p class="enc-p">بص على الموقف ده: الطرفين طوّروا قطعهم، والمركز مفتوح. لو حصل تبادل على e5، لازم تحسب مين بياخد الأول، ومين بياخد الأخير، وإيه اللي بيفضل على الرقعة بعد آخر أخذ.</p>
+<p class="enc-p">طريقة الحساب: ابدأ من آخر أخذ وارجع للخلف. آخر قطعة بتاخد هي اللي بتحدد نتيجة السلسلة. لو آخر أخذ لصالحك، السلسلة كلها لصالحك حتى لو أول أخذ كان ضدك.</p>
+<div class="enc-board" role="img" aria-label="مركز مفتوح وقطع مطوّرة: أي سلسلة تبادلات هنا لازم تتحسب لآخر أخذ فيها.">
+<div class="enc-lbl">8</div>
+<div class="enc-sq l"><span class="bp">♜</span></div>
+<div class="enc-sq d"></div>
+<div class="enc-sq l"><span class="bp">♝</span></div>
+<div class="enc-sq d"><span class="bp">♛</span></div>
+<div class="enc-sq l"><span class="bp">♚</span></div>
+<div class="enc-sq d"></div>
+<div class="enc-sq l"></div>
+<div class="enc-sq d"><span class="bp">♜</span></div>
+<div class="enc-lbl">7</div>
+<div class="enc-sq d"><span class="bp">♟</span></div>
+<div class="enc-sq l"><span class="bp">♟</span></div>
+<div class="enc-sq d"><span class="bp">♟</span></div>
+<div class="enc-sq l"><span class="bp">♟</span></div>
+<div class="enc-sq d"></div>
+<div class="enc-sq l"><span class="bp">♟</span></div>
+<div class="enc-sq d"><span class="bp">♟</span></div>
+<div class="enc-sq l"><span class="bp">♟</span></div>
+<div class="enc-lbl">6</div>
+<div class="enc-sq l"></div>
+<div class="enc-sq d"></div>
+<div class="enc-sq l"><span class="bp">♞</span></div>
+<div class="enc-sq d"></div>
+<div class="enc-sq l"></div>
+<div class="enc-sq d"><span class="bp">♞</span></div>
+<div class="enc-sq l"></div>
+<div class="enc-sq d"></div>
+<div class="enc-lbl">5</div>
+<div class="enc-sq d"></div>
+<div class="enc-sq l"></div>
+<div class="enc-sq d"><span class="bp">♝</span></div>
+<div class="enc-sq l"></div>
+<div class="enc-sq d"><span class="bp">♟</span></div>
+<div class="enc-sq l"></div>
+<div class="enc-sq d"></div>
+<div class="enc-sq l"></div>
+<div class="enc-lbl">4</div>
+<div class="enc-sq l"></div>
+<div class="enc-sq d"></div>
+<div class="enc-sq l"><span class="wp">♗</span></div>
+<div class="enc-sq d"></div>
+<div class="enc-sq l"><span class="wp">♙</span></div>
+<div class="enc-sq d"></div>
+<div class="enc-sq l"></div>
+<div class="enc-sq d"></div>
+<div class="enc-lbl">3</div>
+<div class="enc-sq d"></div>
+<div class="enc-sq l"></div>
+<div class="enc-sq d"><span class="wp">♘</span></div>
+<div class="enc-sq l"><span class="wp">♙</span></div>
+<div class="enc-sq d"></div>
+<div class="enc-sq l"><span class="wp">♘</span></div>
+<div class="enc-sq d"></div>
+<div class="enc-sq l"></div>
+<div class="enc-lbl">2</div>
+<div class="enc-sq l"><span class="wp">♙</span></div>
+<div class="enc-sq d"><span class="wp">♙</span></div>
+<div class="enc-sq l"><span class="wp">♙</span></div>
+<div class="enc-sq d"></div>
+<div class="enc-sq l"></div>
+<div class="enc-sq d"><span class="wp">♙</span></div>
+<div class="enc-sq l"><span class="wp">♙</span></div>
+<div class="enc-sq d"><span class="wp">♙</span></div>
+<div class="enc-lbl">1</div>
+<div class="enc-sq d"><span class="wp">♖</span></div>
+<div class="enc-sq l"></div>
+<div class="enc-sq d"><span class="wp">♗</span></div>
+<div class="enc-sq l"><span class="wp">♕</span></div>
+<div class="enc-sq d"><span class="wp">♔</span></div>
+<div class="enc-sq l"></div>
+<div class="enc-sq d"></div>
+<div class="enc-sq l"><span class="wp">♖</span></div>
+<div class="enc-lbl"></div>
+<div class="enc-file">a</div>
+<div class="enc-file">b</div>
+<div class="enc-file">c</div>
+<div class="enc-file">d</div>
+<div class="enc-file">e</div>
+<div class="enc-file">f</div>
+<div class="enc-file">g</div>
+<div class="enc-file">h</div>
+</div>
+<p class="enc-cap">مركز مفتوح وقطع مطوّرة: أي سلسلة تبادلات هنا لازم تتحسب لآخر أخذ فيها.</p>
+</div>
+<div class="enc-sec">
+<h2>6. القيمة في الافتتاح مش زي النهاية</h2>
+<p class="enc-p">في الافتتاح، القطع بتبقى كتير والرقعة مزحومة، فالحصان بيساوي الفيل تقريبًا، وساعات الحصان أحسن لأنه بينط فوق الزحمة. وكل ما الرقعة تفضى، الفيل بيكسب لأنه بيشتغل على مسافات طويلة.</p>
+<p class="enc-p">وفي النهاية، القيم بتتغير أكتر: البيدق المار بيبقى أهم من قيمته، والرخ بيبقى أقوى لو عنده ملف مفتوح، والملك بيتحول من قطعة بتتخبى لقطعة شغل حقيقية.</p>
+<p class="enc-p">ولما تحسب تبادل في النهاية، احسب بالمربعات مش بالأرقام: مين بيوصل لمربع الترقية الأول؟ مين ملكه أقرب للبيادق؟ الأرقام بتديك نقطة بداية، لكن الموقف هو الحكم.</p>
+<p class="enc-p">قاعدة أخيرة: لو مش متأكد من تبادل، اسأل «مين هيبقى مرتاح بعد التبادل؟». الطرف اللي قطعه بتشتغل بسهولة هو اللي كسبان، حتى لو الأرقام متساوية.</p>
+</div>
+<div class="enc-sec">
+<h2>7. تمرين حساب سريع</h2>
+<p class="enc-p">قبل كل تبادل، عدّ القيم في دماغك: إيه اللي هيتشال وإيه اللي هيفضل. لو المحصلة لصالحك بيدق أو أكتر من غير مقابل واضح، التبادل مكسب. ولو المحصلة متساوية، اسأل عن النشاط والبنية.</p>
+<p class="enc-p">والتمرين: في أي مباراة بتلعبها، وقبل كل أخذ قطعة، قول بصوت واطي القيمة اللي بتديها واللي بتاخدها. بعد عشر مباريات، الحساب هيبقى تلقائي.</p>
+</div>
+<div class="enc-sec">
+<h2>8. متى تتخلى عن الحساب وتلعب على الموقف</h2>
+<p class="enc-p">الحساب بيشتغل لما القطع قليلة والنقلات محدودة. لكن في المواقف المفتوحة بقطع كتير، الحساب بيبقى صعب، والأفضل تلعب على مبادئ: نشاط القطع، أمان الملك، وسيطرة على المركز. الأرقام بتديك اتجاه، لكنها مش بديل عن تقييم الموقف.</p>
+</div>
+<div class="enc-sec">
+<h2>9. تمرين أخير: قيّم موقفك في عشر ثواني</h2>
+<p class="enc-p">في أي موقف، عدّ القطع: مين عنده فيلين؟ مين عنده حصان على مربع قوي؟ مين عنده رخ على ملف مفتوح؟ الإجابات دي بتديك صورة أسرع وأدق من حساب كل تبادل على حدة، وبتوريك على أي جناح تلعب.</p>
+<p class="enc-p">ولو لقيت نفسك بتحسب أكتر من دقيقة في موقف عادي، يبقى الحساب مش هيفيدك أكتر: العب على المبادئ، وسجّل الموقف وارجعله بعد المباراة بالتحليل.</p>
+</div>
+<div class="enc-sec"><h2>أخطاء المبتدئين الشائعة</h2>
+<p class="enc-p"><b>1. تبديل القطع من غير سبب.</b> المبتدئ بيبدّل عشان «يخفف الرقعة» أو «يبقى في أمان». النتيجة: بيوصل لنهاية وهو مش عارف يلعبها، أو بيسيب للخصم قطعة أقوى. التبادل لازم يكون له هدف: تحسين بنية، أو تخفيف هجوم، أو تبسيط وانت متقدم.</p>
+<p class="enc-p"><b>2. حساب التبادل بالعدد مش بالقيمة.</b> «عندي قطعتين وهو عنده قطعة، أنا كسبان». لأ. حصانين (6) مش أقوى من رخ (5) بالضرورة، ووزير (9) أقوى من رخ وفيل (8). احسب القيم.</p>
+<p class="enc-p"><b>3. إهمال البيدق المار في النهاية.</b> لاعب بيبدّل قطعة ببيدق مار قريب من الترقية ويفتكر إنه كسبان، وبعد نقلتين البيدق بيترقى ويقلب المباراة. البيدق المار على السادس أو السابع بيستاهل أكتر من قيمته الرقمية.</p>
+</div>
+<div class="enc-sec"><h2>تمارين</h2>
+<div class="enc-q"><p><b>تمرين 1.</b> خدت رخ وخسرت فيل. إيه صافي التبادل؟</p>
+<details><summary>الجواب</summary><p>كسبت 2. الرخ = 5 والفيل = 3، فالصافي لصالحك +2.</p></details></div>
+<div class="enc-q"><p><b>تمرين 2.</b> خدت وزير وخسرت رخ وفيل. هل التبادل كسبان ليك؟</p>
+<details><summary>الجواب</summary><p>لأ. الوزير = 9، والرخ + الفيل = 8، فخسرت 1. الفرق صغير لكنه مش لصالحك.</p></details></div>
+<div class="enc-q"><p><b>تمرين 3.</b> فيه تبادل قدامك: تاخد حصان (3) وتخسر رخ (5). تعملها؟</p>
+<details><summary>الجواب</summary><p>لأ، إلا لو التبادل بيعمل مات أو بيكسب تعادل مستحيل. 5 مقابل 3 خسارة 2، والخسارة دي بتفرق في النهاية.</p></details></div>
+<div class="enc-q"><p><b>تمرين 4.</b> رخك واقف في ملف مقفول ورا بيادقك من أول المباراة. قيمته الحقيقية إيه؟</p>
+<details><summary>الجواب</summary><p>أقل من 5 بكتير، لأنه مش قادر يشتغل. الحل: افتح الملف، أو حرّك الرخ لملف مفتوح أو لصف تالت/سابع.</p></details></div>
+<div class="enc-q"><p><b>تمرين 5.</b> إيه أقوى: وزير ولا رخين؟ وليه؟</p>
+<details><summary>الجواب</summary><p>رخين في أغلب المواقف (10 مقابل 9)، والأهم إنهم بيحموا بعض. لكن لو الملك مكشوف والوزير بيدي كشات متتالية، الوزير بيكسب.</p></details></div>
+<div class="enc-q"><p><b>تمرين 6.</b> سلسلة: انت بتاخد حصان (3)، الخصم بياخد فيل (3)، وانت بتاخد رخ (5). إيه صافي النتيجة؟</p>
+<details><summary>الجواب</summary><p>+5 لصالحك: خدت 3+5=8 وخسرت 3. الصافي 8-3=5.</p></details></div>
+<div class="enc-q"><p><b>تمرين 7.</b> إمتى البيدق الزيادة في النهاية يبقى أهم من قطعة؟</p>
+<details><summary>الجواب</summary><p>لما يكون بيدق مار على الصف السادس أو السابع وقريب من الترقية، أو لما تكون النهاية ملك وبيدق ضد ملك. ساعتها قيمته الحقيقية أعلى من قيمته الرقمية (1).</p></details></div>
+<div class="enc-q"><p><b>تمرين 8.</b> ليه الحصان بيساوي الفيل في الافتتاح وأقل منه في النهاية؟</p>
+<details><summary>الجواب</summary><p>في الافتتاح الرقعة مزحومة، والحصان بينط فوق القطع فيبقى فعّال. في النهاية الرقعة فاضية، والفيل بيغطي مسافات طويلة على لون واحد بسرعة، فبيبقى أقوى.</p></details></div>
+<div class="enc-q"><p><b>تمرين 9.</b> إيه أسرع طريقة تتعود بيها على حساب القيم في المباراة؟</p>
+<details><summary>الجواب</summary><p>قول القيمة بصوت واطي قبل كل أخذ: «باخد 3 وبدّي 3، يبقى متساوي» أو «باخد 5 وبدّي 3، يبقى كسبان 2». التكرار بيخلي الحساب تلقائي مع الوقت.</p></details></div>
+</div>
+<div class="enc-sec enc-rel"><h2>مواضيع قريبة</h2><ul style="list-style:none;padding:0;margin:0;display:grid;gap:10px">
+<li style="margin:0"><a href="/encyclopedia/trading-pieces" style="color:inherit;text-decoration:none;border-bottom:1px solid rgba(224,181,82,.35)">الدرس 7: التبادل — إمتى تبدّل وإمتى ترفض</a></li>
+<li style="margin:0"><a href="/encyclopedia/board-and-pieces" style="color:inherit;text-decoration:none;border-bottom:1px solid rgba(224,181,82,.35)">الدرس 1: الرقعة والقطع</a></li>
+<li style="margin:0"><a href="/encyclopedia/notation" style="color:inherit;text-decoration:none;border-bottom:1px solid rgba(224,181,82,.35)">الدرس 4: تسجيل النقلات وقراءة المباريات</a></li>
+<li style="margin:0"><a href="/encyclopedia/draws-and-rules" style="color:inherit;text-decoration:none;border-bottom:1px solid rgba(224,181,82,.35)">الدرس 3: التعادل وقواعد المباراة</a></li>
+</ul></div>
+<nav class="lesson-nav" aria-label="التنقل بين الدروس">
+<a class="ln-prev" href="/encyclopedia/notation"><span class="ln-dir" aria-hidden="true">→</span> <span class="ln-lbl">الدرس 4</span> <span class="ln-title">تسجيل النقلات وقراءة المباريات</span></a>
+<a class="ln-up" href="/encyclopedia#vol-1">كل دروس الأساسيات</a>
+<a class="ln-next" href="/encyclopedia/thinking-checklist"><span class="ln-lbl">الدرس 6</span> <span class="ln-title">إزاي تفكر في نقلة: قائمة الفحص</span> <span class="ln-dir" aria-hidden="true">←</span></a>
+</nav>
+<p class="enc-by">موسوعة الشطرنج. المحتوى أصلي مكتوب لهذا الموقع، وجميع حقوقه محفوظة.</p>
+</div>
+</main></div>
+</div>
+<script>(function(){var last=window.pageYOffset||0,t=null;
+document.body.classList.add('enc-hide');
+function show(){document.body.classList.remove('enc-hide');clearTimeout(t);t=setTimeout(function(){document.body.classList.add('enc-hide');},2600);}
+window.addEventListener('scroll',function(){var y=window.pageYOffset||0;
+if(y>last+3){document.body.classList.add('enc-hide');clearTimeout(t);}
+else if(y<last-3){show();}
+last=y;},{passive:true});
+document.addEventListener('touchstart',function(){clearTimeout(t);},{passive:true});
+})();</script>
+
+<script>(function(){
+var GLY={K:'\u2654',Q:'\u2655',R:'\u2656',B:'\u2657',N:'\u2658',P:'\u2659'};
+function grid(fen){var rows=[],p=fen.split(' ')[0].split('/'),i,j;
+for(i=0;i<8;i++){var r='',s=p[i];for(j=0;j<s.length;j++){var c=s[j];r+=(c>='1'&&c<='9')?new Array(parseInt(c,10)+1).join('.'):c;}rows.push(r);}return rows;}
+function draw(el,fens,k){var rows=grid(fens[k]),files='abcdefgh',h='',r,c;
+for(r=0;r<8;r++){h+='<div class="enc-lbl">'+(8-r)+'</div>';
+for(c=0;c<8;c++){var ch=rows[r][c],cls=(((r+c)%2===0)?'l':'d');
+if(ch==='.'){h+='<div class="enc-sq '+cls+'"></div>';}
+else{var up=ch===ch.toUpperCase();h+='<div class="enc-sq '+cls+'"><span class="'+(up?'wp':'bp')+'">'+(GLY[ch.toUpperCase()]||ch)+'</span></div>';}}}
+h+='<div class="enc-lbl"></div>';
+for(c=0;c<8;c++){h+='<div class="enc-lbl">'+files[c]+'</div>';}
+h+='<div class="enc-lbl"></div>';
+el.innerHTML=h;}
+function text(sans,k){var n=Math.ceil(k/2),out='';
+if(k===0){return 'وضع البداية';}
+for(var i=0;i<k;i++){out+=((i%2===0)?(' '+((i/2)+1)+'. '):' ')+sans[i];}
+return out;}
+document.querySelectorAll('.enc-pgn').forEach(function(root){
+var fens=JSON.parse(root.getAttribute('data-fens')),sans=JSON.parse(root.getAttribute('data-sans'));
+var boardEl=root.querySelector('.pgn-board'),stateEl=root.querySelector('.pgn-state');
+var k=0;
+function upd(){draw(boardEl,fens,k);stateEl.textContent=text(sans,k);}
+root.querySelectorAll('button').forEach(function(b){b.addEventListener('click',function(){
+var a=b.getAttribute('data-go');
+if(a==='start'){k=0;}else if(a==='prev'){k=Math.max(0,k-1);}else if(a==='next'){k=Math.min(sans.length,k+1);}else{k=sans.length;}
+upd();});});
+root.tabIndex=0;
+root.addEventListener('keydown',function(e){
+if(e.key==='ArrowLeft'){k=Math.max(0,k-1);upd();e.preventDefault();}
+if(e.key==='ArrowRight'){k=Math.min(sans.length,k+1);upd();e.preventDefault();}});
+upd();});
+})();</script>
+
+<footer class="site">
+  <div class="wrap">
+    <p class="small" data-i18n="footer_tagline">موسوعة الشطرنج — مجاني بالكامل</p>
+    <p class="small muted mt-note" data-i18n="mt_note"></p>
+    <p class="small ftr-rights">© <span id="year">2026</span> سامي صالح — جميع الحقوق محفوظة.</p>
+    <div class="flinks">
+      <a href="https://sami-apps.pages.dev">تطبيقاتي</a>
+      <a class="foot-one" href="https://rawabti.pages.dev" rel="noopener">كل روابطي</a>
+      <a href="/about" data-i18n="nav_about">عن التطبيق</a>
+      <a href="/rights" data-i18n="nav_rights">حقوق الملكية</a>
+      <a href="/privacy" data-i18n="nav_privacy">الخصوصية</a>
+      <a href="/terms" data-i18n="nav_terms">الشروط</a>
+      <a href="/contact" data-i18n="nav_contact">تواصل</a>
+    </div>
+  </div>
+  <nav class="langlinks" aria-label="اللغة"><span class="cur" aria-current="page" lang="ar">العربية</span><a href="/en/" hreflang="en" lang="en">English</a><a href="/es/" hreflang="es" lang="es">Español</a></nav>
+</footer>
+
+<script src="/engine.js?v=3"></script>
+<script src="/release.js"></script>
+<script src="/rules.js"></script>
+<script src="/busy.js?v=2"></script>
+<script src="/app.js?v=67"></script><script src="/pagelang.js?v=21"></script>
+<script src="/histnav.js?v=4" defer></script>
+
+<script src="/ar-numerals.js" defer></script>
+<script src="/counter.js?v=13" defer></script>
+<script src="/share.js" defer></script>
+<script>window.SAMI_INSTALL={name:'موسوعة الشطرنج',apk:'/download/latest.apk',manifest:'/manifest.webmanifest',sw:'/sw.js'};</script>
+<script src="/install-app.js?v=67" defer></script>
+<script>window.addEventListener('load',function(){if(window.SamiInstall){SamiInstall.auto();}});</script>
+<script src="/navgroups.js" defer></script>
+<script src="/update.js?v=298" defer></script>
+
+<script>(function(){
+var ORDER=[["board-and-pieces","الرقعة والقطع"],["check-mate-castling","الكش والمات والتبييت"],["draws-and-rules","التعادل وقواعد المباراة"],["notation","تسجيل النقلات"],["piece-values","قيمة القطع"],["thinking-checklist","إزاي تفكر في نقلة"],["trading-pieces","التبادل"],["full-game","مباراة كاملة"],["world-championship","تاريخ بطولة العالم"],["opening-principles","مبادئ الافتتاح"],["open-games","الافتتاحيات المفتوحة"],["semi-open","الصقلية ونصف المفتوحة"],["closed-openings","المواقف المغلقة"],["traps","الأفخاخ المشهورة"],["opening-mistakes","أخطاء الافتتاح"],["repertoire","بناء مجموعة افتتاحيات"],["tactics-fork-pin","الشوكة والتثبيت"],["sacrifices","التضحيات"],["pawns","البيادق والبنية"],["open-files","العمود المفتوح"],["bishop-pair","زوج الأسقفة"],["king-attack","الهجوم على الملك"],["outpost","المربع الأمامي"]];
+var wrap=document.querySelector('.enc-wrap'); if(!wrap) return;
+var slug=(location.pathname.split('/').pop()||'').replace('.html','');
+// فهرس جانبي
+var hs=[].slice.call(wrap.querySelectorAll('.enc-sec h2'));
+var side=document.getElementById('encSide');
+if(side&&hs.length){
+  var h=document.createElement('h2'); h.textContent='محتويات الدرس'; side.appendChild(h);
+  var ol=document.createElement('ol');
+  hs.forEach(function(el,i){ if(!el.id) el.id='sec'+i;
+    var li=document.createElement('li'), a=document.createElement('a');
+    a.href='#'+el.id; a.textContent=el.textContent.trim(); li.appendChild(a); ol.appendChild(li); });
+  side.appendChild(ol);
+}
+// شريط التقدم + تظليل الفهرس
+var bar=document.getElementById('encProgBar');
+function onScroll(){
+  var doc=document.documentElement, max=(doc.scrollHeight-doc.clientHeight)||1;
+  if(bar) bar.style.width=Math.min(100,Math.max(0,(doc.scrollTop||window.pageYOffset)/max*100))+'%';
+  var links=side?[].slice.call(side.querySelectorAll('a')):[];
+  var cur=null; hs.forEach(function(el,i){ if(el.getBoundingClientRect().top<160) cur=i; });
+  links.forEach(function(a,i){ a.classList.toggle('on', i===cur); });
+}
+window.addEventListener('scroll',onScroll,{passive:true}); window.addEventListener('resize',onScroll); onScroll();
+// تنقل بين الدروس + اسأل عن الدرس
+var idx=-1; ORDER.forEach(function(p,i){ if(p[0]===slug) idx=i; });
+var ask=document.createElement('p'); ask.className='enc-ask';
+ask.innerHTML='<a href="/feedback?topic=lesson&lesson='+encodeURIComponent(slug)+'">💬 اسأل عن الدرس</a>';
+wrap.appendChild(ask);
+})();</script>
+  <script src="/sami-colors.js?v=94" data-site="shatranj" data-name="موسوعة الشطرنج" data-icon="/brand/shatranj-v1/header.webp" defer></script>
+<script src="/sami-color-icon.js?v=4" defer></script>
+</body>
+</html>

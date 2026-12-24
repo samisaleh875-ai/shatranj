@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head><script>try{var s=localStorage.getItem("sami.a11y.v2"),p=null;if(s){try{p=(JSON.parse(s)||{}).palette}catch(e){}}if(!p)p=localStorage.getItem("jq_theme");if(p&&/^(bronze|sky|gold|emerald)$/.test(p))document.documentElement.setAttribute("data-jqt",p);}catch(e){}</script><script>try{var _q=(location.search.match(/[?&]lang=([a-z]{2})/)||[])[1];var _f=document.documentElement.getAttribute("data-force-lang");var _d=(document.documentElement.getAttribute("lang")||"ar").slice(0,2);var _l=_f||_q||localStorage.getItem("sc_lang")||_d;window.__langReady=function(){document.documentElement.removeAttribute("data-i18n-pending");};if(_l&&_l!=="ar"&&_l!==_d){document.documentElement.setAttribute("data-i18n-pending","1");var _st=document.createElement("style");_st.textContent="html[data-i18n-pending] body>*:not(script):not(style){visibility:hidden}"+"html[data-i18n-pending] body::before{content:\"\";position:fixed;left:50%;top:45%;width:34px;height:34px;margin:-17px 0 0 -17px;border:3px solid rgba(128,128,128,.28);border-top-color:var(--gold,#e0b552);border-radius:50%;animation:lspin .8s linear infinite;z-index:9999}"+"@keyframes lspin{to{transform:rotate(360deg)}}";(document.head||document.documentElement).appendChild(_st);window.__LANG_PRELOAD_P=fetch("/lang/"+_l+".json").then(function(r){return r.ok?r.json():null;}).then(function(j){return j?{code:_l,dict:j}:null;}).catch(function(){return null;});setTimeout(function(){try{window.__langReady();}catch(e){}},3000);}}catch(e){}</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title data-title-key="coords_01">ساعة شطرنج مجانية تشتغل على الموبايل | موسوعة الشطرنج</title>
+<meta name="description" content="ساعة شطرنج بسيطة وكبيرة: اختر الوقت والزيادة، اضغط نصيبك تبدأ، واضغط نصيب الخصم بعد كل نقلة. تشتغل من غير تسجيل ومن غير إنترنت.">
+<!-- preview build: remove the next line when the site goes public -->
+<meta name="robots" content="index,follow">
+<meta name="theme-color" content="#0a171d">
+<link rel="manifest" href="/manifest.webmanifest?v=3">
+<link rel="apple-touch-icon" href="/brand/shatranj-v1/apple-touch-icon.png?v=2">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="شطرنج">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="icon" href="/brand/shatranj-v1/favicon.ico?v=2" sizes="16x16 32x32 48x48 64x64"><link rel="icon" type="image/png" sizes="192x192" href="/brand/shatranj-v1/icon-192.png?v=2">
+<link rel="stylesheet" href="/style.css?v=94">
+<link rel="stylesheet" href="/install-app.css">
+<!--seo-->
+<link rel="canonical" href="https://mawso3at-alshatranj.pages.dev/clock">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="موسوعة الشطرنج">
+<meta property="og:locale" content="ar_AR">
+<meta property="og:title" content="ساعة شطرنج مجانية تشتغل على الموبايل">
+<meta property="og:description" content="ساعة شطرنج بسيطة وكبيرة: اختر الوقت والزيادة، اضغط نصيبك تبدأ، واضغط نصيب الخصم بعد كل نقلة. تشتغل من غير تسجيل ومن غير إنترنت.">
+<meta property="og:url" content="https://mawso3at-alshatranj.pages.dev/clock">
+<meta property="og:image" content="https://mawso3at-alshatranj.pages.dev/og-image.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="موسوعة الشطرنج: دروس وألغاز ولعب شطرنج">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="ساعة شطرنج مجانية تشتغل على الموبايل">
+<meta name="twitter:description" content="ساعة شطرنج بسيطة وكبيرة: اختر الوقت والزيادة، اضغط نصيبك تبدأ، واضغط نصيب الخصم بعد كل نقلة. تشتغل من غير تسجيل ومن غير إنترنت.">
+<meta name="twitter:image" content="https://mawso3at-alshatranj.pages.dev/og-image.png">
+<!--/seo-->
+<link rel="stylesheet" href="/navgroups.css">
+<style>
+.ck-wrap{max-width:520px;margin:0 auto}
+.ck-clocks{display:grid;gap:10px}
+.ck-side{display:grid;grid-template-columns:1fr auto;grid-template-areas:"n t" "i t";align-items:center;gap:2px 10px;width:100%;text-align:right;padding:14px 16px;border-radius:14px;border:2px solid var(--line);background:rgba(255,255,255,.03);color:inherit;font:inherit;cursor:pointer;touch-action:manipulation}
+.ck-side.on{border-color:var(--gold);background:rgba(224,181,82,.16);box-shadow:0 0 0 3px rgba(224,181,82,.18) inset}
+.ck-name{grid-area:n;font-size:1.1rem;font-weight:800}
+.ck-color{font-weight:600;opacity:.75;font-size:.95rem}
+.ck-inc{grid-area:i;font-size:.95rem;opacity:.7}
+.ck-time{grid-area:t;font-size:3.4rem;line-height:1;font-weight:900;font-variant-numeric:tabular-nums;letter-spacing:.01em;direction:ltr}
+.ck-side.low .ck-time{color:#ffb4a2}
+.ck-side.flag .ck-time{color:#ff7a5c}
+.ck-ctrls{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 4px}
+.ck-ctrls button{font:inherit;font-size:1.1rem;font-weight:700;padding:14px 20px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.05);color:inherit;cursor:pointer;flex:1 1 auto;min-height:52px}
+.ck-ctrls button:hover{border-color:var(--gold)}
+.ck-ctrls .ck-big{background:var(--gold);color:#1a1206;border-color:var(--gold)}
+.ck-msg{min-height:1.6em;font-size:1.15rem;font-weight:800;margin:10px 0 0}
+.ck-presets{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.ck-presets button{font:inherit;font-size:1.02rem;padding:10px 14px;border-radius:10px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:inherit;cursor:pointer;min-height:44px}
+.ck-presets button.on{background:rgba(224,181,82,.22);border-color:var(--gold);font-weight:800}
+.ck-custom{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin-top:10px}
+.ck-custom label{display:grid;gap:4px;font-size:1rem;font-weight:700}
+.ck-custom input{font:inherit;font-size:1.1rem;padding:10px;width:8em;border-radius:10px;border:1px solid var(--line);background:rgba(0,0,0,.25);color:inherit}
+.ck-custom button{font:inherit;font-size:1.05rem;font-weight:700;padding:11px 18px;border-radius:10px;border:1px solid var(--gold);background:rgba(224,181,82,.18);color:inherit;cursor:pointer;min-height:48px}
+details summary{cursor:pointer;font-weight:800;font-size:1.05rem;padding:6px 0}
+html[data-theme="light"] .ck-side{background:#fff}
+html[data-theme="light"] .ck-ctrls button,html[data-theme="light"] .ck-presets button{background:#fff}
+html[data-theme="light"] .ck-custom input{background:#fff}
+@media(max-width:420px){.ck-time{font-size:2.9rem}}
+</style>
+<script>try{var _k='sami.a11y.v1';if(!localStorage.getItem(_k)){var f=parseInt(localStorage.getItem('sc_fs')||'0',10)||0;var c=localStorage.getItem('sc_hc')==='1';if(f||c){localStorage.setItem(_k,JSON.stringify({index:Math.min(6,f+1),contrast:c}));}}var _t=localStorage.getItem('sc_theme');if((_t==='light'||_t==='dark')&&!localStorage.getItem('sh_theme')){localStorage.setItem('sh_theme',JSON.stringify(_t));}}catch(e){}</script><script src="/colors-bridge.js"></script><script defer src="/sami-a11y.js?v=3.0" data-mount="accessibility-slot" data-side="start"></script>
+<link rel="alternate" hreflang="ar" href="https://mawso3at-alshatranj.pages.dev/clock"><link rel="alternate" hreflang="en" href="https://mawso3at-alshatranj.pages.dev/en/clock"><link rel="alternate" hreflang="x-default" href="https://mawso3at-alshatranj.pages.dev/clock">
+<link rel="stylesheet" href="/sami-color-icon.css?v=3">
+</head>
+<body data-page="clock">
+<a class="skip" href="#main" data-i18n="skip">تخطَّ إلى المحتوى</a>
+
+<header class="site">
+  <div class="wrap">
+    <div class="bar">
+      <a class="brand" href="/">
+        <img class="logo" src="/brand/shatranj-v1/header.webp" alt="" width="34" height="34" decoding="async">
+        <span data-i18n="brand">موسوعة الشطرنج</span>
+      </a>
+      <div class="spacer"></div>
+      <a class="themebtn apk-hdr" id="apkHdr" href="/download/latest.apk" download data-i18n-aria="apk_btn" aria-label="تحميل التطبيق (APK)" title="تحميل التطبيق (APK) — الإصدار 1.28.1 · 3.8 ميجا"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v10"/><path d="M8 11l4 4 4-4"/><path d="M5 19h14"/></svg><span class="apk-hdr-t">تحميل</span></a><a class="themebtn ac-hdr" href="/account" data-i18n-aria="nav_account" aria-label="حسابي"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8.5" r="4"/><path d="M4.5 20c.9-3.6 4-5.5 7.5-5.5s6.6 1.9 7.5 5.5"/></svg></a>
+      <span id="accessibility-slot"></span><span class="langwrap" style="display:inline-flex;align-items:center;gap:4px"><select id="lang" class="langsel" data-i18n-aria="lang_aria" aria-label="اللغة"></select><span id="colorsSlot" class="colorslot"></span><div class="sc-wrap"><button class="sc-btn" type="button" aria-label="تغيير الألوان"></button></div></span>
+    </div>
+    <nav class="main" data-i18n-aria="menu" aria-label="القائمة">
+<div class="navhome"><a href="/" data-page="index" data-i18n="nav_home">الرئيسية</a></div>
+<div class="navhome"><a href="/mystats" data-page="mystats">إحصائياتي</a></div>
+<div class="navg" data-navgrp="play">
+<button type="button" class="navg-b" data-navg="play" data-i18n="navg_play" aria-expanded="false">شطرنج برو</button>
+<div class="navg-list">
+<a href="/pro" data-page="pro" data-i18n="nav_pro">قسم شطرنج برو</a>
+<a href="/#play" data-page="play" data-i18n="nav_play">العب</a>
+<a href="/replay" data-page="replay" data-i18n="nav_replay">مشغّل الأدوار</a>
+<a href="/games" data-page="games" data-i18n="nav_games">ألعاب</a>
+<a href="/duel" data-page="duel" data-i18n="nav_duel">لاعب ضد لاعب</a>
+<a href="/speed" data-page="speed" data-i18n="nav_speed">مسابقة السرعة</a>
+<a href="/rush" data-page="rush" data-i18n="nav_rush">تحدي الدقيقة</a>
+<a href="/impossible" data-page="impossible" data-i18n="nav_impossible">موقف مستحيل</a>
+<a href="/level" data-page="level" data-i18n="nav_level">مستواي</a>
+</div></div>
+<div class="navg" data-navgrp="puzzles">
+<button type="button" class="navg-b" data-navg="puzzles" data-i18n="navg_puzzles" aria-expanded="false">الألغاز</button>
+<div class="navg-list">
+<a href="/tactics" data-page="tactics" data-i18n="nav_tactics">تكتيكات الأبطال</a>
+<a href="/mate3" data-page="mate3" data-i18n="nav_mate3">كش مات في 3</a>
+<a href="/coords" data-page="coords" data-i18n="nav_coords">مدرّب الإحداثيات</a>
+<a href="/quiz" data-page="quiz" data-i18n="nav_quiz">اختبار القطع</a>
+<a href="/puzzles" data-page="puzzles" data-i18n="nav_puzzles">ألغاز</a><a href="/levels" data-page="levels">مستويات الألغاز</a><a href="/daily" data-page="daily" data-i18n="nav_daily">تحدي اليوم</a>
+<a href="/opening-quiz" data-page="opening-quiz" data-i18n="nav_oquiz">خمّن الافتتاح</a>
+</div></div>
+<div class="navg" data-navgrp="learn">
+<button type="button" class="navg-b" data-navg="learn" data-i18n="navg_learn" aria-expanded="false">التعلّم</button>
+<div class="navg-list">
+<a href="/rules" data-page="rules" data-i18n="nav_rules">قواعد</a>
+<a href="/mistakes" data-page="mistakes" data-i18n="nav_mistakes">أخطاء شائعة</a>
+<a href="/museum" data-page="museum" data-i18n="nav_museum">المتحف</a>
+<a href="/opening-tree" data-page="opening-tree" data-i18n="nav_opening_tree">شجرة الافتتاحيات</a>
+<a href="/openings" data-page="openings" data-i18n="nav_openings">موسوعة الافتتاحيات</a><a href="/opening-explorer" data-page="opening-explorer">عارض الافتتاحيات</a><a href="/puzzle-trainer" data-page="puzzle-trainer">مدرب الألغاز</a>
+<a href="/coach" data-page="coach" data-i18n="nav_coach">المدرّب</a>
+<a href="/endgames" data-page="endgames" data-i18n="nav_endgames">النهايات</a>
+<a href="/clock" data-page="clock" data-i18n="nav_clock">ساعة الشطرنج</a>
+<a href="/encyclopedia" data-page="enc" data-i18n="nav_enc">الموسوعة</a>
+<a href="/glossary" data-page="glossary" data-i18n="nav_glossary">مصطلحات</a>
+<a href="/videos" data-page="videos">دروس فيديو</a>
+</div></div>
+<div class="navg" data-navgrp="watch">
+<button type="button" class="navg-b" data-navg="watch" data-i18n="navg_watch" aria-expanded="false">المتابعة</button>
+<div class="navg-list">
+<a href="/news" data-page="news" data-i18n="nav_news">أخبار</a>
+<a href="/history" data-page="history" data-i18n="nav_history">تاريخ</a>
+<a href="/champions" data-page="champions" data-i18n="nav_champions">أبطال</a>
+<a href="/legends" data-page="legends" data-i18n="nav_legends">أسطورية</a>
+<a href="/tournaments" data-page="tournaments" data-i18n="nav_tournaments">البطولات</a>
+<a href="/channels" data-page="channels" data-i18n="nav_channels">قنوات</a>
+<a href="/videos" data-page="videos">دروس فيديو</a>
+</div></div>
+<div class="navg" data-navgrp="tools">
+<button type="button" class="navg-b" data-navg="tools" data-i18n="navg_tools" aria-expanded="false">الأدوات</button>
+<div class="navg-list">
+<a href="/tools" data-page="tools" data-i18n="nav_tools">كل الأدوات</a>
+<a href="/wallpapers" data-page="wallpapers" data-i18n="nav_wallpapers">خلفيات</a>
+<a href="/analyze" data-page="analyze" data-i18n="nav_analyze">تحليل</a>
+<a href="/game-review" data-page="game-review" data-i18n="nav_review">مراجعة مباراة</a>
+<a href="/leaderboard" data-page="leaderboard" data-i18n="nav_leaderboard">لوحة الصدارة</a>
+<a href="/download" data-page="download" data-i18n="nav_download">تحميل التطبيق</a>
+<a href="/feedback" data-page="feedback">آراء واقتراحات</a>
+</div></div>
+<div class="navg" data-navgrp="account">
+<button type="button" class="navg-b" data-navg="account" data-i18n="navg_account" aria-expanded="false">الحساب</button>
+<div class="navg-list">
+<a href="/account" data-page="account" data-i18n="nav_account">حسابي</a>
+<a href="/vip" data-page="vip" data-i18n="nav_vip">VIP</a>
+<a href="/mystats" data-page="mystats">إحصائياتي</a>
+</div></div>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="band">
+    <div class="wrap">
+      <h1>ساعة شطرنج</h1>
+      <p class="lead">ساعة مباراة تشتغل من غير تسجيل ومن غير إنترنت: اختار الوقت والزيادة، اضغط نصيبك أول ما تبدأ، وبعد كل نقلة اضغط نصيب الخصم. الأرقام كبيرة تتقرأ من بعيد.</p>
+      <section class="card">
+        <div class="ck-wrap">
+          <div class="ck-clocks">
+            <button type="button" class="ck-side" id="ckB" aria-pressed="false">
+              <span class="ck-name" id="ckBName">الخصم <span class="ck-color" id="ckBColor">الأسود</span></span>
+              <span class="ck-inc num" id="ckBInc"><bdi dir="ltr">+3</bdi></span>
+              <span class="ck-time num" id="ckBTime">5:00</span>
+            </button>
+            <button type="button" class="ck-side" id="ckW" aria-pressed="false">
+              <span class="ck-name" id="ckWName">أنت <span class="ck-color" id="ckWColor">الأبيض</span></span>
+              <span class="ck-inc num" id="ckWInc"><bdi dir="ltr">+3</bdi></span>
+              <span class="ck-time num" id="ckWTime">5:00</span>
+            </button>
+          </div>
+          <div class="ck-ctrls">
+            <button type="button" class="ck-big" id="ckStart">ابدأ</button>
+            <button type="button" id="ckPause" hidden>إيقاف مؤقت</button>
+            <button type="button" id="ckReset">إعادة</button>
+            <button type="button" id="ckFlip">اقلب الجانبين</button>
+          </div>
+          <p class="ck-msg" id="ckMsg" role="status" aria-live="assertive"></p>
+          <div class="ck-presets" id="ckPresets" role="group" aria-label="أوقات جاهزة">
+            <button type="button" data-m="1" data-i="0"><bdi dir="ltr">1</bdi> دقيقة</button>
+            <button type="button" data-m="3" data-i="2"><bdi dir="ltr">3+2</bdi></button>
+            <button type="button" data-m="5" data-i="0"><bdi dir="ltr">5</bdi> دقايق</button>
+            <button type="button" data-m="5" data-i="3"><bdi dir="ltr">5+3</bdi></button>
+            <button type="button" data-m="10" data-i="0"><bdi dir="ltr">10</bdi> دقايق</button>
+            <button type="button" data-m="10" data-i="5"><bdi dir="ltr">10+5</bdi></button>
+            <button type="button" data-m="15" data-i="10"><bdi dir="ltr">15+10</bdi></button>
+            <button type="button" data-m="25" data-i="10"><bdi dir="ltr">25+10</bdi></button>
+          </div>
+          <details>
+            <summary>وقت مخصص</summary>
+            <div class="ck-custom">
+              <label>دقايق<input id="ckMin" type="number" min="1" max="120" step="1" value="5" inputmode="numeric"></label>
+              <label>زيادة لكل نقلة<input id="ckIncS" type="number" min="0" max="60" step="1" value="3" inputmode="numeric"></label>
+              <button type="button" id="ckApply">طبّق</button>
+            </div>
+          </details>
+        </div>
+      </section>
+      <section class="card" style="margin-top:16px">
+        <h2 style="margin-top:0">إزاي تستخدمها</h2>
+        <p>اختار وقت من الأزرار الجاهزة، أو اكتب وقتك في «وقت مخصص». اضغط نصيب اللاعب اللي حيبدأ، والساعة بتبدأ تعدّ له. بعد ما تلعب نقلتك اضغط نصيب الخصم، والساعة بتتنقل له لوحدها. لو الوقت خلص بتظهر «انتهى وقت» وبتقف الساعة.</p>
+        <p>الزيادة بتتضاف لصاحب النقلة بعد ما يلعبها، زي ساعات البطولات. أقل من 20 ثانية بيظهر العُشر، ولما الوقت يقل بيبقى لونه أحمر عشان تلاحظه من بعيد.</p>
+        <p class="small muted">الساعة بتشتغل جوّه المتصفح من غير أي حساب، ومفيش أي حاجة بتتبعت لأي مكان. الشاشة بتفضل منوّرة طول ما الساعة شغالة على الموبايل.</p>
+      </section>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <p class="small" data-i18n="footer_tagline">موسوعة الشطرنج — مجاني بالكامل</p>
+    <p class="small muted mt-note" data-i18n="mt_note"></p>
+    <p class="small ftr-rights">© <span id="year">2026</span> <span data-i18n="footer_rights">سامي صالح — جميع الحقوق محفوظة.</span></p>
+    <div class="flinks">
+      <a href="https://sami-apps.pages.dev">تطبيقاتي</a>
+      <a class="foot-one" href="https://rawabti.pages.dev" rel="noopener">كل روابطي</a>
+      <a href="/about" data-i18n="nav_about">عن التطبيق</a>
+      <a href="/rights" data-i18n="nav_rights">حقوق الملكية</a>
+      <a href="/privacy" data-i18n="nav_privacy">الخصوصية</a>
+      <a href="/terms" data-i18n="nav_terms">الشروط</a>
+      <a href="/contact" data-i18n="nav_contact">تواصل</a>
+      <a href="/feedback">آراء واقتراحات</a>
+    </div>
+  </div>
+  <nav class="langlinks" aria-label="اللغة"><span class="cur" aria-current="page" lang="ar">العربية</span><a href="/en/" hreflang="en" lang="en">English</a><a href="/es/" hreflang="es" lang="es">Español</a></nav>
+</footer>
+
+<script src="/clock.js"></script>
+<script src="/release.js"></script>
+<script src="/busy.js?v=2"></script>
+<script src="/app.js?v=67"></script><script src="/pagelang.js?v=21"></script>
+<script src="/histnav.js?v=4" defer></script>
+
+<script src="/ar-numerals.js" defer></script>
+<script src="/counter.js?v=13" defer></script>
+<script src="/share.js" defer></script>
+<script>window.SAMI_INSTALL={name:'موسوعة الشطرنج',apk:'/download/latest.apk',manifest:'/manifest.webmanifest',sw:'/sw.js'};</script>
+<script src="/install-app.js?v=67" defer></script>
+<script>window.addEventListener('load',function(){if(window.SamiInstall){SamiInstall.auto();}});</script>
+<script src="/navgroups.js" defer></script>
+<script src="/update.js?v=298" defer></script>
+  <script src="/sami-colors.js?v=94" data-site="shatranj" data-name="موسوعة الشطرنج" data-icon="/brand/shatranj-v1/header.webp" defer></script>
+<script src="/sami-color-icon.js?v=4" defer></script>
+</body>
+</html>

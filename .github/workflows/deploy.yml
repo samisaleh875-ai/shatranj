@@ -1,0 +1,104 @@
+name: deploy
+
+# النشر من الريبو مش من شجرة محلية.
+# خطوة ١: فحص النسخة المرشّحة على معاينة حقيقية (نفس الدوال والقاعدة).
+# خطوة ٢: النشر على الإنتاج — بس لو خطوة ١ نجحت.
+# لو الفحص فشل: الـworkflow يفشل، مفيش نشر، واللي شغال يفضل زي ما هو.
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: production-deploy
+  cancel-in-progress: false
+
+env:
+  PROJECT: mawso3at-alshatranj
+
+jobs:
+  preflight:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: تركيب متصفح الفحص
+        run: |
+          set -euo pipefail
+          pip install --quiet playwright
+          python -m playwright install --with-deps chromium
+
+      - name: نشر نسخة فحص (preview) — الإنتاج ما بيتلمسش
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          set -euo pipefail
+          npx --yes wrangler@3 pages deploy . \
+            --project-name "$PROJECT" \
+            --branch "preflight-${GITHUB_SHA::8}" \
+            --commit-dirty=true 2>&1 | tee preview.log
+          URL="https://preflight-${GITHUB_SHA::8}.${PROJECT}.pages.dev"
+          echo "PREVIEW_URL=$URL" >> "$GITHUB_ENV"
+          echo "نسخة الفحص: $URL"
+
+      - name: استقرار النسخة على الـedge قبل الفحص
+        run: |
+          set -euo pipefail
+          # بعد النشر، edge كلاودفلير بيسلّم HTML قديم لنافذة قصيرة (اتشاف فعليًا
+          # بعد نشر 2026-12-24: الرئيسية رجّعت لينك قديم دقيقة تقريبًا). لو الفحص
+          # اشتغل في النافذة دي بيفشل على نسخة سليمة، فبنستنى لحد ما كل صفحة ترجّع
+          # ٢٠٠ قبل ما نشغّل الفحص. لو ما استقرّتش، الفحص بيكمّل وبيبلّغ بالحقيقة.
+          sleep 10
+          ready=0
+          for i in $(seq 1 12); do
+            ok=1
+            for p in / /pro /puzzles /vip /vip-lab; do
+              code=$(curl -s -o /dev/null -w '%{http_code}' "$PREVIEW_URL$p" || true)
+              if [ "$code" != "200" ]; then ok=0; fi
+            done
+            if [ "$ok" = "1" ]; then ready=1; echo "كل الصفحات بترجّع ٢٠٠ (محاولة $i)"; break; fi
+            sleep 5
+          done
+          if [ "$ready" != "1" ]; then
+            echo "تحذير: الصفحات ما استقرّتش على ٢٠٠ خلال ٧٠ ثانية — الفحص هيكمّل ويبلّغ بالتفاصيل"
+          fi
+
+      - name: فحص النسخة المرشّحة (٣٦٠/٣٩٠/١٣٦٦ · صفر سحب · صفر أخطاء · صفر ٤xx)
+        run: |
+          set -euo pipefail
+          python3 .github/scripts/preflight.py --base "$PREVIEW_URL" --pages /,/pro,/puzzles,/vip,/vip-lab --widths 360,390,1366
+
+  deploy:
+    needs: preflight
+    if: needs.preflight.result == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: النشر على الإنتاج
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          set -euo pipefail
+          npx --yes wrangler@3 pages deploy . \
+            --project-name "$PROJECT" \
+            --branch main \
+            --commit-dirty=true

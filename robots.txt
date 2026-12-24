@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://mawso3at-alshatranj.pages.dev/sitemap.xml

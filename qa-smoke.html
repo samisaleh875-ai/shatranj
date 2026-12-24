@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0a171d">
+<title>فاحص موسوعة الشطرنج | QA</title>
+<style>
+:root{color-scheme:dark;--bg:#0a171d;--panel:#122b34;--line:#1f4451;--ink:#eef6f8;--muted:#a9c0c9;--gold:#e0b552;--ok:#3fbf8f;--bad:#e46a5a}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 system-ui,"Segoe UI",Tahoma,Arial,sans-serif}
+main{max-width:1100px;margin:auto;padding:24px 16px}h1{font-size:clamp(1.5rem,5vw,2.2rem);margin:0 0 8px}p{color:var(--muted)}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}
+button{font:inherit;font-weight:700;padding:10px 16px;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--ink);cursor:pointer;min-height:44px}
+button.primary{background:#176b55;border-color:#25866b}button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}button:disabled{opacity:.55;cursor:wait}
+.summary{display:flex;gap:12px;flex-wrap:wrap;margin:16px 0}.metric{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px 14px;min-width:110px}.metric b{display:block;font-size:1.35rem}
+.progress{height:9px;background:var(--panel);border:1px solid var(--line);border-radius:99px;overflow:hidden}.progress span{display:block;height:100%;width:0;background:var(--gold);transition:width .15s}
+table{width:100%;border-collapse:collapse;background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden}th,td{text-align:start;padding:10px;border-bottom:1px solid var(--line)}th{color:var(--muted)}td.path{direction:ltr;text-align:left;overflow-wrap:anywhere}
+.status{font-weight:700}.ok{color:var(--ok)}.bad{color:var(--bad)}small{color:var(--muted)}a{color:var(--gold)}.filters{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:16px 0}.filters input{font:inherit;min-height:44px;min-width:220px;flex:1;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--ink)}
+@media(max-width:560px){th:nth-child(3),td:nth-child(3){display:none}main{padding:18px 12px}table{font-size:14px}th,td{padding:8px 6px}}
+</style>
+</head>
+<body>
+<main>
+<h1>فاحص موسوعة الشطرنج</h1>
+<p>يفحص روابط خريطة الموقع وملفات الصفحة الفعلية على النطاق الذي فُتحت منه. لا يغيّر ملفات الموقع ولا يرسل بيانات إلى خادم خارجي.</p>
+<div class="actions"><button class="primary" id="run" type="button">ابدأ الفحص الشامل</button><button id="copy" type="button" disabled>نسخ التقرير</button><button id="toggle" type="button" disabled>عرض كل النتائج</button></div>
+<div class="summary" aria-live="polite">
+<div class="metric"><small>إجمالي الموارد</small><b id="total">0</b></div>
+<div class="metric"><small>تم فحصها</small><b id="checked">0</b></div>
+<div class="metric"><small>ناجح</small><b id="passed">0</b></div>
+<div class="metric"><small>يحتاج مراجعة</small><b id="failed">0</b></div>
+</div>
+<div class="progress" aria-label="تقدم الفحص"><span id="bar"></span></div>
+<p id="message" role="status" aria-live="polite">اضغط «ابدأ الفحص» لتحميل خريطة الموقع واكتشاف الموارد تلقائيًا.</p>
+<div class="filters"><input id="filter" type="search" placeholder="ابحث في النتائج..." aria-label="ابحث في النتائج"></div>
+<table><thead><tr><th>المورد</th><th>الحالة</th><th>الزمن</th></tr></thead><tbody id="results"><tr><td colspan="3">لم يبدأ الفحص بعد.</td></tr></tbody></table>
+<p><small>حدود الفحص: HTTP يثبت استجابة المورد فقط، ولا يثبت صحة المحتوى أو عمل وظائف JavaScript أو منطق اللعب. روابط خريطة الموقع تُحوّل إلى مسارات على نطاق المعاينة الحالي. قد تُقيّد بعض الخوادم طلبات الفحص أو تمنع HEAD.</small></p>
+</main>
+<script>
+(function(){
+'use strict';
+var run=document.getElementById('run'),copy=document.getElementById('copy'),toggle=document.getElementById('toggle');
+var body=document.getElementById('results'),message=document.getElementById('message'),filter=document.getElementById('filter');
+var checked=document.getElementById('checked'),passed=document.getElementById('passed'),failed=document.getElementById('failed'),total=document.getElementById('total'),bar=document.getElementById('bar');
+var rows=[],showAll=false;
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+function add(map,label,path,type){
+ try{
+  var u=new URL(path,location.origin);
+  if(u.origin!==location.origin)return;
+  var key=u.pathname+u.search;
+  if(!map.has(key))map.set(key,{name:label||key,path:key,type:type||'صفحة'});
+ }catch(e){}
+}
+async function loadTargets(){
+ var map=new Map();
+ var sm=await fetch('/sitemap.xml',{cache:'no-store',credentials:'same-origin'});
+ if(!sm.ok)throw new Error('تعذر تحميل sitemap.xml (HTTP '+sm.status+')');
+ var xmlText=await sm.text(),xml=new DOMParser().parseFromString(xmlText,'application/xml');
+ if(xml.querySelector('parsererror'))throw new Error('ملف sitemap.xml ليس XML صالحًا');
+ var locs=Array.prototype.slice.call(xml.getElementsByTagName('loc'));
+ locs.forEach(function(node){add(map,'صفحة من خريطة الموقع',node.textContent,'صفحة');});
+ var home=await fetch('/',{cache:'no-store',credentials:'same-origin'});
+ if(!home.ok)throw new Error('تعذر تحميل الصفحة الرئيسية (HTTP '+home.status+')');
+ var html=await home.text(),doc=new DOMParser().parseFromString(html,'text/html');
+ Array.prototype.forEach.call(doc.querySelectorAll('script[src]'),function(el){add(map,'JavaScript: '+el.getAttribute('src'),el.getAttribute('src'),'ملف JS');});
+ Array.prototype.forEach.call(doc.querySelectorAll('link[href]'),function(el){
+  var rel=(el.getAttribute('rel')||'').toLowerCase();
+  if(/stylesheet|icon|manifest|preload|modulepreload/.test(rel))add(map,'ملف '+(rel||'link')+': '+el.getAttribute('href'),el.getAttribute('href'),'ملف واجهة');
+ });
+ Array.prototype.forEach.call(doc.querySelectorAll('img[src]'),function(el){add(map,'صورة: '+el.getAttribute('src'),el.getAttribute('src'),'صورة');});
+ return Array.from(map.values());
+}
+async function check(item){
+ var start=performance.now(),method='HEAD',response;
+ try{
+  response=await fetch(item.path,{method:'HEAD',cache:'no-store',credentials:'same-origin',redirect:'follow'});
+  if(response.status===405||response.status===501){method='GET';response=await fetch(item.path,{method:'GET',cache:'no-store',credentials:'same-origin',redirect:'follow'});}
+  return {name:item.name,path:item.path,type:item.type,status:response.status,ok:response.ok,ms:Math.round(performance.now()-start),method:method,finalUrl:response.url};
+ }catch(e){return {name:item.name,path:item.path,type:item.type,status:'ERR',ok:false,ms:Math.round(performance.now()-start),method:method,error:e&&e.message?e.message:'Network error'};}
+}
+function visibleRows(){
+ var q=filter.value.trim().toLowerCase();
+ return rows.filter(function(r){
+  return (showAll||!r.ok)&&(!q||(r.path+' '+r.name+' '+r.status).toLowerCase().indexOf(q)!==-1);
+ });
+}
+function render(){
+ var shown=visibleRows();
+ body.innerHTML=shown.map(function(r){return '<tr><td><small>'+esc(r.type)+'</small><br><span class="path">'+esc(r.path)+'</span></td><td class="status '+(r.ok?'ok':'bad')+'">'+(r.ok?'سليم':'مراجعة')+' · '+esc(r.status)+'</td><td>'+r.ms+' ms</td></tr>';}).join('')||'<tr><td colspan="3">لا توجد نتائج مطابقة.</td></tr>';
+ checked.textContent=rows.length;passed.textContent=rows.filter(function(r){return r.ok;}).length;failed.textContent=rows.filter(function(r){return !r.ok;}).length;
+ bar.style.width=(rows.length&&Number(total.textContent)?Math.round(rows.length/Number(total.textContent)*100):0)+'%';
+ toggle.textContent=showAll?'عرض الإخفاقات فقط':'عرض كل النتائج';
+}
+run.addEventListener('click',async function(){
+ run.disabled=true;copy.disabled=true;toggle.disabled=true;rows=[];showAll=false;body.innerHTML='';total.textContent='0';checked.textContent='0';passed.textContent='0';failed.textContent='0';bar.style.width='0%';
+ message.textContent='جارٍ قراءة خريطة الموقع واكتشاف ملفات الصفحة…';
+ try{
+  var targets=await loadTargets();total.textContent=targets.length;
+  if(!targets.length)throw new Error('لم يتم العثور على موارد قابلة للفحص.');
+  message.textContent='تم اكتشاف '+targets.length+' موردًا. جارٍ الفحص على دفعات…';
+  var cursor=0,workers=Array.from({length:8},async function(){
+   while(cursor<targets.length){
+    var index=cursor++,result=await check(targets[index]);rows[index]=result;
+    checked.textContent=rows.filter(Boolean).length;
+    passed.textContent=rows.filter(function(r){return r&&r.ok;}).length;
+    failed.textContent=rows.filter(function(r){return r&&!r.ok;}).length;
+    bar.style.width=Math.round(rows.filter(Boolean).length/targets.length*100)+'%';
+    if(index%10===0||index===targets.length-1)message.textContent='جارٍ الفحص: '+rows.filter(Boolean).length+' من '+targets.length;
+   }
+  });
+  await Promise.all(workers);render();
+  var bad=rows.filter(function(r){return !r.ok;}).length;
+  message.textContent='اكتمل الفحص: '+rows.length+' موردًا؛ '+(rows.length-bad)+' ناجح، و'+bad+' يحتاج مراجعة.';
+  copy.disabled=false;toggle.disabled=false;
+ }catch(e){message.textContent='تعذّر إكمال الفحص: '+(e&&e.message?e.message:'خطأ غير معروف');}
+ run.disabled=false;
+});
+toggle.addEventListener('click',function(){showAll=!showAll;render();});
+filter.addEventListener('input',render);
+copy.addEventListener('click',async function(){
+ var lines=['تقرير فحص موسوعة الشطرنج','النطاق: '+location.origin,'التاريخ: '+new Date().toISOString(),'الإجمالي: '+rows.length,'ناجح: '+rows.filter(function(r){return r.ok;}).length,'يحتاج مراجعة: '+rows.filter(function(r){return !r.ok;}).length,''];
+ rows.forEach(function(r){lines.push([r.type,r.name,r.path,r.status,r.ok?'OK':'CHECK',r.ms+'ms',r.method,r.error||''].join(' | '));});
+ try{await navigator.clipboard.writeText(lines.join('\n'));message.textContent='تم نسخ التقرير الكامل.';}
+ catch(e){message.textContent='تعذر النسخ التلقائي؛ استخدم تحديد النتائج ونسخها يدويًا.';}
+});
+})();
+</script>
+</body>
+</html>

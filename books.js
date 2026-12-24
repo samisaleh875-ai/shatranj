@@ -1,0 +1,36 @@
+(function(){
+var $=function(i){return document.getElementById(i)};
+var sl=$('bkLang'),st=$('bkTop'),sv=$('bkLvl'),q=$('bkQ'),out=$('bkList'),cnt=$('bkCount'),more=$('bkMore'),shown=0,cur=[],STEP=40;
+function opt(sel,all,map,key){var c={};BOOKS.forEach(function(b){c[b[key]]=(c[b[key]]||0)+1});var h='<option value="">'+all+'</option>';Object.keys(c).sort(function(a,b){return c[b]-c[a]}).forEach(function(k){h+='<option value="'+k+'">'+(map[k]||k)+' ('+c[k]+')</option>'});sel.innerHTML=h}
+opt(sl,'كل اللغات',BK.lang,'l');opt(st,'كل المواضيع',BK.top,'p');opt(sv,'كل المستويات',BK.lvl,'v');
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function card(b){
+var cov=b.cv?'<img class="bk-cv" src="'+esc(b.cv)+'" alt="" loading="lazy" decoding="async" width="120" height="160">':'<span class="bk-cv bk-cv-x" aria-hidden="true">📖</span>';
+var pg=b.pg?'<span>'+b.pg+' صفحة</span>':'';
+return '<li class="bk"><a class="bk-thumb" href="'+esc(b.u)+'" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true">'+cov+'</a><div class="bk-body"><h3 class="bk-t"><bdi dir="auto">'+esc(b.t)+'</bdi></h3><p class="bk-m">'+(b.a?'<bdi dir="auto">'+esc(b.a)+'</bdi> · ':'')+'<bdi dir="ltr">'+b.y+'</bdi> · '+(BK.lang[b.l]||b.l)+(pg?' · '+pg:'')+'</p><p class="bk-tags"><span>'+(BK.top[b.p]||b.p)+'</span><span>'+BK.lvl[b.v]+'</span><em>تصنيف تلقائي غير مراجع</em></p><p class="bk-l small muted">'+esc(b.c)+'</p><p class="bk-a"><a class="btn btn-primary" href="'+esc(b.u)+'" target="_blank" rel="noopener noreferrer">افتح صفحة الكتاب</a> <a class="btn btn-ghost" href="'+esc(b.f)+'" target="_blank" rel="noopener noreferrer">'+(b.k==='g'?'تحميل EPUB':'تحميل PDF')+'</a></p></div></li>'}
+var ENTOP={'openings':'Openings','endgames':'Endgames','history':'History','biography/games':'Biographies and games','tactics':'Tactics','strategy':'Strategy','bibliography':'Reference'};
+var isEN=function(){return document.documentElement.lang==='en'};
+function tname(k){return isEN()?(ENTOP[k]||k):(BK.top[k]||k)}
+var ORDER=['openings','endgames','history','biography/games','tactics','strategy','bibliography'],PER=6;
+function arNum(n){if(isEN())return String(n);return String(n).replace(/[0-9]/g,function(c){return '0123456789'[+c]})}
+function bookWord(n){if(isEN())return n+' books';if(n>=3&&n<=10)return arNum(n)+' كتب';return arNum(n)+' كتاب'}
+function secHead(p,n){return '<li class="bk-sec"><h2>'+esc(tname(p))+' <span class="small muted">('+bookWord(n)+')</span></h2></li>'}
+function drawGrouped(){
+  /* من غير فلتر: قايمة مقسومة أقسام، كل قسم بعدد كتبه وأول 6 كتب، والباقي بفلتر القسم */
+  var groups={};cur.forEach(function(b){var k=b.p||'strategy';(groups[k]=groups[k]||[]).push(b)});
+  var keys=ORDER.filter(function(k){return groups[k]}).concat(Object.keys(groups).filter(function(k){return ORDER.indexOf(k)<0}));
+  var h='';keys.forEach(function(k){var g=groups[k];h+=secHead(k,g.length);g.slice(0,PER).forEach(function(b){h+=card(b)});
+    if(g.length>PER)h+='<li class="bk-more"><button type="button" class="btn btn-ghost bk-seeall" data-t="'+esc(k)+'">شوف الـ'+g.length+' كتاب في '+esc(BK.top[k]||k)+'</button></li>'});
+  out.innerHTML=h;shown=cur.length;more.hidden=true;
+}
+function draw(reset){if(reset){out.innerHTML='';shown=0}var n=Math.min(cur.length,shown+STEP),h='';for(var i=shown;i<n;i++)h+=card(cur[i]);out.insertAdjacentHTML('beforeend',h);shown=n;more.hidden=shown>=cur.length}
+function workKey(b){return String(b.t||'').toLowerCase().replace(/[^a-z0-9\u0600-\u06FF]+/g,'')}
+function uniqN(a){var s={},n=0;a.forEach(function(b){var k=workKey(b);if(!s[k]){s[k]=1;n++}});return n}
+function countText(w){var t=uniqN(BOOKS),n=BOOKS.length;if(isEN())return (w===t?w+' works':w+' of '+t+' works')+' \u00b7 '+n+' copies';return (w===t?w+' \u0639\u0645\u0644':w+' \u0645\u0646 '+t+' \u0639\u0645\u0644')+' \u00b7 '+n+' \u0646\u0633\u062e\u0629'}
+function run(){var L=sl.value,T=st.value,V=sv.value,s=q.value.trim().toLowerCase();cur=BOOKS.filter(function(b){return(!L||b.l===L)&&(!T||b.p===T)&&(!V||b.v===V)&&(!s||(b.t+' '+b.a).toLowerCase().indexOf(s)>=0)});cnt.textContent=countText(uniqN(cur));
+  if(!L&&!T&&!V&&!s){drawGrouped();return}
+  draw(true)}
+[sl,st,sv].forEach(function(e){e.addEventListener('change',run)});q.addEventListener('input',run);more.addEventListener('click',function(){draw(false)});
+out.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.bk-seeall');if(!b)return;st.value=b.getAttribute('data-t');run();window.scrollTo({top:out.getBoundingClientRect().top+window.scrollY-70,behavior:'smooth'});});
+run();
+})();
