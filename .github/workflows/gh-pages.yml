@@ -112,13 +112,13 @@ jobs:
                           or re.match(r'^[A-Za-z][A-Za-z0-9+.-]*:', value)):
                           return value
                       return '../' + value
-                  html = re.sub(r'(?i)\\b(href|src|action|poster)\\s*=\\s*"([^"]+)"',
+                  html = re.sub(r'(?i)(href|src|action|poster)="([^"]+)"',
                                 lambda m: m.group(1) + '="' + lift_value(m.group(2)) + '"', html)
-                  html = re.sub(r"(?i)\\b(href|src|action|poster)\\s*=\\s*'([^']+)'",
+                  html = re.sub(r"(?i)(href|src|action|poster)='([^']+)'",
                                 lambda m: m.group(1) + "='" + lift_value(m.group(2)) + "'", html)
-                  html = re.sub(r'url\\(\\s*"([^"]+)"\\s*\\)',
+                  html = re.sub(r'url[(]"([^"]+)"[)]',
                                 lambda m: 'url("../' + m.group(1) + '")' if not m.group(1).startswith(('/', '#', 'data:', 'http:')) else m.group(0), html, flags=re.I)
-                  html = re.sub(r"url\\(\\s*'([^']+)'\\s*\\)",
+                  html = re.sub(r"url[(]'([^']+)'[)]",
                                 lambda m: "url('../" + m.group(1) + "')" if not m.group(1).startswith(('/', '#', 'data:', 'http:')) else m.group(0), html, flags=re.I)
                   open(dst, 'w', encoding='utf-8').write(html)
                   made += 1
