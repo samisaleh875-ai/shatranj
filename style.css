@@ -876,8 +876,8 @@ body.cl-prac-visible .si-fab{opacity:0;transform:translateY(16px);pointer-events
 .eg-tb.tb-draw{border-color:#8a5a30;background:#fbf1e2;color:#3b2a18}
 .eg-tb.tb-loss{border-color:#8c2f2f;background:#f8ecec;color:#3d1a1a}
 .eg-tb.tb-na{background:#eee;color:#33414a}
-html[data-jqt="night"] .eg-tb{background:#16202a;color:#e8eef2;border-color:#33424e}
-html[data-jqt="night"] .eg-tb .tb-src{color:#a9bcc8}
+html[data-jqt] .eg-tb{background:var(--si-card)!important;color:var(--si-ink)!important;border-color:var(--si-line)!important}
+html[data-jqt] .eg-tb .tb-src{color:var(--si-muted)!important}
 .eg-rule{border-inline-start:4px solid var(--gold);padding-inline-start:10px;margin:10px 0}
 .eg-steps{margin:8px 0 4px;padding-inline-start:22px}
 .eg-steps li{margin:4px 0}
@@ -1347,9 +1347,7 @@ html[data-jqt] .tcard[aria-pressed="true"] b,html[data-jqt] .tcard[aria-pressed=
    (كان .wrap جوه الهيدر بيترسم بلون الصفحة فيبقى النص الكريمي على فاتح = مش مقروء) */
 html[data-jqt] header .wrap,html[data-jqt] header .bar,html[data-jqt] header .barwrap,
 html[data-jqt] .site-header .wrap{background-color:transparent!important;background-image:none!important}
-html[data-jqt] header .wrap,html[data-jqt] header .wrap *{color:#fdf9ee!important}
-html[data-jqt="gold"] header .wrap,html[data-jqt="gold"] header .wrap *,
-html[data-jqt="night"] header .wrap,html[data-jqt="night"] header .wrap *{color:#1b1408!important}
+html[data-jqt] header .wrap,html[data-jqt] header .wrap *{color:var(--si-on-hd)!important}
 
 /* وصول أسهل: روابط الفوتر بمساحة لمس ٤٤px (طلب سامي) */
 footer a{display:inline-flex!important;align-items:center;min-height:44px!important;padding:0 8px!important;box-sizing:border-box}
@@ -1390,20 +1388,19 @@ html[data-jqt] a.lc-vn-a:not(#_nx),
 html[data-jqt] .lc-vnote .lc-vn-a:not(#_nx),
 html[data-jqt] .tab[aria-pressed="true"]:not(#_nx),
 html[data-jqt] button.tab[aria-pressed="true"]:not(#_nx),
-html[data-jqt] a.enc-cta:not(#_nx){color:#1b1408!important}
-/* حقوق الفوتر على الثيمات الداكنة: كان #4e6572 على #0f1620 = 2.97 */
-html[data-jqt="night"] .ftr-rights,
-html[data-jqt="navy"] .ftr-rights,
-html[data-jqt="charcoal"] .ftr-rights{color:#9fb0bf!important}
-/* بلاطة الزمن المختارة: أبيض على #1b8a6b كان 4.29 — تغميق بسيط لـ5.27 */
-html[data-jqt] .tcard[aria-pressed="true"]:not(#_nx){background:#197a5e!important}
+html[data-jqt] a.enc-cta:not(#_nx){color:var(--si-on-hd)!important}
+/* حقوق الفوتر تتبع الحبر الثانوي في كل سمة */
+html[data-jqt] .ftr-rights{color:var(--si-muted)!important}
+/* بلاطة الزمن المختارة: أكسنت السمة + حبر الهيدر */
+html[data-jqt] .tcard[aria-pressed="true"]:not(#_nx){background:var(--t-accent)!important;color:var(--si-on-hd)!important}
 /* ===== ٢٣ ديسمبر: صفحات فيها أسطح فاتحة محلية (صفحة التحميل) — تتحوّل لسطح الباليتة ===== */
-html[data-jqt] .si-br,html[data-jqt] .si-k{background-color:var(--si-card)!important;color:var(--si-ink)!important;border-color:var(--si-line)!important}
-html[data-jqt] .si-br *,html[data-jqt] .si-k *{color:var(--si-ink)!important}
-/* ===== ٢٣ ديسمبر: أزرار .btn في الثيم الليلي على تدرّج ذهبي فاتح — النص غامق ===== */
-html[data-jqt="night"] a.btn:not(#_nx),html[data-jqt="night"] button.btn:not(#_nx),
-html[data-jqt="night"] .btn-primary:not(#_nx),html[data-jqt="night"] a.btn:not(#_nx) *,
-html[data-jqt="night"] button.btn:not(#_nx) *,html[data-jqt="night"] .btn-primary:not(#_nx) *{color:#1b1408!important}
+html[data-jqt] .si-card,html[data-jqt] .si-br,html[data-jqt] .si-k,html[data-jqt] .si-mock,html[data-jqt] .si-menu{background-color:var(--si-card)!important;background-image:none!important;color:var(--si-ink)!important;border-color:var(--si-line)!important}
+html[data-jqt] .si-card *,html[data-jqt] .si-br *,html[data-jqt] .si-k *,html[data-jqt] .si-mock *,html[data-jqt] .si-menu *{color:var(--si-ink)!important;background-color:transparent!important;background-image:none!important}
+html[data-jqt] .si-card small,html[data-jqt] .si-br small{color:var(--si-muted)!important}
+/* أزرار السمة نصّها حبر الهيدر — في كل السمات */
+html[data-jqt] a.btn:not(.btn-ghost):not(#_nx),html[data-jqt] button.btn:not(.btn-ghost):not(#_nx),
+html[data-jqt] .btn-primary:not(#_nx),html[data-jqt] a.btn:not(.btn-ghost):not(#_nx) *,
+html[data-jqt] button.btn:not(.btn-ghost):not(#_nx) *,html[data-jqt] .btn-primary:not(#_nx) *{color:var(--si-on-hd)!important}
 /* ===== ٢٣ ديسمبر: أيقونة الألوان الموحّدة جوه صف أيقونات الهيدر بنفس مقاس التانية ===== */
 header.site .bar .sc-wrap{position:static!important;display:inline-flex!important;align-items:center!important;margin:0!important;order:7}
 header.site .bar .sc-wrap .sc-btn{width:38px!important;height:38px!important;min-width:38px!important;border-radius:10px!important;border:1px solid var(--line)!important;background:transparent!important;box-shadow:none!important;padding:0!important}
@@ -1484,29 +1481,6 @@ html[data-jqt] .sc-inline-row .sc-wrap .sc-menu .sc-foot{border-top:1px solid #4
 /* ===== Chessboard palette harmony — experimental, palette-aware only =====
    The board keeps a readable light/dark contrast while its wood/stone tint
    follows the selected site identity. Game rules and board state are untouched. */
-html[data-jqt]{
-  --chess-square-light:#eee4cf;
-  --chess-square-dark:#8a987e;
-  --chess-square-label-light:#59634f;
-  --chess-square-label-dark:#f4f5e9;
-  --chess-square-select:rgba(239,190,76,.58);
-  --chess-square-last:rgba(24,132,105,.34);
-  --chess-square-hint:rgba(239,190,76,.92);
-  --chess-board-frame:#233b45;
-}
-html[data-jqt="bronze"]{--chess-square-light:#f0e2cb;--chess-square-dark:#9b7650;--chess-board-frame:#493322}
-html[data-jqt="gold"]{--chess-square-light:#f5e9ce;--chess-square-dark:#a58a52;--chess-board-frame:#59431e}
-html[data-jqt="emerald"]{--chess-square-light:#e7efe3;--chess-square-dark:#67917b;--chess-board-frame:#173f34}
-html[data-jqt="sky"]{--chess-square-light:#e5f1f7;--chess-square-dark:#719bad;--chess-board-frame:#17475c}
-html[data-jqt="sand"]{--chess-square-light:#f3e8d1;--chess-square-dark:#aa8b59;--chess-board-frame:#514128}
-html[data-jqt="olive"]{--chess-square-light:#edf0df;--chess-square-dark:#929968;--chess-board-frame:#424a27}
-html[data-jqt="rose"]{--chess-square-light:#f7e7e9;--chess-square-dark:#b77f8e;--chess-board-frame:#542b38}
-html[data-jqt="amber"]{--chess-square-light:#f7ead5;--chess-square-dark:#b9894f;--chess-board-frame:#57391c}
-html[data-jqt="turquoise"]{--chess-square-light:#e3f1ed;--chess-square-dark:#639b94;--chess-board-frame:#174c49}
-html[data-jqt="navy"]{--chess-square-light:#e0e9f4;--chess-square-dark:#617da0;--chess-board-frame:#1b2c49}
-html[data-jqt="violet"]{--chess-square-light:#eee8f6;--chess-square-dark:#8b7aa9;--chess-board-frame:#382b58}
-html[data-jqt="charcoal"]{--chess-square-light:#e2e5e7;--chess-square-dark:#78838b;--chess-board-frame:#30383e}
-html[data-jqt="night"]{--chess-square-light:#dce4eb;--chess-square-dark:#53677b;--chess-board-frame:#172535}
 html[data-jqt] .board{
   border-color:var(--chess-board-frame)!important;
   box-shadow:0 14px 34px rgba(0,0,0,.28),0 0 0 3px rgba(35,59,69,.22);

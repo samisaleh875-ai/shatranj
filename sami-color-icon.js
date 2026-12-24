@@ -1,25 +1,29 @@
-/* أيقونة الألوان الموحّدة — سامي. عجلة ألوان + ١٦ سمة + حجم الخط. */
+/* أيقونة الألوان الموحّدة — سامي. عجلة ألوان + ١٦ سمة + حجم الخط.
+   قايمة السمات بتتقرأ من المصدر الوحيد للألوان (colors-bridge.js → window.SAMI_PALETTES)،
+   فمفيش أسماء أو ألوان مكرّرة هنا. */
 (function(){
-  var THEMES = [{"k": "night", "n": "أزرق ليلي", "bg": "#070d15", "a": "#4ec3ff", "g": "غامق"}, {"k": "graphite", "n": "رصاصي غامق", "bg": "#14181c", "a": "#7dc8ff", "g": "غامق"}, {"k": "plum", "n": "بنفسجي غامق", "bg": "#120d1f", "a": "#b89cff", "g": "غامق"}, {"k": "forest", "n": "أخضر غامق", "bg": "#08150f", "a": "#61d6a1", "g": "غامق"}, {"k": "sky", "n": "سماوي", "bg": "#eaf4fb", "a": "#0b5d89", "g": "فاتح"}, {"k": "cream", "n": "كريمي", "bg": "#f7f5f0", "a": "#1d5e89", "g": "فاتح"}, {"k": "mint", "n": "نعناعي", "bg": "#e9f7f1", "a": "#0e7955", "g": "فاتح"}, {"k": "rose", "n": "وردي فاتح", "bg": "#fdf0f2", "a": "#9a2a4c", "g": "فاتح"}, {"k": "ocean", "n": "محيطي", "bg": "#0b3a53", "a": "#80e3ff", "g": "ملوّن"}, {"k": "sand", "n": "رملي", "bg": "#fdf3e0", "a": "#895900", "g": "ملوّن"}, {"k": "lavender", "n": "لافندر", "bg": "#f3f0ff", "a": "#5a3eb6", "g": "ملوّن"}, {"k": "peach", "n": "خوخي", "bg": "#fff1e8", "a": "#a64912", "g": "ملوّن"}, {"k": "slate", "n": "أردوازي", "bg": "#eef1f4", "a": "#2a5a79", "g": "محايد"}, {"k": "warmgray", "n": "رمادي دافئ", "bg": "#f2f0ec", "a": "#395e79", "g": "محايد"}, {"k": "coolgray", "n": "رمادي بارد", "bg": "#eceff2", "a": "#26556e", "g": "محايد"}, {"k": "paper", "n": "ورقي", "bg": "#fbfaf7", "a": "#2f5e6a", "g": "محايد"}];
   var TICK = '<span class="sc-tick"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.6l3.1 3.1L13 4.9"/></svg></span>';
 
-  /* مصدر اللون الفعلي هو sami.color / data-jqt. sami:theme يحتفظ باسم خيار الواجهة للتوافق فقط. */
-  var PALETTE_MAP = {night:"night",graphite:"charcoal",plum:"violet",forest:"emerald",sky:"sky",cream:"gold",mint:"turquoise",rose:"rose",ocean:"navy",sand:"sand",lavender:"violet",peach:"amber",slate:"sky",warmgray:"sand",coolgray:"sky",paper:"gold"};
+  var SRC = window.SAMI_PALETTES || {};
+  var THEMES = Object.keys(SRC).map(function(k){
+    return {k: k, n: SRC[k].name, bg: SRC[k].bg, a: SRC[k].accent};
+  });
+
+  function canon(id){
+    if (window.SamiPalette && window.SamiPalette.canon) return window.SamiPalette.canon(id);
+    return SRC[id] ? id : null;
+  }
   function get(){
-    try{
-      var canonical=localStorage.getItem("sami.color");
-      var match=Object.keys(PALETTE_MAP).filter(function(k){return PALETTE_MAP[k]===canonical;})[0];
-      if(match) return match;
-      var alias=localStorage.getItem("sami:theme");
-      return alias && PALETTE_MAP[alias] ? alias : "sky";
-    }catch(e){ return "sky"; }
+    return canon(document.documentElement.getAttribute('data-jqt'));
   }
   function set(t){
-    var canonical=PALETTE_MAP[t];
-    if(!canonical) return;
-    try{ localStorage.setItem("sami:theme",t); localStorage.setItem("sami.color",canonical); }catch(e){}
-    document.documentElement.setAttribute("data-jqt",canonical);
-    if(document.body) document.body.setAttribute("data-jqt",canonical);
+    if (!SRC[t]) return;
+    if (window.SamiPalette && window.SamiPalette.apply) { window.SamiPalette.apply(t); }
+    else {
+      document.documentElement.setAttribute("data-jqt", t);
+      if (document.body) document.body.setAttribute("data-jqt", t);
+      try { localStorage.setItem("sami.color", t); } catch(e){}
+    }
   }
 
   function build(wrap){
@@ -111,17 +115,14 @@
     w.querySelectorAll(".sc-sw").forEach(function(b){ b.setAttribute("aria-checked", b.dataset.k === cur ? "true":"false"); });
   }
   function init(){
-    document.querySelectorAll(".sc-wrap").forEach(build);
-    /* ترحيل الاختيار القديم مرة واحدة إلى مصدر اللون الفعلي وتطبيقه عند بدء الصفحة. */
-    try{
-      var alias=localStorage.getItem("sami:theme");
-      var canonical=localStorage.getItem("sami.color");
-      if(canonical && Object.keys(PALETTE_MAP).some(function(k){return PALETTE_MAP[k]===canonical;})){
-        var first=Object.keys(PALETTE_MAP).filter(function(k){return PALETTE_MAP[k]===canonical;})[0];
-        if(first) set(first);
-      }else if(alias && PALETTE_MAP[alias]) set(alias);
-      document.querySelectorAll(".sc-wrap").forEach(sync);
-    }catch(e){}
+    /* المصدر هو data-jqt/sami.color؛ الجسر بيطبّقه في <head> بدري، وهنا بس نزامن الحالة */
+    try {
+      var saved = null;
+      try { saved = localStorage.getItem("sami.color"); } catch(e){}
+      var k = canon(document.documentElement.getAttribute("data-jqt")) || canon(saved);
+      if (k) set(k);
+      document.querySelectorAll(".sc-wrap").forEach(build);
+    } catch(e){}
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
   window.SamiColors = {
