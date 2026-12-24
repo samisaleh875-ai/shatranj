@@ -9,6 +9,7 @@ import { join, relative, sep } from 'node:path';
 
 const ROOT = process.cwd();
 const SITE_ORIGIN = 'https://mawso3at-alshatranj.pages.dev';
+const ALLOWED_ORIGINS = new Set([SITE_ORIGIN, 'https://samisaleh875-ai.github.io']);
 const LOCALES = ['ar', 'en', 'es'];
 const EXCLUDED = new Set(['node_modules', '.git', '.wrangler']);
 const INTENTIONAL_EMPTY_KEYS = new Set(['mt_note']);
