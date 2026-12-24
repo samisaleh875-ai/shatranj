@@ -53,6 +53,7 @@ function isRedirect(urlPath) {
 
 const missingRoutes = [];
 const missingAssets = [];
+const missingDeploymentPrefix = [];
 let links = 0, assets = 0, pagesWithMain = 0, pagesWithTitle = 0;
 const langCounts = { ar: 0, en: 0, es: 0, other: 0 };
 for (const file of htmlFiles) {
@@ -66,6 +67,10 @@ for (const file of htmlFiles) {
     const attr = m[1].toLowerCase(), value = m[2].trim();
     if (/^(?:https?:|mailto:|tel:|data:|javascript:|blob:|#|\/\/)/i.test(value)) continue;
     if (value.startsWith('{') || value.includes('${')) continue;
+    if (value.startsWith('/') && value !== '/shatranj' && !value.startsWith('/shatranj/')) {
+      missingDeploymentPrefix.push({ page: rel, ref: value, attr });
+      continue;
+    }
     if (attr === 'href') {
       if (/\.(?:css|js|png|jpe?g|webp|svg|ico|json|xml|pdf|mp3|mp4|webmanifest|wasm|woff2?)(?:[?#]|$)/i.test(value)) {
         assets++;
@@ -102,6 +107,6 @@ const report = {
   note: 'Unresolved references require manual review; dynamic routes and server-side redirects may be false positives.'
 };
 console.log(JSON.stringify(report, null, 2));
-if (process.argv.includes('--strict') && (missingRoutes.length > 0 || missingAssets.length > 0)) {
+if (process.argv.includes('--strict') && (missingRoutes.length > 0 || missingAssets.length > 0 || missingDeploymentPrefix.length > 0)) {
   process.exitCode = 1;
 }
