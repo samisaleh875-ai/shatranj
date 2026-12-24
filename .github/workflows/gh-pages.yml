@@ -52,7 +52,7 @@ jobs:
               if f.lower().endswith('.html'):
                   bridge_tag = '<script src="/shatranj/api-bridge.js"></script>'
                   if bridge_tag not in s:
-                      s, inserted = re.subn(r'(<head\\b[^>]*>)', r'\\1\\n' + bridge_tag, s, count=1, flags=re.I)
+                      s, inserted = re.subn(r'(<head\b[^>]*>)', r'\1\n' + bridge_tag, s, count=1, flags=re.I)
                       n['bridge'] += inserted
               # 2) الكوكيز محتاجة include عبر الأصل
               s = s.replace("credentials: 'same-origin'", "credentials: 'include'")
