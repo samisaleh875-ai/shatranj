@@ -25,6 +25,7 @@ jobs:
           node --check app.js
           node --check api-bridge.js
           node --check scripts/test-api-bridge.mjs
+          node --check scripts/test-preview-build.mjs
           node --check engine.js
           node --check play.js
           node --check release.js
@@ -59,6 +60,8 @@ jobs:
         run: node scripts/audit-deployment-seo.mjs > deployment-seo-audit.json
       - name: Build GitHub Pages project-scope preview
         run: node scripts/build-github-pages-preview.mjs
+      - name: Verify generated preview API and offline integration
+        run: node scripts/test-preview-build.mjs
       - name: Audit built preview routes and local assets
         run: |
           cd preview-site
