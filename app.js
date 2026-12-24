@@ -827,9 +827,12 @@
 
 /* ---------- in-app update check ----------
  * The installed app sends its build in the user agent (ShatranjProApp/1.28.1)
- * or as ?appv=1.28.1. The site compares it with /version.json and, if the
- * build is older, shows a full-width bar at the top that installs the new APK
- * over the old one. Nothing is shown in a normal browser.
+ * or as ?appv=1.28.1. The site compares it with version.json's `latest` object
+ * (version + url + bytes + sha256 — the same numbers release.js shows) and, if
+ * the build is older, shows a full-width bar at the top that installs the new
+ * APK over the old one. Nothing is shown in a normal browser.
+ * An older version.json that still carries `latest` as a plain version string
+ * keeps working; the rest of the fields just fall back to their defaults.
  */
 (function (w, d) {
   'use strict';
@@ -854,7 +857,7 @@
     }
     return false;
   }
-  function mount(cur, meta) {
+  function mount(cur, meta, L) {
     if (d.getElementById('appUpdBar')) return;
     var uiLang = (d.body && d.body.getAttribute('data-lang')) || d.documentElement.lang || 'ar';
     var ar = uiLang.toLowerCase().indexOf('ar') === 0;
@@ -878,13 +881,16 @@
     var bar = d.createElement('div');
     bar.id = 'appUpdBar';
     bar.setAttribute('role', 'alert');
+    var sub = [];
+    if (L.bytes > 0) sub.push(ar ? 'الحجم ' + (L.bytes / 1048576).toFixed(1) + ' ميجا'
+                               : (L.bytes / 1048576).toFixed(1) + ' MB');
+    if (needUninstall) sub.push(ar ? 'نسختك تجريبية، فامسحها مرة واحدة الأول.' : 'Your build is debug-signed: uninstall it once first.');
+    var subHtml = sub.length ? '<small>' + sub.join(' · ') + '</small>' : '';
     var t = ar
-      ? '<span class="au-txt">نسخة جديدة (' + meta.latest + '): دوس تحديث وتتثبت فوق القديمة.' +
-        (needUninstall ? '<small>نسختك تجريبية، فامسحها مرة واحدة الأول.</small>' : '') + '</span>'
-      : '<span class="au-txt">New version (' + meta.latest + '): tap update, it installs over the old one.' +
-        (needUninstall ? '<small>Your build is debug-signed: uninstall it once first.</small>' : '') + '</span>';
+      ? '<span class="au-txt">نسخة جديدة (' + L.version + '): دوس تحديث وتتثبت فوق القديمة.' + subHtml + '</span>'
+      : '<span class="au-txt">New version (' + L.version + '): tap update, it installs over the old one.' + subHtml + '</span>';
     bar.innerHTML = t +
-      '<a class="au-go" href="' + (meta.apk || '/download/latest.apk') + '" download>' + (ar ? 'تحديث' : 'Update') + '</a>' +
+      '<a class="au-go" href="' + L.url + '"' + (L.filename ? ' download="' + L.filename + '"' : ' download') + '>' + (ar ? 'تحديث' : 'Update') + '</a>' +
       '<button class="au-x" type="button" aria-label="' + (ar ? 'إغلاق' : 'Close') + '">×</button>';
     d.body.appendChild(bar);
     function pad() { d.body.style.paddingTop = bar.offsetHeight + 'px'; }
@@ -895,14 +901,31 @@
       bar.remove();
     });
   }
+  /* `latest` في version.json هو المصدر الوحيد لرقم إصدار التطبيق وملفه:
+     { version, url, bytes, sha256, filename } — نفس أرقام release.js. */
+  function latestOf(meta) {
+    var L = meta && meta.latest;
+    if (!L) return null;
+    if (typeof L === 'string' || typeof L === 'number') L = { version: L };
+    var v = String(L.version == null ? '' : L.version).trim();
+    if (!/^\d+(?:\.\d+){0,3}$/.test(v)) return null;
+    return {
+      version: v,
+      url: L.url || meta.apk || '/download/latest.apk',
+      filename: L.filename || '',
+      bytes: parseInt(L.bytes, 10) || 0,
+      sha256: String(L.sha256 || '')
+    };
+  }
   function check() {
     var cur = appVersion();
     if (!cur) return;
     fetch('/version.json?t=' + Date.now(), { cache: 'no-store' })
       .then(function (r) { return r.ok ? r.json() : null; })
       .then(function (meta) {
-        if (!meta || !meta.latest) return;
-        if (older(cur, meta.latest)) mount(cur, meta);
+        var L = latestOf(meta);
+        if (!L) return;
+        if (older(cur, L.version)) mount(cur, meta, L);
       })
       .catch(function () {});
   }

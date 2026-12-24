@@ -4,10 +4,10 @@
    and /download/latest.apk redirects to it (see _redirects). */
 window.RELEASE = {
   version: '1.28.1',
-  bytes: 4275248,
-  date: '2026-12-06',
+  bytes: 3984432,
+  date: '2026-12-16',
   filename: 'ShatranjPro-1.28.1.apk',
-  sha256: '27beacc4cb032a4231b4811d33113cb7e444707749e54533568009672d736a9e',
+  sha256: '366b496c8318595ce4dbe8c111712d67e4ba689ddd9a93a9a32a00c68075d3df',
   url: '/download/latest.apk'
 };
 

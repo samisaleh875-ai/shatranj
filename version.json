@@ -1,1 +1,12 @@
-{"version": "sc-v358", "built": "2026-12-11T16:19:31+00:00"}
+{
+  "version": "sc-v358",
+  "built": "2026-12-11T16:19:31+00:00",
+  "latest": {
+    "version": "1.28.1",
+    "url": "/shatranj/download/latest.apk",
+    "bytes": 3984432,
+    "sha256": "366b496c8318595ce4dbe8c111712d67e4ba689ddd9a93a9a32a00c68075d3df",
+    "filename": "ShatranjPro-1.28.1.apk",
+    "date": "2026-12-16"
+  }
+}
