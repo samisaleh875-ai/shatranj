@@ -731,7 +731,7 @@
 (function () {
   if ('serviceWorker' in navigator && location.protocol === 'https:') {
     window.addEventListener('load', function () {
-      navigator.serviceWorker.register('/sw.js', { scope: '/', updateViaCache: 'none' }).then(function (reg) {
+      navigator.serviceWorker.register('/shatranj/sw.js', { scope: '/shatranj/', updateViaCache: 'none' }).then(function (reg) {
         try { reg.update(); } catch (e) {}
         try {
           reg.addEventListener('updatefound', function () {
