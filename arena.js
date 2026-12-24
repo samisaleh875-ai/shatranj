@@ -54,8 +54,8 @@
       '<p class="small muted" style="margin:0">أرينا ' + esc(a.label) + ' · ' + esc(a.day) + ' · ' + num(a.minutes) + '+' + num(a.inc) + ' · ساعة واحدة</p>' +
       '<h2 style="margin:8px 0 4px">' + esc(state) + '</h2>' +
       '<p class="small muted" style="margin:0">' + esc(when) + ' · ' + num(a.players) + ' لاعب داخلين</p>';
-    if (d.joined) {
-      h += '<p style="margin:12px 0 0">أنت داخل البطولة: <b>' + half(d.me.score) + '</b> نقطة في <b>' + d.me.games + '</b> مباراة.</p>' +
+    if (d.joined && d.me && typeof d.me === 'object') {
+      h += '<p style="margin:12px 0 0">أنت داخل البطولة: <b>' + half(d.me.score) + '</b> نقطة في <b>' + num(d.me.games) + '</b> مباراة.</p>' +
         '<p class="small muted" style="margin:6px 0 0">' + (d.me.room ? 'بتلعب دلوقتي…' : 'مستني التزويج، الصفحة بتتحدث لوحدها.') + '</p>';
     } else if (a.status !== 'closed') {
       h += '<p style="margin:14px 0 0"><button class="btn btn-primary btn-xl" id="arJoin" type="button">ادخل البطولة</button></p>';
