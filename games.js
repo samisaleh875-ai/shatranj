@@ -3,8 +3,17 @@
   'use strict';
   var $ = function (id) { return document.getElementById(id); };
   function beep(k) { try { if (window.Sound && window.Sound.play) window.Sound.play(k); } catch (e) {} }
-  function readNum(k) { try { var v = localStorage.getItem(k); return v ? Number(v) : 0; } catch (e) { return 0; } }
-  function writeNum(k, v) { try { localStorage.setItem(k, String(v)); } catch (e) {} }
+  function readNum(k) {
+    try {
+      var raw = localStorage.getItem(k), value = raw === null ? 0 : Number(raw);
+      return isFinite(value) && value >= 0 ? Math.floor(value) : 0;
+    } catch (e) { return 0; }
+  }
+  function writeNum(k, v) {
+    var value = Number(v);
+    if (!isFinite(value) || value < 0) return;
+    try { localStorage.setItem(k, String(Math.floor(value))); } catch (e) {}
+  }
   function pad(n) { return (n < 10 ? '0' : '') + n; }
   function fmt(ms) { var s = Math.max(0, Math.round(ms / 1000)); return pad(Math.floor(s / 60)) + ':' + pad(s % 60); }
   var FILES = 'abcdefgh';
