@@ -17,7 +17,7 @@ fs.mkdirSync(OUT, { recursive: true });
 function walk(src, rel='') {
   for (const ent of fs.readdirSync(src, {withFileTypes:true})) {
     if (SKIP.has(ent.name)) continue;
-    const full = path.join(src, ent.name);
+].join('\n') + '\n');
     const sub = path.posix.join(rel, ent.name);
     if (ent.isDirectory()) { fs.mkdirSync(path.join(OUT, sub), {recursive:true}); walk(full, sub); continue; }
     if (!ent.isFile()) continue;
