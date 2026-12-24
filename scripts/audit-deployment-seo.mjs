@@ -61,3 +61,8 @@ const report = {
   findings
 };
 console.log(JSON.stringify(report, null, 2));
+if (findings.length) {
+  console.error('Deployment SEO audit failed: ' + findings.length + ' canonical, hreflang, or og:url mismatches.');
+  process.exitCode = 1;
+}
+

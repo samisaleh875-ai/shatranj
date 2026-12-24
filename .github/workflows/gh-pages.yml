@@ -104,7 +104,23 @@ jobs:
                   if os.path.exists(dst):
                       continue
                   os.makedirs(dst_dir, exist_ok=True)
-                  shutil.copyfile(src, dst)
+                  html = open(src, encoding='utf-8').read()
+                  # The generated /X/index.html is one directory deeper than /X.html.
+                  # Lift relative references so copied pages retain the same assets and routes.
+                  def lift_value(value):
+                      if (value.startswith(('/', '#', '?')) or value.startswith('//')
+                          or re.match(r'^[A-Za-z][A-Za-z0-9+.-]*:', value)):
+                          return value
+                      return '../' + value
+                  html = re.sub(r'(href|src|action|poster)="([^"]+)"',
+                                lambda m: m.group(1) + '="' + lift_value(m.group(2)) + '"', html, flags=re.I)
+                  html = re.sub(r"(href|src|action|poster)='([^']+)'",
+                                lambda m: m.group(1) + "='" + lift_value(m.group(2)) + "'", html, flags=re.I)
+                  html = re.sub(r'url[(]"([^"]+)"[)]',
+                                lambda m: 'url("../' + m.group(1) + '")' if not m.group(1).startswith(('/', '#', 'data:', 'http:')) else m.group(0), html, flags=re.I)
+                  html = re.sub(r"url[(]'([^']+)'[)]",
+                                lambda m: "url('../" + m.group(1) + "')" if not m.group(1).startswith(('/', '#', 'data:', 'http:')) else m.group(0), html, flags=re.I)
+                  open(dst, 'w', encoding='utf-8').write(html)
                   made += 1
           # 2) قواعد _redirects القديمة تتحول لصفحات تحويل
           red = 0
@@ -200,6 +216,7 @@ jobs:
         run: |
           set -euo pipefail
           node scripts/test-chess-engine.mjs
+          node scripts/test-pwa-config.mjs
           node scripts/audit-routes.mjs
           node scripts/audit-deployment-seo.mjs
       - uses: actions/upload-pages-artifact@v3
