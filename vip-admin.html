@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>لوحة إدارة VIP — موسوعة الشطرنج</title>
+<style>
+:root{--bg:#08131a;--panel:#0f2430;--panel2:#143141;--line:#22475c;--ink:#e9f6fb;--muted:#9fb9c6;--gold:#e0b552;--ok:#35d0a5;--bad:#ff6d72;--blue:#4ec3ff}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 10% 0%,rgba(78,195,255,.10),transparent 45%),var(--bg);color:var(--ink);font:16px/1.7 "Segoe UI",Tahoma,system-ui,sans-serif;padding:18px}
+.wrap{max-width:900px;margin:0 auto}
+h1{font-size:1.5rem;margin:6px 0 4px}
+h2{font-size:1.15rem;margin:0 0 10px;color:var(--gold)}
+p.sub{color:var(--muted);margin:0 0 18px;font-size:.95rem}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px;margin:0 0 16px}
+label{display:block;font-size:.9rem;color:var(--muted);margin:8px 0 4px}
+input,select{width:100%;padding:11px 12px;border-radius:10px;border:1px solid var(--line);background:var(--panel2);color:var(--ink);font:inherit}
+button{cursor:pointer;border:0;border-radius:10px;padding:11px 16px;font:inherit;font-weight:700;background:var(--blue);color:#04121a;margin-top:10px}
+button.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+button.warn{background:var(--bad);color:#1b0304}
+button:disabled{opacity:.55;cursor:default}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.row>*{flex:1 1 180px}
+pre{white-space:pre-wrap;word-break:break-word;background:#04101a;border:1px solid var(--line);border-radius:10px;padding:10px;margin:10px 0 0;font-size:.85rem;max-height:260px;overflow:auto}
+.status{margin:10px 0 0;font-size:.92rem}
+.status.ok{color:var(--ok)}.status.bad{color:var(--bad)}.status.info{color:var(--muted)}
+table{width:100%;border-collapse:collapse;font-size:.9rem;margin-top:8px}
+th,td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:start;vertical-align:top}
+th{color:var(--muted);font-weight:600}
+.hide{display:none!important}
+.tag{display:inline-block;padding:2px 8px;border-radius:999px;border:1px solid var(--line);font-size:.78rem;color:var(--muted)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>لوحة إدارة VIP</h1>
+  <p class="sub">صفحة خاصة — مش مربوطة من أي قائمة في الموقع. كل النداءات بتروح على <code>/api/admin/*</code> بجلسة إدارة.</p>
+
+  <section class="card" id="loginCard">
+    <h2>الدخول</h2>
+    <label for="pass">كلمة سر الإدارة</label>
+    <input id="pass" type="password" autocomplete="current-password" dir="ltr">
+    <button id="btnLogin">دخول</button>
+    <p id="loginOut" class="status info" role="status" aria-live="polite"></p>
+  </section>
+
+  <div id="app" class="hide">
+    <section class="card">
+      <h2>طلبات الاشتراك</h2>
+      <div class="row">
+        <button class="ghost" id="btnReload">تحديث الطلبات</button>
+        <button class="ghost" id="btnLogout">خروج</button>
+      </div>
+      <p id="reqOut" class="status info"></p>
+      <div id="reqTable"></div>
+    </section>
+
+    <section class="card">
+      <h2>تفعيل على حساب بالاسم</h2>
+      <div class="row">
+        <div><label for="actUser">اسم المستخدم</label><input id="actUser" dir="ltr" placeholder="probe_1225"></div>
+        <div><label for="actPlan">الخطة</label><select id="actPlan"><option value="month">شهر</option><option value="year">سنة</option></select></div>
+      </div>
+      <button id="btnActivate">فعّل</button>
+      <p id="actOut" class="status info"></p>
+    </section>
+
+    <section class="card">
+      <h2>كود لطلب</h2>
+      <div class="row">
+        <div><label for="codeReq">رقم الطلب (R…)</label><input id="codeReq" dir="ltr" placeholder="R123ABC"></div>
+      </div>
+      <button id="btnCode">ولّد كود</button>
+      <p id="codeOut" class="status info"></p>
+    </section>
+
+    <section class="card">
+      <h2>إلغاء كود</h2>
+      <div class="row">
+        <div><label for="revCode">الكود</label><input id="revCode" dir="ltr" placeholder="ABCD1234"></div>
+      </div>
+      <button class="warn" id="btnRevoke">ألغِ الكود</button>
+      <p id="revOut" class="status info"></p>
+    </section>
+
+    <section class="card">
+      <h2>مفاتيح التخزين (حذف حساب تجريبي)</h2>
+      <label for="kvPrefix">بادئة المفتاح (٣ حروف على الأقل)</label>
+      <input id="kvPrefix" dir="ltr" placeholder="u:probe">
+      <div class="row">
+        <button class="ghost" id="btnKvFind">اعرض المفاتيح</button>
+        <button class="warn" id="btnKvDel">امسح المفاتيح المختارة</button>
+      </div>
+      <div id="kvList"></div>
+      <p id="kvOut" class="status info"></p>
+    </section>
+  </div>
+</div>
+
+<script>
+(function () {
+  'use strict';
+  var API = '/api/admin/';
+  var $ = function (id) { return document.getElementById(id); };
+  function say(el, txt, kind) { if (!el) return; el.textContent = txt; el.className = 'status ' + (kind || 'info'); }
+
+  function call(path, method, body) {
+    var opt = { method: method || 'GET', credentials: 'include', cache: 'no-store', headers: { 'x-requested-with': 'sc' } };
+    if (body) { opt.headers['content-type'] = 'application/json'; opt.body = JSON.stringify(body); }
+    return fetch(API + path, opt).then(function (r) {
+      return r.json().catch(function () { return { ok: false, error: 'parse' }; }).then(function (j) { j._status = r.status; return j; });
+    }).catch(function (e) { return { ok: false, error: 'net', message: String(e && e.message || e) }; });
+  }
+
+  function showApp(on) {
+    $('app').classList.toggle('hide', !on);
+    $('loginCard').classList.toggle('hide', on);
+  }
+
+  $('btnLogin').addEventListener('click', function () {
+    var p = $('pass').value;
+    if (!p) { say($('loginOut'), 'اكتب كلمة السر.', 'bad'); return; }
+    $('btnLogin').disabled = true;
+    call('login', 'POST', { password: p }).then(function (d) {
+      $('btnLogin').disabled = false;
+      if (d.ok) { $('pass').value = ''; say($('loginOut'), 'تم الدخول.', 'ok'); showApp(true); loadRequests(); }
+      else say($('loginOut'), (d.message || 'فشل الدخول') + ' [' + d._status + ' ' + (d.error || '') + ']', 'bad');
+    });
+  });
+
+  $('btnLogout').addEventListener('click', function () {
+    call('logout', 'POST', {}).then(function () { showApp(false); say($('loginOut'), 'خرجت.', 'info'); });
+  });
+
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+
+  function loadRequests() {
+    say($('reqOut'), 'بنحمّل…');
+    call('vipreq').then(function (d) {
+      if (!d.ok) { say($('reqOut'), (d.message || 'مش قادر أجيب الطلبات') + ' [' + d._status + ']', 'bad'); $('reqTable').innerHTML = ''; return; }
+      var rows = d.requests || [];
+      say($('reqOut'), rows.length ? ('عدد الطلبات: ' + rows.length) : 'مفيش طلبات دلوقتي.', 'info');
+      if (!rows.length) { $('reqTable').innerHTML = ''; return; }
+      var h = '<table><thead><tr><th>الطلب</th><th>الرقم</th><th>الخطة</th><th>الحالة</th><th>إثبات</th><th>إجراء</th></tr></thead><tbody>';
+      rows.slice(0, 30).forEach(function (r) {
+        h += '<tr><td dir="ltr">' + esc(r.id) + '</td><td dir="ltr">' + esc(r.phone) + '</td><td>' + esc(r.plan) + '</td><td>' + esc(r.status) + '</td><td>' + (r.proof ? '✓' : '—') + '</td>' +
+             '<td><button class="ghost" data-act="' + esc(r.id) + '">فعّل الطلب</button></td></tr>';
+      });
+      h += '</tbody></table>';
+      $('reqTable').innerHTML = h;
+      Array.prototype.forEach.call($('reqTable').querySelectorAll('button[data-act]'), function (b) {
+        b.addEventListener('click', function () {
+          var id = b.getAttribute('data-act');
+          b.disabled = true;
+          call('vipreq', 'POST', { id: id, action: 'activate' }).then(function (d) {
+            b.disabled = false;
+            say($('reqOut'), d.ok ? ('اتفعّل الطلب ' + id + ' لحد ' + (d.until || '')) : ((d.message || 'فشل') + ' [' + d._status + ']'), d.ok ? 'ok' : 'bad');
+            if (d.ok) loadRequests();
+          });
+        });
+      });
+    });
+  }
+  $('btnReload').addEventListener('click', loadRequests);
+
+  $('btnActivate').addEventListener('click', function () {
+    var u = $('actUser').value.trim();
+    if (!u) { say($('actOut'), 'اكتب اسم المستخدم.', 'bad'); return; }
+    call('activate', 'POST', { username: u, plan: $('actPlan').value }).then(function (d) {
+      say($('actOut'), d.ok ? ('اتفعّل ' + d.username + ' لحد ' + d.until) : ((d.message || 'فشل') + ' [' + d._status + ' ' + (d.error || '') + ']'), d.ok ? 'ok' : 'bad');
+    });
+  });
+
+  $('btnCode').addEventListener('click', function () {
+    var id = $('codeReq').value.trim();
+    if (!id) { say($('codeOut'), 'اكتب رقم الطلب.', 'bad'); return; }
+    call('code', 'POST', { request_id: id }).then(function (d) {
+      say($('codeOut'), d.ok ? ('الكود: ' + d.code + ' (' + d.plan + ')') : ((d.message || 'فشل') + ' [' + d._status + ']'), d.ok ? 'ok' : 'bad');
+    });
+  });
+
+  $('btnRevoke').addEventListener('click', function () {
+    var c = $('revCode').value.trim().toUpperCase();
+    if (!c) { say($('revOut'), 'اكتب الكود.', 'bad'); return; }
+    call('revoke', 'POST', { code: c }).then(function (d) {
+      say($('revOut'), d.ok ? ('اتلغى ' + c) : ((d.message || 'فشل') + ' [' + d._status + ']'), d.ok ? 'ok' : 'bad');
+    });
+  });
+
+  var kvKeys = [];
+  $('btnKvFind').addEventListener('click', function () {
+    var p = $('kvPrefix').value.trim();
+    if (p.length < 3) { say($('kvOut'), 'اكتب ٣ حروف على الأقل.', 'bad'); return; }
+    call('kv?prefix=' + encodeURIComponent(p)).then(function (d) {
+      if (!d.ok) { say($('kvOut'), (d.message || 'فشل') + ' [' + d._status + ']', 'bad'); return; }
+      kvKeys = d.keys || [];
+      say($('kvOut'), 'عدد المفاتيح: ' + kvKeys.length, 'info');
+      if (!kvKeys.length) { $('kvList').innerHTML = ''; return; }
+      var h = '<table><thead><tr><th>اختيار</th><th>المفتاح</th></tr></thead><tbody>';
+      kvKeys.forEach(function (k, i) {
+        h += '<tr><td><input type="checkbox" data-i="' + i + '" style="width:auto"></td><td dir="ltr">' + esc(k) + '</td></tr>';
+      });
+      $('kvList').innerHTML = h + '</tbody></table>';
+    });
+  });
+
+  $('btnKvDel').addEventListener('click', function () {
+    var boxes = $('kvList').querySelectorAll('input[type=checkbox]:checked');
+    var keys = Array.prototype.map.call(boxes, function (b) { return kvKeys[Number(b.getAttribute('data-i'))]; }).filter(Boolean);
+    if (!keys.length) { say($('kvOut'), 'اختار مفتاح واحد على الأقل.', 'bad'); return; }
+    if (!confirm('مسح ' + keys.length + ' مفتاح نهائيًا؟')) return;
+    call('kv', 'POST', { keys: keys }).then(function (d) {
+      say($('kvOut'), d.ok ? ('اتمسح ' + (d.deleted != null ? d.deleted : keys.length) + ' مفتاح') : ((d.message || 'فشل') + ' [' + d._status + ']'), d.ok ? 'ok' : 'bad');
+      if (d.ok) $('btnKvFind').click();
+    });
+  });
+
+  /* لو الجلسة شغالة من قبل، نعرض اللوحة على طول */
+  call('data').then(function (d) { if (d && d.ok) { showApp(true); loadRequests(); } });
+})();
+</script>
+</body>
+</html>
