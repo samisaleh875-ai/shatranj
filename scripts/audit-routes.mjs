@@ -24,7 +24,7 @@ function localPath(value) {
   let clean = value.split(/[?#]/)[0].trim();
   if (!clean) return '';
   try { clean = decodeURIComponent(clean); } catch { return null; }
-  if (clean.includes('\\') || clean.split('/').includes('..')) return null;
+  if (clean.includes('\\')) return null;
   if (clean === PROJECT_PREFIX) clean = '/';
   else if (clean.startsWith(PROJECT_PREFIX + '/')) clean = clean.slice(PROJECT_PREFIX.length);
   return clean;
