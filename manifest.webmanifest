@@ -4,9 +4,9 @@
   "description": "العب شطرنج بالعربي، حل ألغاز، وتعلّم الافتتاحيات وأدوار الأبطال.",
   "lang": "ar",
   "dir": "rtl",
-  "id": "/",
-  "start_url": "/?source=pwa",
-  "scope": "/",
+  "id": "/shatranj/",
+  "start_url": "/shatranj/?source=pwa",
+  "scope": "/shatranj/",
   "display": "standalone",
   "orientation": "portrait",
   "background_color": "#0a171d",
@@ -17,19 +17,19 @@
   ],
   "icons": [
     {
-      "src": "/brand/shatranj-v1/icon-192.png?v=2",
+      "src": "/shatranj/brand/shatranj-v1/icon-192.png?v=2",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "/brand/shatranj-v1/icon-512.png?v=2",
+      "src": "/shatranj/brand/shatranj-v1/icon-512.png?v=2",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "/brand/shatranj-v1/icon-maskable-512.png?v=2",
+      "src": "/shatranj/brand/shatranj-v1/icon-maskable-512.png?v=2",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"
@@ -38,20 +38,20 @@
   "shortcuts": [
     {
       "name": "العب",
-      "url": "/#play",
+      "url": "/shatranj/#play",
       "icons": [
         {
-          "src": "/brand/shatranj-v1/icon-192.png?v=2",
+          "src": "/shatranj/brand/shatranj-v1/icon-192.png?v=2",
           "sizes": "192x192"
         }
       ]
     },
     {
       "name": "ألغاز",
-      "url": "/puzzles",
+      "url": "/shatranj/puzzles",
       "icons": [
         {
-          "src": "/brand/shatranj-v1/icon-192.png?v=2",
+          "src": "/shatranj/brand/shatranj-v1/icon-192.png?v=2",
           "sizes": "192x192"
         }
       ]
