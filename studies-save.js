@@ -38,19 +38,38 @@
     return rows.join('/') + ' ' + (pos.turn === 'b' ? 'b' : 'w') + ' ' + (pos.castling || '-') + ' ' + ep + ' ' + (pos.half || 0) + ' ' + (pos.full || 1);
   }
 
+  function validFen(fen) {
+    if (typeof fen !== 'string' || fen.length > 100) return false;
+    var parts = fen.trim().split(/\\s+/);
+    if (parts.length < 4 || parts.length > 6 || !/^[wb]$/.test(parts[1]) ||
+        !/^(K?Q?k?q?|-)$/.test(parts[2]) || !/^(?:-|[a-h][36])$/.test(parts[3])) return false;
+    var rows = parts[0].split('/');
+    if (rows.length !== 8) return false;
+    for (var r = 0; r < 8; r++) {
+      var width = 0;
+      for (var i = 0; i < rows[r].length; i++) {
+        var ch = rows[r][i];
+        if (/[1-8]/.test(ch)) width += Number(ch);
+        else if (/[prnbqkPRNBQK]/.test(ch)) width++;
+        else return false;
+      }
+      if (width !== 8) return false;
+    }
+    return true;
+  }
+
   function readSource() {
     var raw = null;
     try { raw = (typeof global.SamiStudySource === 'function') ? global.SamiStudySource() : null; } catch (e) { raw = null; }
-    if (!raw) return null;
-    var fen = raw.fen || (raw.pos ? fenOf(raw.pos) : '');
-    if (!fen && !raw.note) return null;
-    return {
-      fen: fen,
-      pgn: raw.pgn || '',
-      line: raw.line || '',
-      title: raw.title || '',
-      type: raw.type || ''
-    };
+    if (!raw || typeof raw !== 'object') return null;
+    var fen = typeof raw.fen === 'string' ? raw.fen : (raw.pos ? fenOf(raw.pos) : '');
+    if (fen && !validFen(fen)) return null;
+    var pgn = typeof raw.pgn === 'string' ? raw.pgn.slice(0, 20000) : '';
+    var line = typeof raw.line === 'string' ? raw.line.slice(0, 20000) : '';
+    var title = typeof raw.title === 'string' ? raw.title.slice(0, 120) : '';
+    var type = raw.type === 'analysis' || raw.type === 'review' || raw.type === 'position' || raw.type === 'note' ? raw.type : '';
+    if (!fen && !pgn && !line && !raw.note) return null;
+    return { fen: fen, pgn: pgn, line: line, title: title, type: type };
   }
 
   function ensureStyles() {
@@ -140,9 +159,13 @@
           source: '/' + key,
           sourceName: cfg.sourceName
         };
+        if (!global.SamiStudies || typeof global.SamiStudies.add !== 'function') {
+          statusEl.textContent = 'ميزة دراساتي غير متاحة حاليًا في هذه الصفحة.';
+          return;
+        }
         save.disabled = true;
         statusEl.textContent = 'بنحفظ…';
-        global.SamiStudies.add(rec).then(function () {
+        Promise.resolve().then(function () { return global.SamiStudies.add(rec); }).then(function () {
           save.disabled = false;
           close();
           toast('اتحفظت في دراساتي. <a href="/studies">افتح دراساتي</a>');
