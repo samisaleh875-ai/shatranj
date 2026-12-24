@@ -54,20 +54,47 @@
     try { global.dispatchEvent(new CustomEvent(CHANGE_EVENT)); } catch (e) {}
   }
 
+  function validFen(fen) {
+    if (typeof fen !== 'string' || fen.length > 100) return false;
+    var parts = fen.trim().split(/\s+/);
+    if (parts.length < 4 || parts.length > 6 || !/^[wb]$/.test(parts[1]) ||
+        !/^(K?Q?k?q?|-)$/.test(parts[2]) || !/^(?:-|[a-h][36])$/.test(parts[3])) return false;
+    var rows = parts[0].split('/');
+    if (rows.length !== 8) return false;
+    for (var r = 0; r < 8; r++) {
+      var width = 0;
+      for (var i = 0; i < rows[r].length; i++) {
+        var ch = rows[r][i];
+        if (/[1-8]/.test(ch)) width += Number(ch);
+        else if (/[prnbqkPRNBQK]/.test(ch)) width++;
+        else return false;
+      }
+      if (width !== 8) return false;
+    }
+    return true;
+  }
+
+  function cleanString(value, max, fallback) {
+    return typeof value === 'string' ? value.slice(0, max) : (fallback || '');
+  }
+
   function normalize(rec) {
+    if (!rec || typeof rec !== 'object' || Array.isArray(rec)) throw new Error('bad-record');
+    var fen = cleanString(rec.fen, 100).trim();
+    if (fen && !validFen(fen)) throw new Error('bad-fen');
     var now = new Date().toISOString();
     var out = {
       id: rec && rec.id ? String(rec.id) : makeId(),
-      title: rec && rec.title ? String(rec.title).slice(0, 120) : 'دراسة بدون عنوان',
-      note: rec && rec.note ? String(rec.note).slice(0, 4000) : '',
-      fen: rec && rec.fen ? String(rec.fen).trim() : '',
-      pgn: rec && rec.pgn ? String(rec.pgn).slice(0, 20000) : '',
-      line: rec && rec.line ? String(rec.line).slice(0, 400) : '',
-      type: rec && rec.type ? String(rec.type) : 'position',
-      source: rec && rec.source ? String(rec.source) : '',
-      sourceName: rec && rec.sourceName ? String(rec.sourceName) : '',
-      createdAt: rec && rec.createdAt ? String(rec.createdAt) : now,
-      updatedAt: rec && rec.updatedAt ? String(rec.updatedAt) : now
+      title: cleanString(rec.title, 120, 'دراسة بدون عنوان') || 'دراسة بدون عنوان',
+      note: cleanString(rec.note, 4000),
+      fen: fen,
+      pgn: cleanString(rec.pgn, 20000),
+      line: cleanString(rec.line, 400),
+      type: ['analysis', 'review', 'position', 'note'].indexOf(rec.type) >= 0 ? rec.type : 'position',
+      source: cleanString(rec.source, 120),
+      sourceName: cleanString(rec.sourceName, 120),
+      createdAt: cleanString(rec.createdAt, 40, now) || now,
+      updatedAt: cleanString(rec.updatedAt, 40, now) || now
     };
     return out;
   }
@@ -202,7 +229,12 @@
     else if (data && typeof data === 'object' && (data.title || data.fen || data.note)) items = [data];
     else throw new Error('bad-format');
 
-    var valid = items.filter(function (x) { return x && typeof x === 'object' && (x.title || x.fen || x.note); });
+    if (items.length > 1000) throw new Error('too-many-items');
+    var valid = items.filter(function (x) {
+      if (!x || typeof x !== 'object' || Array.isArray(x)) return false;
+      try { var rec = normalize(x); return !!(rec.title || rec.fen || rec.note || rec.pgn || rec.line); }
+      catch (e) { return false; }
+    });
     if (!valid.length) throw new Error('no-items');
 
     return all().then(function (existing) {

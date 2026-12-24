@@ -23,7 +23,11 @@
     }
     return fetch(path, opt).then(function (r) {
       return r.json().catch(function () { return { error: 'server', message: 'حصلت مشكلة عندنا. جرّب تاني بعد شوية.' }; })
-        .then(function (j) { j._status = r.status; return j; });
+        .then(function (j) {
+          if (!j || typeof j !== 'object' || Array.isArray(j)) j = { error: 'invalid_response', message: 'استجابة غير صالحة من السيرفر.' };
+          j._status = r.status;
+          return j;
+        });
     }).catch(function () { return { error: 'network', message: 'مفيش اتصال بالسيرفر. اتأكد من النت وجرّب تاني.', _status: 0 }; });
   };
 
@@ -87,7 +91,12 @@
     SC.ready.then(function (u) {
       if (!u) { guestNudge(); return; }
       SC.api('/api/game', 'POST', info).then(function (r) {
-        if (r && r.ok && r.counted) { SC.user.rating = r.rating; SC.toast('اتحفظت المباراة. تقييمك ' + r.rating + ' (' + sign(r.delta) + ')'); }
+        if (r && r.ok && r.counted) {
+          var nextRating = Number(r.rating), delta = Number(r.delta);
+          if (!isFinite(nextRating) || !isFinite(delta)) return;
+          SC.user.rating = Math.round(nextRating);
+          SC.toast('اتحفظت المباراة. تقييمك ' + SC.user.rating + ' (' + sign(Math.round(delta)) + ')');
+        }
       });
     });
   };
@@ -95,7 +104,12 @@
     SC.ready.then(function (u) {
       if (!u) { guestNudge(); return; }
       SC.api('/api/puzzle', 'POST', { id: id }).then(function (r) {
-        if (r && r.ok && r.counted) { SC.user.rating = r.rating; SC.toast(r.delta ? 'اتحفظ اللغز. تقييمك ' + r.rating + ' (' + sign(r.delta) + ')' : 'اتحفظ اللغز في حسابك.'); }
+        if (r && r.ok && r.counted) {
+          var nextRating = Number(r.rating), delta = Number(r.delta);
+          if (!isFinite(nextRating) || !isFinite(delta)) return;
+          SC.user.rating = Math.round(nextRating);
+          SC.toast(delta ? 'اتحفظ اللغز. تقييمك ' + SC.user.rating + ' (' + sign(Math.round(delta)) + ')' : 'اتحفظ اللغز في حسابك.');
+        }
       });
     });
   };
@@ -137,58 +151,101 @@
     wrap.innerHTML = '<svg viewBox="0 0 ' + w + ' ' + h + '" role="img" aria-label="تغيّر التقييم" preserveAspectRatio="none"><path d="' + d + '" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/></svg>';
     return wrap;
   }
+  function safeCount(value) {
+    var n = Number(value);
+    return value !== null && value !== '' && isFinite(n) && n >= 0 ? Math.floor(n) : 0;
+  }
+  function safeRating(value) {
+    var n = Number(value);
+    return value !== null && value !== '' && isFinite(n) ? Math.round(n) : 0;
+  }
+  function safeText(value, max) {
+    return typeof value === 'string' ? value.slice(0, max || 160) : '';
+  }
   SC.renderProfile = function (root, u, hist) {
-    root.innerHTML = '';
+    if (!root) return;
+    u = u && typeof u === 'object' ? u : {};
+    var avatar = Number(u.avatar);
+    avatar = Number.isInteger(avatar) && avatar >= 0 && avatar < AV.length ? avatar : 0;
+    var username = safeText(u.username, 20);
+    var country = typeof u.country === 'string' && /^[A-Z]{2}$/.test(u.country) && COUNTRIES.indexOf(u.country) >= 0 ? u.country : '';
+    var games = safeCount(u.games), wins = safeCount(u.wins), draws = safeCount(u.draws);
+    var losses = safeCount(u.losses), puzzles = safeCount(u.puzzles), analyses = safeCount(u.analyses);
+    var rating = safeRating(u.rating);
+    var history = hist && typeof hist === 'object' ? hist : null;
+    var gameRows = history && Array.isArray(history.games) ? history.games.filter(function (g) { return g && typeof g === 'object'; }).slice(0, 100) : [];
+    var puzzleRows = history && Array.isArray(history.puzzles) ? history.puzzles.filter(function (p) { return p && typeof p === 'object'; }).slice(0, 100) : [];
+
+    root.replaceChildren();
     var head = el('div', 'ac-head');
-    head.appendChild(SC.avatarEl(u.avatar, 72));
+    head.appendChild(SC.avatarEl(avatar, 72));
     var info = el('div', 'ac-info');
-    info.appendChild(el('h2', 'ac-name', u.username));
+    info.appendChild(el('h2', 'ac-name', username || 'لاعب'));
     var meta = [];
-    if (u.country) meta.push(SC.flag(u.country) + ' ' + SC.countryName(u.country));
-    meta.push('انضم ' + SC.date(u.created_at));
+    if (country) meta.push(SC.flag(country) + ' ' + SC.countryName(country));
+    var joined = SC.date(u.created_at);
+    if (joined) meta.push('انضم ' + joined);
     info.appendChild(el('p', 'small muted', meta.join(' · ')));
     head.appendChild(info);
-    var rt = el('div', 'ac-rating'); rt.appendChild(el('b', null, String(u.rating))); rt.appendChild(el('span', 'small muted', 'تقييم داخلي'));
+    var rt = el('div', 'ac-rating');
+    rt.appendChild(el('b', null, String(rating)));
+    rt.appendChild(el('span', 'small muted', 'تقييم داخلي'));
     head.appendChild(rt);
     root.appendChild(head);
 
     var grid = el('div', 'ac-stats');
-    grid.appendChild(stat('مباريات', u.games));
-    grid.appendChild(stat('فوز', u.wins));
-    grid.appendChild(stat('تعادل', u.draws));
-    grid.appendChild(stat('خسارة', u.losses));
-    grid.appendChild(stat('ألغاز اتحلّت', u.puzzles));
-    grid.appendChild(stat('مرات التحليل', u.analyses));
+    grid.appendChild(stat('مباريات', games));
+    grid.appendChild(stat('فوز', wins));
+    grid.appendChild(stat('تعادل', draws));
+    grid.appendChild(stat('خسارة', losses));
+    grid.appendChild(stat('ألغاز اتحلّت', puzzles));
+    grid.appendChild(stat('مرات التحليل', analyses));
     root.appendChild(grid);
 
-    if (hist) {
-      var pts = hist.games.slice().reverse().map(function (g) { return g.rating_after; });
-      if (pts.length) pts.unshift(hist.games[hist.games.length - 1].rating_before);
+    if (history) {
+      var pts = gameRows.slice().reverse().map(function (g) {
+        var n = Number(g.rating_after);
+        return isFinite(n) ? n : null;
+      }).filter(function (n) { return n !== null; });
+      if (pts.length && gameRows.length) {
+        var first = Number(gameRows[gameRows.length - 1].rating_before);
+        if (isFinite(first)) pts.unshift(first);
+      }
       var sp = spark(pts);
       if (sp) { root.appendChild(el('h3', 'ac-h3', 'تقييمك في آخر المباريات')); root.appendChild(sp); }
       root.appendChild(el('h3', 'ac-h3', 'آخر المباريات'));
-      if (!hist.games.length) root.appendChild(el('p', 'small muted', 'لسه مفيش مباريات. العب ضد الحاسب وهتظهر هنا.'));
+      if (!gameRows.length) root.appendChild(el('p', 'small muted', 'لسه مفيش مباريات. العب ضد الحاسب وهتظهر هنا.'));
       else {
         var ul = el('ul', 'ac-list');
-        hist.games.forEach(function (g) {
+        gameRows.forEach(function (g) {
+          var outcome = g.outcome === 'win' || g.outcome === 'loss' || g.outcome === 'draw' ? g.outcome : 'draw';
+          var resultLabel = outcome === 'win' ? 'فوز' : outcome === 'loss' ? 'خسارة' : 'تعادل';
+          var before = Number(g.rating_before), after = Number(g.rating_after);
+          var delta = isFinite(before) && isFinite(after) ? Math.round(after - before) : null;
+          var plies = safeCount(g.plies);
           var li = el('li');
-          var res = g.outcome === 'win' ? 'فوز' : g.outcome === 'loss' ? 'خسارة' : 'تعادل';
-          li.appendChild(el('b', 'ac-res ac-' + g.outcome, res));
-          var d = g.rating_after - g.rating_before;
-          li.appendChild(el('span', null, ' ' + g.opp_label + ' · ' + Math.ceil(g.plies / 2) + ' نقلة' + (g.time_control ? ' · ' + g.time_control : '') + ' · ' + (d > 0 ? '+' : '') + d));
+          li.appendChild(el('b', 'ac-res ac-' + outcome, resultLabel));
+          var detail = ' ' + safeText(g.opp_label, 60) + ' · ' + Math.ceil(plies / 2) + ' نقلة';
+          var timeControl = safeText(g.time_control, 30);
+          if (timeControl) detail += ' · ' + timeControl;
+          if (delta !== null) detail += ' · ' + (delta > 0 ? '+' : '') + delta;
+          li.appendChild(el('span', null, detail));
           li.appendChild(el('span', 'small muted ac-when', SC.date(g.created_at)));
           ul.appendChild(li);
         });
         root.appendChild(ul);
       }
       root.appendChild(el('h3', 'ac-h3', 'آخر الألغاز'));
-      if (!hist.puzzles.length) root.appendChild(el('p', 'small muted', 'لسه ما حلّيتش ألغاز بحسابك.'));
+      if (!puzzleRows.length) root.appendChild(el('p', 'small muted', 'لسه ما حلّيتش ألغاز بحسابك.'));
       else {
         var ul2 = el('ul', 'ac-list');
-        hist.puzzles.forEach(function (p) {
+        puzzleRows.forEach(function (p) {
           var li = el('li');
           li.appendChild(el('b', 'ac-res ac-win', 'اتحلّ'));
-          li.appendChild(el('span', null, ' لغز ' + p.puzzle_id + (p.rating_gain ? ' · +' + p.rating_gain : '')));
+          var pid = typeof p.puzzle_id === 'string' || typeof p.puzzle_id === 'number' ? safeText(String(p.puzzle_id), 40) : '';
+          var gain = Number(p.rating_gain);
+          var detail = ' لغز ' + pid + (p.rating_gain != null && p.rating_gain !== '' && isFinite(gain) && gain > 0 ? ' · +' + Math.round(gain) : '');
+          li.appendChild(el('span', null, detail));
           li.appendChild(el('span', 'small muted ac-when', SC.date(p.solved_at)));
           ul2.appendChild(li);
         });

@@ -237,6 +237,11 @@
     elImport.addEventListener('change', function () {
       var f = elImport.files && elImport.files[0];
       if (!f) return;
+      if (typeof f.size === 'number' && f.size > 3 * 1024 * 1024) {
+        msg('حجم الملف أكبر من الحد المسموح (٣ ميجابايت).', 'bad');
+        elImport.value = '';
+        return;
+      }
       var reader = new FileReader();
       reader.onload = function () {
         var data;
@@ -247,7 +252,8 @@
           elImport.value = '';
           render();
         }).catch(function (err) {
-          msg(err && err.message === 'no-items' ? 'الملف مفيهوش دراسات.' : 'الملف مش بالصيغة المتوقعة.', 'bad');
+          msg(err && err.message === 'too-many-items' ? 'الملف يحتوي على أكثر من ١٠٠٠ دراسة.' :
+            (err && err.message === 'no-items' ? 'الملف مفيهوش دراسات.' : 'الملف مش بالصيغة المتوقعة.'), 'bad');
           elImport.value = '';
         });
       };

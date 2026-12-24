@@ -39,7 +39,8 @@
   function initWorker() {
     if (workerBroken) return;
     try {
-      var _base = location.origin + '/';
+      // GitHub Pages project assets live beneath /shatranj/.
+      var _base = location.origin + '/shatranj/';
       var src = "importScripts('" + _base + "engine.js','" + _base + "ai.js');" +
         "self.onmessage=function(e){var d=e.data,r;try{r=AI.choose(d.pos,d.opts);}catch(err){r={error:String(err)}};postMessage({id:d.id,res:r});};";
       var url = URL.createObjectURL(new Blob([src], { type: 'text/javascript' }));
@@ -48,7 +49,15 @@
         var cb = pending[e.data.id];
         if (cb) { delete pending[e.data.id]; cb(e.data.res); }
       };
-      worker.onerror = function () { workerBroken = true; worker = null; };
+      worker.onerror = function () {
+        workerBroken = true;
+        worker = null;
+        var callbacks = pending;
+        pending = {};
+        Object.keys(callbacks).forEach(function (id) {
+          try { callbacks[id]({ error: 'worker' }); } catch (e) {}
+        });
+      };
     } catch (err) {
       worker = null;
       workerBroken = true;
@@ -224,7 +233,28 @@
         draw();
         return;
       }
-      if (!res.move) { draw(); return; }
+      if (!res.move || !Number.isInteger(res.move.from) || !Number.isInteger(res.move.to) ||
+          res.move.from < 0 || res.move.from > 63 || res.move.to < 0 || res.move.to > 63) {
+        elResult.hidden = false;
+        elResult.textContent = 'المحرك رجّع نقلة غير صالحة. جرّب تاني.';
+        draw();
+        return;
+      }
+      var legalNow = C.legalMoves(S.pos), legalMove = null;
+      for (var li = 0; li < legalNow.length; li++) {
+        if (legalNow[li].from === res.move.from && legalNow[li].to === res.move.to &&
+            (legalNow[li].promo || '') === (res.move.promo || '')) { legalMove = legalNow[li]; break; }
+      }
+      if (!legalMove) {
+        elResult.hidden = false;
+        elResult.textContent = 'المحرك رجّع نقلة غير قانونية في الموقف الحالي. جرّب تاني.';
+        draw();
+        return;
+      }
+      res.move = legalMove;
+      res.depth = Number.isFinite(Number(res.depth)) ? Math.max(0, Math.floor(Number(res.depth))) : 0;
+      res.nodes = Number.isFinite(Number(res.nodes)) ? Math.max(0, Math.floor(Number(res.nodes))) : 0;
+      res.score = Number.isFinite(Number(res.score)) ? Number(res.score) : 0;
       S.hint = { from: res.move.from, to: res.move.to };
       if (window.SCAuth && window.SCAuth.analysisUsed) window.SCAuth.analysisUsed();
       var html = '<p class="an-best">أحسن نقلة: <b>' + moveText(S.pos, res.move) + '</b></p>';

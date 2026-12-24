@@ -18,7 +18,9 @@
     return fetch(path, { method: 'POST', headers: { 'content-type': 'application/json', 'x-requested-with': 'sc' }, body: JSON.stringify(body) })
       .then(function (r) { return r.json().then(function (d) { d.__s = r.status; return d; }); });
   }
+  function finiteNum(v) { var n = Number(v); return v != null && v !== '' && isFinite(n) ? n : null; }
   function mmss(ms) {
+    ms = finiteNum(ms);
     if (ms == null) return '—';
     var s = Math.max(0, Math.round(ms / 1000));
     var m = Math.floor(s / 60), r = s % 60;
@@ -68,10 +70,14 @@
         var el = $('liveStatus');
         var side = st.rating ? (mine === 'w' ? st.rating.w : st.rating.b) : null;
         if (el && side && side.before != null && side.after != null) {
-          var d = (side.delta != null) ? side.delta : (side.after - side.before);
-          var sign = d > 0 ? '+' : '';
-          el.textContent = el.textContent + L(' — تقييمك: ',' — your rating: ') +
-            side.before + ' → ' + side.after + ' (' + sign + d + ')';
+          var before = finiteNum(side.before), after = finiteNum(side.after);
+          var delta = finiteNum(side.delta);
+          if (before != null && after != null) {
+            var d = delta != null ? delta : after - before;
+            var sign = d > 0 ? '+' : '';
+            el.textContent = el.textContent + L(' — تقييمك: ',' — your rating: ') +
+              before + ' → ' + after + ' (' + sign + d + ')';
+          }
         } else if (el) {
           fetch('/api/me', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (dd) {
             var u = (dd && dd.user) || dd || {};
@@ -115,13 +121,17 @@
     var why = ({ mate: L('كش مات', 'checkmate'), resign: L('استسلام', 'resignation'), timeout: L('الوقت خلص', 'time out'), stalemate: L('جمود', 'stalemate'), material: L('قطع غير كافية', 'insufficient material'), repetition: L('تكرار', 'repetition'), fifty: L('قاعدة الـ٥٠', 'fifty-move rule') })[st.reason] || '';
     var wName = st.white || L('أبيض', 'White');
     var bName = st.black || L('أسود', 'Black');
-    var tc = st.minutes ? (st.minutes + '+' + (st.inc || 0)) : '';
+    var minutes = finiteNum(st.minutes), increment = finiteNum(st.inc);
+    var tc = minutes != null && minutes > 0 ? (minutes + '+' + (increment != null && increment >= 0 ? increment : 0)) : '';
     var ratingLine = '';
     if (st.rated && st.rating) {
       var side = mine === 'w' ? st.rating.w : st.rating.b;
-      if (side && side.before != null && side.after != null) {
-        var d = (side.delta != null) ? side.delta : (side.after - side.before);
-        ratingLine = '<p class="small" style="margin:8px 0 0">' + L('تقييمك: ', 'Your rating: ') + side.before + ' ← ' + side.after + ' (' + (d > 0 ? '+' : '') + d + ')</p>';
+      if (side) {
+        var before = finiteNum(side.before), after = finiteNum(side.after), delta = finiteNum(side.delta);
+        if (before != null && after != null) {
+          var d = delta != null ? delta : after - before;
+          ratingLine = '<p class="small" style="margin:8px 0 0">' + L('تقييمك: ', 'Your rating: ') + before + ' ← ' + after + ' (' + (d > 0 ? '+' : '') + d + ')</p>';
+        }
       }
     }
     if (st.rated === false) {
@@ -139,7 +149,7 @@
       '<h2 style="margin:6px 0 4px;font-size:1.5rem">' + title + '</h2>' +
       (why ? '<p class="small muted" style="margin:0">' + why + '</p>' : '') +
       '<p style="margin:10px 0 0"><b>' + esc(wName) + '</b> <span class="small muted">' + L('أبيض', 'White') + '</span> · <b>' + esc(bName) + '</b> <span class="small muted">' + L('أسود', 'Black') + '</span></p>' +
-      (st.plies ? '<p class="small muted" style="margin:4px 0 0">' + st.plies + L(' نقلة', ' moves') + '</p>' : '') +
+      (finiteNum(st.plies) != null && finiteNum(st.plies) > 0 ? '<p class="small muted" style="margin:4px 0 0">' + Math.floor(finiteNum(st.plies)) + L(' نقلة', ' moves') + '</p>' : '') +
       ratingLine +
       '<div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:14px">' +
       '<a class="btn btn-primary" href="/lobby?quick=1">' + L('مباراة تانية', 'Play again') + '</a>' +
@@ -179,7 +189,7 @@
 
   function enterRoom(code, tok, color) {
     CODE = code; TOK = tok; MY = color;
-    var url = BASE + '?code=' + code + (tok ? '&t=' + tok + '&c=' + color : '');
+    var url = BASE + '?code=' + encodeURIComponent(code) + (tok ? '&t=' + encodeURIComponent(tok) + '&c=' + encodeURIComponent(color) : '');
     try { history.replaceState(null, '', url); } catch (e) {}
     if ($('liveStart')) $('liveStart').hidden = true;
     if ($('liveRoom')) $('liveRoom').hidden = false;

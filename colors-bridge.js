@@ -131,10 +131,18 @@
 
   var saved = null;
   try { saved = localStorage.getItem(KEY); } catch (e) {}
-  var cur = canon(saved);
+  /* تهيئة أول تحميل: مزامنة data-theme مع الباليتة المحفوظة أو الممرّرة من سكربت التوافق المبكر.
+     من دون ذلك تبقى قواعد الوضع الفاتح/الداكن الخاصة بالمكونات خارج نمط الألوان الأساسي. */
+  var cur = canon(saved || document.documentElement.getAttribute('data-jqt'));
   if (cur) {
+    var initialMode = PALETTES[cur].mode;
     document.documentElement.setAttribute('data-jqt', cur);
-    if (saved !== cur) { try { localStorage.setItem(KEY, cur); } catch (e) {} }
+    document.documentElement.setAttribute('data-theme', initialMode);
+    if (document.body) {
+      document.body.setAttribute('data-jqt', cur);
+      document.body.setAttribute('data-theme', initialMode);
+    }
+    if (saved && saved !== cur) { try { localStorage.setItem(KEY, cur); } catch (e) {} }
   }
 
   /* لوحة الوصولية كانت بتحتفظ بباليتة قديمة وبتفرضها بعد كده — نفضّيها مرة واحدة */
