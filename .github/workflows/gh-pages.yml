@@ -104,7 +104,24 @@ jobs:
                   if os.path.exists(dst):
                       continue
                   os.makedirs(dst_dir, exist_ok=True)
-                  shutil.copyfile(src, dst)
+                  html = open(src, encoding='utf-8').read()
+                  # The generated /X/index.html is one directory deeper than /X.html.
+                  # Lift relative references so copied pages retain the same assets and routes.
+                  def lift_relative(match):
+                      attr, quote, value = match.group(1), match.group(2), match.group(3)
+                      if (value.startswith(('/', '#', '?')) or value.startswith('//')
+                          or re.match(r'^[A-Za-z][A-Za-z0-9+.-]*:', value)):
+                          return match.group(0)
+                      return attr + '=' + quote + '../' + value + quote
+                  html = re.sub(r'(?i)\\b(href|src|action|poster)\\s*=\\s*(["\\'])([^"\\']+)\\2', lift_relative, html)
+                  def lift_css_url(match):
+                      quote, value = match.group(1), match.group(2)
+                      if (value.startswith(('/', '#')) or value.startswith('//')
+                          or re.match(r'^(?:data:|https?:)', value, re.I)):
+                          return match.group(0)
+                      return 'url(' + quote + '../' + value + quote + ')'
+                  html = re.sub(r'url\\(\\s*(["\\']?)([^)"\\']+)\\1\\s*\\)', lift_css_url, html, flags=re.I)
+                  open(dst, 'w', encoding='utf-8').write(html)
                   made += 1
           # 2) قواعد _redirects القديمة تتحول لصفحات تحويل
           red = 0
