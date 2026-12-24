@@ -115,6 +115,7 @@
       var turn = String(rec.fen).trim().split(/\s+/)[1] === 'b' ? 'الدور على الأسود' : 'الدور على الأبيض';
       box.appendChild(el('p', 'small muted', turn));
       var fenLine = el('p', 'st-fen', rec.fen);
+      fenLine.setAttribute('dir', 'ltr');
       box.appendChild(fenLine);
     } else {
       box.appendChild(el('p', 'small muted', 'الدراسة دي ملاحظة مكتوبة بدون موقف محفوظ.'));
