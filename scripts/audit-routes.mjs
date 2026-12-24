@@ -107,3 +107,8 @@ const report = {
   note: 'This is a static local-reference audit. Dynamic routes, fragment-only links, and runtime-generated assets are outside its scope.'
 };
 console.log(JSON.stringify(report, null, 2));
+if (missingRoutes.length || missingAssets.length) {
+  console.error('Route/asset audit failed: ' + missingRoutes.length + ' unresolved routes, ' + missingAssets.length + ' unresolved assets.');
+  process.exitCode = 1;
+}
+
