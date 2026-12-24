@@ -23,11 +23,11 @@
 
   function count(value) {
     var n = Number(value);
-    return value !== null && value !== '' && isFinite(n) && n >= 0 ? Math.floor(n) : 0;
+    return value !== null && value !== '' && isFinite(n) && n >= 0 ? Math.min(1000000000, Math.floor(n)) : 0;
   }
   function rating(value) {
     var n = Number(value);
-    return value !== null && value !== '' && isFinite(n) ? Math.round(n) : 0;
+    return value !== null && value !== '' && isFinite(n) ? Math.max(0, Math.min(10000, Math.round(n))) : 0;
   }
   function validCountry(value) {
     return typeof value === 'string' && /^[A-Z]{2}$/.test(value) && SC.countries.indexOf(value) >= 0;
@@ -47,8 +47,8 @@
       return;
     }
     var players = response.players.filter(function (player) {
-      return player && typeof player === 'object' &&
-        typeof player.username === 'string' && player.username.length > 0 && player.username.length <= 20;
+      return player && typeof player === 'object' && !Array.isArray(player) &&
+        typeof player.username === 'string' && player.username.trim().length > 0 && player.username.length <= 20;
     }).slice(0, 50);
     root.replaceChildren();
     if (!players.length) {
