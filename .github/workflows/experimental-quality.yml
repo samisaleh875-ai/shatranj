@@ -29,6 +29,7 @@ jobs:
           node --check sami-colors.js
           node --check sami-color-icon.js
           node --check digital-hub.js
+          node --check scripts/build-github-pages-preview.mjs
           node --check scripts/audit-routes.mjs
           node --check scripts/audit-i18n.mjs
           node --check scripts/audit-formal-arabic.mjs
