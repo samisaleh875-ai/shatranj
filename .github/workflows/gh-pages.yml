@@ -196,7 +196,7 @@ jobs:
           json.dump(d, open(p, 'w', encoding='utf-8'), ensure_ascii=False, indent=2)
           print('version.json →', d['version'], d['built'])
           PY2
-      - name: اختبارات المحرك وعزل التخزين
+      - name: اختبارات المحرك وتدقيق الروابط وSEO
         run: |
           set -euo pipefail
           node scripts/test-chess-engine.mjs
