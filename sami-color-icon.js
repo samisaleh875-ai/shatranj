@@ -28,7 +28,7 @@
       var b = document.createElement("button");
       b.type = "button"; b.className = "sc-sw"; b.dataset.k = t.k;
       b.title = t.n; b.setAttribute("aria-label", t.n); b.setAttribute("role","menuitemradio");
-      b.style.setProperty('background-color', t.bg, 'important');
+      b.style.setProperty('background', 'linear-gradient(135deg,' + t.bg + ' 0 44%, ' + t.a + ' 44% 72%, ' + t.bg + ' 72% 100%)', 'important');
       b.innerHTML = '<i></i>' + TICK;
       b.querySelector('i').style.setProperty('background-color', t.a, 'important');
       b.addEventListener("click", function(e){
