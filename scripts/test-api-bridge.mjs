@@ -61,7 +61,7 @@ if (fs.existsSync(output)) {
     }
   }
   walk(output);
-  const pagesWithHead = htmlFiles.filter(file => /<head\\b/i.test(fs.readFileSync(file, 'utf8')));
+  const pagesWithHead = htmlFiles.filter(file => /<head\b/i.test(fs.readFileSync(file, 'utf8')));
   const pagesWithBridge = htmlFiles.filter(file => fs.readFileSync(file, 'utf8').includes(bridgeHtmlTag));
   assert.ok(pagesWithHead.length > 0, 'built site must contain HTML head elements');
   assert.equal(pagesWithBridge.length, pagesWithHead.length, 'every built HTML page with a head must load the API bridge');
