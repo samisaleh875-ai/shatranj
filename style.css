@@ -1710,3 +1710,89 @@ body[data-page="openings"] .op-kid:focus-visible{
 .play-result p[data-outcome="draw"]{color:var(--ui-muted,var(--muted))}
 .play-result div{font-size:.92rem;color:var(--ui-muted,var(--muted))}
 .play-result b{color:var(--ui-ink,var(--ink));font-variant-numeric:tabular-nums}
+
+
+/* SITEWIDE DIGITAL ARENA — shared visual layer for every encyclopedia route.
+   Palette-aware by design: visitor-selected color systems remain authoritative. */
+:root{
+  --arena-glass:color-mix(in srgb,var(--panel) 86%,transparent);
+  --arena-edge:color-mix(in srgb,var(--t-accent,var(--gold)) 42%,var(--line));
+  --arena-glow:color-mix(in srgb,var(--t-accent,var(--gold)) 18%,transparent);
+  --arena-focus:var(--t-accent,var(--gold));
+}
+body{
+  background:
+    radial-gradient(ellipse at 8% 0%,color-mix(in srgb,var(--t-accent,var(--gold)) 9%,transparent),transparent 34rem),
+    linear-gradient(180deg,var(--bg) 0%,color-mix(in srgb,var(--bg) 90%,var(--panel)) 52%,var(--bg) 100%);
+}
+header.site{
+  background:color-mix(in srgb,var(--bg) 88%,transparent);
+  border-bottom-color:var(--arena-edge);
+  box-shadow:0 8px 30px rgba(0,0,0,.16);
+  -webkit-backdrop-filter:blur(14px);
+  backdrop-filter:blur(14px);
+}
+header.site .wrap{max-width:1420px}
+.brand{letter-spacing:.005em}
+.brand .logo{filter:drop-shadow(0 0 9px var(--arena-glow))}
+nav.main a{
+  border:1px solid transparent;
+  transition:background .18s,border-color .18s,color .18s,transform .18s;
+}
+nav.main a:hover{border-color:var(--arena-edge);background:var(--arena-glass);transform:translateY(-1px)}
+nav.main a[aria-current="page"]{
+  border-color:var(--arena-edge);
+  background:linear-gradient(135deg,var(--arena-glow),var(--panel));
+  box-shadow:inset 0 -2px var(--arena-focus),0 0 18px var(--arena-glow);
+}
+.card,.panel,.plan,.quick-links a,.livecard,.stat,.tool-card,.feature-card{
+  border-color:color-mix(in srgb,var(--line) 72%,var(--t-accent,var(--gold)) 28%);
+  box-shadow:0 12px 32px rgba(0,0,0,.13),inset 0 1px rgba(255,255,255,.035);
+}
+.card,.panel,.plan{
+  background:linear-gradient(145deg,color-mix(in srgb,var(--panel) 94%,var(--t-accent,var(--gold)) 6%),var(--panel));
+}
+.btn,.tab,button,input,select,textarea{font-family:inherit}
+.btn{
+  transition:transform .18s,border-color .18s,filter .18s,box-shadow .18s;
+}
+.btn:hover{transform:translateY(-1px)}
+.btn:active{transform:translateY(0)}
+.btn-primary{
+  background:linear-gradient(120deg,var(--green),color-mix(in srgb,var(--green) 68%,var(--t-accent,var(--gold))));
+  box-shadow:0 8px 22px color-mix(in srgb,var(--green) 22%,transparent),inset 0 1px rgba(255,255,255,.16);
+}
+.btn-ghost:hover,.tab:hover{border-color:var(--arena-focus);box-shadow:0 0 0 3px var(--arena-glow)}
+:where(a,button,input,select,textarea,[tabindex]):focus-visible{
+  outline:2px solid var(--arena-focus);
+  outline-offset:3px;
+}
+:where(input,select,textarea){
+  border-color:var(--arena-edge);
+  background:color-mix(in srgb,var(--panel) 90%,var(--bg));
+  color:var(--ink);
+  accent-color:var(--t-accent,var(--gold));
+}
+:where(input,select,textarea)::placeholder{color:var(--muted);opacity:.82}
+section.band{position:relative}
+section.band+section.band{border-top:1px solid color-mix(in srgb,var(--line) 55%,transparent)}
+section.band h2{letter-spacing:-.015em}
+footer.site{
+  border-top:1px solid var(--arena-edge);
+  background:linear-gradient(180deg,transparent,color-mix(in srgb,var(--bg2,var(--bg)) 72%,transparent));
+}
+:where(.board,.enc-board,.lc-board){
+  box-shadow:0 0 0 4px var(--arena-glow),0 16px 38px rgba(0,0,0,.28);
+}
+:where(.board-wrap,.puzzle-grid,.op-grid,.cards,.plans){min-width:0}
+@media(max-width:760px){
+  body{font-size:1.04rem}
+  .wrap{padding-inline:14px}
+  .card,.panel,.plan{border-radius:16px}
+  .btn{min-height:48px}
+  nav.main{gap:5px;padding-bottom:9px}
+  nav.main a{padding:8px 10px}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
