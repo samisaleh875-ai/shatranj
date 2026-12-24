@@ -4,10 +4,10 @@ import fs from 'node:fs';
 import path from 'node:path';
 
 const ROOT = process.cwd();
-const OUT = path.resolve(ROOT, '.preview-site');
+const OUT = path.resolve(ROOT, 'preview-site');
 const PREFIX = '/shatranj';
 const OLD_HOST = 'https://mawso3at-alshatranj.pages.dev';
-const SKIP = new Set(['.git','node_modules','.github','.preview-site']);
+const SKIP = new Set(['.git','node_modules','.github','preview-site']);
 const TEXT = /\.(?:html?|css|mjs|cjs|js|json|webmanifest|xml|txt|svg|webmanifest)$/i;
 let copied = 0, rewritten = 0, apiKept = 0;
 
@@ -33,6 +33,7 @@ function walk(src, rel='') {
       if (!tail || tail.startsWith('#')) return whole;
       return q + PREFIX + '/' + tail + q;
     });
+    s = s.replace(/url\\(\\s*(['\"]?)(\\/(?!\\/)[^)'\"\\s]+)\\1\\s*\\)/g, (whole,q,p) => p.startsWith(PREFIX + '/') ? whole : 'url(' + q + PREFIX + p + q + ')');
     if (s !== before) rewritten++;
     fs.writeFileSync(dest,s);
     copied++;
