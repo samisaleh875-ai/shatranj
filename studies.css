@@ -76,3 +76,4 @@ dialog.st-dialog::backdrop{background:rgba(4,12,16,.72)}
   .st-search{flex:1 1 100%}
   .ss-dialog{max-width:100%;padding:16px}
 }
+.site .bar .brand{min-width:0;overflow:hidden}
