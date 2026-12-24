@@ -201,6 +201,7 @@ jobs:
           set -euo pipefail
           node scripts/test-chess-engine.mjs
           node scripts/audit-routes.mjs
+          node scripts/audit-deployment-seo.mjs
       - uses: actions/upload-pages-artifact@v3
         with:
           path: out
