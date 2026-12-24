@@ -98,6 +98,10 @@ const report = {
     localRouteReferences: links,
     localAssetReferences: assets
   },
+  deployment: {
+    missingProjectPrefixCount: missingDeploymentPrefix.length,
+    missingProjectPrefix: missingDeploymentPrefix.slice(0, 250)
+  },
   unresolved: {
     routeCount: missingRoutes.length,
     assetCount: missingAssets.length,
