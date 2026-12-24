@@ -678,8 +678,28 @@
       });
       var nb = root.querySelector('#newPuzzle');
       if (nb) nb.addEventListener('click', function () { pp.next(); });
+      function withEntitlement(cb) {
+        if (window.SCEntitlement) { cb(window.SCEntitlement); return; }
+        var tag = document.createElement('script');
+        tag.src = '/vip-entitlement.js?v=1';
+        tag.onload = function () { cb(window.SCEntitlement || null); };
+        tag.onerror = function () { cb(null); };
+        document.head.appendChild(tag);
+      }
       var hb = root.querySelector('#hintBtn');
-      if (hb) hb.addEventListener('click', function () { pp.hint(); });
+      if (hb) hb.addEventListener('click', function () {
+        /* حد التلميحات اليومي للمجاني (٣) — الفرض في الواجهة لحد تحصين السيرفر */
+        withEntitlement(function (ent) {
+          if (!ent) { pp.hint(); return; }
+          var gateHint = ent.can('hint');
+          if (!gateHint.allowed) {
+            ent.notify(ent.limitMessage('hint', gateHint));
+            return;
+          }
+          ent.consume('hint');
+          pp.hint();
+        });
+      });
       var sb = root.querySelector('#solBtn');
       if (sb) sb.addEventListener('click', function () { pp.solution(); });
       pp.next();

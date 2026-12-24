@@ -249,6 +249,13 @@
     });
   });
 
+    /* خطّاف «دراساتي»: بيطلّع الموقف الحالي لزر الحفظ في studies-save.js */
+  window.SamiStudySource = function () {
+    try {
+      return { pos: S.pos, type: 'analysis', title: 'موقف من صفحة التحليل' };
+    } catch (e) { return null; }
+  };
+
   initWorker();
   draw();
 })();

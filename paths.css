@@ -1,0 +1,24 @@
+/* paths.css — مسارات التعلّم */
+.pt-vip-badge{display:inline-block;vertical-align:middle;margin-inline-start:10px;background:#e0b552;color:#2a1d00;border-radius:999px;padding:3px 10px;font-size:.72rem;font-weight:800}
+.pt-lock{background:#12232b;border:1px solid #e0b552;border-radius:14px;padding:18px;margin:16px 0}
+.pt-lock h2{margin-top:0}
+.pt-lock p{line-height:1.75;color:#eef6f8}
+.pt-quick{display:flex;flex-wrap:wrap;gap:8px}
+.pt-tracks{display:grid;gap:14px;margin:18px 0}
+.pt-track{background:#122b34;border:1px solid #1f4451;border-radius:14px;padding:16px}
+.pt-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px}
+.pt-head h2{margin:0;font-size:1.15rem}
+.pt-count{font-size:.85rem;font-weight:800;color:#e0b552;border:1px solid #1f4451;border-radius:999px;padding:3px 10px;background:#16323d}
+.pt-bar{height:6px;border-radius:999px;background:#0e2129;border:1px solid #1f4451;overflow:hidden;margin:12px 0 6px}
+.pt-bar i{display:block;height:100%;background:#e0b552}
+.pt-steps{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:8px}
+.pt-step{display:flex;gap:10px;align-items:flex-start;background:#0f1f26;border:1px solid #23414a;border-radius:10px;padding:11px 12px}
+.pt-step input{margin-top:4px;width:20px;height:20px;accent-color:#e0b552;flex:0 0 auto}
+.pt-step.done .pt-body b{text-decoration:line-through;color:#a9c0c9}
+.pt-body{display:flex;flex-direction:column;gap:3px;min-width:0}
+.pt-body b{font-size:.98rem;color:#eef6f8}
+.pt-body a{color:#e0b552;font-weight:700;font-size:.9rem}
+@media(max-width:520px){
+  .pt-track{padding:14px}
+  .pt-body b{font-size:.94rem}
+}

@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>دراساتي — مكتبة المواقف والتحليلات | موسوعة الشطرنج</title>
+<meta name="description" content="احفظ المواقف والتحليلات والملاحظات من صفحات موسوعة الشطرنج، وارجع لها في أي وقت. محفوظة على جهازك.">
+<meta name="theme-color" content="#0a171d">
+<link rel="icon" href="/brand/shatranj-v1/favicon.ico?v=2" sizes="16x16 32x32 48x48 64x64">
+<link rel="stylesheet" href="/style.css?v=96">
+<link rel="stylesheet" href="/studies.css?v=1">
+</head>
+<body data-page="studies">
+<a class="skip" href="#main">تخطَّ إلى المحتوى</a>
+<header class="site">
+  <div class="wrap">
+    <div class="bar">
+      <a class="brand" href="/">
+        <img class="logo" src="/brand/shatranj-v1/header.webp" alt="" width="34" height="34" decoding="async">
+        <span>موسوعة الشطرنج</span>
+      </a>
+      <div class="spacer"></div>
+      <a class="themebtn" href="/analyze">التحليل</a>
+      <a class="themebtn" href="/game-review">مراجعة مباراة</a>
+      <a class="themebtn" href="/">الرئيسية</a>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <section class="band">
+    <div class="wrap">
+      <h1>دراساتي</h1>
+      <p class="lead st-lead">كل موقف أو تحليل أو ملاحظة بتحفظها من صفحات الموسوعة بتتخزن هنا، وتقدر ترجع لها في أي وقت وتشوف الموقف تاني على الرقعة.</p>
+      <p class="st-local"><i aria-hidden="true"></i> محفوظة على جهازك</p>
+      <p class="small muted">التخزين محلي في المتصفح. مفيش حساب ولا مزامنة بين الأجهزة؛ لو غيّرت الجهاز أو مسحت بيانات المتصفح، استخدم «تصدير JSON» قبلها واحفظ الملف عندك.</p>
+
+      <div class="st-tools">
+        <label class="st-search" for="stQ"><span>ابحث في دراساتك</span>
+          <input id="stQ" type="search" placeholder="اسم الدراسة أو كلمة في الملاحظة" autocomplete="off">
+        </label>
+        <button type="button" class="btn btn-primary" id="stNew">دراسة جديدة</button>
+        <button type="button" class="btn btn-ghost" id="stExport">تصدير JSON</button>
+        <label class="btn btn-ghost" for="stImport">استيراد JSON</label>
+        <input id="stImport" type="file" accept="application/json,.json" hidden>
+      </div>
+
+      <p class="status info st-status" id="stMsg" role="status" aria-live="polite"></p>
+      <p class="small muted" id="stCount"></p>
+
+      <div class="st-list" id="stList"></div>
+
+      <div class="card st-empty" id="stEmpty" hidden>
+        <h2>مفيش دراسات محفوظة لسه</h2>
+        <p>افتح صفحة التحليل أو مراجعة مباراة أو الافتتاحيات، واضغط «احفظ في دراساتي» جنب الموقف اللي يعجبك.</p>
+        <div class="st-quick">
+          <a class="btn btn-ghost" href="/analyze">تحليل المواقف</a>
+          <a class="btn btn-ghost" href="/game-review">مراجعة مباراة</a>
+          <a class="btn btn-ghost" href="/openings">الافتتاحيات</a>
+          <a class="btn btn-ghost" href="/opening-tree">شجرة الافتتاحيات</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<dialog id="stNewDlg" class="ss-dialog st-dialog" aria-labelledby="stNewTitle">
+  <form method="dialog" id="stNewForm">
+    <h2 id="stNewTitle">دراسة جديدة</h2>
+    <p class="ss-hint">اكتب ملاحظتك، ولو عندك موقف الصق نص FEN بتاعه (اختياري).</p>
+    <label class="ss-field"><span>عنوان الدراسة</span><input id="stNewTitleIn" type="text" maxlength="120" required autocomplete="off"></label>
+    <label class="ss-field"><span>الموقف (FEN) — اختياري</span><input id="stNewFen" type="text" dir="ltr" maxlength="120" autocomplete="off" placeholder="rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1"></label>
+    <label class="ss-field"><span>ملاحظتك</span><textarea id="stNewNote" rows="4" maxlength="4000"></textarea></label>
+    <div class="ss-row">
+      <button type="submit" class="ss-primary" value="save" id="stNewSave">حفظ</button>
+      <button type="button" class="ss-ghost" id="stNewCancel">إلغاء</button>
+    </div>
+    <p class="ss-status" id="stNewErr" role="status" aria-live="polite"></p>
+  </form>
+</dialog>
+
+<script src="/vip-entitlement.js?v=1" defer></script><script src="/studies-db.js?v=1" defer></script>
+<script src="/studies.js?v=1" defer></script>
+<script src="/ar-numerals.js" defer></script>
+</body>
+</html>

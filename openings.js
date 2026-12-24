@@ -17,7 +17,7 @@
     en: { load: 'Loading the openings database…', ready: 'Search by name or moves, or pick from the list.', none: 'No opening with that name. Try a shorter word.', results: '{n} openings', kids: 'Continuations', noKids: 'No recorded continuations from here.', analyze: 'Analyze position', start: 'Starting position' }
   };
   var T = ar ? TXT.ar : TXT.en;
-  var ALL = null, loading = false, cur = [], curIdx = -1;
+  var ALL = null, loading = false, cur = [], curIdx = -1, opPos = null;
 
   /* تطبيع عربي للبحث: همزات وألف مقصورة وتاء مربوطة وتشكيل */
   function normAr(t) {
@@ -191,7 +191,7 @@
     elMoves.textContent = sanTxt;
     elMoves.dir = 'ltr';
     elLine.textContent = sanTxt;
-    draw(cur, {});
+    opPos = draw(cur, {});
     if (elAnalyze) elAnalyze.href = '/analyze';
     var kids = ALL.filter(function (x) {
       if (x === o) return false;
@@ -241,4 +241,12 @@
   draw([], {});
   elLine.textContent = T.start;
   load().then(function () { render(''); });
+  /* خطّاف «دراساتي»: الموقف الحالي في صفحة الافتتاحيات */
+  window.SamiStudySource = function () {
+    try {
+      if (!cur || !cur.length) return null;
+      var name = (elName && elName.textContent) ? elName.textContent : 'افتتاحية';
+      return { pos: opPos, type: 'position', title: name, line: sanLine(cur) };
+    } catch (e) { return null; }
+  };
 })();

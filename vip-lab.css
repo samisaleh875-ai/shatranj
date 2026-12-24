@@ -44,3 +44,20 @@
 .vl-lang{min-height:38px;max-width:120px;padding:6px 9px;border:1px solid #34515a;border-radius:9px;background:#10262e;color:#f1f5f2;font:inherit;font-size:.88rem}
 .vl-lang:focus-visible{outline:3px solid #e0b552;outline-offset:2px}
 @media(max-width:520px){.vl-top{align-items:flex-start;flex-wrap:wrap}.vl-top-actions{width:100%;justify-content:space-between;flex-wrap:wrap}.vl-language-label{display:none}}
+
+/* فيتشرات حقيقية: لينكات وملاحظات وزرار الاشتراك */
+.vl-feature>div{min-width:0}
+.vl-links{display:flex;flex-wrap:wrap;gap:6px;margin-top:11px}
+.vl-links a{display:inline-flex;align-items:center;gap:4px;padding:6px 10px;border:1px solid #3a5558;border-radius:9px;color:#f0d27b;font-size:.85rem;font-weight:700;line-height:1.4}
+.vl-links a:hover{background:#152a2c;text-decoration:none}
+.vl-links a:focus-visible{outline:3px solid #e0b552;outline-offset:2px}
+.vl-tag.soon{background:#3d3420;color:#e6c36c}
+.vl-note{margin:12px 0 0;color:#91aab1;font-size:.8rem;line-height:1.65}
+.vl-cta-row{margin-top:15px}
+.vl-cta-row .vl-btn{width:auto}
+@media(max-width:520px){.vl-cta-row .vl-btn{width:100%}.vl-footer-cta{width:100%}}
+.vl-tag.vip{background:#3d3420;color:#e6c36c}
+.vl-status-line strong b{color:#e6c36c;font-weight:800}
+.vl-note-vip{margin-top:14px;color:#aec3c8;font-size:.85rem;line-height:1.7}
+.vl-note-vip b{color:#e6c36c;font-weight:800}
+.vl-status-line{flex-wrap:wrap}

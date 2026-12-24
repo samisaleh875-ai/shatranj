@@ -143,6 +143,28 @@
        <a class="btn" id="msWa" href="https://wa.me/?text=https%3A%2F%2Fmawso3at-alshatranj.pages.dev" target="_blank" rel="noopener">مشاركة على واتساب</a></p>
     <p class="ms-state" id="msState" role="status" aria-live="polite"></p>
   </div>
+
+  <section id="msVip" class="ms-vip" aria-labelledby="msAdvH">
+    <h2 class="ms-h2" id="msAdvH">إحصائيات متقدمة <span class="ms-vip-badge">VIP</span></h2>
+    <p class="small muted">حسب الوقت والخصم وتطور تقييمك. الأرقام الأساسية فوق مجانية للكل.</p>
+    <div id="msAdvLocked" class="ms-lock" hidden>
+      <p><b>القسم ده لمشتركي VIP.</b> الإحصائيات المتقدمة وبيانات الأداء حسب الوقت والخصم بتفتح مع الاشتراك.</p>
+      <p><a class="btn btn-primary" href="/vip">اشترك في VIP</a> <a class="btn" href="/puzzles">أو كمّل تدريب مجاني</a></p>
+    </div>
+    <div id="msAdv" class="ms-adv" hidden></div>
+
+    <h2 class="ms-h2" id="msPlanH">خطة تدريب الأسبوع <span class="ms-vip-badge">VIP</span></h2>
+    <p class="small muted">خطة بتتولد من نتايجك الحقيقية، وبتتحفظ حالتها على جهازك.</p>
+    <div id="msPlanLocked" class="ms-lock" hidden>
+      <p><b>خطة الأسبوع لمشتركي VIP.</b> بتتولّد من آخر مبارياتك وأخطائك، وبتمشي معاك يوم بيوم.</p>
+      <p><a class="btn btn-primary" href="/vip">اشترك في VIP</a></p>
+    </div>
+    <div id="msPlan" class="ms-plan" hidden></div>
+
+    <h2 class="ms-h2" id="msBadgesH">شاراتي <span class="ms-vip-badge">VIP</span></h2>
+    <div id="msBadges" class="ms-badges"></div>
+    <p id="msVipNote" class="small muted" role="status" aria-live="polite"></p>
+  </section>
 </div>
 <style>
 .ms-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:16px 0}
@@ -156,6 +178,26 @@
 .ms-share{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0 6px}
 .ms-note{background:#12232b;border-inline-start:4px solid #e0b552;border-radius:8px;padding:12px 14px}
 .ms-state{font-size:15px;min-height:20px}
+.ms-vip{margin-top:26px;border-top:1px solid #23414a;padding-top:18px}
+.ms-vip-badge{display:inline-block;vertical-align:middle;margin-inline-start:8px;background:#e0b552;color:#2a1d00;border-radius:999px;padding:2px 9px;font-size:12px;font-weight:800}
+.ms-lock{background:#12232b;border:1px solid #e0b552;border-radius:12px;padding:14px;margin:10px 0}
+.ms-lock p{margin:0 0 10px;line-height:1.7}
+.ms-adv{display:grid;gap:12px;margin:10px 0}
+.ms-adv table{width:100%;border-collapse:collapse;font-size:15px}
+.ms-adv th,.ms-adv td{text-align:start;padding:8px 6px;border-bottom:1px solid #23414a}
+.ms-adv th{color:#a9c0c9;font-weight:700;font-size:13px}
+.ms-adv .ms-kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+.ms-adv .ms-kpi div{background:#101f26;border:1px solid #23414a;border-radius:10px;padding:12px;text-align:center}
+.ms-adv .ms-kpi b{display:block;font-size:22px;color:#f0c96a}
+.ms-plan{display:grid;gap:10px;margin:10px 0}
+.ms-task{display:flex;gap:10px;align-items:flex-start;background:#101f26;border:1px solid #23414a;border-radius:10px;padding:12px}
+.ms-task input{margin-top:5px;width:20px;height:20px;accent-color:#e0b552}
+.ms-task.done .ms-task-t{text-decoration:line-through;color:#a9c0c9}
+.ms-task-t{font-weight:700;display:block;margin-bottom:3px}
+.ms-task a{color:#e0b552}
+.ms-badges{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.ms-badge{display:inline-flex;align-items:center;gap:6px;border:1px solid #23414a;border-radius:999px;padding:7px 12px;font-size:14px;background:#0f1f26;color:#a9c0c9}
+.ms-badge.on{border-color:#e0b552;color:#f0c96a;background:#1a2a22}
 </style>
 <script>
 (function(){
@@ -220,6 +262,9 @@
 <script src="/app.js?v=67"></script><script src="/pagelang.js?v=21"></script>
 <script src="/histnav.js?v=4" defer></script>
 
+<script src="/vip-entitlement.js?v=1" defer></script>
+<script src="/studies-db.js?v=1" defer></script>
+<script src="/mystats-vip.js?v=1" defer></script>
 <script src="/ar-numerals.js" defer></script>
 <script src="/counter.js?v=13" defer></script>
 <script src="/share.js" defer></script>

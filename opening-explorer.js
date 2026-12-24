@@ -113,6 +113,14 @@
       var a = e.target.closest ? e.target.closest('[data-uci]') : null;
       if (!a) return;
       e.preventDefault();
+      if (window.SCEntitlement) {
+        var gateOp = window.SCEntitlement.can('opening');
+        if (!gateOp.allowed) {
+          window.SCEntitlement.notify(window.SCEntitlement.limitMessage('opening', gateOp));
+          return;
+        }
+        window.SCEntitlement.consume('opening');
+      }
       apply(a.getAttribute('data-uci'));
     });
     var q = document.getElementById('oSearch');
@@ -132,6 +140,14 @@
       var a = e.target.closest ? e.target.closest('[data-uci]') : null;
       if (!a) return;
       e.preventDefault();
+      if (window.SCEntitlement) {
+        var gateOp = window.SCEntitlement.can('opening');
+        if (!gateOp.allowed) {
+          window.SCEntitlement.notify(window.SCEntitlement.limitMessage('opening', gateOp));
+          return;
+        }
+        window.SCEntitlement.consume('opening');
+      }
       apply(a.getAttribute('data-uci'));
       var w = document.getElementById('oNow');
       if (w && w.scrollIntoView) w.scrollIntoView({ block: 'center', behavior: 'smooth' });

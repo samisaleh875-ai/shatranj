@@ -140,6 +140,18 @@
 
   function nextPuzzle() {
     if (!pp) return;
+    /* حد الألغاز اليومي للمجاني (١٠) — الفرض في الواجهة لحد تحصين السيرفر */
+    if (window.SCEntitlement) {
+      var gatePuzzle = window.SCEntitlement.can('puzzle');
+      if (!gatePuzzle.allowed) {
+        var msgPuzzle = window.SCEntitlement.limitMessage('puzzle', gatePuzzle);
+        if (typeof window.SCEntitlement.notify === 'function') window.SCEntitlement.notify(msgPuzzle);
+        var sEl = document.getElementById('pzStatus') || document.getElementById('status');
+        if (sEl) { sEl.textContent = msgPuzzle; sEl.className = 'status bad'; }
+        return;
+      }
+      window.SCEntitlement.consume('puzzle');
+    }
     var p = pick();
     if (!p) {
       ensurePool(400).then(function () { var q = pick(); if (q) pp.load({ id: q.i, fen: q.f, moves: q.m, tier: 'all', rating: q.r }); });

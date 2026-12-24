@@ -88,6 +88,18 @@
     if (g.error === 'illegal') { status(T('illegal') + (g.badSan || ''), 'bad'); return; }
     if (!g.moves || !g.moves.length) { status(T('noMoves'), 'bad'); return; }
 
+    /* حد المراجعة للمجاني (٣ في اليوم) — الفرض في الواجهة لحد تحصين السيرفر */
+    if (window.SCEntitlement) {
+      var gateReview = window.SCEntitlement.can('review');
+      if (!gateReview.allowed) {
+        var msgReview = window.SCEntitlement.limitMessage('review', gateReview);
+        status(msgReview, 'bad');
+        window.SCEntitlement.notify(msgReview);
+        return;
+      }
+      window.SCEntitlement.consume('review');
+    }
+
     st.game = g; st.evals = new Array(g.positions.length); st.best = new Array(g.positions.length);
     st.cls = new Array(g.moves.length); st.cur = 0; st.cancel = false; st.running = true;
     elGo.textContent = T('stop');
@@ -277,4 +289,13 @@
 
   status(T('ready'), 'info');
   board.render(C.parseFEN(C.START), {});
+  /* خطّاف «دراساتي»: الموقف الحالي والنقلات في صفحة المراجعة */
+  window.SamiStudySource = function () {
+    try {
+      var g = st.game;
+      if (!g) return null;
+      var idx = Math.max(0, Math.min(g.positions.length - 1, st.cur));
+      return { pos: g.positions[idx], pgn: (elPgn && elPgn.value) || '', type: 'review', title: 'موقف من مراجعة مباراة' };
+    } catch (e) { return null; }
+  };
 })();
