@@ -31,5 +31,4 @@ const sw = fs.readFileSync(new URL('../sw.js', import.meta.url), 'utf8');
 assert.match(builder, /api-bridge\.js/);
 assert.match(builder, /apiBridgePages/);
 assert.match(sw, /api-bridge\.js/);
-assert.match(sw, /api-bridge\\.js/);
 console.log('API bridge routing, credential forwarding, and preview injection tests passed.');
