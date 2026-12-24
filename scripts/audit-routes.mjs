@@ -24,7 +24,7 @@ function localPath(value) {
   let clean = value.split(/[?#]/)[0].trim();
   if (!clean) return '';
   try { clean = decodeURIComponent(clean); } catch { return null; }
-  if (clean.includes('\\\\') || clean.split('/').includes('..')) return null;
+  if (clean.includes('\\') || clean.split('/').includes('..')) return null;
   if (clean === PROJECT_PREFIX) clean = '/';
   else if (clean.startsWith(PROJECT_PREFIX + '/')) clean = clean.slice(PROJECT_PREFIX.length);
   return clean;
@@ -63,19 +63,19 @@ const languageBuckets = { ar: 0, en: 0, es: 0, other: 0 };
 for (const file of htmlFiles) {
   const rel = path.relative(ROOT, file).split(path.sep).join('/');
   const html = fs.readFileSync(file, 'utf8');
-  if (/<main\\b/i.test(html)) pagesWithMain++;
-  if (/<title\\b[^>]*>\\s*[^<]/i.test(html)) pagesWithTitle++;
+  if (/<main\b/i.test(html)) pagesWithMain++;
+  if (/<title\b[^>]*>\s*[^<]/i.test(html)) pagesWithTitle++;
   const lang = rel.startsWith('en/') ? 'en' : rel.startsWith('es/') ? 'es' : rel.includes('/') ? 'other' : 'ar';
   languageBuckets[lang]++;
 
-  for (const m of html.matchAll(/\\b(href|src)\\s*=\\s*["']([^"'<>]+)["']/gi)) {
+  for (const m of html.matchAll(/\b(href|src)\s*=\s*["']([^"'<>]+)["']/gi)) {
     const attr = m[1].toLowerCase();
     const value = m[2].trim();
-    if (/^(?:https?:|mailto:|tel:|data:|javascript:|blob:|#|\\/\\/)/i.test(value)) continue;
-    if (value.startsWith('{') || value.includes('${')) continue;
+    if (/^(?:https?:|mailto:|tel:|data:|javascript:|blob:|#|\/\/)/i.test(value)) continue;
+    if (value.startsWith('{') || value.includes('\${')) continue;
 
     const isAsset = attr === 'src' ||
-      /\\.(?:css|js|png|jpe?g|webp|svg|ico|json|xml|pdf|mp3|mp4|webmanifest|wasm|woff2?)(?:[?#]|$)/i.test(value);
+      /\.(?:css|js|png|jpe?g|webp|svg|ico|json|xml|pdf|mp3|mp4|webmanifest|wasm|woff2?)(?:[?#]|$)/i.test(value);
     if (isAsset) {
       assetRefs++;
       if (!existsLocal(value, file, 'asset')) missingAssets.push({ page: rel, ref: value });
