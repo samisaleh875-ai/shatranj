@@ -23,3 +23,7 @@
   .pt-body b{font-size:.94rem}
 }
 .site .bar .brand{min-width:0;overflow:hidden}
+
+.pt-back{color:#e0b552;font-weight:700;padding:8px 10px;white-space:nowrap;border:1px solid #1f4451;border-radius:10px}
+.site .bar{flex-wrap:nowrap;gap:10px}
+.site .bar .brand{flex:1 1 auto;min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
