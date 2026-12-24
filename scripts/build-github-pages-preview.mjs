@@ -27,6 +27,8 @@ function walk(src, rel='') {
     let s = fs.readFileSync(full,'utf8');
     const before = s;
     s = s.replaceAll(OLD_HOST, 'https://samisaleh875-ai.github.io' + PREFIX);
+    // sw.js already applies BASE to its shell paths; rewriting them here would double-prefix them.
+    if (sub !== 'sw.js') {
     // Prefix root-absolute local URLs in attributes, CSS url(), and quoted JS paths.
     s = s.replace(/(["'`])\/(?!\/)([^"'\x60\s]*)\1/g, (whole,q,tail) => {
       if (/^(?:api\/|enter\/|shatranj\/)/.test(tail)) { if (tail.startsWith('api/')) apiKept++; return whole; }
@@ -37,6 +39,7 @@ function walk(src, rel='') {
     // Prefix the path inside JavaScript-generated lesson-feedback markup.
     s = s.replace(/href=(["'])\/feedback\?topic=lesson&lesson=/g, 'href=$1' + PREFIX + '/feedback?topic=lesson&lesson=');
     s = s.replace(/url\(\s*(['"]?)(\/(?!\/)[^)'"\s]+)\1\s*\)/g, (whole,q,p) => p.startsWith(PREFIX + '/') ? whole : 'url(' + q + PREFIX + p + q + ')');
+    }
     // Load the API bridge synchronously at the start of every document head.
     if (ent.name.toLowerCase().endsWith('.html') && !s.includes(PREFIX + '/api-bridge.js')) {
       const bridgeTag = '<script src="' + PREFIX + '/api-bridge.js?v=1"></script>';
