@@ -72,5 +72,8 @@ jobs:
             route-audit.json
             i18n-audit.json
             formal-arabic-audit.json
-            deployment-seo-audit.json\n            preview-route-audit.json\n            preview-deployment-seo-audit.json\n            .preview-site/
+            deployment-seo-audit.json\n            preview-route-audit.json\n            preview-deployment-seo-audit.json
+            preview-route-audit.json
+            preview-deployment-seo-audit.json
+            .preview-site/
           if-no-files-found: error
