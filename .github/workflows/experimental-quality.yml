@@ -42,22 +42,7 @@ jobs:
           set -euo pipefail
           unzip -t download/latest.apk >/dev/null
           unzip -Z1 download/latest.apk | grep -qx 'AndroidManifest.xml'
-          unzip -Z1 download/latest.apk | grep -Eq '^classes([0-9]+)?\\.dex
-        run: node scripts/audit-routes.mjs --strict > route-audit.json
-      - name: Audit language coverage and SEO metadata
-        run: node scripts/audit-i18n.mjs > i18n-audit.json
-      - name: Generate formal Arabic review report
-        run: node scripts/audit-formal-arabic.mjs
-      - name: Preserve full-site audit reports
-        uses: actions/upload-artifact@v4
-        with:
-          name: full-site-quality-audits
-          path: |
-            route-audit.json
-            i18n-audit.json
-            formal-arabic-audit.json
-          if-no-files-found: error
-
+          unzip -Z1 download/latest.apk | grep -Eq '^classes([0-9]+)?[.]dex$'
       - name: Audit every HTML route and local asset
         run: node scripts/audit-routes.mjs --strict > route-audit.json
       - name: Audit language coverage and SEO metadata
