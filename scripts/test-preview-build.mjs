@@ -27,7 +27,8 @@ walk(root);
 assert.equal(htmlFiles.length, 510, 'all 510 HTML pages must be present');
 for (const file of htmlFiles) {
   const html = fs.readFileSync(file, 'utf8');
-  const firstScript = /<script\\b[^>]*>/i.exec(html);
+  const firstScriptStart = html.indexOf('<script');
+  const firstScriptEnd = firstScriptStart < 0 ? -1 : html.indexOf('>', firstScriptStart);
   assert.ok(firstScript && firstScript[0].includes('/shatranj/api-bridge.js?v=1'), 'API bridge must be the first script in ' + path.relative(root, file));
 }
 
