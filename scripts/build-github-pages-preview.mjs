@@ -40,7 +40,7 @@ function walk(src, rel='') {
     // Load the API bridge synchronously at the start of every document head.
     if (ent.name.toLowerCase().endsWith('.html') && !s.includes(PREFIX + '/api-bridge.js')) {
       const bridgeTag = '<script src="' + PREFIX + '/api-bridge.js?v=1"></script>';
-      const injected = s.replace(/<head\\b[^>]*>/i, head => head + '\\n    ' + bridgeTag);
+      const injected = s.replace(/<head\b[^>]*>/i, head => head + '\n    ' + bridgeTag);
       if (injected === s) throw new Error('Cannot inject API bridge: missing <head> in ' + sub);
       s = injected;
       apiBridgePages++;
