@@ -168,9 +168,18 @@
       .then(function (d) {
         if (d && d.allowed === false) {
           if (elHintInfo) {
-            elHintInfo.innerHTML = 'وصلت لحد تلميحات النهاردة (' + (d.limit || 3) + '). '
-              + 'بيرجع من الأول بعد نص الليل بتوقيت القاهرة. '
-              + '<b>مع VIP التلميحات بلا حد</b> — <a href="/vip">اشترك من هنا — ٥٠ جنيه في الشهر</a>.';
+            elHintInfo.replaceChildren();
+            elHintInfo.appendChild(document.createTextNode('وصلت لحد تلميحات النهاردة (' +
+              (typeof d.limit === 'number' && isFinite(d.limit) && d.limit > 0 ? Math.floor(d.limit) : 3) +
+              '). بيرجع من الأول بعد نص الليل بتوقيت القاهرة. '));
+            var vip = document.createElement('b');
+            vip.textContent = 'مع VIP التلميحات بلا حد';
+            elHintInfo.appendChild(vip);
+            elHintInfo.appendChild(document.createTextNode(' — '));
+            var vipLink = document.createElement('a');
+            vipLink.href = '/vip';
+            vipLink.textContent = 'اشترك من هنا';
+            elHintInfo.appendChild(vipLink);
           }
           return;
         }
