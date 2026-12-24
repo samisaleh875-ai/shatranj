@@ -14,6 +14,7 @@ assert.ok(shell.length >= 40, 'offline shell should include the core application
 assert.equal(new Set(shell).size, shell.length, 'offline shell must not contain duplicate entries');
 assert.ok(shell.includes('/lang/ar.json'), 'Arabic dictionary must be precached');
 assert.ok(shell.includes('/lang/en.json'), 'English dictionary must be precached');
+assert.ok(shell.includes('/api-bridge.js'), 'cross-origin API session bridge must be precached');
 assert.ok(!shell.some(p => p.indexOf('/api/') === 0), 'API responses must never be precached');
 
 for (const resource of shell) {
