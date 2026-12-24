@@ -152,6 +152,32 @@ jobs:
             if ! node --check "$f" >/dev/null 2>&1; then echo "::error::JS syntax error: $f"; node --check "$f" 2>&1 | head -3; fail=1; fi
           done < <(find out -name '*.js' -type f)
           exit $fail
+      - name: تصميم الموقع هو مصدر الألوان (تصفير الألوان المحفوظة القديمة)
+        run: |
+          set -euo pipefail
+          python3 - <<'PY5'
+          import glob
+          # رفع نسخة مفاتيح التخزين: أي لون محفوظ قديمًا يتجاهل مرة واحدة،
+          # وأي لون يختاره الزائر بعد كده يتخزن في المفتاح الجديد ويفضل شغال.
+          MAP = {
+              'sami.color': 'sami.color.v2',
+              'sami:theme': 'sami:theme.v2',
+              'sami.a11y.v2': 'sami.a11y.v3',
+          }
+          n = 0
+          for f in glob.glob('out/**/*.js', recursive=True):
+              try:
+                  t = open(f, encoding='utf-8').read()
+              except Exception:
+                  continue
+              o = t
+              for a, b in MAP.items():
+                  t = t.replace(a, b)
+              if t != o:
+                  open(f, 'w', encoding='utf-8').write(t)
+                  n += 1
+          print('مفاتيح الألوان اترفعت في', n, 'ملف')
+          PY5
       - name: تحديث version.json تلقائيًا مع كل دفعة
         run: |
           set -euo pipefail
