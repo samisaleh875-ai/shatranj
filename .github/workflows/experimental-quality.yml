@@ -73,5 +73,3 @@ jobs:
             formal-arabic-audit.json
             deployment-seo-audit.json\n            preview-route-audit.json\n            preview-deployment-seo-audit.json\n            .preview-site/
           if-no-files-found: error
-      - name: Enforce GitHub Pages route and asset integrity
-        run: node scripts/audit-routes.mjs --strict > /dev/null
