@@ -42,7 +42,23 @@
   }
 
   function esc(s) {
-    return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  }
+
+  function escAttr(s) {
+    return esc(s).replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+  }
+
+  function safeHref(value) {
+    var href = String(value || '').trim();
+    if (!href || /^(?:javascript|data|vbscript):/i.test(href) || /^\/\//.test(href)) return '#';
+    try {
+      var url = new URL(href, location.href);
+      if (url.protocol !== 'http:' && url.protocol !== 'https:') return '#';
+      return url.href;
+    } catch (e) {
+      return '#';
+    }
   }
 
   function snippet(d, toks) {
@@ -72,7 +88,11 @@
     var raw = (q.value || '').trim();
     var toks = norm(raw).split(' ').filter(function (t) { return t.length > 1 || /[0-9]/.test(t); });
     out.innerHTML = '';
-    if (!toks.length) { meta.textContent = ''; empty.hidden = true; return; }
+    if (!toks.length) {
+      if (meta) meta.textContent = '';
+      if (empty) empty.hidden = true;
+      return;
+    }
     var res = [];
     for (var i = 0; i < DOCS.length; i++) {
       var sc = score(DOCS[i], toks);
@@ -81,15 +101,15 @@
     res.sort(function (a, b) { return b[0] - a[0]; });
     var total = res.length;
     res = res.slice(0, 25);
-    empty.hidden = total > 0;
+    if (empty) empty.hidden = total > 0;
     var _en = (document.documentElement.getAttribute('lang') || 'ar').toLowerCase().indexOf('en') === 0;
-    meta.textContent = total ? (_en
+    if (meta) meta.textContent = total ? (_en
       ? (total + (total > 25 ? ' — first 25' : '') + ' results')
       : ('عدد النتايج: ' + total + (total > 25 ? ' — بأول ٢٥' : ''))) : '';
     var html = '';
     for (var k = 0; k < res.length; k++) {
       var d = res[k][1];
-      html += '<li><a href="' + d.u + '">' + esc(d.h || d.t || d.u) + '</a><p>' + snippet(d, toks) + '</p></li>';
+      html += '<li><a href="' + escAttr(safeHref(d.u)) + '">' + esc(d.h || d.t || d.u) + '</a><p>' + snippet(d, toks) + '</p></li>';
     }
     out.innerHTML = html;
     var _sp = _en ? '/en/search' : '/search';
@@ -103,6 +123,9 @@
   if (go) go.addEventListener('click', run);
 
   var m = location.search.match(/[?&]q=([^&]*)/);
-  if (m) q.value = decodeURIComponent(m[1].replace(/\+/g, ' '));
+  if (m) {
+    try { q.value = decodeURIComponent(m[1].replace(/\+/g, ' ')); }
+    catch (e) { q.value = ''; }
+  }
   run();
 })();
