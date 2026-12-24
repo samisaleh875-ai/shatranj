@@ -82,6 +82,60 @@ jobs:
                   open(f, 'w', encoding='utf-8').write(s)
           print('إحصاء:', n)
           PY
+          python3 - <<'PY'
+          import os, re, shutil, pathlib
+          # 1) كل صفحة X.html تبقى متاحة كـ/X/ كمان (جيت هاب مش بيعمل rewrite زي كلاود فلير)
+          made = 0
+          for root, dirs, files in os.walk('out'):
+              dirs[:] = [d for d in dirs if d not in ('.git',)]
+              for fn in files:
+                  if not fn.endswith('.html') or fn in ('index.html', '404.html'):
+                      continue
+                  src = os.path.join(root, fn)
+                  dst_dir = os.path.join(root, fn[:-5])
+                  dst = os.path.join(dst_dir, 'index.html')
+                  if os.path.exists(dst):
+                      continue
+                  os.makedirs(dst_dir, exist_ok=True)
+                  shutil.copyfile(src, dst)
+                  made += 1
+          # 2) قواعد _redirects القديمة تتحول لصفحات تحويل
+          red = 0
+          rules = []
+          if os.path.exists('out/_redirects'):
+              for line in open('out/_redirects', encoding='utf-8'):
+                  line = line.strip()
+                  if not line or line.startswith('#'):
+                      continue
+                  parts = line.split()
+                  if len(parts) < 2:
+                      continue
+                  rules.append((parts[0], parts[1]))
+          for src, dst in rules:
+              if '*' in src:
+                  continue
+              if dst.startswith('http'):
+                  target = dst
+              else:
+                  target = '/shatranj' + ('' if dst == '/' else dst)
+              path = 'out/' + src.strip('/')
+              if src.endswith('/') or not os.path.splitext(path)[1]:
+                  path = os.path.join(path, 'index.html')
+              if os.path.exists(path):
+                  continue
+              os.makedirs(os.path.dirname(path) or 'out', exist_ok=True)
+              html = ('<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">'
+                      '<title>تحويل</title><link rel="canonical" href="%s">'
+                      '<meta name="robots" content="noindex"><meta http-equiv="refresh" content="0;url=%s">'
+                      '</head><body><a href="%s">انتقل للصفحة</a></body></html>') % (target, target, target)
+              open(path, 'w', encoding='utf-8').write(html)
+              red += 1
+          for f in ('_redirects', '_headers', '_routes.json'):
+              fp = os.path.join('out', f)
+              if os.path.exists(fp):
+                  os.remove(fp)
+          print('صفحات /X/ اتضافت:', made, '| تحويلات:', red)
+          PY
           touch out/.nojekyll
           echo "ملفات: $(find out -type f | wc -l)"
           test -f out/index.html
