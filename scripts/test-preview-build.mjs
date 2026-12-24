@@ -29,7 +29,8 @@ for (const file of htmlFiles) {
   const html = fs.readFileSync(file, 'utf8');
   const firstScriptStart = html.indexOf('<script');
   const firstScriptEnd = firstScriptStart < 0 ? -1 : html.indexOf('>', firstScriptStart);
-  assert.ok(firstScript && firstScript[0].includes('/shatranj/api-bridge.js?v=1'), 'API bridge must be the first script in ' + path.relative(root, file));
+  const firstScript = firstScriptStart < 0 || firstScriptEnd < 0 ? '' : html.slice(firstScriptStart, firstScriptEnd + 1);
+  assert.ok(firstScript.includes('/shatranj/api-bridge.js?v=1'), 'API bridge must be the first script in ' + path.relative(root, file));
 }
 
 const readme = fs.readFileSync(path.join(root, 'PREVIEW-README.txt'), 'utf8');
