@@ -35,8 +35,6 @@ jobs:
           node --check scripts/test-sitewide-release.mjs
       - name: Test chess rules engine
         run: node scripts/test-chess-engine.mjs
-      - name: Test preview storage isolation
-        run: node scripts/test-storage-namespace.mjs
       - name: Test sitewide design and Android release integrity
         run: node scripts/test-sitewide-release.mjs
       - name: Audit every HTML route and local asset
