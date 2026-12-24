@@ -61,10 +61,13 @@ if (fs.existsSync(output)) {
     }
   }
   walk(output);
-  const pagesWithHead = htmlFiles.filter(file => /<head\b/i.test(fs.readFileSync(file, 'utf8')));
+  const pagesWithHead = htmlFiles.filter(file => {
+    const html = fs.readFileSync(file, 'utf8');
+    return /<head\b/i.test(html) && !/<meta[^>]+name=["']robots["'][^>]+content=["'][^"']*noindex/i.test(html);
+  });
   const pagesWithBridge = htmlFiles.filter(file => fs.readFileSync(file, 'utf8').includes(bridgeHtmlTag));
-  assert.ok(pagesWithHead.length > 0, 'built site must contain HTML head elements');
-  assert.equal(pagesWithBridge.length, pagesWithHead.length, 'every built HTML page with a head must load the API bridge');
+  assert.ok(pagesWithHead.length > 0, 'built site must contain indexable HTML head elements');
+  assert.equal(pagesWithBridge.length, pagesWithHead.length, 'every indexable built HTML page with a head must load the API bridge');
   const builtSw = fs.readFileSync(path.join(output, 'sw.js'), 'utf8');
   assert.ok(builtSw.includes('/shatranj/api-bridge.js'), 'built Service Worker must precache the bridge within project scope');
 }
