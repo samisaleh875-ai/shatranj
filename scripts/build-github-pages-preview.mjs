@@ -9,7 +9,7 @@ const PREFIX = '/shatranj';
 const OLD_HOST = 'https://mawso3at-alshatranj.pages.dev';
 const SKIP = new Set(['.git','node_modules','.github','preview-site']);
 const TEXT = /\.(?:html?|css|mjs|cjs|js|json|webmanifest|xml|txt|svg|webmanifest)$/i;
-let copied = 0, rewritten = 0, apiKept = 0;
+let copied = 0, rewritten = 0, apiKept = 0, apiBridgePages = 0;
 
 fs.rmSync(OUT, { recursive: true, force: true });
 fs.mkdirSync(OUT, { recursive: true });
@@ -37,6 +37,14 @@ function walk(src, rel='') {
     // Prefix the path inside JavaScript-generated lesson-feedback markup.
     s = s.replace(/href=(["'])\/feedback\?topic=lesson&lesson=/g, 'href=$1' + PREFIX + '/feedback?topic=lesson&lesson=');
     s = s.replace(/url\(\s*(['"]?)(\/(?!\/)[^)'"\s]+)\1\s*\)/g, (whole,q,p) => p.startsWith(PREFIX + '/') ? whole : 'url(' + q + PREFIX + p + q + ')');
+    // Load the API bridge synchronously at the start of every document head.
+    if (ent.name.toLowerCase().endsWith('.html') && !s.includes(PREFIX + '/api-bridge.js')) {
+      const bridgeTag = '<script src="' + PREFIX + '/api-bridge.js?v=1"></script>';
+      const injected = s.replace(/<head\\b[^>]*>/i, head => head + '\\n    ' + bridgeTag);
+      if (injected === s) throw new Error('Cannot inject API bridge: missing <head> in ' + sub);
+      s = injected;
+      apiBridgePages++;
+    }
     if (s !== before) rewritten++;
     fs.writeFileSync(dest,s);
     copied++;
@@ -46,6 +54,7 @@ walk(ROOT);
 fs.writeFileSync(path.join(OUT,'preview-build-report.json'), JSON.stringify({
   deployment:'https://samisaleh875-ai.github.io/shatranj/',
   copiedFiles:copied, rewrittenTextFiles:rewritten, preservedApiReferences:apiKept,
+  apiBridgePages, apiOrigin:'https://mawso3at-alshatranj.pages.dev',
   note:'Generated preview output only. Source files are unchanged. API endpoints remain external/backend dependencies and require live validation.'
 },null,2)+'\n');
-console.log(JSON.stringify({out:OUT,copiedFiles:copied,rewrittenTextFiles:rewritten,preservedApiReferences:apiKept},null,2));
+console.log(JSON.stringify({out:OUT,copiedFiles:copied,rewrittenTextFiles:rewritten,preservedApiReferences:apiKept,apiBridgePages},null,2));
