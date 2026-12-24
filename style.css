@@ -1759,8 +1759,10 @@ nav.main a[aria-current="page"]{
 .btn:hover{transform:translateY(-1px)}
 .btn:active{transform:translateY(0)}
 .btn-primary{
-  background:linear-gradient(120deg,var(--green),color-mix(in srgb,var(--green) 68%,var(--t-accent,var(--gold))));
-  box-shadow:0 8px 22px color-mix(in srgb,var(--green) 22%,transparent),inset 0 1px rgba(255,255,255,.16);
+  background:linear-gradient(120deg,var(--t-accent,var(--gold)),var(--t-accent2,var(--gold2)));
+  color:var(--si-on-accent,var(--ink));
+  border-color:transparent;
+  box-shadow:0 8px 22px color-mix(in srgb,var(--t-accent,var(--gold)) 22%,transparent),inset 0 1px rgba(255,255,255,.16);
 }
 .btn-ghost:hover,.tab:hover{border-color:var(--arena-focus);box-shadow:0 0 0 3px var(--arena-glow)}
 :where(a,button,input,select,textarea,[tabindex]):focus-visible{
