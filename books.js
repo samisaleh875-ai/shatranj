@@ -4,7 +4,7 @@ var sl=$('bkLang'),st=$('bkTop'),sv=$('bkLvl'),q=$('bkQ'),out=$('bkList'),cnt=$(
 function opt(sel,all,map,key){var c={};BOOKS.forEach(function(b){c[b[key]]=(c[b[key]]||0)+1});var h='<option value="">'+all+'</option>';Object.keys(c).sort(function(a,b){return c[b]-c[a]}).forEach(function(k){h+='<option value="'+k+'">'+(map[k]||k)+' ('+c[k]+')</option>'});sel.innerHTML=h}
 opt(sl,'كل اللغات',BK.lang,'l');opt(st,'كل المواضيع',BK.top,'p');opt(sv,'كل المستويات',BK.lvl,'v');
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
-function safeURL(value){var s=String(value||'').trim();if(!s||/^(?:javascript|data|vbscript):/i.test(s)||/^\\/\\//.test(s))return '';try{var u=new URL(s,location.href);return (u.protocol==='https:'||u.protocol==='http:')?u.href:''}catch(e){return ''}}
+function safeURL(value){var s=String(value||'').trim();if(!s||/^(?:javascript|data|vbscript):/i.test(s)||s.slice(0,2)==='//')return '';try{var u=new URL(s,location.href);return (u.protocol==='https:'||u.protocol==='http:')?u.href:''}catch(e){return ''}}
 function card(b){
 var page=safeURL(b.u),file=safeURL(b.f),cover=safeURL(b.cv);var cov=cover?'<img class="bk-cv" src="'+esc(cover)+'" alt="" loading="lazy" decoding="async" width="120" height="160">':'<span class="bk-cv bk-cv-x" aria-hidden="true">📖</span>';
 var pg=Number.isFinite(Number(b.pg))&&Number(b.pg)>0?'<span>'+Math.floor(Number(b.pg))+' صفحة</span>':'';
