@@ -12,6 +12,38 @@
     if (f) { var v = f(k); if (v && v !== k) return v; }
     return fb;
   }
+  function validFen(fen) {
+    if (typeof fen !== 'string' || fen.length > 100) return false;
+    var parts = fen.trim().split(/\\s+/);
+    if (parts.length < 4 || parts.length > 6) return false;
+    var rows = parts[0].split('/');
+    if (rows.length !== 8 || !/^[wb]$/.test(parts[1]) || !/^(K?Q?k?q?|-)$/.test(parts[2]) ||
+        !/^(?:-|[a-h][36])$/.test(parts[3])) return false;
+    for (var r = 0; r < 8; r++) {
+      var width = 0;
+      for (var i = 0; i < rows[r].length; i++) {
+        var ch = rows[r][i];
+        if (/[1-8]/.test(ch)) width += Number(ch);
+        else if (/[prnbqkPRNBQK]/.test(ch)) width++;
+        else return false;
+      }
+      if (width !== 8) return false;
+    }
+    return true;
+  }
+  function validGame(game) {
+    if (!game || typeof game !== 'object' || typeof game.key !== 'string' ||
+        !/^[a-zA-Z0-9_-]{1,80}$/.test(game.key) || !validFen(game.startFen) ||
+        !Array.isArray(game.steps) || game.steps.length > 500 ||
+        !game.notes || typeof game.notes !== 'object' || Array.isArray(game.notes)) return false;
+    return game.steps.every(function (step) {
+      return step && typeof step === 'object' &&
+        typeof step.san === 'string' && step.san.length <= 20 &&
+        typeof step.from === 'string' && /^[a-h][1-8]$/.test(step.from) &&
+        typeof step.to === 'string' && /^[a-h][1-8]$/.test(step.to) &&
+        validFen(step.fen);
+    });
+  }
   var INST = [];
 
   function init(g, root) {
@@ -125,7 +157,7 @@
 
   window.__gvRelang = function () { INST.forEach(function (f) { f(); }); };
 
-  (DATA.games || []).forEach(function (g) {
+  (DATA && Array.isArray(DATA.games) ? DATA.games.filter(validGame).slice(0, 100) : []).forEach(function (g) {
     var root = document.getElementById('g-' + g.key);
     if (root) init(g, root);
   });
