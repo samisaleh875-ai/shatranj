@@ -27,7 +27,7 @@ const releaseBlock = releaseSource.match(/window\.RELEASE\s*=\s*\{([\s\S]*?)\};/
 assert.ok(releaseBlock, 'release.js must expose window.RELEASE metadata');
 const releaseFields = {};
 for (const line of releaseBlock[1].split(/\r?\n/)) {
-  const match = line.match(/^\s*([a-zA-Z]+):\s*(?:'([^']*)'|(\d+))\s*,?\s*$/);
+  const match = line.match(/^\s*([a-zA-Z0-9]+):\s*(?:'([^']*)'|(\d+))\s*,?\s*$/);
   if (match) releaseFields[match[1]] = match[2] === undefined ? Number(match[3]) : match[2];
 }
 for (const name of ['version','filename','sha256','url','bytes']) {
