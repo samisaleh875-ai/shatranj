@@ -52,6 +52,17 @@ jobs:
         run: node scripts/audit-formal-arabic.mjs
       - name: Audit canonical, hreflang and Open Graph deployment URLs
         run: node scripts/audit-deployment-seo.mjs > deployment-seo-audit.json
+      - name: Build GitHub Pages project-scope preview
+        run: node scripts/build-github-pages-preview.mjs
+      - name: Audit built preview routes and local assets
+        run: |
+          cd .preview-site
+          node ../scripts/audit-routes.mjs > ../preview-route-audit.json
+          node ../scripts/audit-routes.mjs --strict > /dev/null
+      - name: Audit built preview deployment SEO
+        run: |
+          cd .preview-site
+          node ../scripts/audit-deployment-seo.mjs > ../preview-deployment-seo-audit.json
       - name: Preserve full-site audit reports
         uses: actions/upload-artifact@v4
         with:
@@ -60,7 +71,7 @@ jobs:
             route-audit.json
             i18n-audit.json
             formal-arabic-audit.json
-            deployment-seo-audit.json
+            deployment-seo-audit.json\n            preview-route-audit.json\n            preview-deployment-seo-audit.json\n            .preview-site/
           if-no-files-found: error
       - name: Enforce GitHub Pages route and asset integrity
         run: node scripts/audit-routes.mjs --strict > /dev/null
