@@ -40,7 +40,7 @@
 
   function validFen(fen) {
     if (typeof fen !== 'string' || fen.length > 100) return false;
-    var parts = fen.trim().split(/\\s+/);
+    var parts = fen.trim().split(/\s+/);
     if (parts.length < 4 || parts.length > 6 || !/^[wb]$/.test(parts[1]) ||
         !/^(K?Q?k?q?|-)$/.test(parts[2]) || !/^(?:-|[a-h][36])$/.test(parts[3])) return false;
     var rows = parts[0].split('/');
