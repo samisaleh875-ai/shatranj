@@ -102,3 +102,6 @@ const report = {
   note: 'Unresolved references require manual review; dynamic routes and server-side redirects may be false positives.'
 };
 console.log(JSON.stringify(report, null, 2));
+if (process.argv.includes('--strict') && (missingRoutes.length > 0 || missingAssets.length > 0)) {
+  process.exitCode = 1;
+}
