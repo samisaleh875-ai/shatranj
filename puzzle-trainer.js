@@ -12,7 +12,11 @@
   var st = { r: 1200, n: 0, ids: [] };
   try {
     var s = JSON.parse(localStorage.getItem(LS) || 'null');
-    if (s && typeof s.r === 'number') { st.r = s.r; st.n = s.n || 0; st.ids = s.ids || []; }
+    if (s && typeof s.r === 'number' && isFinite(s.r)) {
+      st.r = Math.max(400, Math.min(4000, Math.round(s.r)));
+      st.n = typeof s.n === 'number' && isFinite(s.n) ? Math.max(0, Math.floor(s.n)) : 0;
+      st.ids = Array.isArray(s.ids) ? s.ids.filter(function (id) { return typeof id === 'string' || (typeof id === 'number' && isFinite(id)); }).slice(-800) : [];
+    }
   } catch (e) {}
 
   function save() { try { localStorage.setItem(LS, JSON.stringify(st)); } catch (e) {} }
@@ -68,9 +72,16 @@
     var el = document.getElementById('status');
     if (!el) return;
     el.className = 'status info';
-    el.innerHTML = 'وصلت لحد ألغاز النهاردة (' + (d.limit || 10) + ' لغز). '
-      + 'بيرجع من الأول بعد نص الليل بتوقيت القاهرة. '
-      + '<b>مع VIP بتلعب ألغاز بلا حد يومي</b> — <a href="/vip">اشترك من هنا — ٥٠ جنيه في الشهر</a>.';
+    el.textContent = 'وصلت لحد ألغاز النهاردة (' + (typeof d.limit === 'number' && isFinite(d.limit) && d.limit > 0 ? Math.floor(d.limit) : 10) + ' لغز). '
+      + 'بيرجع من الأول بعد نص الليل بتوقيت القاهرة. ';
+    var offer = document.createElement('strong');
+    offer.textContent = 'مع VIP بتلعب ألغاز بلا حد يومي';
+    el.appendChild(offer);
+    el.appendChild(document.createTextNode(' — '));
+    var link = document.createElement('a');
+    link.href = '/vip';
+    link.textContent = 'اشترك من هنا — ٥٠ جنيه في الشهر';
+    el.appendChild(link);
   }
 
   function start(list) {
@@ -88,7 +99,17 @@
           /* الزائر بيحل، بس النتيجة مش بتتحفظ في حساب — نقولها له صريحة */
           if (!(window.SCAuth && window.SCAuth.user)) {
             var se = document.getElementById('status');
-            if (se) se.innerHTML += ' <span class="small muted">— اتحل، بس مش متحفظ. <a href="/account">سجّل دخول</a> عشان يتحفظ في حسابك.</span>';
+            if (se) {
+              var note = document.createElement('span');
+              note.className = 'small muted';
+              note.appendChild(document.createTextNode(' — اتحل، بس مش متحفظ. '));
+              var login = document.createElement('a');
+              login.href = '/account';
+              login.textContent = 'سجّل دخول';
+              note.appendChild(login);
+              note.appendChild(document.createTextNode(' عشان يتحفظ في حسابك.'));
+              se.appendChild(note);
+            }
           }
         }
       };
