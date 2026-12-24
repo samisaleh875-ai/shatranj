@@ -7,11 +7,11 @@
   var PALETTE_MAP = {night:"night",graphite:"charcoal",plum:"violet",forest:"emerald",sky:"sky",cream:"gold",mint:"turquoise",rose:"rose",ocean:"navy",sand:"sand",lavender:"violet",peach:"amber",slate:"sky",warmgray:"sand",coolgray:"sky",paper:"gold"};
   function get(){
     try{
-      var alias=localStorage.getItem("sami:theme");
-      if(alias && PALETTE_MAP[alias]) return alias;
       var canonical=localStorage.getItem("sami.color");
       var match=Object.keys(PALETTE_MAP).filter(function(k){return PALETTE_MAP[k]===canonical;})[0];
-      return match || "sky";
+      if(match) return match;
+      var alias=localStorage.getItem("sami:theme");
+      return alias && PALETTE_MAP[alias] ? alias : "sky";
     }catch(e){ return "sky"; }
   }
   function set(t){
@@ -116,11 +116,11 @@
     try{
       var alias=localStorage.getItem("sami:theme");
       var canonical=localStorage.getItem("sami.color");
-      if(alias && PALETTE_MAP[alias]) set(alias);
-      else if(canonical && Object.keys(PALETTE_MAP).some(function(k){return PALETTE_MAP[k]===canonical;})){
+      if(canonical && Object.keys(PALETTE_MAP).some(function(k){return PALETTE_MAP[k]===canonical;})){
         var first=Object.keys(PALETTE_MAP).filter(function(k){return PALETTE_MAP[k]===canonical;})[0];
         if(first) set(first);
-      }
+      }else if(alias && PALETTE_MAP[alias]) set(alias);
+      document.querySelectorAll(".sc-wrap").forEach(sync);
     }catch(e){}
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
