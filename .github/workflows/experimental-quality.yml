@@ -38,7 +38,7 @@ jobs:
       - name: Test sitewide design and Android release integrity
         run: node scripts/test-sitewide-release.mjs
       - name: Audit every HTML route and local asset
-        run: node scripts/audit-routes.mjs > route-audit.json
+        run: node scripts/audit-routes.mjs --strict > route-audit.json
       - name: Audit language coverage and SEO metadata
         run: node scripts/audit-i18n.mjs > i18n-audit.json
       - name: Generate formal Arabic review report
