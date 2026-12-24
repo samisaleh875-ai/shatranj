@@ -669,24 +669,67 @@
     if (L0 && L0.mate != null) ev = L0.mate > 0 ? 'المحرّك شايف كش مات لصالح ' + side + ' في ' + L0.mate + ' نقلات.' : 'المحرّك شايف كش مات على ' + side + ' في ' + Math.abs(L0.mate) + ' نقلات.';
     else if (Math.abs(E) < 30) ev = 'الموقف متعادل تقريبًا.';
     else ev = side + (E > 0 ? ' متقدم بحوالي ' : ' متأخر بحوالي ') + pawnsTxt(E) + ' بيدق.';
-    var h = '<h3 style="margin-top:0">قراية المدرّب للموقف</h3>';
-    h += '<p>الدور على <b>' + side + '</b>، و' + ev + '</p>';
-    h += '<p><b>أقوى النقلات:</b></p><ul class="ch-list">';
+
+    var heading = document.createElement('h3');
+    heading.style.marginTop = '0';
+    heading.textContent = 'قراية المدرّب للموقف';
+    fenOut.replaceChildren(heading);
+
+    var summary = document.createElement('p');
+    var turn = document.createElement('b');
+    turn.textContent = side;
+    summary.appendChild(document.createTextNode('الدور على '));
+    summary.appendChild(turn);
+    summary.appendChild(document.createTextNode('، و' + ev));
+    fenOut.appendChild(summary);
+
+    var movesTitle = document.createElement('p');
+    var movesStrong = document.createElement('b');
+    movesStrong.textContent = 'أقوى النقلات:';
+    movesTitle.appendChild(movesStrong);
+    fenOut.appendChild(movesTitle);
+
+    var movesList = document.createElement('ul');
+    movesList.className = 'ch-list';
     var shown = 0;
     for (var i = 0; i < a.lines.length && shown < 3; i++) {
       var ln = a.lines[i], m = parseUci(pos, ln.pv[0]);
       if (!m) continue;
       shown++;
-      h += '<li><b>' + desc(pos, m) + '</b> — ' + why(pos, m, ln) + '</li>';
+      var item = document.createElement('li');
+      var move = document.createElement('b');
+      move.textContent = desc(pos, m).replace(/<[^>]*>/g, '');
+      item.appendChild(move);
+      item.appendChild(document.createTextNode(' — ' + why(pos, m, ln)));
+      movesList.appendChild(item);
     }
-    if (!shown) h += '<li>مفيش نقلات قانونية في الموقف ده.</li>';
-    h += '</ul>';
-    var adv = adviceList(pos);
-    h += '<p><b>نصايح للموقف ده:</b></p><ul class="ch-list">';
-    for (var j = 0; j < adv.length; j++) h += '<li>' + adv[j] + '</li>';
-    h += '</ul>';
-    h += '<p class="small muted">التحليل من المحرّك على جهازك، والشرح بقوالب عربية مكتوبة. مفيش تقييم رسمي هنا.</p>';
-    fenOut.innerHTML = h; fenOut.hidden = false;
+    if (!shown) {
+      var empty = document.createElement('li');
+      empty.textContent = 'مفيش نقلات قانونية في الموقف ده.';
+      movesList.appendChild(empty);
+    }
+    fenOut.appendChild(movesList);
+
+    var adviceTitle = document.createElement('p');
+    var adviceStrong = document.createElement('b');
+    adviceStrong.textContent = 'نصايح للموقف ده:';
+    adviceTitle.appendChild(adviceStrong);
+    fenOut.appendChild(adviceTitle);
+
+    var adviceListEl = document.createElement('ul');
+    adviceListEl.className = 'ch-list';
+    adviceList(pos).forEach(function (advice) {
+      var item = document.createElement('li');
+      item.textContent = advice;
+      adviceListEl.appendChild(item);
+    });
+    fenOut.appendChild(adviceListEl);
+
+    var note = document.createElement('p');
+    note.className = 'small muted';
+    note.textContent = 'التحليل من المحرّك على جهازك، والشرح بقوالب عربية مكتوبة. مفيش تقييم رسمي هنا.';
+    fenOut.appendChild(note);
+    fenOut.hidden = false;
   }
   function analyzeFen() {
     if (!fenOut || !fenEl) return;
