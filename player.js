@@ -28,7 +28,7 @@
     if (!username) { showMessage('بيانات اللاعب غير مكتملة.'); return; }
     document.title = username + ' | شطرنج برو';
     var safeHistory = history && typeof history === 'object' &&
-      Array.isArray(history.games) && Array.isArray(history.puzzles) ? history : null;
+      Array.isArray(history.games) ? history : null;
     SC.renderProfile(root, profile.user, safeHistory);
   }).catch(function () {
     showMessage('حصلت مشكلة أثناء تحميل بيانات اللاعب. جرّب تاني.');
