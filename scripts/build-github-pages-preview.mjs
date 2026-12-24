@@ -33,7 +33,7 @@ function walk(src, rel='') {
       if (!tail || tail.startsWith('#')) return whole;
       return q + PREFIX + '/' + tail + q;
     });
-    s = s.replace(/url\\(\\s*(['\"]?)(\\/(?!\\/)[^)'\"\\s]+)\\1\\s*\\)/g, (whole,q,p) => p.startsWith(PREFIX + '/') ? whole : 'url(' + q + PREFIX + p + q + ')');
+    s = s.replace(/url\(\s*(['"]?)(\/(?!\/)[^)'"\s]+)\1\s*\)/g, (whole,q,p) => p.startsWith(PREFIX + '/') ? whole : 'url(' + q + PREFIX + p + q + ')');
     if (s !== before) rewritten++;
     fs.writeFileSync(dest,s);
     copied++;
