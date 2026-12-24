@@ -1798,3 +1798,36 @@ footer.site{
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 }
+
+
+/* Cross-page content safety: long reference material, tables, media and controls. */
+:where(main,section,article,aside,.wrap,.content,.container,.panel,.card){min-width:0}
+:where(img,video,canvas,iframe,svg){max-width:100%}
+:where(pre,.code,.pgn,.fen,.notation,.move-list,.long-url){
+  max-width:100%;overflow-x:auto;overscroll-behavior-inline:contain;
+}
+:where(table){max-width:100%;border-collapse:separate;border-spacing:0}
+:where(.table-wrap,.table-responsive,.overflow-x,.data-table-wrap){
+  max-width:100%;overflow-x:auto;overscroll-behavior-inline:contain;
+  -webkit-overflow-scrolling:touch;
+}
+:where(th,td){overflow-wrap:anywhere}
+:where(.pagination,.pager,.tabs,.toolbar,.filters,.actions,.button-row){
+  display:flex;flex-wrap:wrap;align-items:center;gap:clamp(6px,1.2vw,12px);
+  min-width:0;
+}
+:where(.pagination a,.pager a,.tabs button,.filters button){min-height:40px}
+:where(.notice,.alert,.callout,.empty-state,.error-state,.success-state){
+  border:1px solid var(--arena-edge);border-radius:var(--radius,14px);
+  background:color-mix(in srgb,var(--panel) 90%,var(--t-accent,var(--gold)) 10%);
+  color:var(--ink);padding:clamp(12px,2vw,18px);
+}
+:where(.content,.article,.book-content,.lesson-content,.rules-content) :where(p,li){
+  overflow-wrap:anywhere;
+}
+@media(max-width:600px){
+  :where(.toolbar,.filters,.actions,.button-row){gap:7px}
+  :where(.toolbar .btn,.filters .btn,.actions .btn){max-width:100%;white-space:normal}
+  :where(table){font-size:.92em}
+  :where(th,td){padding:8px 7px}
+}
