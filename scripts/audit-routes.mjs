@@ -54,6 +54,8 @@ function isRedirect(urlPath) {
 const missingRoutes = [];
 const missingAssets = [];
 const missingDeploymentPrefix = [];
+const backendApiReferences = [];
+const missingPrefixByPath = new Map();
 let links = 0, assets = 0, pagesWithMain = 0, pagesWithTitle = 0;
 const langCounts = { ar: 0, en: 0, es: 0, other: 0 };
 for (const file of htmlFiles) {
@@ -67,8 +69,17 @@ for (const file of htmlFiles) {
     const attr = m[1].toLowerCase(), value = m[2].trim();
     if (/^(?:https?:|mailto:|tel:|data:|javascript:|blob:|#|\/\/)/i.test(value)) continue;
     if (value.startsWith('{') || value.includes('${')) continue;
+    if (value.startsWith('/api/')) {
+      backendApiReferences.push({ page: rel, ref: value, attr });
+      continue;
+    }
     if (value.startsWith('/') && value !== '/shatranj' && !value.startsWith('/shatranj/')) {
       missingDeploymentPrefix.push({ page: rel, ref: value, attr });
+      const key = value.split(/[?#]/)[0];
+      const item = missingPrefixByPath.get(key) || { path: key, count: 0, examples: [] };
+      item.count++;
+      if (item.examples.length < 5 && !item.examples.includes(rel)) item.examples.push(rel);
+      missingPrefixByPath.set(key, item);
       continue;
     }
     if (attr === 'href') {
@@ -100,7 +111,14 @@ const report = {
   },
   deployment: {
     missingProjectPrefixCount: missingDeploymentPrefix.length,
-    missingProjectPrefix: missingDeploymentPrefix.slice(0, 250)
+    missingProjectPrefixUniquePathCount: missingPrefixByPath.size,
+    missingProjectPrefixByPath: [...missingPrefixByPath.values()].sort((x, y) => y.count - x.count),
+    missingProjectPrefix: missingDeploymentPrefix.slice(0, 100)
+  },
+  backend: {
+    apiReferenceCount: backendApiReferences.length,
+    apiUniquePathCount: new Set(backendApiReferences.map(x => x.ref.split(/[?#]/)[0])).size,
+    apiReferences: backendApiReferences.slice(0, 100)
   },
   unresolved: {
     routeCount: missingRoutes.length,
