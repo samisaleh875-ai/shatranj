@@ -42,14 +42,11 @@ assert.equal(latest.bytes, releaseFields.bytes, 'version.json and release.js byt
 assert.equal(latest.url, '/shatranj' + releaseFields.url, 'version.json URL must match the GitHub Pages deployment path');
 
 const apkPath = 'download/latest.apk';
-if (fs.existsSync(apkPath)) {
-  const apk = fs.readFileSync(apkPath);
-  assert.equal(apk.length, releaseFields.bytes, 'published APK byte size must match release metadata');
-  const sha = crypto.createHash('sha256').update(apk).digest('hex');
-  assert.equal(sha, releaseFields.sha256, 'published APK SHA-256 must match release metadata');
-  console.log('APK artifact exists and its byte size and SHA-256 match release metadata.');
-} else {
-  console.warn('RELEASE WARNING: download/latest.apk is absent from the repository. APK download delivery is NOT verified and must be supplied or explicitly hosted before release.');
-}
+assert.ok(fs.existsSync(apkPath), 'download/latest.apk is required for a releasable site build');
+const apk = fs.readFileSync(apkPath);
+assert.equal(apk.length, releaseFields.bytes, 'published APK byte size must match release metadata');
+const sha = crypto.createHash('sha256').update(apk).digest('hex');
+assert.equal(sha, releaseFields.sha256, 'published APK SHA-256 must match release metadata');
+console.log('APK artifact exists and its byte size and SHA-256 match release metadata.');
 
 console.log('Sitewide source checks passed: shared design tokens, keyboard focus, mobile/reduced-motion rules, Service Worker version, offline shell, and release metadata consistency.');
