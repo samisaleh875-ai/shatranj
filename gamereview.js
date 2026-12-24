@@ -45,7 +45,8 @@
   function initWorker() {
     if (workerBroken) return;
     try {
-      var _base = location.origin + '/';
+      // GitHub Pages serves this project beneath /shatranj/, not the origin root.
+      var _base = location.origin + '/shatranj/';
       var src = "importScripts('" + _base + "engine.js','" + _base + "ai.js');" +
         "self.onmessage=function(e){var d=e.data,r;try{r=AI.choose(d.pos,d.opts);}catch(err){r={error:String(err)}};postMessage({id:d.id,res:r});};";
       var workerUrl = URL.createObjectURL(new Blob([src], { type: 'text/javascript' }));
