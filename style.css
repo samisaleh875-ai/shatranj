@@ -1509,7 +1509,7 @@ html[data-jqt="charcoal"]{--chess-square-light:#e2e5e7;--chess-square-dark:#7883
 html[data-jqt="night"]{--chess-square-light:#dce4eb;--chess-square-dark:#53677b;--chess-board-frame:#172535}
 html[data-jqt] .board{
   border-color:var(--chess-board-frame)!important;
-  box-shadow:0 14px 34px rgba(0,0,0,.28),0 0 0 3px color-mix(in srgb,var(--chess-board-frame) 42%,transparent);
+  box-shadow:0 14px 34px rgba(0,0,0,.28),0 0 0 3px rgba(35,59,69,.22);
 }
 html[data-jqt] .sq.light{background:var(--chess-square-light)!important}
 html[data-jqt] .sq.dark{background:var(--chess-square-dark)!important}
