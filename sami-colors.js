@@ -75,8 +75,8 @@
      واللوحة تلوّن العناصر المميزة (الأزرار، الروابط، الشرائط، الحدود). بنكتب متغيّرات
      اللوحة بخصوصية أعلى (‎[data-jqt][data-theme]‎) فبتكسب مهما كان ترتيب الحقن.
      النتيجة: ١٦ لون × وضعين، ومفيش لون بيدوس على الوضع أو يخلي نص غير مقروء. */
-  var MODE = 'html[data-jqt][data-theme="light"]{--si-bg:#faf7ef;--si-card:#ffffff;--si-line:#d9d2c1;--si-ink:#13232a;--si-muted:#4e6572;--si-surface:#ffffff;--si-surface2:#f2eee3;--t-accent:#1d5b74;--t-accent2:#15516a}'
-    + 'html[data-jqt][data-theme="dark"]{--si-bg:#0a171d;--si-card:#122b34;--si-line:#1d3a45;--si-ink:#eef6f8;--si-muted:#a8bfc9;--si-surface:#122b34;--si-surface2:#16323d;--t-accent:#8fd3f0;--t-accent2:#6fc4e8}'
+  var MODE = 'html[data-jqt][data-theme="light"]{--si-bg:#faf7ef;--si-card:#ffffff;--si-line:#d9d2c1;--si-ink:#13232a;--si-muted:#4e6572;--si-surface:#ffffff;--si-surface2:#f2eee3}'
+    + 'html[data-jqt][data-theme="dark"]{--si-bg:#0a171d;--si-card:#122b34;--si-line:#1d3a45;--si-ink:#eef6f8;--si-muted:#a8bfc9;--si-surface:#122b34;--si-surface2:#16323d}'
     + 'html[data-jqt][data-theme] header.site{background:var(--si-surface)!important;border-bottom-color:var(--si-line)!important}'
     + 'html[data-jqt][data-theme] header.site a,html[data-jqt][data-theme] header.site button,html[data-jqt][data-theme] header.site span,html[data-jqt][data-theme] header.site .brand,html[data-jqt][data-theme] header.site .brand *{color:var(--si-ink)!important}'
     + 'html[data-jqt][data-theme] .hero,html[data-jqt][data-theme] .hero-wrap{background:var(--si-surface)!important;color:var(--si-ink)!important}'
