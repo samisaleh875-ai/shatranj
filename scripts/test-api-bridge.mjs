@@ -30,6 +30,6 @@ const builder = fs.readFileSync(new URL('./build-github-pages-preview.mjs', impo
 const sw = fs.readFileSync(new URL('../sw.js', import.meta.url), 'utf8');
 assert.match(builder, /api-bridge\.js/);
 assert.match(builder, /apiBridgePages/);
-assert.match(builder, /sub !== 'sw\\.js'/);
+assert.ok(builder.includes("sub !== 'sw.js'"));
 assert.match(sw, /api-bridge\.js/);
 console.log('API bridge routing, credential forwarding, and preview injection tests passed.');
