@@ -39,7 +39,8 @@ assert.equal(latest.version, releaseFields.version, 'version.json and release.js
 assert.equal(latest.filename, releaseFields.filename, 'version.json and release.js filenames must match');
 assert.equal(latest.sha256, releaseFields.sha256, 'version.json and release.js SHA-256 values must match');
 assert.equal(latest.bytes, releaseFields.bytes, 'version.json and release.js byte counts must match');
-assert.equal(latest.url, '/shatranj' + releaseFields.url, 'version.json URL must match the GitHub Pages deployment path');
+assert.equal(latest.url, releaseFields.url, 'version.json and release.js download URLs must match the GitHub Pages deployment path');
+assert.ok(releaseFields.url.startsWith('/shatranj/download/'), 'release download URL must remain within the GitHub Pages project path');
 
 const apkPath = 'download/latest.apk';
 assert.ok(fs.existsSync(apkPath), 'download/latest.apk is required for a releasable site build');
