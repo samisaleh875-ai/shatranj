@@ -2,37 +2,98 @@
 (function () {
   'use strict';
   var SC = window.SCAuth, root = document.getElementById('lbRoot');
-  /* كاش ٦٠ ثانية في المتصفح: الصفحة العامة مبتسألش السيرفر كل مرة. */
+  if (!SC || !root) return;
+
   function cachedJson(url, ttl) {
     var key = 'cj:' + url, now = Date.now(), hit = null;
     try { hit = JSON.parse(sessionStorage.getItem(key) || 'null'); } catch (e) {}
-    if (hit && hit.t && now - hit.t < (ttl || 60000) && hit.d) return Promise.resolve(hit.d);
-    return fetch(url, { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (d) {
-      try { sessionStorage.setItem(key, JSON.stringify({ t: now, d: d })); } catch (e) {}
-      return d;
-    });
+    if (hit && typeof hit.t === 'number' && now - hit.t >= 0 && now - hit.t < (ttl || 60000) && hit.d && typeof hit.d === 'object') {
+      return Promise.resolve(hit.d);
+    }
+    return fetch(url, { cache: 'no-store', credentials: 'same-origin' })
+      .then(function (response) {
+        if (!response.ok) throw new Error('HTTP ' + response.status);
+        return response.json();
+      }).then(function (data) {
+        if (!data || typeof data !== 'object') throw new Error('Invalid response');
+        try { sessionStorage.setItem(key, JSON.stringify({ t: now, d: data })); } catch (e) {}
+        return data;
+      });
   }
 
-  if (!SC || !root) return;
-  cachedJson('/api/leaderboard', 60000).then(function (r) {
-    root.innerHTML = '';
-    if (!r.players) { root.textContent = r.message || 'مش قادر أحمّل اللوحة دلوقتي.'; return; }
-    if (!r.players.length) {
-      var p = document.createElement('p'); p.className = 'muted'; p.textContent = 'اللوحة فاضية لحد دلوقتي. اعمل حساب، العب مباراة أو حل لغز، وكن أول واحد فيها.';
-      root.appendChild(p); return;
+  function count(value) {
+    var n = Number(value);
+    return value !== null && value !== '' && isFinite(n) && n >= 0 ? Math.floor(n) : 0;
+  }
+  function rating(value) {
+    var n = Number(value);
+    return value !== null && value !== '' && isFinite(n) ? Math.round(n) : 0;
+  }
+  function validCountry(value) {
+    return typeof value === 'string' && /^[A-Z]{2}$/.test(value) && SC.countries.indexOf(value) >= 0;
+  }
+  function showMessage(message) {
+    root.replaceChildren();
+    var p = document.createElement('p');
+    p.className = 'muted';
+    p.textContent = message;
+    root.appendChild(p);
+  }
+
+  root.textContent = 'بحمّل لوحة الصدارة...';
+  cachedJson('/api/leaderboard', 60000).then(function (response) {
+    if (!Array.isArray(response.players)) {
+      showMessage(typeof response.message === 'string' ? response.message.slice(0, 180) : 'مش قادر أحمّل اللوحة دلوقتي.');
+      return;
     }
-    var ol = document.createElement('ol'); ol.className = 'lb-list';
-    r.players.forEach(function (pl, i) {
-      var li = document.createElement('li');
-      var a = document.createElement('a'); a.href = '/player?u=' + encodeURIComponent(pl.username); a.className = 'lb-row';
-      var n = document.createElement('span'); n.className = 'lb-n'; n.textContent = String(i + 1);
-      a.appendChild(n); a.appendChild(SC.avatarEl(pl.avatar, 38));
-      var nm = document.createElement('span'); nm.className = 'lb-name'; nm.textContent = (pl.country ? SC.flag(pl.country) + ' ' : '') + pl.username;
-      var sub = document.createElement('span'); sub.className = 'small muted'; sub.textContent = pl.games_played + ' مباراة · ' + pl.puzzles_solved + ' لغز';
-      var nb = document.createElement('span'); nb.className = 'lb-nm'; nb.appendChild(nm); nb.appendChild(sub);
-      var rt = document.createElement('b'); rt.className = 'lb-rt'; rt.textContent = String(pl.rating);
-      a.appendChild(nb); a.appendChild(rt); li.appendChild(a); ol.appendChild(li);
+    var players = response.players.filter(function (player) {
+      return player && typeof player === 'object' &&
+        typeof player.username === 'string' && player.username.length > 0 && player.username.length <= 20;
+    }).slice(0, 50);
+    root.replaceChildren();
+    if (!players.length) {
+      var empty = document.createElement('p');
+      empty.className = 'muted';
+      empty.textContent = 'اللوحة فاضية لحد دلوقتي. اعمل حساب، العب مباراة أو حل لغز، وكن أول واحد فيها.';
+      root.appendChild(empty);
+      return;
+    }
+    var list = document.createElement('ol');
+    list.className = 'lb-list';
+    players.forEach(function (player, index) {
+      var item = document.createElement('li');
+      var link = document.createElement('a');
+      link.href = '/player?u=' + encodeURIComponent(player.username);
+      link.className = 'lb-row';
+
+      var rank = document.createElement('span');
+      rank.className = 'lb-n';
+      rank.textContent = String(index + 1);
+      link.appendChild(rank);
+      var avatar = Number(player.avatar);
+      link.appendChild(SC.avatarEl(Number.isInteger(avatar) && avatar >= 0 && avatar < SC.avatars.length ? avatar : 0, 38));
+
+      var name = document.createElement('span');
+      name.className = 'lb-name';
+      name.textContent = (validCountry(player.country) ? SC.flag(player.country) + ' ' : '') + player.username;
+      var stats = document.createElement('span');
+      stats.className = 'small muted';
+      stats.textContent = count(player.games_played) + ' مباراة · ' + count(player.puzzles_solved) + ' لغز';
+      var nameWrap = document.createElement('span');
+      nameWrap.className = 'lb-nm';
+      nameWrap.appendChild(name);
+      nameWrap.appendChild(stats);
+
+      var score = document.createElement('b');
+      score.className = 'lb-rt';
+      score.textContent = String(rating(player.rating));
+      link.appendChild(nameWrap);
+      link.appendChild(score);
+      item.appendChild(link);
+      list.appendChild(item);
     });
-    root.appendChild(ol);
+    root.appendChild(list);
+  }).catch(function () {
+    showMessage('حصلت مشكلة أثناء تحميل لوحة الصدارة. اتأكد من الاتصال وحاول تاني.');
   });
 })();
