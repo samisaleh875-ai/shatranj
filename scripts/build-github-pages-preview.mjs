@@ -30,9 +30,12 @@ function walk(src, rel='') {
     // Prefix root-absolute local URLs in attributes, CSS url(), and quoted JS paths.
     s = s.replace(/(["'`])\/(?!\/)([^"'\x60\s]*)\1/g, (whole,q,tail) => {
       if (/^(?:api\/|enter\/|shatranj\/)/.test(tail)) { if (tail.startsWith('api/')) apiKept++; return whole; }
-      if (!tail || tail.startsWith('#')) return whole;
+      if (!tail) return q + PREFIX + '/' + q;
+      if (tail.startsWith('#')) return q + PREFIX + '/' + tail + q;
       return q + PREFIX + '/' + tail + q;
     });
+    // Prefix the path inside JavaScript-generated lesson-feedback markup.
+    s = s.replace(/href=(["'])\\/feedback\\?topic=lesson&lesson=/g, 'href=$1' + PREFIX + '/feedback?topic=lesson&lesson=');
     s = s.replace(/url\(\s*(['"]?)(\/(?!\/)[^)'"\s]+)\1\s*\)/g, (whole,q,p) => p.startsWith(PREFIX + '/') ? whole : 'url(' + q + PREFIX + p + q + ')');
     if (s !== before) rewritten++;
     fs.writeFileSync(dest,s);
