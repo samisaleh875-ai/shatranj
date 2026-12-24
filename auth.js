@@ -23,7 +23,11 @@
     }
     return fetch(path, opt).then(function (r) {
       return r.json().catch(function () { return { error: 'server', message: 'حصلت مشكلة عندنا. جرّب تاني بعد شوية.' }; })
-        .then(function (j) { j._status = r.status; return j; });
+        .then(function (j) {
+          if (!j || typeof j !== 'object' || Array.isArray(j)) j = { error: 'invalid_response', message: 'استجابة غير صالحة من السيرفر.' };
+          j._status = r.status;
+          return j;
+        });
     }).catch(function () { return { error: 'network', message: 'مفيش اتصال بالسيرفر. اتأكد من النت وجرّب تاني.', _status: 0 }; });
   };
 
@@ -87,7 +91,12 @@
     SC.ready.then(function (u) {
       if (!u) { guestNudge(); return; }
       SC.api('/api/game', 'POST', info).then(function (r) {
-        if (r && r.ok && r.counted) { SC.user.rating = r.rating; SC.toast('اتحفظت المباراة. تقييمك ' + r.rating + ' (' + sign(r.delta) + ')'); }
+        if (r && r.ok && r.counted) {
+          var nextRating = Number(r.rating), delta = Number(r.delta);
+          if (!isFinite(nextRating) || !isFinite(delta)) return;
+          SC.user.rating = Math.round(nextRating);
+          SC.toast('اتحفظت المباراة. تقييمك ' + SC.user.rating + ' (' + sign(Math.round(delta)) + ')');
+        }
       });
     });
   };
@@ -95,7 +104,12 @@
     SC.ready.then(function (u) {
       if (!u) { guestNudge(); return; }
       SC.api('/api/puzzle', 'POST', { id: id }).then(function (r) {
-        if (r && r.ok && r.counted) { SC.user.rating = r.rating; SC.toast(r.delta ? 'اتحفظ اللغز. تقييمك ' + r.rating + ' (' + sign(r.delta) + ')' : 'اتحفظ اللغز في حسابك.'); }
+        if (r && r.ok && r.counted) {
+          var nextRating = Number(r.rating), delta = Number(r.delta);
+          if (!isFinite(nextRating) || !isFinite(delta)) return;
+          SC.user.rating = Math.round(nextRating);
+          SC.toast(delta ? 'اتحفظ اللغز. تقييمك ' + SC.user.rating + ' (' + sign(Math.round(delta)) + ')' : 'اتحفظ اللغز في حسابك.');
+        }
       });
     });
   };
