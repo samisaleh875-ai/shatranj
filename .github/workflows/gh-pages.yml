@@ -152,6 +152,22 @@ jobs:
             if ! node --check "$f" >/dev/null 2>&1; then echo "::error::JS syntax error: $f"; node --check "$f" 2>&1 | head -3; fail=1; fi
           done < <(find out -name '*.js' -type f)
           exit $fail
+      - name: تحديث version.json تلقائيًا مع كل دفعة
+        run: |
+          set -euo pipefail
+          python3 - <<'PY2'
+          import json, os, datetime
+          p = 'out/version.json'
+          d = {}
+          if os.path.exists(p):
+              try: d = json.load(open(p, encoding='utf-8'))
+              except Exception: d = {}
+          now = datetime.datetime.now(datetime.timezone.utc)
+          d['version'] = 'sc-v' + os.environ.get('GITHUB_RUN_NUMBER', '0')
+          d['built'] = now.strftime('%Y-%m-%dT%H:%M:%S+00:00')
+          json.dump(d, open(p, 'w', encoding='utf-8'), ensure_ascii=False, indent=2)
+          print('version.json →', d['version'], d['built'])
+          PY2
       - uses: actions/upload-pages-artifact@v3
         with:
           path: out
