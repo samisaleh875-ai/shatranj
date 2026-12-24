@@ -358,8 +358,8 @@
   "hub_play": "ابدأ اللعب الآن",
   "hub_vip": "استكشف مختبر VIP",
   "hub_console_aria": "الوقت المحلي وحالة المعاينة",
-  "hub_live_console": "لوحة مباشرة",
-  "hub_interactive": "واجهة تفاعلية",
+  "hub_live_console": "الوقت المحلي",
+  "hub_interactive": "لوحة قابلة للتدوير",
   "hub_loading_date": "جارٍ تحميل التاريخ…",
   "hub_tabs_aria": "مجموعات الأقسام",
   "hub_tab_play": "اللعب والمنافسة",
@@ -552,5 +552,9 @@
   "nav_videos": "دروس فيديو",
   "nav_arabic_version": "النسخة العربية",
   "footer_my_apps": "تطبيقاتي",
-  "footer_my_links": "كل روابطي"
+  "footer_my_links": "كل روابطي",
+  "play_move_history": "سجل النقلات",
+  "play_no_moves": "لم تبدأ أي نقلة بعد",
+  "play_result_title": "ملخص المباراة",
+  "play_result_moves": "عدد النقلات"
 }

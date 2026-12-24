@@ -358,8 +358,8 @@
   "hub_play": "Jugar ahora",
   "hub_vip": "Explorar el laboratorio VIP",
   "hub_console_aria": "Hora local y estado de la vista previa",
-  "hub_live_console": "Consola en directo",
-  "hub_interactive": "Interfaz interactiva",
+  "hub_live_console": "Reloj local",
+  "hub_interactive": "Tablero giratorio",
   "hub_loading_date": "Cargando la fecha…",
   "hub_tabs_aria": "Grupos de secciones",
   "hub_tab_play": "Jugar y competir",
@@ -552,5 +552,9 @@
   "nav_videos": "Lecciones en vídeo",
   "nav_arabic_version": "Versión árabe",
   "footer_my_apps": "Mis aplicaciones",
-  "footer_my_links": "Todos mis enlaces"
+  "footer_my_links": "Todos mis enlaces",
+  "play_move_history": "Historial de jugadas",
+  "play_no_moves": "Aún no hay jugadas",
+  "play_result_title": "Resumen de la partida",
+  "play_result_moves": "Jugada completa"
 }

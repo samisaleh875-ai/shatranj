@@ -457,8 +457,8 @@
   "hub_play": "Play now",
   "hub_vip": "Explore the VIP Lab",
   "hub_console_aria": "Local time and preview status",
-  "hub_live_console": "Live console",
-  "hub_interactive": "Interactive interface",
+  "hub_live_console": "Local clock",
+  "hub_interactive": "Rotatable board",
   "hub_loading_date": "Loading date…",
   "hub_tabs_aria": "Section groups",
   "hub_tab_play": "Play and compete",
@@ -552,5 +552,9 @@
   "nav_videos": "Video lessons",
   "nav_arabic_version": "Arabic version",
   "footer_my_apps": "My apps",
-  "footer_my_links": "All my links"
+  "footer_my_links": "All my links",
+  "play_move_history": "Move history",
+  "play_no_moves": "No moves yet",
+  "play_result_title": "Game summary",
+  "play_result_moves": "Full moves"
 }
