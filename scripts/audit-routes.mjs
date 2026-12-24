@@ -27,6 +27,11 @@ function existsLocal(urlPath, fromFile, kind) {
   if (!clean || clean === '/') return true;
   try { clean = decodeURIComponent(clean); } catch { return false; }
   if (clean.includes('\\') || clean.split('/').includes('..')) return false;
+  // GitHub Pages project sites are served beneath /shatranj/ even though
+  // the repository source tree begins at the project root. Normalize that
+  // deployment prefix before resolving root-absolute local references.
+  if (clean.startsWith('/shatranj/')) clean = clean.slice('/shatranj/'.length);
+  else if (clean === '/shatranj') clean = '/';
   const base = clean.startsWith('/')
     ? path.join(ROOT, clean.slice(1))
     : path.resolve(path.dirname(fromFile), clean);
