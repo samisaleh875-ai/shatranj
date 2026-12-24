@@ -149,10 +149,27 @@
   }
   function refreshOpen() {
     if (!opEl) return;
-    var o = openName(), t = '';
-    if (o) t = 'الافتتاحية: <b>' + (o[2] || o[1]) + '</b>' + (o[2] ? ' <span dir="ltr">(' + o[1] + ')</span>' : '') + ' · ' + o[0];
-    if (S.oppNote) t += (t ? '<br>' : '') + S.oppNote;
-    opEl.innerHTML = t;
+    opEl.textContent = '';
+    var o = openName();
+    if (o) {
+      var label = document.createTextNode('الافتتاحية: ');
+      var name = document.createElement('b');
+      name.textContent = String(o[2] || o[1] || '');
+      opEl.appendChild(label);
+      opEl.appendChild(name);
+      if (o[2]) {
+        opEl.appendChild(document.createTextNode(' '));
+        var code = document.createElement('span');
+        code.dir = 'ltr';
+        code.textContent = '(' + String(o[1] || '') + ')';
+        opEl.appendChild(code);
+      }
+      opEl.appendChild(document.createTextNode(' · ' + String(o[0] || '')));
+    }
+    if (S.oppNote) {
+      if (opEl.childNodes.length) opEl.appendChild(document.createElement('br'));
+      opEl.appendChild(document.createTextNode(String(S.oppNote)));
+    }
   }
 
   function repKey(p) { return toFEN(p).split(' ').slice(0, 4).join(' '); }
