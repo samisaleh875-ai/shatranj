@@ -44,7 +44,8 @@ function routeExists(urlValue, expectedLocale, pages) {
   let url;
   try { url = new URL(urlValue, SITE_ORIGIN); } catch { return false; }
   if (!ALLOWED_ORIGINS.has(url.origin)) return false;
-  let path = decodeURIComponent(url.pathname).replace(/^\\/+/, '');
+  let path = decodeURIComponent(url.pathname);
+  while (path.startsWith('/')) path = path.slice(1);
   if (url.origin === 'https://samisaleh875-ai.github.io' && path.startsWith('shatranj/')) path = path.slice('shatranj/'.length);
   else if (url.origin === 'https://samisaleh875-ai.github.io' && path === 'shatranj') path = '';
   let locale = 'ar';
