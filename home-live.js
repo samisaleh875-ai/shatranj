@@ -107,15 +107,15 @@
     if (elMoves) {
       var n = d ? (d.moves || []).length : 0;
       elMoves.textContent = n
-        ? (en ? (n + ' moves played') : (num(n) + ' نقلة اتلعبت'))
-        : (en ? 'No moves yet — the round has not started.' : 'مفيش نقلات لسه — الجولة ما بدأتش.');
+        ? (en ? (n + ' moves recorded') : (num(n) + ' نقلة مسجّلة'))
+        : (en ? 'No moves are recorded. This board is an archive view, not a live game.' : 'لا توجد نقلات مسجّلة. هذه لوحة أرشيفية وليست مباراة مباشرة.');
     }
     var elFlagTxt = document.getElementById('liveFlagTxt');
     if (elFlagTxt) {
       var on = !!(LAST && LAST.live);
       elFlagTxt.textContent = on
         ? T('مباشر الآن', 'Live now', 'En directo')
-        : T('مفيش جولة جارية دلوقتي', 'No round in play', 'Sin ronda en juego');
+        : T('لا توجد مباراة مباشرة الآن', 'No live game right now', 'No hay partida en directo ahora');
     }
   }
 
