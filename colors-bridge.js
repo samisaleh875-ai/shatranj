@@ -56,6 +56,47 @@
     return out;
   })();
 
+  /* Digital Arena layer: append after palette normalization so its surfaces remain visible. */
+  var ARENA_CSS = `
+    html[data-jqt] body:not(#_nx){
+      background-image:
+        radial-gradient(ellipse at 8% 0%,color-mix(in srgb,var(--t-accent) 10%,transparent),transparent 34rem),
+        linear-gradient(180deg,var(--si-bg),color-mix(in srgb,var(--si-bg) 90%,var(--si-card)) 52%,var(--si-bg)) !important;
+    }
+    html[data-jqt] header.site:not(#_nx){
+      border-bottom:1px solid color-mix(in srgb,var(--t-accent) 42%,var(--si-line)) !important;
+      box-shadow:0 8px 30px rgba(0,0,0,.16) !important;
+      -webkit-backdrop-filter:blur(14px);
+      backdrop-filter:blur(14px);
+    }
+    html[data-jqt] .card:not(#_nx),html[data-jqt] .panel:not(#_nx),html[data-jqt] .plan:not(#_nx){
+      background-image:linear-gradient(145deg,color-mix(in srgb,var(--si-card) 94%,var(--t-accent) 6%),var(--si-card)) !important;
+      box-shadow:0 12px 32px rgba(0,0,0,.13),inset 0 1px rgba(255,255,255,.035) !important;
+    }
+    html[data-jqt] nav.main a[aria-current="page"]:not(#_nx){
+      background:linear-gradient(135deg,color-mix(in srgb,var(--t-accent) 18%,transparent),var(--si-card)) !important;
+      box-shadow:inset 0 -2px var(--t-accent),0 0 18px color-mix(in srgb,var(--t-accent) 18%,transparent) !important;
+    }
+    html[data-jqt] .btn-primary:not(#_nx){
+      background:linear-gradient(120deg,var(--t-accent),var(--t-accent2)) !important;
+      color:var(--si-on-accent) !important;
+      box-shadow:0 8px 22px color-mix(in srgb,var(--t-accent) 22%,transparent),inset 0 1px rgba(255,255,255,.16) !important;
+    }
+    html[data-jqt] :where(a,button,input,select,textarea,[tabindex]):focus-visible{
+      outline:2px solid var(--t-accent) !important;
+      outline-offset:3px;
+    }
+    html[data-jqt] :where(.board,.enc-board,.lc-board){
+      box-shadow:0 0 0 4px color-mix(in srgb,var(--t-accent) 18%,transparent),0 16px 38px rgba(0,0,0,.28) !important;
+    }
+    @media(prefers-reduced-motion:reduce){
+      html[data-jqt] *,html[data-jqt] *::before,html[data-jqt] *::after{
+        scroll-behavior:auto !important;animation-duration:.01ms !important;
+        animation-iteration-count:1 !important;transition-duration:.01ms !important;
+      }
+    }
+  `;
+
   function style() {
     var el = document.getElementById('sami-palette');
     if (!el) {
@@ -63,7 +104,7 @@
       el.id = 'sami-palette';
       (document.head || document.documentElement).appendChild(el);
     }
-    var all = CSS + ALIAS_CSS;
+    var all = CSS + ALIAS_CSS + ARENA_CSS;
     if (el.textContent !== all) el.textContent = all;
     return el;
   }
