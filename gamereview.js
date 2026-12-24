@@ -50,7 +50,15 @@
         "self.onmessage=function(e){var d=e.data,r;try{r=AI.choose(d.pos,d.opts);}catch(err){r={error:String(err)}};postMessage({id:d.id,res:r});};";
       worker = new Worker(URL.createObjectURL(new Blob([src], { type: 'text/javascript' })));
       worker.onmessage = function (e) { var cb = pending[e.data.id]; if (cb) { delete pending[e.data.id]; cb(e.data.res); } };
-      worker.onerror = function () { workerBroken = true; worker = null; };
+      worker.onerror = function () {
+        workerBroken = true;
+        worker = null;
+        var callbacks = pending;
+        pending = {};
+        Object.keys(callbacks).forEach(function (id) {
+          try { callbacks[id]({ error: 'Engine worker failed' }); } catch (e) {}
+        });
+      };
     } catch (e) { worker = null; workerBroken = true; }
   }
   initWorker();
@@ -58,7 +66,19 @@
   function askEngine(pos, opts, cb) {
     if (worker) {
       var id = ++seq; pending[id] = cb;
-      worker.postMessage({ id: id, pos: pos, opts: opts });
+      try {
+        worker.postMessage({ id: id, pos: pos, opts: opts });
+      } catch (e) {
+        delete pending[id];
+        workerBroken = true;
+        try { worker.terminate(); } catch (ignore) {}
+        worker = null;
+        setTimeout(function () {
+          var r;
+          try { r = AI.choose(pos, opts); } catch (err) { r = { error: String(err) }; }
+          cb(r);
+        }, 0);
+      }
       return;
     }
     setTimeout(function () { var r; try { r = AI.choose(pos, opts); } catch (e) { r = { error: String(e) }; } cb(r); }, 0);
@@ -155,23 +175,42 @@
   var GLYPH = { blunder: '??', mistake: '?', inacc: '?!', best: '★', good: '' };
   function renderMoves() {
     var g = st.game;
-    var h = '';
+    var fragment = document.createDocumentFragment();
     for (var i = 0; i < g.moves.length; i += 2) {
-      var num = (i / 2) + 1;
-      h += '<div class="rev-row"><span class="rev-n">' + num + '.</span>' + cell(i) + (i + 1 < g.moves.length ? cell(i + 1) : '') + '</div>';
+      var row = document.createElement('div');
+      row.className = 'rev-row';
+      var number = document.createElement('span');
+      number.className = 'rev-n';
+      number.textContent = String((i / 2) + 1) + '.';
+      row.appendChild(number);
+      row.appendChild(cell(i));
+      if (i + 1 < g.moves.length) row.appendChild(cell(i + 1));
+      fragment.appendChild(row);
     }
-    elMoves.innerHTML = h;
-    Array.prototype.forEach.call(elMoves.querySelectorAll('[data-i]'), function (b) {
-      b.addEventListener('click', function () { st.cur = parseInt(b.getAttribute('data-i'), 10) + 1; render(); highlight(); });
-    });
+    elMoves.replaceChildren(fragment);
     highlight();
   }
   function cell(i) {
     var g = st.game, mv = g.moves[i], k = st.cls[i] || '';
     var gtxt = GLYPH[k] || '';
     var cls = k === 'blunder' ? 'bad' : k === 'mistake' ? 'warn' : k === 'inacc' ? 'warn2' : k === 'best' ? 'ok' : '';
-    return '<button class="rev-mv ' + cls + '" type="button" data-i="' + i + '">' + mv.san +
-      (gtxt ? '<i class="rev-g">' + gtxt + '</i>' : '') + '</button>';
+    var button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'rev-mv' + (cls ? ' ' + cls : '');
+    button.setAttribute('data-i', String(i));
+    button.textContent = typeof mv.san === 'string' ? mv.san : '';
+    button.addEventListener('click', function () {
+      st.cur = i + 1;
+      render();
+      highlight();
+    });
+    if (gtxt) {
+      var glyph = document.createElement('i');
+      glyph.className = 'rev-g';
+      glyph.textContent = gtxt;
+      button.appendChild(glyph);
+    }
+    return button;
   }
   function highlight() {
     Array.prototype.forEach.call(elMoves.querySelectorAll('.rev-mv'), function (b) {
