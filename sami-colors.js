@@ -183,7 +183,9 @@
     '@media(max-width:760px){html[data-jqt][data-theme] header.site .bar{gap:8px;min-height:64px}html[data-jqt][data-theme] .hero{padding:24px 16px}html[data-jqt][data-theme] .card,html[data-jqt][data-theme] .panel{border-radius:18px!important}}'
   ].join('');
 
-  var stMode = document.createElement('style'); stMode.id = 'sami-mode-layer'; stMode.textContent = MODE + DIGITAL;
+    /* ٢٤ ديسمبر: تغميق الأكسنت في الوضع النهاري (نفس الدرجة، أغمق) — كل نص ≥٤.٥:١ */
+  var LIGHTACC = "html[data-jqt=\"bronze\"][data-theme=\"light\"]{--t-accent:#8a5a30;--t-accent2:#8f6436}\nhtml[data-jqt=\"gold\"][data-theme=\"light\"]{--t-accent:#8b601d;--t-accent2:#88672b}\nhtml[data-jqt=\"emerald\"][data-theme=\"light\"]{--t-accent:#34705a;--t-accent2:#187556}\nhtml[data-jqt=\"sky\"][data-theme=\"light\"]{--t-accent:#176b91;--t-accent2:#1e7192}\nhtml[data-jqt=\"sand\"][data-theme=\"light\"]{--t-accent:#906228;--t-accent2:#846134}\nhtml[data-jqt=\"olive\"][data-theme=\"light\"]{--t-accent:#5f6b2a;--t-accent2:#636e2e}\nhtml[data-jqt=\"rose\"][data-theme=\"light\"]{--t-accent:#a83e65;--t-accent2:#a64a69}\nhtml[data-jqt=\"amber\"][data-theme=\"light\"]{--t-accent:#a6531d;--t-accent2:#9d5c27}\nhtml[data-jqt=\"turquoise\"][data-theme=\"light\"]{--t-accent:#087772;--t-accent2:#127770}\nhtml[data-jqt=\"navy\"][data-theme=\"light\"]{--t-accent:#3f6e89;--t-accent2:#256e9c}\nhtml[data-jqt=\"violet\"][data-theme=\"light\"]{--t-accent:#776499;--t-accent2:#755ab0}\nhtml[data-jqt=\"charcoal\"][data-theme=\"light\"]{--t-accent:#566f80;--t-accent2:#426f8b}\nhtml[data-jqt=\"night\"][data-theme=\"light\"]{--t-accent:#386c80;--t-accent2:#1c7695}\nhtml[data-jqt][data-theme] .lc-vn-a:not(#sami-x){color:#fff!important}\nhtml[data-jqt][data-theme=\"light\"] .btn-primary:not(#sami-x),html[data-jqt][data-theme=\"light\"] .btn-primary:not(#sami-x) *{color:#fff!important}";
+  var stMode = document.createElement('style'); stMode.id = 'sami-mode-layer'; stMode.textContent = MODE + DIGITAL + LIGHTACC;
   (document.head || document.documentElement).appendChild(stMode);
   if (saved) apply(saved);
 
