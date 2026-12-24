@@ -26,10 +26,10 @@ function walk(src, rel='') {
     if (!TEXT.test(ent.name)) { fs.copyFileSync(full,dest); copied++; continue; }
     let s = fs.readFileSync(full,'utf8');
     const before = s;
-    s = s.replaceAll(OLD_HOST, 'https://samisaleh875-ai.github.io' + PREFIX);
     // sw.js already applies BASE to its shell paths; rewriting them here would double-prefix them.
-    if (sub !== 'sw.js') {
-    // Prefix root-absolute local URLs in attributes, CSS url(), and quoted JS paths.
+    // The worker applies BASE itself; the API bridge must retain its separate backend origin.
+    if (sub !== 'sw.js' && sub !== 'api-bridge.js') {
+    s = s.replaceAll(OLD_HOST, 'https://samisaleh875-ai.github.io' + PREFIX);
     s = s.replace(/(["'`])\/(?!\/)([^"'\x60\s]*)\1/g, (whole,q,tail) => {
       if (/^(?:api\/|enter\/|shatranj\/)/.test(tail)) { if (tail.startsWith('api/')) apiKept++; return whole; }
       if (!tail) return q + PREFIX + '/' + q;
@@ -54,6 +54,17 @@ function walk(src, rel='') {
   }
 }
 walk(ROOT);
+fs.writeFileSync(path.join(OUT,'PREVIEW-README.txt'), [
+  'Shatranj experimental GitHub Pages preview',
+  '',
+  'Target: https://samisaleh875-ai.github.io/shatranj/',
+  'API backend: https://mawso3at-alshatranj.pages.dev',
+  'The API bridge is loaded before page scripts and forwards /api/* requests with credentials.',
+  'The Service Worker caches the bridge as part of its offline shell.',
+  '',
+  'This is a review build. It has not been deployed to the live site.',
+  'The backend domain and cross-site session behavior still require live browser verification.'
+].join('\\n') + '\\n');
 fs.writeFileSync(path.join(OUT,'preview-build-report.json'), JSON.stringify({
   deployment:'https://samisaleh875-ai.github.io/shatranj/',
   copiedFiles:copied, rewrittenTextFiles:rewritten, preservedApiReferences:apiKept,
