@@ -128,3 +128,102 @@ html[data-theme="light"] .sc-btn{background:linear-gradient(145deg,#fff,#e9eef4)
   .sc-wheel-icon{width:30px;height:30px}
 }
 @media(prefers-reduced-motion:reduce){.sc-btn,.sh-theme-toggle{transition:none}}
+
+
+/* Premium palette studio — visual refresh */
+.sc-menu{
+  width:min(310px,calc(100vw - 24px));
+  top:calc(100% + 12px);
+  padding:16px;
+  color:var(--ink,#eef6f8);
+  background:linear-gradient(155deg,rgba(20,39,56,.98),rgba(8,19,31,.985));
+  border:1px solid rgba(142,190,218,.34);
+  border-radius:22px;
+  box-shadow:0 24px 64px rgba(0,0,0,.38),inset 0 1px 0 rgba(255,255,255,.08);
+  backdrop-filter:blur(22px) saturate(150%);
+}
+.sc-menu:before{
+  content:"استوديو الهوية البصرية";
+  display:block;
+  margin:0 0 4px;
+  color:#f5d58c;
+  font-size:16px;
+  font-weight:850;
+  letter-spacing:-.02em;
+}
+.sc-menu:after{
+  content:"اختر لوحة متكاملة تتغير معها ألوان الموقع";
+  display:block;
+  margin:-2px 0 14px;
+  color:#b5c8d7;
+  font-size:12px;
+}
+.sc-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}
+.sc-sw{
+  height:52px;
+  border-radius:15px;
+  border:1px solid rgba(255,255,255,.24);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 5px 12px rgba(0,0,0,.16);
+  transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease;
+}
+.sc-sw:before{
+  content:"";
+  position:absolute;
+  inset:5px;
+  border-radius:11px;
+  border:1px solid rgba(255,255,255,.2);
+  pointer-events:none;
+}
+.sc-sw:hover{transform:translateY(-2px) scale(1.025);border-color:#f3d28b;box-shadow:0 9px 18px rgba(0,0,0,.24)}
+.sc-sw[aria-checked="true"]{border:2px solid #fff;box-shadow:0 0 0 3px rgba(245,213,140,.38),0 8px 20px rgba(0,0,0,.25)}
+.sc-sw .sc-tick{filter:drop-shadow(0 1px 3px rgba(0,0,0,.7))}
+.sc-foot{border-top-color:rgba(180,205,222,.2);padding-top:13px}
+.sc-fsbtn{height:40px;min-width:42px;border-radius:12px;background:rgba(255,255,255,.08);border-color:rgba(180,205,222,.25);color:#f2f7fb}
+.sc-fsval{color:#d4e0e9;font-weight:700}
+.sc-btn{width:48px;height:48px;border-radius:15px;background:linear-gradient(145deg,#152b40,#0c1c2c);border:1px solid rgba(150,194,220,.45);box-shadow:0 8px 22px rgba(0,0,0,.2),inset 0 1px 0 rgba(255,255,255,.18)}
+.sc-wheel-icon{width:34px;height:34px}
+.sc-wrap[data-open="1"] .sc-btn{border-color:#f0d18b;box-shadow:0 0 0 3px rgba(240,209,139,.22),0 8px 24px rgba(0,0,0,.24)}
+@media(max-width:430px){.sc-menu{width:min(300px,calc(100vw - 18px));padding:14px}.sc-sw{height:48px}.sc-btn{width:44px;height:44px}.sc-wheel-icon{width:31px;height:31px}}
+
+
+/* Mobile header rhythm: remove the forced full-width spacer that creates an empty row. */
+@media(max-width:760px){
+  header.site .bar{row-gap:8px;column-gap:7px}
+  header.site .bar>.spacer{
+    flex:1 1 0!important;
+    flex-basis:0!important;
+    min-width:4px!important;
+    order:2!important;
+  }
+  header.site .bar>.brand{max-width:100%;min-width:0}
+  header.site .bar .sc-wrap{flex:0 0 auto}
+}
+@media(max-width:430px){
+  header.site .bar .sc-wrap .sc-btn{
+    width:44px!important;height:44px!important;min-width:44px!important;min-height:44px!important;
+    border-radius:13px!important;
+    background:linear-gradient(145deg,#102a3a,#1c5260)!important;
+    border:1px solid rgba(120,180,205,.65)!important;
+    box-shadow:0 5px 14px rgba(0,0,0,.16)!important;
+  }
+  header.site .bar .sc-wrap .sc-wheel-icon{width:30px!important;height:30px!important}
+}
+header.site .bar .sc-wrap .sc-btn:focus-visible,
+header.site .bar .sh-hdr:focus-visible,
+header.site .bar .themebtn:focus-visible{
+  outline:3px solid var(--gold,#d5b56d)!important;
+  outline-offset:3px!important;
+}
+
+/* Mobile header rhythm: remove forced full-width spacer. */
+@media(max-width:760px){
+  header.site .bar{row-gap:8px;column-gap:7px}
+  header.site .bar>.spacer{flex:1 1 0!important;flex-basis:0!important;min-width:4px!important;order:2!important}
+  header.site .bar>.brand{max-width:100%;min-width:0}
+  header.site .bar .sc-wrap{flex:0 0 auto}
+}
+@media(max-width:430px){
+  header.site .bar .sc-wrap .sc-btn{width:44px!important;height:44px!important;min-width:44px!important;min-height:44px!important;border-radius:13px!important;background:linear-gradient(145deg,#102a3a,#1c5260)!important;border:1px solid rgba(120,180,205,.65)!important;box-shadow:0 5px 14px rgba(0,0,0,.16)!important}
+  header.site .bar .sc-wrap .sc-wheel-icon{width:30px!important;height:30px!important}
+}
+header.site .bar .sc-wrap .sc-btn:focus-visible,header.site .bar .sh-hdr:focus-visible,header.site .bar .themebtn:focus-visible{outline:3px solid var(--gold,#d5b56d)!important;outline-offset:3px!important}
