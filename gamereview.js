@@ -48,7 +48,9 @@
       var _base = location.origin + '/';
       var src = "importScripts('" + _base + "engine.js','" + _base + "ai.js');" +
         "self.onmessage=function(e){var d=e.data,r;try{r=AI.choose(d.pos,d.opts);}catch(err){r={error:String(err)}};postMessage({id:d.id,res:r});};";
-      worker = new Worker(URL.createObjectURL(new Blob([src], { type: 'text/javascript' })));
+      var workerUrl = URL.createObjectURL(new Blob([src], { type: 'text/javascript' }));
+      worker = new Worker(workerUrl);
+      URL.revokeObjectURL(workerUrl);
       worker.onmessage = function (e) { var cb = pending[e.data.id]; if (cb) { delete pending[e.data.id]; cb(e.data.res); } };
       worker.onerror = function () {
         workerBroken = true;
@@ -100,6 +102,10 @@
   function analyze() {
     var txt = (elPgn.value || '').trim();
     if (!txt) { status(T('empty'), 'bad'); return; }
+    if (txt.length > 1024 * 1024) {
+      status(Lg() === S.ar ? 'حجم PGN أكبر من الحد المسموح (١ ميجابايت).' : 'PGN exceeds the 1 MB limit.', 'bad');
+      return;
+    }
     if (st.running) { st.cancel = true; return; }
     status(T('parsing'), 'info');
     var games = PL.splitGames(txt);
@@ -317,6 +323,11 @@
   elFile && elFile.addEventListener('change', function () {
     var f = elFile.files && elFile.files[0];
     if (!f) return;
+    if (typeof f.size === 'number' && f.size > 1024 * 1024) {
+      status(Lg() === S.ar ? 'حجم الملف أكبر من الحد المسموح (١ ميجابايت).' : 'File exceeds the 1 MB limit.', 'bad');
+      elFile.value = '';
+      return;
+    }
     var r = new FileReader();
     r.onload = function () { elPgn.value = String(r.result || ''); analyze(); };
     r.onerror = function () { status(T('fileErr'), 'bad'); };
