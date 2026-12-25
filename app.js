@@ -6,8 +6,7 @@ try { if (navigator.serviceWorker) { navigator.serviceWorker.register = function
 
   var LANGS = [
     { code: 'ar', name: 'العربية', en: 'Arabic', es: 'Árabe', dir: 'rtl' },
-    { code: 'en', name: 'English', en: 'English', es: 'Inglés', dir: 'ltr' },
-    { code: 'es', name: 'Español', en: 'Spanish', es: 'Español', dir: 'ltr' }
+    { code: 'en', name: 'English', en: 'English', es: 'Inglés', dir: 'ltr' }
   ];
   /* اسم اللغة بلغة الصفحة: صفحة إنجليزية بتقول Arabic مش العربية */
   function langName(l) {
