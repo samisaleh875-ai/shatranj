@@ -96,10 +96,22 @@
       e.stopPropagation();
       if (wrap.dataset.open === "1") close(wrap); else open(wrap);
     });
-    document.addEventListener("click", function(e){
-      if (wrap.dataset.open === "1" && !wrap.contains(e.target) && !(wrap._scMenu && wrap._scMenu.contains(e.target))) close(wrap);
+    function isInsidePicker(target){
+      return !!(target && (wrap.contains(target) || (wrap._scMenu && wrap._scMenu.contains(target))));
+    }
+    function onOutsidePointer(e){
+      if (wrap.dataset.open === "1" && !isInsidePicker(e.target)) close(wrap);
+    }
+    document.addEventListener("pointerdown", onOutsidePointer, true);
+    document.addEventListener("click", onOutsidePointer, true);
+    window.addEventListener("keydown", function(e){
+      if (e.key === "Escape" || e.key === "Esc" || e.keyCode === 27) {
+        if (wrap.dataset.open === "1") {
+          close(wrap);
+          btn.focus();
+        }
+      }
     });
-    document.addEventListener("keydown", function(e){ if (e.key === "Escape") close(wrap); });
     window.addEventListener("scroll",function(){if(wrap.dataset.open==="1")close(wrap);});
     window.addEventListener("resize",function(){if(wrap.dataset.open==="1")close(wrap);});
     sync(wrap);

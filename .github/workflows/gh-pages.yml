@@ -236,9 +236,15 @@ jobs:
           SRV=$!
           trap 'kill $SRV 2>/dev/null || true' EXIT
           for i in $(seq 1 20); do curl -sf -o /dev/null http://127.0.0.1:8099/ && break; sleep 0.5; done
-          node tools/site-gate.mjs --url http://127.0.0.1:8099/ --widths 360,390,1366 --publish \
+          node tools/site-gate.mjs --url http://127.0.0.1:8099/ --widths 360,390,430,768,800,853,911,1366 --publish \
             --build-ok "${{ job.status == 'success' }}" \
             --tests-ok "${{ job.status == 'success' }}" --out gate.json
+          node tools/site-gate.mjs --url http://127.0.0.1:8099/en/ --widths 360,390,430,768,800,853,911,1366 --publish \
+            --build-ok "${{ job.status == 'success' }}" \
+            --tests-ok "${{ job.status == 'success' }}" --out gate-en.json
+          node tools/site-gate.mjs --url http://127.0.0.1:8099/en/puzzles.html --widths 360,390,430,768,800,853,911,1366 --publish \
+            --build-ok "${{ job.status == 'success' }}" \
+            --tests-ok "${{ job.status == 'success' }}" --out gate-en-puzzles.json
       - uses: actions/upload-artifact@v4
         if: always()
         with:

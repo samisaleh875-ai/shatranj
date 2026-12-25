@@ -2,7 +2,7 @@
 @media (min-width:761px){
   nav.main{
     display:flex !important;
-    flex-wrap:nowrap !important;
+    flex-wrap:wrap !important;
     align-items:center;
     gap:4px;
     grid-template-columns:none !important;
