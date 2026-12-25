@@ -1321,9 +1321,9 @@ html[data-hc="1"] #bkCount{color:#fff}
 .apk-strip{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 18px;background:var(--panel,#0e2129);border:1px solid var(--line,#2a4550);border-radius:16px;padding:16px 18px}
 .apk-h2{margin:0 0 4px;font-size:20px}
 .apk-strip .apk-meta{margin:0}
-/* الموبايل: أزرار التنقل بتبقى في آخر الصفحة جوّه المحتوى، مش عائمة — عشان ما
-   تغطّيش أي كارت أو زرار (زي شبكة الأوقات في الرئيسية). */
-@media (max-width:640px){
+/* أزرار التنقل بتبقى في آخر الصفحة جوّه المحتوى على المقاسات الضيقة والمتوسطة،
+   مش عائمة فوق النص أو الأزرار (ومنها عرض 911 عند تكبير 150%). */
+@media (max-width:960px){
   .navpad{position:static;margin:16px 10px 10px;justify-content:center;box-shadow:none}
   body.has-navpad{padding-bottom:8px}
 }
@@ -1588,8 +1588,8 @@ html[data-jqt][data-theme] body :where(.dh-ico,.icon-accent,.section-icon,.toolb
 html[data-jqt][data-theme] body :where(.gold,.premium,.vip,.rating,.star){color:var(--ui-gold)}
 html[data-jqt][data-theme] body :where(hr,.divider,.separator){border-color:var(--ui-line)}
 html[data-jqt][data-theme] body :where(footer,.site-footer){background:var(--ui-panel);border-color:var(--ui-line);color:var(--ui-muted)}
-html[data-jqt][data-theme] body :where(.board-square.light){background:var(--ui-panel) 14%);background:color-mix(in srgb,var(--ui-panel) 86%,var(--ui-cyan) 14%)}
-html[data-jqt][data-theme] body :where(.board-square.dark){background:var(--ui-bg) 18%);background:color-mix(in srgb,var(--ui-bg) 82%,var(--ui-cyan) 18%)}
+html[data-jqt][data-theme] body :where(.board-square.light){background:var(--ui-panel);background:color-mix(in srgb,var(--ui-panel) 86%,var(--ui-cyan) 14%)}
+html[data-jqt][data-theme] body :where(.board-square.dark){background:var(--ui-bg);background:color-mix(in srgb,var(--ui-bg) 82%,var(--ui-cyan) 18%)}
 html[data-jqt][data-theme] body :where(.board-square){border-color:transparent;border-color:color-mix(in srgb,var(--ui-cyan) 12%,transparent)}
 @media(prefers-reduced-motion:reduce){html[data-jqt][data-theme] body *{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 
@@ -1615,7 +1615,7 @@ body[data-page="openings"] .op-grid{align-items:start}
 body[data-page="puzzles"] #puzzle>.panel,
 body[data-page="openings"] .op-grid>.panel{
   position:relative;isolation:isolate;
-  background:linear-gradient(155deg,var(--ui-panel,var(--panel)),var(--ui-panel,var(--panel)) 12%));background:linear-gradient(155deg,var(--ui-panel,var(--panel)),color-mix(in srgb,var(--ui-panel,var(--panel)) 88%,var(--ui-cyan,#35c8f4) 12%));
+  background:linear-gradient(155deg,var(--ui-panel,var(--panel)),var(--ui-panel,var(--panel)));background:linear-gradient(155deg,var(--ui-panel,var(--panel)),color-mix(in srgb,var(--ui-panel,var(--panel)) 88%,var(--ui-cyan,#35c8f4) 12%));
   border:1px solid var(--ui-border,var(--line))!important;
   border-radius:var(--ui-radius,18px)!important;
   box-shadow:var(--ui-glow,0 12px 32px rgba(0,0,0,.18));
@@ -1626,7 +1626,7 @@ body[data-page="openings"] .board-wrap{
   padding:clamp(8px,1.6vw,14px);
   border:1px solid var(--ui-border,rgba(91,190,225,.28));
   border-radius:calc(var(--ui-radius,18px) + 4px);
-  background:linear-gradient(145deg,var(--ui-panel2,var(--panel2)) 8%),var(--ui-bg,var(--bg)));background:linear-gradient(145deg,color-mix(in srgb,var(--ui-panel2,var(--panel2)) 92%,var(--ui-cyan,#35c8f4) 8%),var(--ui-bg,var(--bg)));
+  background:linear-gradient(145deg,var(--ui-panel2,var(--panel2)),var(--ui-bg,var(--bg)));background:linear-gradient(145deg,color-mix(in srgb,var(--ui-panel2,var(--panel2)) 92%,var(--ui-cyan,#35c8f4) 8%),var(--ui-bg,var(--bg)));
   box-shadow:inset 0 1px 0 rgba(255,255,255,.045),0 12px 28px rgba(0,0,0,.12);
 }
 body[data-page="puzzles"] .board,
@@ -1665,7 +1665,7 @@ body[data-page="openings"] .op-item{
 }
 body[data-page="openings"] .op-item:hover,
 body[data-page="openings"] .op-item:focus-visible{
-  background:transparent));background:color-mix(in srgb,var(--ui-cyan,#35c8f4) 9%,var(--ui-panel,var(--panel)));
+  background:transparent;background:color-mix(in srgb,var(--ui-cyan,#35c8f4) 9%,var(--ui-panel,var(--panel)));
   border-color:var(--ui-border,var(--line));outline:none;
 }
 body[data-page="openings"] .op-eco{color:var(--ui-gold,var(--gold))}
@@ -1702,7 +1702,7 @@ body[data-page="openings"] .op-kid:focus-visible{
 @media(max-width:560px){.play-moves{padding:12px}.play-move-list{max-height:104px;gap:7px 10px}}
 
 /* Post-game result summary. */
-.play-result{margin:14px 0;padding:14px 16px;border:1px solid var(--ui-line,var(--line));border-radius:var(--ui-radius,16px);background:linear-gradient(135deg,var(--ui-panel,var(--panel)),var(--ui-panel,var(--panel)) 12%));background:linear-gradient(135deg,var(--ui-panel,var(--panel)),color-mix(in srgb,var(--ui-panel,var(--panel)) 88%,var(--ui-gold,#d7b45a) 12%))}
+.play-result{margin:14px 0;padding:14px 16px;border:1px solid var(--ui-line,var(--line));border-radius:var(--ui-radius,16px);background:linear-gradient(135deg,var(--ui-panel,var(--panel)),var(--ui-panel,var(--panel)));background:linear-gradient(135deg,var(--ui-panel,var(--panel)),color-mix(in srgb,var(--ui-panel,var(--panel)) 88%,var(--ui-gold,#d7b45a) 12%))}
 .play-result h3{margin:0 0 8px;color:var(--ui-gold,var(--gold))}
 .play-result p{margin:0 0 8px;font-weight:750}
 .play-result p[data-outcome="win"]{color:var(--ui-success,#38c99a)}
@@ -1716,13 +1716,14 @@ body[data-page="openings"] .op-kid:focus-visible{
    Palette-aware by design: visitor-selected color systems remain authoritative. */
 :root{
   --arena-glass:var(--panel);--arena-glass:color-mix(in srgb,var(--panel) 86%,transparent);
-  --arena-edge:var(--t-accent,var(--gold)));--arena-edge:color-mix(in srgb,var(--t-accent,var(--gold)) 42%,var(--line));
+  --arena-edge:var(--t-accent,var(--gold));--arena-edge:color-mix(in srgb,var(--t-accent,var(--gold)) 42%,var(--line));
   --arena-glow:transparent;--arena-glow:color-mix(in srgb,var(--t-accent,var(--gold)) 18%,transparent);
   --arena-focus:var(--t-accent,var(--gold));
 }
 body{
   background:radial-gradient(ellipse at 8% 0%,transparent,transparent 34rem),
-    linear-gradient(180deg,var(--bg) 0%,var(--bg)) 52%,var(--bg) 100%);background:
+    linear-gradient(180deg,var(--bg) 0%,var(--bg) 52%,var(--bg) 100%);
+  background:
     radial-gradient(ellipse at 8% 0%,color-mix(in srgb,var(--t-accent,var(--gold)) 9%,transparent),transparent 34rem),
     linear-gradient(180deg,var(--bg) 0%,color-mix(in srgb,var(--bg) 90%,var(--panel)) 52%,var(--bg) 100%);
 }
@@ -1747,11 +1748,11 @@ nav.main a[aria-current="page"]{
   box-shadow:inset 0 -2px var(--arena-focus),0 0 18px var(--arena-glow);
 }
 .card,.panel,.plan,.quick-links a,.livecard,.stat,.tool-card,.feature-card{
-  border-color:var(--line)) 28%);border-color:color-mix(in srgb,var(--line) 72%,var(--t-accent,var(--gold)) 28%);
+  border-color:var(--line);border-color:color-mix(in srgb,var(--line) 72%,var(--t-accent,var(--gold)) 28%);
   box-shadow:0 12px 32px rgba(0,0,0,.13),inset 0 1px rgba(255,255,255,.035);
 }
 .card,.panel,.plan{
-  background:linear-gradient(145deg,var(--panel)) 6%),var(--panel));background:linear-gradient(145deg,color-mix(in srgb,var(--panel) 94%,var(--t-accent,var(--gold)) 6%),var(--panel));
+  background:linear-gradient(145deg,var(--panel),var(--panel));background:linear-gradient(145deg,color-mix(in srgb,var(--panel) 94%,var(--t-accent,var(--gold)) 6%),var(--panel));
 }
 .btn,.tab,button,input,select,textarea{font-family:inherit}
 .btn{
@@ -1772,7 +1773,7 @@ nav.main a[aria-current="page"]{
 }
 :where(input,select,textarea){
   border-color:var(--arena-edge);
-  background:var(--panel));background:color-mix(in srgb,var(--panel) 90%,var(--bg));
+  background:var(--panel);background:color-mix(in srgb,var(--panel) 90%,var(--bg));
   color:var(--ink);
   accent-color:var(--t-accent,var(--gold));
 }
@@ -1820,7 +1821,7 @@ footer.site{
 :where(.pagination a,.pager a,.tabs button,.filters button){min-height:40px}
 :where(.notice,.alert,.callout,.empty-state,.error-state,.success-state){
   border:1px solid var(--arena-edge);border-radius:var(--radius,14px);
-  background:var(--panel)) 10%);background:color-mix(in srgb,var(--panel) 90%,var(--t-accent,var(--gold)) 10%);
+  background:var(--panel);background:color-mix(in srgb,var(--panel) 90%,var(--t-accent,var(--gold)) 10%);
   color:var(--ink);padding:clamp(12px,2vw,18px);
 }
 :where(.content,.article,.book-content,.lesson-content,.rules-content) :where(p,li){

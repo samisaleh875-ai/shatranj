@@ -60,26 +60,34 @@
   var ARENA_CSS = `
     html[data-jqt] body:not(#_nx){
       background-image:
+        radial-gradient(ellipse at 8% 0%,transparent,transparent 34rem),
+        linear-gradient(180deg,var(--si-bg),var(--si-bg) 52%,var(--si-bg)) !important;
+      background-image:
         radial-gradient(ellipse at 8% 0%,color-mix(in srgb,var(--t-accent) 10%,transparent),transparent 34rem),
         linear-gradient(180deg,var(--si-bg),color-mix(in srgb,var(--si-bg) 90%,var(--si-card)) 52%,var(--si-bg)) !important;
     }
     html[data-jqt] header.site:not(#_nx){
+      border-bottom:1px solid var(--t-accent) !important;
       border-bottom:1px solid color-mix(in srgb,var(--t-accent) 42%,var(--si-line)) !important;
       box-shadow:0 8px 30px rgba(0,0,0,.16) !important;
       -webkit-backdrop-filter:blur(14px);
       backdrop-filter:blur(14px);
     }
     html[data-jqt] .card:not(#_nx),html[data-jqt] .panel:not(#_nx),html[data-jqt] .plan:not(#_nx){
+      background-image:linear-gradient(145deg,var(--si-card),var(--si-card)) !important;
       background-image:linear-gradient(145deg,color-mix(in srgb,var(--si-card) 94%,var(--t-accent) 6%),var(--si-card)) !important;
       box-shadow:0 12px 32px rgba(0,0,0,.13),inset 0 1px rgba(255,255,255,.035) !important;
     }
     html[data-jqt] nav.main a[aria-current="page"]:not(#_nx){
+      background:linear-gradient(135deg,transparent,var(--si-card)) !important;
       background:linear-gradient(135deg,color-mix(in srgb,var(--t-accent) 18%,transparent),var(--si-card)) !important;
+      box-shadow:inset 0 -2px var(--t-accent),0 0 18px transparent !important;
       box-shadow:inset 0 -2px var(--t-accent),0 0 18px color-mix(in srgb,var(--t-accent) 18%,transparent) !important;
     }
     html[data-jqt] .btn-primary:not(#_nx){
       background:linear-gradient(120deg,var(--t-accent),var(--t-accent2)) !important;
       color:var(--si-on-accent) !important;
+      box-shadow:0 8px 22px transparent,inset 0 1px rgba(255,255,255,.16) !important;
       box-shadow:0 8px 22px color-mix(in srgb,var(--t-accent) 22%,transparent),inset 0 1px rgba(255,255,255,.16) !important;
     }
     html[data-jqt] :where(a,button,input,select,textarea,[tabindex]):focus-visible{
@@ -87,6 +95,7 @@
       outline-offset:3px;
     }
     html[data-jqt] :where(.board,.enc-board,.lc-board){
+      box-shadow:0 0 0 4px transparent,0 16px 38px rgba(0,0,0,.28) !important;
       box-shadow:0 0 0 4px color-mix(in srgb,var(--t-accent) 18%,transparent),0 16px 38px rgba(0,0,0,.28) !important;
     }
     @media(prefers-reduced-motion:reduce){
