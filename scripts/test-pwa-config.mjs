@@ -44,8 +44,9 @@ for (const shortcut of manifest.shortcuts || []) {
   assert.ok(shortcutURL.href.startsWith(expectedScope.href), 'shortcut must remain inside the project scope: ' + shortcut.url);
 }
 
-assert.ok(sw.includes("url.pathname.indexOf('/api/') === 0"), 'API requests must bypass the Service Worker cache');
-assert.ok(sw.includes("url.pathname.indexOf('/download/') === 0"), 'APK downloads must bypass the Service Worker cache');
-assert.ok(sw.includes("url.pathname === '/sw.js'"), 'Service Worker updates must bypass the cache');
+/* سياسة ٢٥ ديسمبر ٢٠٢٥: مفيش service worker بيخدم طلبات — التحديث يظهر على طول.
+   الـsw.js بقى بيمسح الكاشات ويلغي نفسه، فمفيش كاش يتخطاه ولا مسارات تتعامل معاه. */
+assert.ok(sw.includes('registration.unregister()'), 'Service Worker must unregister itself');
+assert.ok(!/addEventListener\(\s*['"]fetch['"]/.test(sw), 'Service Worker must not serve any request');
 
 console.log('PWA regression checks passed: offline shell, duplicate detection, language dictionaries, manifest scope, icons, shortcuts, and network-only endpoints.');
