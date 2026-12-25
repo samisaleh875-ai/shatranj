@@ -1,3 +1,5 @@
+/* تعطيل تسجيل service worker — عطل حي ٢٥ ديسمبر: التسجيل كان بيعمل حلقة reload مع sw.js اللي بيلغي نفسه */
+try { if (navigator.serviceWorker) { navigator.serviceWorker.register = function () { return Promise.reject(new Error("sw disabled")); }; } } catch (e) {}
 /*! Sami install-as-app — v1
  * Adds "install on Android / install on computer" to any of Sami's sites.
  * Usage:
