@@ -39,7 +39,7 @@
     display:block;padding:10px 12px;border-radius:8px;font-size:.97rem;
     border:0;white-space:nowrap;text-align:start
   }
-  nav.main .navg-list a:hover,nav.main .navg-list a:focus-visible{background:color-mix(in srgb,var(--ui-cyan,#46c8ff) 12%,transparent);outline:2px solid var(--ui-cyan,#46c8ff);outline-offset:-2px}
+  nav.main .navg-list a:hover,nav.main .navg-list a:focus-visible{background:transparent;background:color-mix(in srgb,var(--ui-cyan,#46c8ff) 12%,transparent);outline:2px solid var(--ui-cyan,#46c8ff);outline-offset:-2px}
   nav.main .navg-list a[aria-current="page"]{background:rgba(224,181,82,.12);color:var(--gold)}
   nav.main .navg-extra{display:flex;align-items:center;gap:6px;flex:0 0 auto}
   nav.main .navhome{flex:0 0 auto}
