@@ -7,8 +7,10 @@
   var rows = [], view = [], shown = 0, eco = 'all', q = '';
 
   function esc(x) { return String(x == null ? '' : x).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
-  function ar(en) { return (window.arOpeningName || function (x) { return x; })(en); }
-  function link(uci) { return '/opening-explorer?m=' + encodeURIComponent(uci); }
+  var EN = (document.documentElement.getAttribute('data-force-lang') === 'en') || /^\/en(\/|$)/.test(location.pathname);
+  function L(ar, en) { return EN ? en : ar; }
+  function ar(en) { return EN ? en : (window.arOpeningName || function (x) { return x; })(en); }
+  function link(uci) { return (EN ? '/en/opening-explorer?m=' : '/opening-explorer?m=') + encodeURIComponent(uci); }
 
   var listEl, countEl, moreEl;
 
@@ -53,8 +55,8 @@
     listEl.insertAdjacentHTML('beforeend', html);
     shown = end;
     countEl.textContent = view.length
-      ? 'بيظهر ' + shown + ' من ' + view.length + ' افتتاحية'
-      : 'مفيش افتتاحية بالاسم ده.';
+      ? L('يظهر ', 'Showing ') + shown + L(' من ', ' of ') + view.length + L(' افتتاحية', ' openings')
+      : L('لا توجد افتتاحية بهذا الاسم.', 'No opening matches that name.');
     moreEl.hidden = shown >= view.length;
   }
 
@@ -82,15 +84,15 @@
     countEl = document.getElementById('olCount');
     moreEl = document.getElementById('olMore');
     if (!listEl) return;
-    countEl.textContent = 'بنحمّل القايمة…';
+    countEl.textContent = L('جارٍ تحميل القائمة…', 'Loading the list…');
     var s = document.createElement('script');
     s.src = DATA_SRC;
     s.async = true;
     s.onload = function () {
       if (window.OPENINGS && window.OPENINGS.length) start(window.OPENINGS);
-      else countEl.textContent = 'مقدرناش نحمّل القايمة. جرّب تحديث الصفحة.';
+      else countEl.textContent = L('تعذّر تحميل القائمة. حدّث الصفحة ثم أعد المحاولة.', 'The list could not be loaded. Refresh the page and try again.');
     };
-    s.onerror = function () { countEl.textContent = 'مقدرناش نحمّل القايمة. جرّب تحديث الصفحة.'; };
+    s.onerror = function () { countEl.textContent = L('تعذّر تحميل القائمة. حدّث الصفحة ثم أعد المحاولة.', 'The list could not be loaded. Refresh the page and try again.'); };
     document.body.appendChild(s);
   }
 

@@ -1,0 +1,22 @@
+.motif-grid{display:grid;gap:16px;margin:18px 0}
+@media(min-width:860px){.motif-grid{grid-template-columns:1fr 1fr}}
+.motif-card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px}
+.motif-card h2{margin:0 0 8px;font-size:1.25rem}
+.motif-card p{line-height:1.75;margin:0 0 10px}
+.motif-board{width:100%;max-width:280px;aspect-ratio:1/1;margin:8px auto 12px}
+.motif-meta{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
+.motif-card .btn,.motif-drill .btn{min-height:44px}
+.motif-drill{margin-top:22px}
+.motif-drill[hidden]{display:none}
+.motif-drill .board-wrap{max-width:420px;margin:0 auto}
+.mate-state{font-weight:700}
+.motif-card.is-done{border-color:var(--gold,#e0b552)}
+#motifWarn,#mateWarn{color:#e0705f}
+.tool-table{width:100%;border-collapse:collapse;margin-top:10px;font-size:.95rem}
+.tool-table th,.tool-table td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:start}
+.tool-table th{font-weight:800}
+.ck-opts{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0}
+.ck-opts label{display:inline-flex;align-items:center;gap:6px;min-height:44px}
+.ck-opts select{font:inherit;font-size:1rem;padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:inherit;min-height:44px}
+html.ck-fs body,body.ck-fs{background:#071217}
+body.ck-fs .ck-time{font-size:4.2rem}

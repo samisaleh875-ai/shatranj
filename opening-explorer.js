@@ -7,7 +7,9 @@
 
   function esc(x) { return String(x == null ? '' : x).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   /* الأسماء العربية في ملف مشترك: openings-ar.js */
-  function arName(en) { return (window.arOpeningName || function (x) { return x; })(en); }
+  var EN = (document.documentElement.getAttribute('data-force-lang') === 'en') || /^\/en(\/|$)/.test(location.pathname);
+  function L(ar, en) { return EN ? en : ar; }
+  function arName(en) { return EN ? en : (window.arOpeningName || function (x) { return x; })(en); }
   var pos, line, board, sel, targets, last;
 
   function uciOf(m) { return C.sqName(m.from) + C.sqName(m.to) + (m.promo ? m.promo : ''); }
@@ -37,14 +39,14 @@
     }
     deeper.sort(function (a, b) { return a[2].length - b[2].length; });
     var now = document.getElementById('oNow'), eco = document.getElementById('oEco');
-    if (now) now.textContent = prefix === '' ? 'الموقف الابتدائي'
-      : (exact ? arName(exact[1]) : (deeper.length ? 'من ' + arName(deeper[0][1].split(':')[0]) : 'موقف مش معروف في القاعدة'));
+    if (now) now.textContent = prefix === '' ? L('الموقف الابتدائي', 'Starting position')
+      : (exact ? arName(exact[1]) : (deeper.length ? L('من ', 'From ') + arName(deeper[0][1].split(':')[0]) : L('موقف غير معروف في القاعدة', 'Position not found in the database')));
     if (eco) eco.textContent = prefix === '' ? '—' : (exact ? exact[0] : (deeper.length ? deeper[0][0] : '—'));
     var nx = document.getElementById('oNext');
     if (nx) {
-      if (!deeper.length) { nx.innerHTML = '<p class="small muted">مفيش امتدادات مسجّلة بعد كده في القاعدة.</p>'; }
+      if (!deeper.length) { nx.innerHTML = '<p class="small muted">' + L('لا توجد امتدادات مسجّلة بعد ذلك في القاعدة.', 'No further continuations are recorded in the database.') + '</p>'; }
       else {
-        nx.innerHTML = '<p class="small muted" style="margin:0 0 6px">' + (prefix ? 'الامتدادات من الموضع ده:' : 'أشهر بدايات الافتتاحيات:') + '</p>'
+        nx.innerHTML = '<p class="small muted" style="margin:0 0 6px">' + (prefix ? L('الامتدادات من هذا الموضع:', 'Continuations from this position:') : L('أشهر بدايات الافتتاحيات:', 'Most common opening starts:')) + '</p>'
           + deeper.slice(0, 8).map(function (o) {
             return '<a class="o-row" href="#" data-uci="' + esc(o[2]) + '"><b>' + esc(arName(o[1])) + '</b><span class="small muted latin-num" dir="ltr">' + esc(o[0]) + '</span></a>';
           }).join('');
@@ -134,7 +136,7 @@
       }
       res.innerHTML = hits.length
         ? hits.map(function (o) { return '<a class="o-row" href="#" data-uci="' + esc(o[2]) + '"><b>' + esc(arName(o[1])) + '</b><span class="small muted latin-num" dir="ltr">' + esc(o[0]) + '</span></a>'; }).join('')
-        : '<p class="small muted">مفيش افتتاحية بالاسم ده.</p>';
+        : '<p class="small muted">' + L('لا توجد افتتاحية بهذا الاسم.', 'No opening matches that name.') + '</p>';
     });
     if (res) res.addEventListener('click', function (e) {
       var a = e.target.closest ? e.target.closest('[data-uci]') : null;

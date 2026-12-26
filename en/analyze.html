@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en" dir="ltr" data-force-lang="en">
 <head><script>try{var s=localStorage.getItem("sami.a11y.v2"),p=null;if(s){try{p=(JSON.parse(s)||{}).palette}catch(e){}}if(!p)p=localStorage.getItem("jq_theme");if(p&&/^(bronze|sky|gold|emerald)$/.test(p))document.documentElement.setAttribute("data-jqt",p);}catch(e){}</script><script>try{var _q=(location.search.match(/[?&]lang=([a-z]{2})/)||[])[1];var _f=document.documentElement.getAttribute("data-force-lang");var _d=(document.documentElement.getAttribute("lang")||"ar").slice(0,2);var _l=_f||_q||localStorage.getItem("sc_lang")||_d;window.__langReady=function(){document.documentElement.removeAttribute("data-i18n-pending");};if(_l&&_l!=="ar"&&_l!==_d){document.documentElement.setAttribute("data-i18n-pending","1");var _st=document.createElement("style");_st.textContent="html[data-i18n-pending] body>*:not(script):not(style){visibility:hidden}"+"html[data-i18n-pending] body::before{content:\"\";position:fixed;left:50%;top:45%;width:34px;height:34px;margin:-17px 0 0 -17px;border:3px solid rgba(128,128,128,.28);border-top-color:var(--gold,#e0b552);border-radius:50%;animation:lspin .8s linear infinite;z-index:9999}"+"@keyframes lspin{to{transform:rotate(360deg)}}";(document.head||document.documentElement).appendChild(_st);window.__LANG_PRELOAD_P=fetch("/lang/"+_l+".json").then(function(r){return r.ok?r.json():null;}).then(function(j){return j?{code:_l,dict:j}:null;}).catch(function(){return null;});setTimeout(function(){try{window.__langReady();}catch(e){}},3000);}}catch(e){}</script>
+<meta name="build" content="source">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title data-title-key="analyze_01">Position analysis: find the best move in any position | Shatranj Encyclopedia</title>
@@ -31,6 +32,16 @@ html[data-theme="light"] .an-fen textarea{background:#fff}
 .an-best{font-size:1.15rem;margin:0 0 6px}
 #anResult{margin-top:14px}
 .an-note{margin-top:18px}
+.an-modes,.an-export,.an-edit-tools,.an-castle{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:10px 0}
+.an-modes button,.an-export button,.an-edit-tools button,.an-palette button{min-height:44px;min-width:44px}
+.an-modes button[aria-pressed="true"],.an-palette button.is-on{border-color:var(--gold,#e0b552);background:rgba(224,181,82,.18);font-weight:800}
+.an-palette{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:8px 0}
+.an-palette button{font:inherit;font-size:1.35rem;padding:6px 8px;border-radius:10px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:inherit;cursor:pointer}
+html[data-theme="light"] .an-palette button{background:#fff}
+.an-edit-tools label,.an-castle label{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 8px}
+.an-edit-tools select{font:inherit;font-size:1rem;padding:9px 12px;border-radius:10px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:inherit;min-height:44px}
+.an-toast{text-align:center;min-height:1.4em;font-weight:700;color:var(--gold,#e0b552)}
+#anEditor[hidden]{display:none}
 </style><!--seo-->
 <link rel="canonical" href="https://mawso3at-alshatranj.pages.dev/en/analyze">
 <meta property="og:type" content="website">
@@ -142,6 +153,11 @@ html[data-theme="light"] .an-fen textarea{background:#fff}
       <h1 data-i18n="analyze_02">Position analysis</h1>
       <p class="lead" data-i18n="analyze_03">Set up any position on the board, play moves by hand as you like, then ask the engine to suggest the best move with a rough score for the position.</p>
 
+      <div class="an-modes" role="group" aria-label="Page mode">
+        <button class="btn btn-ghost" type="button" id="anModePlay" aria-pressed="true">Move analysis</button>
+        <button class="btn btn-ghost" type="button" id="anModeEdit" aria-pressed="false">Board Editor</button>
+      </div>
+
       <div class="an-wrap">
         <p class="an-status" id="anStatus" aria-live="polite"></p>
         <div class="board-wrap"><div class="board" id="anBoard"></div></div>
@@ -163,7 +179,50 @@ html[data-theme="light"] .an-fen textarea{background:#fff}
         </select>
         <button class="btn btn-ghost" type="button" id="anUndo" data-i18n="analyze_13">Undo</button>
         <button class="btn btn-ghost" type="button" id="anReset" data-i18n="analyze_14">Starting position</button>
+        <button class="btn btn-ghost" type="button" id="anFlip">Flip board</button>
       </div>
+
+      <div class="an-export">
+        <button class="btn btn-ghost" type="button" id="anCopyFen">Copy FEN</button>
+        <button class="btn btn-ghost" type="button" id="anExportPgn">Export PGN</button>
+        <button class="btn btn-ghost" type="button" id="anShare">Copy position link</button>
+      </div>
+      <p class="an-toast" id="anToast" hidden></p>
+
+      <section class="card an-note" id="anEditor" hidden>
+        <h2>Board Editor</h2>
+        <p class="small muted">Pick a piece from the palette, then tap a square. The erase tool removes a piece. Set the side to move and castling rights, then return to analysis.</p>
+        <div class="an-palette" id="anPalette" role="toolbar" aria-label="Editor pieces">
+          <button type="button" data-piece="wk" aria-label="White king">♔</button>
+          <button type="button" data-piece="wq" aria-label="White queen">♕</button>
+          <button type="button" data-piece="wr" aria-label="White rook">♖</button>
+          <button type="button" data-piece="wb" aria-label="White bishop">♗</button>
+          <button type="button" data-piece="wn" aria-label="White knight">♘</button>
+          <button type="button" data-piece="wp" class="is-on" aria-label="White pawn">♙</button>
+          <button type="button" data-piece="bk" aria-label="Black king">♚</button>
+          <button type="button" data-piece="bq" aria-label="Black queen">♛</button>
+          <button type="button" data-piece="br" aria-label="Black rook">♜</button>
+          <button type="button" data-piece="bb" aria-label="Black bishop">♝</button>
+          <button type="button" data-piece="bn" aria-label="Black knight">♞</button>
+          <button type="button" data-piece="bp" aria-label="Black pawn">♟</button>
+          <button type="button" data-erase aria-label="Erase piece">🗑</button>
+        </div>
+        <div class="an-edit-tools">
+          <button class="btn btn-ghost" type="button" id="anClear">Clear board</button>
+          <label>Side to move
+            <select id="anTurn">
+              <option value="w">White</option>
+              <option value="b">Black</option>
+            </select>
+          </label>
+        </div>
+        <div class="an-castle" role="group" aria-label="Castling rights">
+          <label><input type="checkbox" id="anCastleK" checked> White short (K)</label>
+          <label><input type="checkbox" id="anCastleQ" checked> White long (Q)</label>
+          <label><input type="checkbox" id="anCastlek" checked> Black short (k)</label>
+          <label><input type="checkbox" id="anCastleq" checked> Black long (q)</label>
+        </div>
+      </section>
 
       <div class="card" id="anResult" hidden></div>
 
@@ -183,6 +242,7 @@ html[data-theme="light"] .an-fen textarea{background:#fff}
           <li data-i18n="analyze_19">Tap any piece to see the squares it can move to, and tap a square to play the move, for White and Black alike.</li>
           <li data-i18n="analyze_20">The Suggest a move button runs the engine on the current position and shows the best move on the board with a rough score in pawns.</li>
           <li data-i18n="analyze_21">Undo takes back the last move, and Starting position takes you back to the beginning of the game.</li>
+          <li>Board Editor opens a piece palette so you can place any position by hand, then copy the FEN, export PGN, or share a link that carries the <span dir="ltr">?fen=</span> parameter.</li>
         </ul>
         <p class="small muted" data-i18n="analyze_22">The engine here is light and runs on your own device with no internet. Its score is rough and good for learning and exploring ideas, but weaker than the big professional engines, so treat it as a guide, not a final verdict.</p>
       </section>
@@ -204,7 +264,7 @@ html[data-theme="light"] .an-fen textarea{background:#fff}
       <a href="/en/contact" data-i18n="nav_contact">Contact</a>
     </div>
   </div>
-  <nav class="langlinks" aria-label="Language"><a href="/" hreflang="ar" lang="ar">Arabic</a><span class="cur" aria-current="page" lang="en">English</span></nav>
+  <nav class="langlinks" aria-label="Language"><a href="/analyze" hreflang="ar" lang="ar">Arabic</a><span class="cur" aria-current="page" lang="en">English</span></nav>
 </footer>
 
 <script defer src="/engine.js?v=3"></script>
@@ -226,5 +286,6 @@ html[data-theme="light"] .an-fen textarea{background:#fff}
 <script src="/update.js?v=298" defer></script>
   <script src="/sami-colors.js?v=94" data-site="shatranj" data-name="موسوعة الشطرنج" data-icon="/brand/shatranj-v1/header.webp" defer></script>
 <script src="/sami-color-icon.js?v=4" defer></script>
+<script src="/fresh-check.js" defer></script>
 </body>
 </html>

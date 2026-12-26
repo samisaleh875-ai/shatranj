@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head><script>try{var s=localStorage.getItem("sami.a11y.v2"),p=null;if(s){try{p=(JSON.parse(s)||{}).palette}catch(e){}}if(!p)p=localStorage.getItem("jq_theme");if(p&&/^(bronze|sky|gold|emerald)$/.test(p))document.documentElement.setAttribute("data-jqt",p);}catch(e){}</script><script>try{var _q=(location.search.match(/[?&]lang=([a-z]{2})/)||[])[1];var _f=document.documentElement.getAttribute("data-force-lang");var _d=(document.documentElement.getAttribute("lang")||"ar").slice(0,2);var _l=_f||_q||localStorage.getItem("sc_lang")||_d;window.__langReady=function(){document.documentElement.removeAttribute("data-i18n-pending");};if(_l&&_l!=="ar"&&_l!==_d){document.documentElement.setAttribute("data-i18n-pending","1");var _st=document.createElement("style");_st.textContent="html[data-i18n-pending] body>*:not(script):not(style){visibility:hidden}"+"html[data-i18n-pending] body::before{content:\"\";position:fixed;left:50%;top:45%;width:34px;height:34px;margin:-17px 0 0 -17px;border:3px solid rgba(128,128,128,.28);border-top-color:var(--gold,#e0b552);border-radius:50%;animation:lspin .8s linear infinite;z-index:9999}"+"@keyframes lspin{to{transform:rotate(360deg)}}";(document.head||document.documentElement).appendChild(_st);window.__LANG_PRELOAD_P=fetch("/lang/"+_l+".json").then(function(r){return r.ok?r.json():null;}).then(function(j){return j?{code:_l,dict:j}:null;}).catch(function(){return null;});setTimeout(function(){try{window.__langReady();}catch(e){}},3000);}}catch(e){}</script>
+<meta name="build" content="source">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title data-title-key="coords_01">ساعة شطرنج مجانية تشتغل على الموبايل | موسوعة الشطرنج</title>
@@ -66,6 +67,7 @@ html[data-theme="light"] .ck-custom input{background:#fff}
 <script>try{var _k='sami.a11y.v1';if(!localStorage.getItem(_k)){var f=parseInt(localStorage.getItem('sc_fs')||'0',10)||0;var c=localStorage.getItem('sc_hc')==='1';if(f||c){localStorage.setItem(_k,JSON.stringify({index:Math.min(6,f+1),contrast:c}));}}var _t=localStorage.getItem('sc_theme');if((_t==='light'||_t==='dark')&&!localStorage.getItem('sh_theme')){localStorage.setItem('sh_theme',JSON.stringify(_t));}}catch(e){}</script><script src="/colors-bridge.js"></script><script defer src="/sami-a11y.js?v=3.0" data-mount="accessibility-slot" data-side="start"></script>
 <link rel="alternate" hreflang="ar" href="https://mawso3at-alshatranj.pages.dev/clock"><link rel="alternate" hreflang="en" href="https://mawso3at-alshatranj.pages.dev/en/clock"><link rel="alternate" hreflang="x-default" href="https://mawso3at-alshatranj.pages.dev/clock">
 <link rel="stylesheet" href="/sami-color-icon.css?v=3">
+<link rel="stylesheet" href="/motifs.css?v=1">
 </head>
 <body data-page="clock">
 <a class="skip" href="#main" data-i18n="skip">تخطَّ إلى المحتوى</a>
@@ -174,11 +176,23 @@ html[data-theme="light"] .ck-custom input{background:#fff}
               <span class="ck-time num" id="ckWTime">5:00</span>
             </button>
           </div>
+          <div class="ck-opts">
+            <label>نظام الوقت
+              <select id="ckMode">
+                <option value="fischer" selected>زيادة فيشر</option>
+                <option value="bronstein">تأخير برونشتاين</option>
+                <option value="delay">تأخير بسيط</option>
+              </select>
+            </label>
+            <label><input type="checkbox" id="ckSound" checked> تنبيه صوتي عند نفاد الوقت</label>
+            <label><input type="checkbox" id="ckVibe"> اهتزاز عند نفاد الوقت</label>
+          </div>
           <div class="ck-ctrls">
             <button type="button" class="ck-big" id="ckStart">ابدأ</button>
             <button type="button" id="ckPause" hidden>إيقاف مؤقت</button>
             <button type="button" id="ckReset">إعادة</button>
             <button type="button" id="ckFlip">اقلب الجانبين</button>
+            <button type="button" id="ckFs">ملء الشاشة</button>
           </div>
           <p class="ck-msg" id="ckMsg" role="status" aria-live="assertive"></p>
           <div class="ck-presets" id="ckPresets" role="group" aria-label="أوقات جاهزة">
@@ -195,7 +209,7 @@ html[data-theme="light"] .ck-custom input{background:#fff}
             <summary>وقت مخصص</summary>
             <div class="ck-custom">
               <label>دقايق<input id="ckMin" type="number" min="1" max="120" step="1" value="5" inputmode="numeric"></label>
-              <label>زيادة لكل نقلة<input id="ckIncS" type="number" min="0" max="60" step="1" value="3" inputmode="numeric"></label>
+              <label>الزيادة أو التأخير بالثواني<input id="ckIncS" type="number" min="0" max="60" step="1" value="3" inputmode="numeric"></label>
               <button type="button" id="ckApply">طبّق</button>
             </div>
           </details>
@@ -204,7 +218,7 @@ html[data-theme="light"] .ck-custom input{background:#fff}
       <section class="card" style="margin-top:16px">
         <h2 style="margin-top:0">إزاي تستخدمها</h2>
         <p>اختار وقت من الأزرار الجاهزة، أو اكتب وقتك في «وقت مخصص». اضغط نصيب اللاعب اللي حيبدأ، والساعة بتبدأ تعدّ له. بعد ما تلعب نقلتك اضغط نصيب الخصم، والساعة بتتنقل له لوحدها. لو الوقت خلص بتظهر «انتهى وقت» وبتقف الساعة.</p>
-        <p>الزيادة بتتضاف لصاحب النقلة بعد ما يلعبها، زي ساعات البطولات. أقل من 20 ثانية بيظهر العُشر، ولما الوقت يقل بيبقى لونه أحمر عشان تلاحظه من بعيد.</p>
+        <p>في نظام فيشر تُضاف الزيادة بعد كل نقلة. في برونشتاين يُعاد الزمن الذي لم يُستهلك من مهلة التأخير. في التأخير البسيط لا يبدأ العدّ إلا بعد انتهاء المهلة. أقل من عشرين ثانية يظهر العُشر، ويتحوّل اللون إلى الأحمر عند اقتراب النفاد.</p>
         <p class="small muted">الساعة بتشتغل جوّه المتصفح من غير أي حساب، ومفيش أي حاجة بتتبعت لأي مكان. الشاشة بتفضل منوّرة طول ما الساعة شغالة على الموبايل.</p>
       </section>
     </div>
@@ -245,5 +259,6 @@ html[data-theme="light"] .ck-custom input{background:#fff}
 <script src="/update.js?v=298" defer></script>
   <script src="/sami-colors.js?v=94" data-site="shatranj" data-name="موسوعة الشطرنج" data-icon="/brand/shatranj-v1/header.webp" defer></script>
 <script src="/sami-color-icon.js?v=4" defer></script>
+<script src="/fresh-check.js" defer></script>
 </body>
 </html>
