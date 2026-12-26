@@ -6,6 +6,8 @@
   var DATA_SRC = '/rated-puzzles.js';
   var root = document.getElementById('board') ? document.querySelector('main') : null;
   if (!root || !window.Chess) return;
+  var EN = (document.documentElement.getAttribute('data-force-lang') === 'en') || /^\/en(\/|$)/.test(location.pathname);
+  function L(ar, en) { return EN ? en : ar; }
 
   var elR = document.getElementById('ptrRating');
   var elNext = document.getElementById('ptrNext');
@@ -72,15 +74,15 @@
     var el = document.getElementById('status');
     if (!el) return;
     el.className = 'status info';
-    el.textContent = 'وصلت لحد ألغاز النهاردة (' + (typeof d.limit === 'number' && isFinite(d.limit) && d.limit > 0 ? Math.floor(d.limit) : 10) + ' لغز). '
-      + 'بيرجع من الأول بعد نص الليل بتوقيت القاهرة. ';
+    el.textContent = L('وصلت إلى حد ألغاز اليوم (', 'You have reached today\'s puzzle limit (') + (typeof d.limit === 'number' && isFinite(d.limit) && d.limit > 0 ? Math.floor(d.limit) : 10) + L(' لغز). ', ' puzzles). ')
+      + L('يتجدد الحد بعد منتصف الليل بتوقيت القاهرة. ', 'The limit resets after midnight Cairo time. ');
     var offer = document.createElement('strong');
-    offer.textContent = 'مع VIP بتلعب ألغاز بلا حد يومي';
+    offer.textContent = L('مع VIP تلعب ألغازًا بلا حد يومي', 'VIP members can solve puzzles with no daily limit');
     el.appendChild(offer);
     el.appendChild(document.createTextNode(' — '));
     var link = document.createElement('a');
-    link.href = '/vip';
-    link.textContent = 'اشترك من هنا — ٥٠ جنيه في الشهر';
+    link.href = EN ? '/en/vip' : '/vip';
+    link.textContent = L('اشترك من هنا', 'Subscribe here');
     el.appendChild(link);
   }
 
@@ -102,12 +104,12 @@
             if (se) {
               var note = document.createElement('span');
               note.className = 'small muted';
-              note.appendChild(document.createTextNode(' — اتحل، بس مش متحفظ. '));
+              note.appendChild(document.createTextNode(L(' — حُلّ اللغز، لكنه غير محفوظ. ', ' — Solved, but not saved. ')));
               var login = document.createElement('a');
-              login.href = '/account';
-              login.textContent = 'سجّل دخول';
+              login.href = EN ? '/en/account' : '/account';
+              login.textContent = L('سجّل الدخول', 'Sign in');
               note.appendChild(login);
-              note.appendChild(document.createTextNode(' عشان يتحفظ في حسابك.'));
+              note.appendChild(document.createTextNode(L(' حتى يُحفظ في حسابك.', ' so it is saved to your account.')));
               se.appendChild(note);
             }
           }
@@ -122,7 +124,7 @@
       var tag = document.createElement('span');
       tag.className = 'badge latin-num';
       tag.setAttribute('dir', 'ltr');
-      tag.textContent = 'تقييم اللغز ' + cur.r;
+      tag.textContent = L('تقييم اللغز ', 'Puzzle rating ') + cur.r;
       mv.insertBefore(tag, mv.firstChild);
     }
   }
@@ -142,9 +144,9 @@
     s.async = true;
     s.onload = function () {
       if (window.RATED_PUZZLES && window.RATED_PUZZLES.length) start(window.RATED_PUZZLES);
-      else { var el = document.getElementById('status'); if (el) el.textContent = 'مقدرناش نحمّل الألغاز. جرّب تحديث الصفحة.'; }
+      else { var el = document.getElementById('status'); if (el) el.textContent = L('تعذّر تحميل الألغاز. حدّث الصفحة ثم أعد المحاولة.', 'The puzzles could not be loaded. Refresh the page and try again.'); }
     };
-    s.onerror = function () { var el = document.getElementById('status'); if (el) el.textContent = 'مقدرناش نحمّل الألغاز. جرّب تحديث الصفحة.'; };
+    s.onerror = function () { var el = document.getElementById('status'); if (el) el.textContent = L('تعذّر تحميل الألغاز. حدّث الصفحة ثم أعد المحاولة.', 'The puzzles could not be loaded. Refresh the page and try again.'); };
     document.body.appendChild(s);
   }
 
@@ -162,28 +164,28 @@
   var elHintInfo = document.getElementById('ptrHintInfo');
   function hintInfo(txt) { if (elHintInfo) elHintInfo.textContent = txt || ''; }
   if (elHint) elHint.addEventListener('click', function () {
-    if (!player || done) { hintInfo('ابدأ لغز الأول.'); return; }
+    if (!player || done) { hintInfo(L('ابدأ لغزًا أولًا.', 'Start a puzzle first.')); return; }
     fetch('/api/puzzle/hint', { method: 'POST', headers: { 'content-type': 'application/json' }, body: '{}' })
       .then(function (r) { return r.json(); })
       .then(function (d) {
         if (d && d.allowed === false) {
           if (elHintInfo) {
             elHintInfo.replaceChildren();
-            elHintInfo.appendChild(document.createTextNode('وصلت لحد تلميحات النهاردة (' +
+            elHintInfo.appendChild(document.createTextNode(L('وصلت إلى حد تلميحات اليوم (', 'You have reached today\'s hint limit (') +
               (typeof d.limit === 'number' && isFinite(d.limit) && d.limit > 0 ? Math.floor(d.limit) : 3) +
-              '). بيرجع من الأول بعد نص الليل بتوقيت القاهرة. '));
+              L('). يتجدد الحد بعد منتصف الليل بتوقيت القاهرة. ', '). The limit resets after midnight Cairo time. ')));
             var vip = document.createElement('b');
-            vip.textContent = 'مع VIP التلميحات بلا حد';
+            vip.textContent = L('مع VIP التلميحات بلا حد', 'VIP hints are unlimited');
             elHintInfo.appendChild(vip);
             elHintInfo.appendChild(document.createTextNode(' — '));
             var vipLink = document.createElement('a');
-            vipLink.href = '/vip';
-            vipLink.textContent = 'اشترك من هنا';
+            vipLink.href = EN ? '/en/vip' : '/vip';
+            vipLink.textContent = L('اشترك من هنا', 'Subscribe here');
             elHintInfo.appendChild(vipLink);
           }
           return;
         }
-        hintInfo(d && d.vip ? 'تلميح — VIP بلا حدود.' : 'تلميح ' + (d.used || '') + ' من ' + (d.limit || 3) + ' النهاردة.');
+        hintInfo(d && d.vip ? L('تلميح — VIP بلا حدود.', 'Hint — VIP has no limit.') : L('تلميح ', 'Hint ') + (d.used || '') + L(' من ', ' of ') + (d.limit || 3) + L(' اليوم.', ' today.'));
         if (player && player.hint) player.hint();
       })
       .catch(function () { if (player && player.hint) player.hint(); });
