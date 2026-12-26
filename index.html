@@ -8,7 +8,7 @@
 <title data-title-key="home_title">العب شطرنج مجانًا: ألغاز وتعلّم للمبتدئين | موسوعة الشطرنج</title>
 <meta name="description" data-desc-key="home_desc" content="العب الشطرنج ضد الحاسوب دون تسجيل أو إعلانات، وحلّ الألغاز يوميًا، وتعلّم المبادئ والافتتاحيات من خلال مباريات أبطال العالم.">
 <meta name="robots" content="index,follow">
-<meta name="theme-color" content="#0a171d">
+<meta name="theme-color" content="#040711">
 <link rel="manifest" href="/manifest.webmanifest?v=20261226j">
 <link rel="apple-touch-icon" href="/brand/shatranj-v1/apple-touch-icon.png?v=20261226j">
 <meta name="mobile-web-app-capable" content="yes">
@@ -37,11 +37,13 @@
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "موسوعة الشطرنج", "url": "https://samisaleh875-ai.github.io/shatranj/", "inLanguage": "ar", "publisher": {"@type": "Organization", "name": "موسوعة الشطرنج", "url": "https://samisaleh875-ai.github.io/shatranj/"}}</script>
 <!--/seo-->
 <link rel="stylesheet" href="/navgroups.css">
-<script>try{var _k='sami.a11y.v1';if(!localStorage.getItem(_k)){var f=parseInt(localStorage.getItem('sc_fs')||'0',10)||0;var c=localStorage.getItem('sc_hc')==='1';if(f||c){localStorage.setItem(_k,JSON.stringify({index:Math.min(6,f+1),contrast:c}));}}var _t=localStorage.getItem('sc_theme');if((_t==='light'||_t==='dark')&&!localStorage.getItem('sh_theme')){localStorage.setItem('sh_theme',JSON.stringify(_t));}}catch(e){}</script><script src="/colors-bridge.js?v=20261226m"></script><script defer src="/sami-a11y.js?v=20261226j" data-mount="accessibility-slot" data-side="start"></script>
+<script>try{var _k='sami.a11y.v1';if(!localStorage.getItem(_k)){var f=parseInt(localStorage.getItem('sc_fs')||'0',10)||0;var c=localStorage.getItem('sc_hc')==='1';if(f||c){localStorage.setItem(_k,JSON.stringify({index:Math.min(6,f+1),contrast:c}));}}var _t=localStorage.getItem('sc_theme');if((_t==='light'||_t==='dark')&&!localStorage.getItem('sh_theme')){localStorage.setItem('sh_theme',JSON.stringify(_t));}}catch(e){}</script><script src="/colors-bridge.js?v=20261226f2"></script><script defer src="/sami-a11y.js?v=20261226j" data-mount="accessibility-slot" data-side="start"></script>
 <link rel="alternate" hreflang="ar" href="https://samisaleh875-ai.github.io/shatranj/"><link rel="alternate" hreflang="en" href="https://samisaleh875-ai.github.io/shatranj/en/"><link rel="alternate" hreflang="x-default" href="https://samisaleh875-ai.github.io/shatranj/"><link rel="stylesheet" href="/sami-color-icon.css?v=20261226j">
 <link rel="stylesheet" href="/digital-hub.css?v=20261226m">
+<link rel="stylesheet" href="/futuristic.css?v=20261226f2">
 </head>
 <body data-page="index">
+<canvas id="sh-future-canvas" data-overlay aria-hidden="true"></canvas>
 <a class="skip" href="#main" data-i18n="skip">تخطَّ إلى المحتوى</a>
 
 <header class="site">
@@ -135,16 +137,29 @@
  <div class="dh-wrap">
   <div class="dh-hero">
    <div>
-    <span class="dh-kicker"><i class="dh-pulse" aria-hidden="true"></i> <span data-i18n="hub_kicker">مساحة الشطرنج الرقمية · DIGITAL ARENA</span></span>
+    <span class="dh-status"><i aria-hidden="true"></i> <span data-i18n="hub_kicker">المنظومة الرقمية · محرك حيّ</span></span>
     <h2 id="dhTitle"><span data-i18n="hub_title_1">كل عالم الشطرنج…</span><br><span data-i18n="hub_title_2">في واجهة واحدة.</span></h2>
     <p class="dh-lead" data-i18n="hub_lead">العب، تدرّب، حلّل واكتشف. بوابتك السريعة إلى أقسام الموسوعة، بتجربة رقمية موحّدة تتكيّف مع هاتفك.</p>
     <div class="dh-actions">
      <a class="btn btn-primary" href="#play"><span data-i18n="hub_play">ابدأ اللعب الآن</span> <span aria-hidden="true">←</span></a>
      <a class="btn btn-ghost" href="/vip-lab" data-dh-lab data-i18n="hub_vip">استكشف مختبر VIP</a>
     </div>
+    <ul class="dh-telemetry">
+     <li><b class="latin-num" dir="ltr">3,864</b><span data-i18n="hub_stat_openings">افتتاحية</span></li>
+     <li><b class="latin-num" dir="ltr">2,590</b><span data-i18n="hub_stat_puzzles">لغز</span></li>
+     <li><b class="latin-num" dir="ltr">500</b><span data-i18n="hub_stat_eco">كود ECO</span></li>
+     <li><b>Stockfish</b><span data-i18n="hub_stat_engine">محرك حي</span></li>
+    </ul>
    </div>
-   <figure class="dh-art">
-    <img src="/brand/shatranj-v1/hero-arena.webp" alt="موسوعة الشطرنج العالمية" width="1280" height="720" loading="eager" decoding="async" fetchpriority="high">
+   <figure class="dh-holo" data-holo-tilt>
+    <span class="dh-holo-ring" aria-hidden="true"></span>
+    <span class="dh-bracket tl" aria-hidden="true"></span>
+    <span class="dh-bracket tr" aria-hidden="true"></span>
+    <span class="dh-bracket bl" aria-hidden="true"></span>
+    <span class="dh-bracket br" aria-hidden="true"></span>
+    <span class="dh-art">
+     <img src="/brand/shatranj-v1/hero-arena.webp" alt="موسوعة الشطرنج العالمية" width="1280" height="720" loading="eager" decoding="async" fetchpriority="high">
+    </span>
    </figure>
   </div>
   <aside class="dh-console" data-i18n-aria="hub_console_aria" aria-label="الوقت المحلي ولوحة العرض التفاعلية">
@@ -182,17 +197,27 @@
     <p class="ns-kicker"><i class="ns-pulse" aria-hidden="true"></i> <span data-i18n="ns_kicker">الموسوعة الرقمية · الموجة ١–٣</span></p>
     <h2 id="nsTitle" data-i18n="ns_title">أقسام الموسوعة العالمية الجديدة</h2>
     <p class="ns-lead" data-i18n="ns_lead">عشرة أقسام جديدة للتدريب والتحليل والقوانين، ظاهرة هنا مباشرة من أول زيارة.</p>
-    <div class="ns-grid">
-      <a class="ns-card" href="/motifs"><span class="ns-badge" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m12 2 2.1 7.9L22 12l-7.9 2.1L12 22l-2.1-7.9L2 12l7.9-2.1L12 2Z"/></svg></span><span class="ns-copy"><b data-i18n="ns_motifs">الأنماط التكتيكية</b><small data-i18n="ns_motifs_d">١٦ نمطًا مع تدريبات</small></span></a>
-      <a class="ns-card" href="/mate-patterns"><span class="ns-badge" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3v4M8 7h8l1 4H7l1-4Zm-2 4h12l1 8H5l1-8Zm-2 10h16"/></svg></span><span class="ns-copy"><b data-i18n="ns_mates">أنماط الكش مات</b><small data-i18n="ns_mates_d">شبكات المات الأشهر خطوة بخطوة</small></span></a>
-      <a class="ns-card" href="/opening-trainer"><span class="ns-badge" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 21h13M7 18h11l-1-4-3-2 1-5-4-4-5 3 2 4-3 3 2 5Z"/><path d="m11 7 2 1m-5 5 4-1"/></svg></span><span class="ns-copy"><b data-i18n="ns_otrainer">مدرّب الافتتاحيات</b><small data-i18n="ns_otrainer_d">تكرار متباعد لحفظ الخطوط</small></span></a>
-      <a class="ns-card" href="/endgames"><span class="ns-badge" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M3 9h18M3 15h18M9 3v18m6-18v18"/></svg></span><span class="ns-copy"><b data-i18n="ns_endgames">موسوعة النهايات</b><small data-i18n="ns_endgames_d">ضد ستوكفيش وجداول النهايات</small></span></a>
-      <a class="ns-card" href="/blindfold"><span class="ns-badge" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/><path d="m4 4 16 16"/></svg></span><span class="ns-copy"><b data-i18n="ns_blindfold">تدريب التصوّر</b><small data-i18n="ns_blindfold_d">تخيّل الرقعة دون النظر إليها</small></span></a>
-      <a class="ns-card" href="/analyze"><span class="ns-badge" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 17c3-10 6-10 9 0s6 10 9 0"/><path d="M3 7h18"/></svg></span><span class="ns-copy"><b data-i18n="ns_analyze">محرّر الرقعة والتحليل</b><small data-i18n="ns_analyze_d">حرّر الموقف وحلّله فورًا</small></span></a>
-      <a class="ns-card" href="/pairing"><span class="ns-badge" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 7h8M8 12h8M8 17h5"/><rect x="4" y="4" width="16" height="16" rx="3"/></svg></span><span class="ns-copy"><b data-i18n="ns_pairing">مولّد قرعة البطولات</b><small data-i18n="ns_pairing_d">نظام سويسري ودوري كامل</small></span></a>
-      <a class="ns-card" href="/variants"><span class="ns-badge" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 7h7v7H4zM13 10h7v7h-7z"/><path d="M9 14h6"/></svg></span><span class="ns-copy"><b data-i18n="ns_variants">شطرنج ٩٦٠ والأنواع</b><small data-i18n="ns_variants_d">شطرنج ٩٦٠ وأنواع أخرى للعب</small></span></a>
-      <a class="ns-card" href="/laws"><span class="ns-badge" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4h10v16H7z"/><path d="M10 8h4M10 12h4M10 16h3"/></svg></span><span class="ns-copy"><b data-i18n="ns_laws">قوانين الشطرنج FIDE</b><small data-i18n="ns_laws_d">القوانين الرسمية بصياغة واضحة</small></span></a>
-      <a class="ns-card" href="/printables"><span class="ns-badge" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 8V4h10v4"/><rect x="5" y="8" width="14" height="8" rx="2"/><path d="M8 16h8v4H8z"/></svg></span><span class="ns-copy"><b data-i18n="ns_print">أوراق المذاكرة للطباعة</b><small data-i18n="ns_print_d">أوراق جاهزة للطباعة والمراجعة</small></span></a>
+    <div class="ns-bento">
+      <a class="ns-bento-card hero gold" href="/analyze">
+        <span class="ns-badge-pill" data-i18n="ns_badge_engine">STOCKFISH · تحليل حي</span>
+        <span class="ns-orb" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 17c3-10 6-10 9 0s6 10 9 0"/><path d="M3 7h18"/></svg></span>
+        <span class="ns-copy"><b data-i18n="ns_analyze">محرّر الرقعة والتحليل</b><small data-i18n="ns_analyze_d">حرّر الموقف وحلّله فورًا</small><span class="ns-cta" data-i18n="ns_open">افتح المحرّك ←</span></span>
+        <svg class="ns-holo-art" viewBox="0 0 220 140" aria-hidden="true"><defs><linearGradient id="gAn" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f5c451"/><stop offset="1" stop-color="#32e0ff"/></linearGradient></defs><rect x="18" y="18" width="104" height="104" rx="8" fill="none" stroke="url(#gAn)" stroke-width="1.4"/><path d="M18 44h104M18 70h104M18 96h104M44 18v104M70 18v104M96 18v104" stroke="rgba(50,224,255,.45)" /><circle cx="70" cy="70" r="16" fill="none" stroke="#f5c451" stroke-width="1.6"/><path d="M138 38h64M138 58h48M138 78h58M138 98h40" stroke="#32e0ff" stroke-width="2" opacity=".8"/><path d="M138 112c18-22 28-8 46-26 10-10 18-6 28-18" fill="none" stroke="#f5c451" stroke-width="2"/></svg>
+      </a>
+      <a class="ns-bento-card hero cyan" href="/opening-trainer">
+        <span class="ns-badge-pill" data-i18n="ns_badge_srs">تكرار متباعد · حفظ الخطوط</span>
+        <span class="ns-orb" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 21h13M7 18h11l-1-4-3-2 1-5-4-4-5 3 2 4-3 3 2 5Z"/><path d="m11 7 2 1m-5 5 4-1"/></svg></span>
+        <span class="ns-copy"><b data-i18n="ns_otrainer">مدرّب الافتتاحيات</b><small data-i18n="ns_otrainer_d">تكرار متباعد لحفظ الخطوط</small><span class="ns-cta" data-i18n="ns_open_train">ابدأ التدريب ←</span></span>
+        <svg class="ns-holo-art" viewBox="0 0 220 140" aria-hidden="true"><circle cx="110" cy="70" r="46" fill="none" stroke="#32e0ff" stroke-width="1.4"/><circle cx="110" cy="70" r="28" fill="none" stroke="#f5c451" stroke-width="1.4"/><circle cx="110" cy="70" r="10" fill="#32e0ff"/><path d="M110 24v18M110 98v18M64 70h18M138 70h18" stroke="#f5c451" stroke-width="1.6"/><path d="M48 108c22-10 38-34 62-34s40 24 62 34" fill="none" stroke="rgba(50,224,255,.7)" stroke-width="1.5"/></svg>
+      </a>
+      <a class="ns-bento-card medium violet" href="/motifs"><span class="ns-orb" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m12 2 2.1 7.9L22 12l-7.9 2.1L12 22l-2.1-7.9L2 12l7.9-2.1L12 2Z"/></svg></span><span class="ns-copy"><b data-i18n="ns_motifs">الأنماط التكتيكية</b><small data-i18n="ns_motifs_d">١٦ نمطًا مع تدريبات</small></span></a>
+      <a class="ns-bento-card medium amber" href="/mate-patterns"><span class="ns-orb" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3v4M8 7h8l1 4H7l1-4Zm-2 4h12l1 8H5l1-8Zm-2 10h16"/></svg></span><span class="ns-copy"><b data-i18n="ns_mates">أنماط الكش مات</b><small data-i18n="ns_mates_d">شبكات المات الأشهر خطوة بخطوة</small></span></a>
+      <a class="ns-bento-card medium emerald" href="/endgames"><span class="ns-orb" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M3 9h18M3 15h18M9 3v18m6-18v18"/></svg></span><span class="ns-copy"><b data-i18n="ns_endgames">موسوعة النهايات</b><small data-i18n="ns_endgames_d">ضد ستوكفيش وجداول النهايات</small></span></a>
+      <a class="ns-bento-card medium cyan" href="/blindfold"><span class="ns-orb" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/><path d="m4 4 16 16"/></svg></span><span class="ns-copy"><b data-i18n="ns_blindfold">تدريب التصوّر</b><small data-i18n="ns_blindfold_d">تخيّل الرقعة دون النظر إليها</small></span></a>
+      <a class="ns-bento-card compact gold" href="/pairing"><span class="ns-orb" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 7h8M8 12h8M8 17h5"/><rect x="4" y="4" width="16" height="16" rx="3"/></svg></span><span class="ns-copy"><b data-i18n="ns_pairing">مولّد قرعة البطولات</b><small data-i18n="ns_pairing_d">نظام سويسري ودوري كامل</small></span></a>
+      <a class="ns-bento-card compact violet" href="/variants"><span class="ns-orb" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 7h7v7H4zM13 10h7v7h-7z"/><path d="M9 14h6"/></svg></span><span class="ns-copy"><b data-i18n="ns_variants">شطرنج ٩٦٠ والأنواع</b><small data-i18n="ns_variants_d">شطرنج ٩٦٠ وأنواع أخرى للعب</small></span></a>
+      <a class="ns-bento-card compact emerald" href="/laws"><span class="ns-orb" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4h10v16H7z"/><path d="M10 8h4M10 12h4M10 16h3"/></svg></span><span class="ns-copy"><b data-i18n="ns_laws">قوانين الشطرنج FIDE</b><small data-i18n="ns_laws_d">القوانين الرسمية بصياغة واضحة</small></span></a>
+      <a class="ns-bento-card compact amber" href="/printables"><span class="ns-orb" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 8V4h10v4"/><rect x="5" y="8" width="14" height="8" rx="2"/><path d="M8 16h8v4H8z"/></svg></span><span class="ns-copy"><b data-i18n="ns_print">أوراق المذاكرة للطباعة</b><small data-i18n="ns_print_d">أوراق جاهزة للطباعة والمراجعة</small></span></a>
     </div>
   </div>
 </section>
@@ -574,6 +599,7 @@ setTimeout(function () {
 <script src="/update.js?v=20261226j" defer></script>
   <script src="/sami-colors.js?v=20261226j" data-site="shatranj" data-name="موسوعة الشطرنج" data-icon="/brand/shatranj-v1/header.webp" defer></script><script src="/sami-color-icon.js?v=20261226j" defer></script>
 <script src="/digital-hub.js?v=20261226j" defer></script>
+<script src="/futuristic-bg.js?v=20261226f" defer></script>
 <script src="/fresh-check.js" defer></script>
 </body>
 </html>
