@@ -4,6 +4,8 @@
   'use strict';
   var KEY = 'sc.vip.program.v1';
   var TOTAL = 16;
+  var EN = (document.documentElement.lang === 'en') || /^\/en(\/|$)/.test(location.pathname);
+  function T(ar, en) { return EN ? en : ar; }
 
   function load() {
     try {
@@ -24,7 +26,7 @@
   var weeks = Array.prototype.slice.call(document.querySelectorAll('.prog-week'));
 
   function arNum(n) {
-    try { return Number(n).toLocaleString('ar-EG-u-nu-latn'); } catch (e) { return String(n); }
+    try { return Number(n).toLocaleString(EN ? 'en-GB' : 'ar-EG-u-nu-latn'); } catch (e) { return String(n); }
   }
 
   function paint() {
@@ -37,7 +39,9 @@
     var p = Math.round((n / TOTAL) * 100);
     if (fill) fill.style.width = p + '%';
     if (bar) bar.setAttribute('aria-valuenow', String(p));
-    if (pct) pct.textContent = arNum(p) + '٪ — ' + arNum(n) + ' من ' + arNum(TOTAL) + ' خطوة';
+    if (pct) pct.textContent = EN
+      ? (arNum(p) + '% — ' + arNum(n) + ' of ' + arNum(TOTAL) + ' steps')
+      : (arNum(p) + '٪ — ' + arNum(n) + ' من ' + arNum(TOTAL) + ' خطوة');
   }
 
   function gate(state) {
@@ -48,11 +52,13 @@
     });
     if (!who) return;
     if (vip) {
-      who.innerHTML = 'حسابك VIP — الأسابيع الأربعة مفتوحة.';
+      who.innerHTML = T('حسابك VIP — الأسابيع الأربعة مفتوحة.', 'Your account is VIP — all four weeks are open.');
     } else if (state === 'free') {
-      who.innerHTML = 'حسابك مجاني — الأسبوع الأول مفتوح، والأسابيع ٢ و٣ و٤ مع VIP. <a href="/vip">اشترك من هنا</a>.';
+      who.innerHTML = T('حسابك مجاني — الأسبوع الأول مفتوح، والأسابيع ٢ و٣ و٤ مع VIP. <a href="/vip">اشترك من هنا</a>.',
+        'Your account is free — week 1 is open, and weeks 2, 3 and 4 are part of VIP. <a href="/en/vip">Subscribe here</a>.');
     } else {
-      who.textContent = 'مش قادرين نتأكد من حسابك دلوقتي — كل الأسابيع ظاهرة، وهنقفلها أول ما الاتصال يرجع.';
+      who.textContent = T('مش قادرين نتأكد من حسابك دلوقتي — كل الأسابيع ظاهرة، وهنقفلها أول ما الاتصال يرجع.',
+        'We cannot confirm your account right now — every week is visible, and locks return when the connection does.');
     }
   }
 

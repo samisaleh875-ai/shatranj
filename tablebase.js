@@ -19,15 +19,18 @@
   function arLi(side) { return side === 'white' ? 'للأبيض' : 'للأسود'; }
 
   function render(el, d, fen) {
-    var who = ar(turnName(fen));
-    var other = turnName(fen) === 'white' ? 'الأسود' : 'الأبيض';
+    var who = EN ? (turnName(fen) === 'white' ? 'White' : 'Black') : ar(turnName(fen));
+    var other = EN
+      ? (turnName(fen) === 'white' ? 'Black' : 'White')
+      : (turnName(fen) === 'white' ? 'الأسود' : 'الأبيض');
+    var side = EN ? (turnName(fen) === 'white' ? 'White' : 'Black') : arLi(turnName(fen));
     var verdict, cls;
-    if (d.checkmate) { verdict = 'كش مات — ' + who + ' كسب'; cls = 'win'; }
-    else if (d.stalemate) { verdict = 'تعادل بالجمود (الملك مش بيتحرك ومش في كش)'; cls = 'draw'; }
-    else if (d.insufficient_material) { verdict = 'تعادل — قطع مش كفاية للمات'; cls = 'draw'; }
-    else if (d.category === 'win') { verdict = 'فوز ' + arLi(turnName(fen)) + (d.dtm > 0 ? ' — مات في ' + d.dtm + ' نقلة' : ''); cls = 'win'; }
-    else if (d.category === 'loss') { verdict = 'خسارة ' + arLi(turnName(fen)) + ' — ' + other + ' بيكسب' + (d.dtm > 0 ? ' ومات في ' + d.dtm + ' نقلة' : ''); cls = 'loss'; }
-    else { verdict = 'تعادل — مفيش طريق للفوز لو الطرف التاني لعب صح'; cls = 'draw'; }
+    if (d.checkmate) { verdict = EN ? ('Checkmate — ' + who + ' wins') : ('كش مات — ' + who + ' كسب'); cls = 'win'; }
+    else if (d.stalemate) { verdict = EN ? 'Draw by stalemate' : 'تعادل بالجمود (الملك مش بيتحرك ومش في كش)'; cls = 'draw'; }
+    else if (d.insufficient_material) { verdict = EN ? 'Draw — insufficient material' : 'تعادل — قطع مش كفاية للمات'; cls = 'draw'; }
+    else if (d.category === 'win') { verdict = EN ? ('Win for ' + side + (d.dtm > 0 ? ' — mate in ' + d.dtm : '')) : ('فوز ' + arLi(turnName(fen)) + (d.dtm > 0 ? ' — مات في ' + d.dtm + ' نقلة' : '')); cls = 'win'; }
+    else if (d.category === 'loss') { verdict = EN ? ('Loss for ' + side + ' — ' + other + ' wins' + (d.dtm > 0 ? ', mate in ' + d.dtm : '')) : ('خسارة ' + arLi(turnName(fen)) + ' — ' + other + ' بيكسب' + (d.dtm > 0 ? ' ومات في ' + d.dtm + ' نقلة' : '')); cls = 'loss'; }
+    else { verdict = EN ? 'Draw with correct play' : 'تعادل — مفيش طريق للفوز لو الطرف التاني لعب صح'; cls = 'draw'; }
     var best = d.moves && d.moves[0];
     var html = '<b>' + T('الحكم:', 'Verdict:') + '</b> <span class="tb-verdict">' + verdict + '</span>';
     if (best) {

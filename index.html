@@ -2,6 +2,7 @@
 <html lang="ar" dir="rtl">
 <head><meta name="build" content="source"><script>try{var p=localStorage.getItem("sami.color");if(!p){var s=localStorage.getItem("sami.a11y.v2"),o={};if(s){try{o=JSON.parse(s)||{}}catch(e){}}p=o.palette||localStorage.getItem("jq_theme");}if(p&&/^(bronze|gold|emerald|sky|sand|olive|rose|amber|turquoise|navy|violet|charcoal|night)$/.test(p))document.documentElement.setAttribute("data-jqt",p);}catch(e){}</script>
 <meta name="google-site-verification" content="frUmbP6bc0FECl_uMYOinpgCl_LzohXf8MRw045uj6A" /><script>try{var _q=(location.search.match(/[?&]lang=([a-z]{2})/)||[])[1];var _f=document.documentElement.getAttribute("data-force-lang");var _d=(document.documentElement.getAttribute("lang")||"ar").slice(0,2);var _l=_f||_q||localStorage.getItem("sc_lang")||_d;window.__langReady=function(){document.documentElement.removeAttribute("data-i18n-pending");};if(_l&&_l!=="ar"&&_l!==_d){document.documentElement.setAttribute("data-i18n-pending","1");var _st=document.createElement("style");_st.textContent="html[data-i18n-pending] body>*:not(script):not(style){visibility:hidden}"+"html[data-i18n-pending] body::before{content:\"\";position:fixed;left:50%;top:45%;width:34px;height:34px;margin:-17px 0 0 -17px;border:3px solid rgba(128,128,128,.28);border-top-color:var(--gold,#e0b552);border-radius:50%;animation:lspin .8s linear infinite;z-index:9999}"+"@keyframes lspin{to{transform:rotate(360deg)}}";(document.head||document.documentElement).appendChild(_st);window.__LANG_PRELOAD_P=fetch("/lang/"+_l+".json").then(function(r){return r.ok?r.json():null;}).then(function(j){return j?{code:_l,dict:j}:null;}).catch(function(){return null;});setTimeout(function(){try{window.__langReady();}catch(e){}},3000);}}catch(e){}</script>
+<meta name="build" content="source">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title data-title-key="home_title">العب شطرنج مجانًا: ألغاز وتعلّم للمبتدئين | موسوعة الشطرنج</title>
@@ -74,6 +75,7 @@
 <a href="/tactics" data-page="tactics" data-i18n="nav_tactics">تكتيكات الأبطال</a>
 <a href="/mate3" data-page="mate3" data-i18n="nav_mate3">كش مات في 3</a>
 <a href="/coords" data-page="coords" data-i18n="nav_coords">مدرّب الإحداثيات</a>
+<a href="/blindfold" data-page="blindfold">تدريب التصوّر</a>
 <a href="/quiz" data-page="quiz" data-i18n="nav_quiz">اختبار القطع</a>
 <a href="/puzzles" data-page="puzzles" data-i18n="nav_puzzles">ألغاز</a><a href="/levels" data-page="levels">مستويات الألغاز</a><a href="/daily" data-page="daily" data-i18n="nav_daily">تحدي اليوم</a>
 <a href="/opening-quiz" data-page="opening-quiz" data-i18n="nav_oquiz">خمّن الافتتاح</a>
@@ -85,7 +87,7 @@
 <a href="/mistakes" data-page="mistakes" data-i18n="nav_mistakes">أخطاء شائعة</a>
 <a href="/museum" data-page="museum" data-i18n="nav_museum">المتحف</a>
 <a href="/opening-tree" data-page="opening-tree" data-i18n="nav_opening_tree">شجرة الافتتاحيات</a>
-<a href="/openings" data-page="openings" data-i18n="nav_openings">موسوعة الافتتاحيات</a><a href="/opening-explorer" data-page="opening-explorer">عارض الافتتاحيات</a><a href="/puzzle-trainer" data-page="puzzle-trainer">مدرب الألغاز</a>
+<a href="/openings" data-page="openings" data-i18n="nav_openings">موسوعة الافتتاحيات</a><a href="/opening-explorer" data-page="opening-explorer">عارض الافتتاحيات</a><a href="/opening-trainer" data-page="opening-trainer">مدرّب الافتتاحيات</a><a href="/puzzle-trainer" data-page="puzzle-trainer">مدرب الألغاز</a>
 <a href="/coach" data-page="coach" data-i18n="nav_coach">المدرّب</a>
 <a href="/endgames" data-page="endgames" data-i18n="nav_endgames">النهايات</a>
 <a href="/encyclopedia" data-page="enc" data-i18n="nav_enc">الموسوعة</a>
@@ -106,6 +108,7 @@
 <button type="button" class="navg-b" data-navg="tools" data-i18n="navg_tools" aria-expanded="false">الأدوات</button>
 <div class="navg-list">
 <a href="/tools" data-page="tools" data-i18n="nav_tools">كل الأدوات</a>
+<a href="/pairing" data-page="pairing">مولّد القرعة</a>
 <a href="/wallpapers" data-page="wallpapers" data-i18n="nav_wallpapers">خلفيات</a>
 <a href="/analyze" data-page="analyze" data-i18n="nav_analyze">تحليل</a>
 <a href="/game-review" data-page="game-review" data-i18n="nav_review">مراجعة مباراة</a>
@@ -461,7 +464,7 @@
 
 </main>
 
-<section class="band enindex" aria-label="فهرس الموسوعة"><div class="wrap"><h2>فهرس الموسوعة</h2><nav class="idxgrid"><a href="/encyclopedia/">كل الدروس</a><a href="/openings">موسوعة الافتتاحيات</a><a href="/endgames">موسوعة النهايات</a><a href="/tactics">التكتيكات</a><a href="/champions">أبطال العالم</a><a href="/legends">أساطير الشطرنج</a><a href="/history">تاريخ الشطرنج</a><a href="/rules">قواعد اللعب</a><a href="/glossary">مصطلحات الشطرنج</a><a href="/books">الكتب والمكتبة</a><a href="/museum">المتحف</a><a href="/tournaments">البطولات</a><a href="/news">أخبار الشطرنج</a><a href="/videos">فيديو ودروس</a><a href="/wallpapers">خلفيات</a><a href="/puzzles">الألغاز</a><a href="/levels">مستويات الألغاز</a><a href="/motifs">الأنماط التكتيكية</a><a href="/mate-patterns">أنماط الكش مات</a><a href="/analyze">تحليل ومحرر الرقعة</a><a href="/daily">لغز اليوم</a><a href="/learn">تعلّم من الصفر</a><a href="/plan">خطة تدريب</a><a href="/tools">كل الأدوات</a><a href="/coords">مدرّب الإحداثيات</a><a href="/mate3">كش مات في ٣</a><a href="/opening-tree">شجرة الافتتاحيات</a><a href="/quiz">اختبار</a><a href="/mistakes">أخطاء شائعة</a><a href="/stats">إحصاءات</a><a href="/leaderboard">لوحة الصدارة</a><a href="/en/">English version</a><a href="/search">بحث</a><a href="/player">ملف اللاعب</a><a href="/live">اللعب الحي</a><a href="/stats">إحصاءات</a><a href="/openings-stats">إحصاءات الافتتاحيات</a><a href="/encyclopedia/board-and-pieces">الرقعة والقطع — البداية</a><a href="/encyclopedia/check-mate-castling">الكش والمات والتبييت</a><a href="/encyclopedia/piece-values">قيمة القطع والتبادل</a><a href="/encyclopedia/notation">تسجيل النقلات وقراءة المباريات</a><a href="/encyclopedia/opening-principles">مبادئ الافتتاح</a><a href="/encyclopedia/tactics-fork-pin">الشوكة والتثبيت</a><a href="/encyclopedia/thinking-checklist">إزاي تفكر في نقلة</a></nav></div></section>
+<section class="band enindex" aria-label="فهرس الموسوعة"><div class="wrap"><h2>فهرس الموسوعة</h2><nav class="idxgrid"><a href="/encyclopedia/">كل الدروس</a><a href="/openings">موسوعة الافتتاحيات</a><a href="/endgames">موسوعة النهايات</a><a href="/opening-trainer">مدرّب الافتتاحيات</a><a href="/blindfold">تدريب التصوّر</a><a href="/pairing">مولّد القرعة</a><a href="/tactics">التكتيكات</a><a href="/champions">أبطال العالم</a><a href="/legends">أساطير الشطرنج</a><a href="/history">تاريخ الشطرنج</a><a href="/rules">قواعد اللعب</a><a href="/glossary">مصطلحات الشطرنج</a><a href="/books">الكتب والمكتبة</a><a href="/museum">المتحف</a><a href="/tournaments">البطولات</a><a href="/news">أخبار الشطرنج</a><a href="/videos">فيديو ودروس</a><a href="/wallpapers">خلفيات</a><a href="/puzzles">الألغاز</a><a href="/levels">مستويات الألغاز</a><a href="/motifs">الأنماط التكتيكية</a><a href="/mate-patterns">أنماط الكش مات</a><a href="/analyze">تحليل ومحرر الرقعة</a><a href="/daily">لغز اليوم</a><a href="/learn">تعلّم من الصفر</a><a href="/plan">خطة تدريب</a><a href="/tools">كل الأدوات</a><a href="/coords">مدرّب الإحداثيات</a><a href="/mate3">كش مات في ٣</a><a href="/opening-tree">شجرة الافتتاحيات</a><a href="/quiz">اختبار</a><a href="/mistakes">أخطاء شائعة</a><a href="/stats">إحصاءات</a><a href="/leaderboard">لوحة الصدارة</a><a href="/en/">English version</a><a href="/search">بحث</a><a href="/player">ملف اللاعب</a><a href="/live">اللعب الحي</a><a href="/stats">إحصاءات</a><a href="/openings-stats">إحصاءات الافتتاحيات</a><a href="/encyclopedia/board-and-pieces">الرقعة والقطع — البداية</a><a href="/encyclopedia/check-mate-castling">الكش والمات والتبييت</a><a href="/encyclopedia/piece-values">قيمة القطع والتبادل</a><a href="/encyclopedia/notation">تسجيل النقلات وقراءة المباريات</a><a href="/encyclopedia/opening-principles">مبادئ الافتتاح</a><a href="/encyclopedia/tactics-fork-pin">الشوكة والتثبيت</a><a href="/encyclopedia/thinking-checklist">إزاي تفكر في نقلة</a></nav></div></section>
 
 <footer class="site">
   <div class="wrap">

@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head><script>try{var s=localStorage.getItem("sami.a11y.v2"),p=null;if(s){try{p=(JSON.parse(s)||{}).palette}catch(e){}}if(!p)p=localStorage.getItem("jq_theme");if(p&&/^(bronze|sky|gold|emerald)$/.test(p))document.documentElement.setAttribute("data-jqt",p);}catch(e){}</script><script>try{var _q=(location.search.match(/[?&]lang=([a-z]{2})/)||[])[1];var _f=document.documentElement.getAttribute("data-force-lang");var _d=(document.documentElement.getAttribute("lang")||"ar").slice(0,2);var _l=_f||_q||localStorage.getItem("sc_lang")||_d;window.__langReady=function(){document.documentElement.removeAttribute("data-i18n-pending");};if(_l&&_l!=="ar"&&_l!==_d){document.documentElement.setAttribute("data-i18n-pending","1");var _st=document.createElement("style");_st.textContent="html[data-i18n-pending] body>*:not(script):not(style){visibility:hidden}"+"html[data-i18n-pending] body::before{content:\"\";position:fixed;left:50%;top:45%;width:34px;height:34px;margin:-17px 0 0 -17px;border:3px solid rgba(128,128,128,.28);border-top-color:var(--gold,#e0b552);border-radius:50%;animation:lspin .8s linear infinite;z-index:9999}"+"@keyframes lspin{to{transform:rotate(360deg)}}";(document.head||document.documentElement).appendChild(_st);window.__LANG_PRELOAD_P=fetch("/lang/"+_l+".json").then(function(r){return r.ok?r.json():null;}).then(function(j){return j?{code:_l,dict:j}:null;}).catch(function(){return null;});setTimeout(function(){try{window.__langReady();}catch(e){}},3000);}}catch(e){}</script>
+<meta name="build" content="source">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title data-title-key="endgames_01">موسوعة النهايات: مواقف أساسية بشرح عربي وتمارين | موسوعة الشطرنج</title>
@@ -17,6 +18,7 @@
 <link rel="icon" href="/brand/shatranj-v1/favicon.ico?v=2" sizes="16x16 32x32 48x48 64x64"><link rel="icon" type="image/png" sizes="192x192" href="/brand/shatranj-v1/icon-192.png?v=2">
 <link rel="stylesheet" href="/style.css?v=94">
 <link rel="stylesheet" href="/install-app.css">
+<link rel="stylesheet" href="/train.css?v=1">
 <style>.bk-filters{display:grid;gap:12px;margin:16px 0}.bk-filters label{display:block;font-weight:700;font-size:1.05rem}.bk-filters input,.bk-filters select{display:block;width:100%;margin-top:6px;font:inherit;font-size:1.1rem;padding:12px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:inherit;min-height:48px}@media(min-width:760px){.bk-filters{grid-template-columns:2fr 1fr 1fr 1fr}}
 .bk-list{list-style:none;margin:0;padding:0}.bk{padding:16px 0;border-bottom:1px solid var(--line)}.bk-t{font-size:1.15rem;margin:0 0 6px}.bk-m{margin:0 0 6px}.bk-tags span,.bk-tags em{display:inline-block;margin:0 0 4px 8px;padding:2px 10px;border-radius:999px;background:var(--panel2);font-size:.92rem;font-style:normal}.bk-tags em{background:transparent;border:1px dashed var(--line);color:var(--muted)}.bk-a .btn{margin:6px 0 0 6px}</style><!--seo-->
 <link rel="canonical" href="https://mawso3at-alshatranj.pages.dev/endgames">
@@ -89,6 +91,8 @@
 <a href="/openings" data-page="openings" data-i18n="nav_openings">موسوعة الافتتاحيات</a><a href="/opening-explorer" data-page="opening-explorer">عارض الافتتاحيات</a><a href="/puzzle-trainer" data-page="puzzle-trainer">مدرب الألغاز</a>
 <a href="/coach" data-page="coach" data-i18n="nav_coach">المدرّب</a>
 <a href="/endgames" data-page="endgames" data-i18n="nav_endgames">النهايات</a>
+<a href="/opening-trainer" data-page="opening-trainer">مدرّب الافتتاحيات</a>
+<a href="/blindfold" data-page="blindfold">تدريب التصوّر</a>
 <a href="/encyclopedia" data-page="enc" data-i18n="nav_enc">الموسوعة</a>
 <a href="/glossary" data-page="glossary" data-i18n="nav_glossary">مصطلحات</a>
 <a href="/videos" data-page="videos">دروس فيديو</a>
@@ -131,7 +135,7 @@
     <div class="wrap">
       <h1 data-i18n="endgames_02">موسوعة النهايات</h1>
       <p class="lead" data-i18n="endgames_03">44 موقف نهاية أساسي، كل واحد بشرح عربي بسيط، وقاعدة تحفظها، ورقعة تشوف عليها الموقف. أغلب الماتشات بتتحسم في النهاية، واللي بيعرف النهايات بيكسب نص الماتشات اللي كانت هتتعادل.</p>
-      <p class="card"><b data-i18n="endgames_04">إزاي تستخدمها:</b> اقرأ الهدف والقاعدة، وبص على الرقعة، وبعدين جرّب «دورك إنت» بإيدك. المواقف دي من نظرية الشطرنج المعروفة (نهايات الملك والبيدق والرخ)، مكتوبة بكلامنا.</p>
+      <p class="card"><b data-i18n="endgames_04">إزاي تستخدمها:</b> اقرأ الهدف والقاعدة، وبص على الرقعة، وبعدين جرّب «دورك إنت» بإيدك، أو العب الموقف ضد المحرك مع حكم قاعدة النهايات. المواقف دي من نظرية الشطرنج المعروفة (نهايات الملك والبيدق والرخ)، مكتوبة بكلامنا.</p>
       <div class="eg-tools">
         <div class="eg-filters" id="egFilters" role="group" aria-label="تصنيف النهايات"></div>
         <label class="eg-search"><span class="sr-only" data-i18n="endgames_05">دوّر في النهايات</span><input id="egSearch" type="search" placeholder="دوّر: رخ، بيدق، مات…" autocomplete="off"></label>
@@ -165,8 +169,9 @@
 
 
 <script defer src="/engine.js?v=3"></script>
+<script defer src="/ai.js?v=2"></script>
 <script defer src="/endgames-data.js?v=1"></script>
-<script defer src="/endgames.js?v=4"></script>
+<script defer src="/endgames.js?v=5"></script>
 <script defer src="/release.js"></script>
 <script defer src="/busy.js?v=2"></script>
 <script defer src="/app.js?v=67"></script><script defer src="/pagelang.js?v=21"></script>
@@ -183,5 +188,6 @@
   <script src="/sami-colors.js?v=94" data-site="shatranj" data-name="موسوعة الشطرنج" data-icon="/brand/shatranj-v1/header.webp" defer></script>
 <script src="/tablebase.js" defer></script>
 <script src="/sami-color-icon.js?v=4" defer></script>
+<script src="/fresh-check.js" defer></script>
 </body>
 </html>

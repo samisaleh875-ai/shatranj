@@ -21,7 +21,11 @@
 
   if (!S || !elList) return;
 
-  var TYPE_LABEL = { analysis: 'تحليل موقف', review: 'مراجعة مباراة', position: 'موقف', note: 'ملاحظة' };
+  var EN = (document.documentElement.lang === 'en') || /^\/en(\/|$)/.test(location.pathname);
+  function T(ar, en) { return EN ? en : ar; }
+  var TYPE_LABEL = EN
+    ? { analysis: 'Position analysis', review: 'Game review', position: 'Position', note: 'Note' }
+    : { analysis: 'تحليل موقف', review: 'مراجعة مباراة', position: 'موقف', note: 'ملاحظة' };
   var PIECES = { p: '♟', n: '♞', b: '♝', r: '♜', q: '♛', k: '♚' };
   var query = '';
   var openId = '';
@@ -41,7 +45,7 @@
 
   function fmtDate(iso) {
     try {
-      return new Date(iso).toLocaleDateString('ar-EG', { day: 'numeric', month: 'long', year: 'numeric' });
+      return new Date(iso).toLocaleDateString(EN ? 'en-GB' : 'ar-EG', { day: 'numeric', month: 'long', year: 'numeric' });
     } catch (e) { return String(iso || '').slice(0, 10); }
   }
 
@@ -68,7 +72,7 @@
   function boardEl(fen) {
     var wrap = el('div', 'st-board');
     wrap.setAttribute('role', 'img');
-    wrap.setAttribute('aria-label', 'الموقف المحفوظ على الرقعة');
+    wrap.setAttribute('aria-label', T('الموقف المحفوظ على الرقعة', 'Saved position on the board'));
     var rows = String(fen).trim().split(/\s+/)[0].split('/');
     var i, j;
     for (i = 0; i < 8; i++) {
@@ -101,10 +105,10 @@
 
   function copyText(text) {
     if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(text).then(function () { msg('اتنسخ النص.', 'ok'); })
-        .catch(function () { msg('المتصفح مش سامح بالنسخ. حدّد النص وانسخه بإيدك.', 'bad'); });
+      navigator.clipboard.writeText(text).then(function () { msg(T('اتنسخ النص.', 'Copied.'), 'ok'); })
+        .catch(function () { msg(T('المتصفح مش سامح بالنسخ. حدّد النص وانسخه بإيدك.', 'The browser blocked copying. Select the text and copy it yourself.'), 'bad'); });
     } else {
-      msg('المتصفح مش سامح بالنسخ. حدّد النص وانسخه بإيدك.', 'bad');
+      msg(T('المتصفح مش سامح بالنسخ. حدّد النص وانسخه بإيدك.', 'The browser blocked copying. Select the text and copy it yourself.'), 'bad');
     }
   }
 
@@ -112,15 +116,15 @@
     var box = el('div', 'st-view');
     if (rec.fen && validFen(rec.fen)) {
       box.appendChild(boardEl(rec.fen));
-      var turn = String(rec.fen).trim().split(/\s+/)[1] === 'b' ? 'الدور على الأسود' : 'الدور على الأبيض';
+      var turn = String(rec.fen).trim().split(/\s+/)[1] === 'b' ? T('الدور على الأسود', 'Black to move') : T('الدور على الأبيض', 'White to move');
       box.appendChild(el('p', 'small muted', turn));
       var fenLine = el('p', 'st-fen', rec.fen);
       fenLine.setAttribute('dir', 'ltr');
       box.appendChild(fenLine);
     } else {
-      box.appendChild(el('p', 'small muted', 'الدراسة دي ملاحظة مكتوبة بدون موقف محفوظ.'));
+      box.appendChild(el('p', 'small muted', T('الدراسة دي ملاحظة مكتوبة بدون موقف محفوظ.', 'This study is a written note without a saved position.')));
     }
-    if (rec.line) box.appendChild(el('p', 'small muted', 'النقلات: ' + rec.line));
+    if (rec.line) box.appendChild(el('p', 'small muted', T('النقلات: ', 'Moves: ') + rec.line));
     if (rec.note) box.appendChild(el('p', 'st-note', rec.note));
     if (rec.pgn) {
       var pgn = el('p', 'st-fen', rec.pgn);
@@ -129,12 +133,12 @@
     }
     var actions = el('div', 'st-view-actions');
     if (rec.fen) {
-      var copy = el('button', 'btn btn-ghost', 'انسخ FEN');
+      var copy = el('button', 'btn btn-ghost', T('انسخ FEN', 'Copy FEN'));
       copy.type = 'button';
       copy.addEventListener('click', function () { copyText(rec.fen); });
       actions.appendChild(copy);
-      var analyze = el('a', 'btn btn-ghost', 'افتح في التحليل');
-      analyze.href = '/analyze';
+      var analyze = el('a', 'btn btn-ghost', T('افتح في التحليل', 'Open in analysis'));
+      analyze.href = EN ? '/en/analyze' : '/analyze';
       actions.appendChild(analyze);
     }
     if (actions.childNodes.length) box.appendChild(actions);
@@ -146,18 +150,18 @@
     card.setAttribute('data-id', rec.id);
 
     var head = el('div', 'st-card-head');
-    head.appendChild(el('h2', '', rec.title || 'دراسة بدون عنوان'));
-    head.appendChild(el('span', 'st-src', rec.sourceName || TYPE_LABEL[rec.type] || 'دراسة'));
+    head.appendChild(el('h2', '', rec.title || T('دراسة بدون عنوان', 'Untitled study')));
+    head.appendChild(el('span', 'st-src', rec.sourceName || TYPE_LABEL[rec.type] || T('دراسة', 'Study')));
     card.appendChild(head);
 
     if (rec.note) {
       var note = rec.note.length > 220 ? rec.note.slice(0, 220) + '…' : rec.note;
       card.appendChild(el('p', 'st-note', note));
     }
-    card.appendChild(el('p', 'st-meta', fmtDate(rec.createdAt) + (rec.fen ? ' · فيها موقف' : ' · ملاحظة')));
+    card.appendChild(el('p', 'st-meta', fmtDate(rec.createdAt) + (rec.fen ? T(' · فيها موقف', ' · includes a position') : T(' · ملاحظة', ' · note'))));
 
     var actions = el('div', 'st-actions');
-    var open = el('button', 'btn btn-ghost', openId === rec.id ? 'اقفل الدراسة' : 'افتح الدراسة');
+    var open = el('button', 'btn btn-ghost', openId === rec.id ? T('اقفل الدراسة', 'Close study') : T('افتح الدراسة', 'Open study'));
     open.type = 'button';
     open.setAttribute('aria-expanded', openId === rec.id ? 'true' : 'false');
     open.addEventListener('click', function () {
@@ -166,16 +170,16 @@
     });
     actions.appendChild(open);
 
-    var del = el('button', 'btn btn-ghost st-del', 'حذف');
+    var del = el('button', 'btn btn-ghost st-del', T('حذف', 'Delete'));
     del.type = 'button';
     del.addEventListener('click', function () {
-      var ok = window.confirm('تحذف الدراسة «' + (rec.title || 'بدون عنوان') + '»؟ الحذف نهائي.');
+      var ok = window.confirm(T('تحذف الدراسة «' + (rec.title || 'بدون عنوان') + '»؟ الحذف نهائي.', 'Delete the study “' + (rec.title || 'Untitled') + '”? This cannot be undone.'));
       if (!ok) return;
       S.remove(rec.id).then(function () {
         if (openId === rec.id) openId = '';
-        msg('اتحذفت الدراسة.', 'ok');
+        msg(T('اتحذفت الدراسة.', 'Study deleted.'), 'ok');
         render();
-      }).catch(function () { msg('مش قادر أحذف. جرّب تحديث الصفحة.', 'bad'); });
+      }).catch(function () { msg(T('مش قادر أحذف. جرّب تحديث الصفحة.', 'Could not delete. Try reloading the page.'), 'bad'); });
     });
     actions.appendChild(del);
     card.appendChild(actions);
@@ -199,10 +203,10 @@
       if (elEmpty) elEmpty.hidden = list.length !== 0;
       if (elCount) {
         elCount.textContent = !list.length ? '' :
-          (q ? (shown.length + ' من ' + list.length + ' دراسة') : ('عدد الدراسات: ' + list.length));
+          (q ? (shown.length + T(' من ', ' of ') + list.length + T(' دراسة', ' studies')) : (T('عدد الدراسات: ', 'Studies: ') + list.length));
       }
     }).catch(function () {
-      msg('مش قادر أقرا الدراسات من المتصفح. جرّب تحديث الصفحة.', 'bad');
+      msg(T('مش قادر أقرا الدراسات من المتصفح. جرّب تحديث الصفحة.', 'Could not read studies from the browser. Try reloading the page.'), 'bad');
     });
   }
 
@@ -223,13 +227,13 @@
         var d = new Date();
         var stamp = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
         a.href = url;
-        a.download = 'sami-studies-' + stamp + '.json';
+        a.download = 'studies-' + stamp + '.json';
         document.body.appendChild(a);
         a.click();
         document.body.removeChild(a);
         setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
-        msg('جهزت ملف التصدير فيه ' + list.length + ' دراسة.', 'ok');
-      }).catch(function () { msg('التصدير فشل. جرّب تحديث الصفحة.', 'bad'); });
+        msg(T('جهزت ملف التصدير فيه ' + list.length + ' دراسة.', 'Export file ready with ' + list.length + ' studies.'), 'ok');
+      }).catch(function () { msg(T('التصدير فشل. جرّب تحديث الصفحة.', 'Export failed. Try reloading the page.'), 'bad'); });
     });
   }
 
@@ -238,7 +242,7 @@
       var f = elImport.files && elImport.files[0];
       if (!f) return;
       if (typeof f.size === 'number' && f.size > 3 * 1024 * 1024) {
-        msg('حجم الملف أكبر من الحد المسموح (٣ ميجابايت).', 'bad');
+        msg(T('حجم الملف أكبر من الحد المسموح (٣ ميجابايت).', 'The file is larger than the 3 MB limit.'), 'bad');
         elImport.value = '';
         return;
       }
@@ -246,18 +250,19 @@
       reader.onload = function () {
         var data;
         try { data = JSON.parse(String(reader.result || '')); }
-        catch (e) { msg('الملف مش JSON صالح.', 'bad'); elImport.value = ''; return; }
+        catch (e) { msg(T('الملف مش JSON صالح.', 'The file is not valid JSON.'), 'bad'); elImport.value = ''; return; }
         S.importPayload(data).then(function (res) {
-          msg('اتضافت ' + res.added + ' دراسة' + (res.skipped ? '، و' + res.skipped + ' كانت موجودة قبل كده' : '') + (res.invalid ? '، و' + res.invalid + ' سطر مش صالح' : '') + '.', 'ok');
+          msg(T('اتضافت ' + res.added + ' دراسة' + (res.skipped ? '، و' + res.skipped + ' كانت موجودة قبل كده' : '') + (res.invalid ? '، و' + res.invalid + ' سطر مش صالح' : '') + '.',
+            'Added ' + res.added + ' studies' + (res.skipped ? ', ' + res.skipped + ' already present' : '') + (res.invalid ? ', ' + res.invalid + ' invalid rows' : '') + '.'), 'ok');
           elImport.value = '';
           render();
         }).catch(function (err) {
-          msg(err && err.message === 'too-many-items' ? 'الملف يحتوي على أكثر من ١٠٠٠ دراسة.' :
-            (err && err.message === 'no-items' ? 'الملف مفيهوش دراسات.' : 'الملف مش بالصيغة المتوقعة.'), 'bad');
+          msg(err && err.message === 'too-many-items' ? T('الملف يحتوي على أكثر من ١٠٠٠ دراسة.', 'The file contains more than 1,000 studies.') :
+            (err && err.message === 'no-items' ? T('الملف مفيهوش دراسات.', 'The file has no studies.') : T('الملف مش بالصيغة المتوقعة.', 'The file is not in the expected format.')), 'bad');
           elImport.value = '';
         });
       };
-      reader.onerror = function () { msg('مش قادر أقرا الملف.', 'bad'); elImport.value = ''; };
+      reader.onerror = function () { msg(T('مش قادر أقرا الملف.', 'Could not read the file.'), 'bad'); elImport.value = ''; };
       reader.readAsText(f);
     });
   }
@@ -277,25 +282,25 @@
       var title = inTitle.value.trim();
       var fen = inFen.value.trim();
       var note = inNote.value.trim();
-      if (!title && !note && !fen) { newErr.textContent = 'اكتب عنوان أو ملاحظة الأول.'; return; }
-      if (fen && !validFen(fen)) { newErr.textContent = 'نص FEN مش صحيح. اتأكد إنه ٨ صفوف ومكتوب صح.'; return; }
+      if (!title && !note && !fen) { newErr.textContent = T('اكتب عنوان أو ملاحظة الأول.', 'Write a title or a note first.'); return; }
+      if (fen && !validFen(fen)) { newErr.textContent = T('نص FEN مش صحيح. اتأكد إنه ٨ صفوف ومكتوب صح.', 'That FEN is not valid. Check that it has 8 ranks.'); return; }
       S.add({
-        title: title || 'دراسة بدون عنوان',
+        title: title || T('دراسة بدون عنوان', 'Untitled study'),
         note: note,
         fen: fen,
         type: fen ? 'position' : 'note',
-        source: '/studies',
-        sourceName: 'دراساتي'
+        source: EN ? '/en/studies' : '/studies',
+        sourceName: T('دراساتي', 'My studies')
       }).then(function () {
         dlg.close();
-        msg('اتحفظت الدراسة على جهازك.', 'ok');
+        msg(T('اتحفظت الدراسة على جهازك.', 'Study saved on your device.'), 'ok');
         render();
       }).catch(function (err) {
         if (err && err.code === 'study-limit' && window.SCEntitlement) {
-          newErr.textContent = window.SCEntitlement.limitMessage('study', err.info) + ' — الاشتراك بيفتح الإضافة بلا حد.';
+          newErr.textContent = window.SCEntitlement.limitMessage('study', err.info) + T(' — الاشتراك بيفتح الإضافة بلا حد.', ' — a subscription removes the limit.');
           return;
         }
-        newErr.textContent = 'المتصفح مش سامح بالحفظ على الجهاز.';
+        newErr.textContent = T('المتصفح مش سامح بالحفظ على الجهاز.', 'The browser blocked saving on this device.');
       });
     });
   }
