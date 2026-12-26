@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-force-lang="en">
+<head>
+<meta name="build" content="source">
+<script>try{var s=localStorage.getItem("sami.a11y.v2"),p=null;if(s){try{p=(JSON.parse(s)||{}).palette}catch(e){}}if(!p)p=localStorage.getItem("jq_theme");if(p&&/^(bronze|sky|gold|emerald)$/.test(p))document.documentElement.setAttribute("data-jqt",p);}catch(e){}</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chess960 generator and variants guide | Shatranj Encyclopedia</title>
+<meta name="description" content="Generate every official Fischer Random start from SP 0 to 959, with a concise English guide to classic chess variants.">
+<meta name="robots" content="index,follow">
+<meta name="theme-color" content="#0a171d">
+<link rel="manifest" href="/manifest.webmanifest?v=3">
+<link rel="apple-touch-icon" href="/brand/shatranj-v1/apple-touch-icon.png?v=2">
+<link rel="icon" href="/brand/shatranj-v1/favicon.ico?v=2" sizes="16x16 32x32 48x48 64x64">
+<link rel="stylesheet" href="/style.css?v=95">
+<link rel="stylesheet" href="/install-app.css">
+<link rel="stylesheet" href="/navgroups.css">
+<link rel="stylesheet" href="/wave3.css?v=1">
+<link rel="stylesheet" href="/sami-color-icon.css?v=3">
+<link rel="canonical" href="https://mawso3at-alshatranj.pages.dev/en/variants">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Shatranj Encyclopedia">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Chess960 generator and variants guide | Shatranj Encyclopedia">
+<meta property="og:description" content="Generate every official Fischer Random start from SP 0 to 959, with a concise English guide to classic chess variants.">
+<meta property="og:url" content="https://mawso3at-alshatranj.pages.dev/en/variants">
+<meta property="og:image" content="https://mawso3at-alshatranj.pages.dev/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Chess960 generator and variants guide | Shatranj Encyclopedia">
+<meta name="twitter:description" content="Generate every official Fischer Random start from SP 0 to 959, with a concise English guide to classic chess variants.">
+<meta name="twitter:image" content="https://mawso3at-alshatranj.pages.dev/og-image.png">
+<link rel="alternate" hreflang="ar" href="https://mawso3at-alshatranj.pages.dev/variants">
+<link rel="alternate" hreflang="en" href="https://mawso3at-alshatranj.pages.dev/en/variants">
+<link rel="alternate" hreflang="x-default" href="https://mawso3at-alshatranj.pages.dev/variants">
+<script>try{var _k='sami.a11y.v1';if(!localStorage.getItem(_k)){var f=parseInt(localStorage.getItem('sc_fs')||'0',10)||0;var c=localStorage.getItem('sc_hc')==='1';if(f||c){localStorage.setItem(_k,JSON.stringify({index:Math.min(6,f+1),contrast:c}));}}}catch(e){}</script>
+<script src="/colors-bridge.js"></script>
+<script defer src="/sami-a11y.js?v=3.0" data-mount="accessibility-slot" data-side="start"></script>
+
+</head>
+<body data-page="variants">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site">
+  <div class="wrap">
+    <div class="bar">
+      <a class="brand" href="/en/">
+        <img class="logo" src="/brand/shatranj-v1/header.webp" alt="" width="34" height="34" decoding="async">
+        <span data-i18n="brand">Shatranj Encyclopedia</span>
+      </a>
+      <div class="spacer"></div>
+      <a class="themebtn apk-hdr" id="apkHdr" href="/download/latest.apk" download aria-label="Download the app (APK)"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v10"/><path d="M8 11l4 4 4-4"/><path d="M5 19h14"/></svg><span class="apk-hdr-t">Download</span></a><a class="themebtn ac-hdr" href="/en/account" aria-label="My account"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8.5" r="4"/><path d="M4.5 20c.9-3.6 4-5.5 7.5-5.5s6.6 1.9 7.5 5.5"/></svg></a>
+      <span id="accessibility-slot"></span><span class="langwrap" style="display:inline-flex;align-items:center;gap:4px"><select id="lang" class="langsel" aria-label="Change language"></select><span id="colorsSlot" class="colorslot"></span><div class="sc-wrap"><button class="sc-btn" type="button" aria-label="Change colours"></button></div></span>
+    </div>
+    <nav class="main" aria-label="Menu">
+<div class="navhome"><a href="/en/" data-page="index">Home</a></div>
+<div class="navg" data-navgrp="play">
+<button type="button" class="navg-b" data-navg="play" aria-expanded="false">Play</button>
+<div class="navg-list">
+<a href="/en/pro" data-page="pro">Pro Chess section</a>
+<a href="/en/#play" data-page="play">Play now</a>
+<a href="/en/replay" data-page="replay">Game replayer</a>
+<a href="/en/games" data-page="games">Games</a>
+<a href="/en/duel" data-page="duel">Two players</a>
+</div></div>
+<div class="navg" data-navgrp="puzzles">
+<button type="button" class="navg-b" data-navg="puzzles" aria-expanded="false">Puzzles</button>
+<div class="navg-list">
+<a href="/en/puzzles" data-page="puzzles">Puzzles</a>
+<a href="/en/tactics" data-page="tactics">Champions' Tactics</a>
+<a href="/en/coords" data-page="coords">Coordinate trainer</a>
+</div></div>
+<div class="navg" data-navgrp="learn">
+<button type="button" class="navg-b" data-navg="learn" aria-expanded="false">Learn</button>
+<div class="navg-list">
+<a href="/en/rules" data-page="rules">Rules</a>
+<a href="/en/laws" data-page="laws">Laws of Chess</a>
+<a href="/en/variants" data-page="variants">Variants and Chess960</a>
+<a href="/en/printables" data-page="printables">Study sheets</a>
+<a href="/en/museum" data-page="museum">Museum</a>
+<a href="/en/encyclopedia" data-page="enc">Encyclopedia</a>
+<a href="/en/encyclopedia/traps">Famous traps</a>
+<a href="/en/glossary" data-page="glossary">Glossary</a>
+</div></div>
+<div class="navg" data-navgrp="tools">
+<button type="button" class="navg-b" data-navg="tools" aria-expanded="false">Tools</button>
+<div class="navg-list">
+<a href="/en/tools" data-page="tools">All tools</a>
+<a href="/en/analyze" data-page="analyze">Analysis</a>
+<a href="/en/clock" data-page="clock">Chess clock</a>
+<a href="/en/download" data-page="download">Download the app</a>
+</div></div>
+    </nav>
+  </div>
+</header>
+<main id="main">
+  <section class="band">
+    <div class="wrap w3-wrap">
+
+      <div class="w3-hero">
+        <span class="w3-kicker">Variants reference</span>
+        <h1>Chess960 generator and classic variants guide</h1>
+        <p class="w3-lead">An interactive generator for every official Fischer Random starting position, SP #0 to #959, plus concise guides to popular variants that change the goal or the way captured pieces return.</p>
+        <div class="w3-pills"><span class="w3-pill">960 official starts</span><span class="w3-pill">Copy FEN</span><span class="w3-pill">Open analysis</span></div>
+      </div>
+      <section class="w3-sec" id="chess960-gen">
+        <h2>Chess960 starting-position generator</h2>
+        <p class="w3-p">Position 518 is the familiar classical start. Choose a number or press Random spin, then copy the FEN or open the position on the analysis board.</p>
+        <div class="v960-panel">
+          <div class="v960-board" id="v960Board" role="img" aria-label="Chess960 starting board"></div>
+          <div class="v960-controls">
+            <label>Position number (0–959)
+              <input id="v960Sp" type="number" min="0" max="959" value="518" inputmode="numeric">
+            </label>
+            <div class="w3-actions">
+              <button type="button" class="btn btn-primary" id="v960Go">Show position</button>
+              <button type="button" class="btn btn-ghost" id="v960Spin">Random spin</button>
+            </div>
+            <p class="w3-p">Back rank: <bdi dir="ltr" id="v960Rank">RNBQKBNR</bdi></p>
+            <p class="v960-fen latin-num" id="v960Fen" dir="ltr"></p>
+            <div class="w3-actions">
+              <button type="button" class="btn" id="v960Copy">Copy FEN</button>
+              <a class="btn btn-primary" id="v960Analyze" href="/en/analyze?fen=">Analyze position</a>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="w3-sec" id="chess960">
+        <h2>Chess960 (Fischer Random)</h2>
+        <p class="w3-p">The back-rank pieces are shuffled under two fixed rules: the bishops stand on opposite colours, and the king stands between the rooks. Pawns stay on their usual squares. The point is to reduce opening memorisation and force both players to read the position from the first moves.</p>
+        <p class="w3-p">Castling remains legal under Fischer rules: king and rook finish on the familiar castled squares, provided the path is clear and the king is not in check or crossing an attacked square.</p>
+      </section>
+      <section class="w3-sec" id="koth">
+        <h2>King of the Hill</h2>
+        <p class="w3-p">A player also wins by bringing the king to one of the four centre squares: d4, e4, d5 or e5, even without checkmate. King safety in the centre becomes an attacking aim, and every central square gains extra value.</p>
+      </section>
+      <section class="w3-sec" id="threecheck">
+        <h2>Three-check</h2>
+        <p class="w3-p">The first player to give check three times wins, in addition to the usual mate. Early attacks become sharper, and defence must prevent repeated checks as well as mate threats.</p>
+      </section>
+      <section class="w3-sec" id="crazyhouse">
+        <h2>Crazyhouse</h2>
+        <p class="w3-p">A captured piece does not leave the game. It joins the capturer’s reserve and may later be dropped onto an empty square under the drop rules. Every capture can change the attack at once, because the piece may return on the other side.</p>
+      </section>
+      <section class="w3-sec" id="atomic">
+        <h2>Atomic chess</h2>
+        <p class="w3-p">Every capture explodes the capturing piece and neighbouring non-pawn pieces on the eight surrounding squares. A player can win by exploding the enemy king. Calculation differs from classical chess because a defended piece may still vanish in the blast.</p>
+      </section>
+      <section class="w3-sec" id="antichess">
+        <h2>Antichess</h2>
+        <p class="w3-p">Capturing is compulsory when a capture exists. The king is an ordinary piece and may be taken, and there is no check. The winner is the player who loses every piece or has no legal move. A quiet plan can lose if it leaves a capture available.</p>
+      </section>
+      <section class="w3-sec" id="horde">
+        <h2>Horde</h2>
+        <p class="w3-p">One side plays a classical army. The other begins with a large mass of pawns and no queen. Advanced pawns may still step two squares from unusual ranks. The variant is a practical study of a pawn mass against pieces.</p>
+      </section>
+      <p class="w3-note">This guide is original concise teaching text. Official tournament rules for any variant should be checked against the regulations of the organiser of that event.</p>
+      <div class="w3-grid">
+        <a class="w3-card" href="/en/laws"><b>Laws of Chess</b><span>A structured reference for movement, draws and clocks.</span></a>
+        <a class="w3-card" href="/en/printables"><b>Study sheets</b><span>Printable scoresheets and checklists.</span></a>
+      </div>
+
+    </div>
+  </section>
+</main>
+<footer class="site">
+  <div class="wrap">
+    <p class="small" data-i18n="footer_tagline">Shatranj Encyclopedia — completely free</p>
+    <p class="small ftr-rights">© <span id="year">2026</span> Sami Saleh — All rights reserved.</p>
+    <div class="flinks">
+      <a href="/en/about">About the app</a>
+      <a href="/en/rights">Copyright</a>
+      <a href="/en/privacy">Privacy</a>
+      <a href="/en/terms">Terms</a>
+      <a href="/en/contact">Contact</a>
+    </div>
+  </div>
+  <nav class="langlinks" aria-label="Language"><a href="/variants" hreflang="ar" lang="ar">Arabic</a><span class="cur" aria-current="page" lang="en">English</span></nav>
+</footer>
+<script defer src="/release.js"></script>
+<script defer src="/busy.js?v=2"></script>
+<script defer src="/app.js?v=67"></script>
+<script defer src="/pagelang.js?v=21"></script>
+<script src="/histnav.js?v=4" defer></script>
+<script src="/ar-numerals.js" defer></script>
+<script src="/counter.js?v=13" defer></script>
+<script src="/share.js" defer></script>
+<script>window.SAMI_INSTALL={name:document.documentElement.lang==='en'?'Shatranj Encyclopedia':'موسوعة الشطرنج',apk:'/download/latest.apk',manifest:'/manifest.webmanifest',sw:'/sw.js'};</script>
+<script src="/install-app.js?v=67" defer></script>
+<script>window.addEventListener('load',function(){if(window.SamiInstall){SamiInstall.auto();}});</script>
+<script src="/navgroups.js" defer></script>
+<script src="/update.js?v=298" defer></script>
+<script src="/sami-colors.js?v=94" data-site="shatranj" data-name="موسوعة الشطرنج" data-icon="/brand/shatranj-v1/header.webp" defer></script>
+<script src="/sami-color-icon.js?v=4" defer></script>
+<script defer src="/variants.js"></script>
+<script src="/fresh-check.js" defer></script>
+</body>
+</html>
