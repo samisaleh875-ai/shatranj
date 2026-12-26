@@ -655,8 +655,9 @@ try { if (navigator.serviceWorker) { navigator.serviceWorker.register = function
           n.id = 'vipTierNote';
           n.style.cssText = 'margin:8px 0 0;font-size:.95rem;line-height:1.7';
           var a = document.createElement('a');
-          a.href = '/vip'; a.textContent = 'الاشتراك في VIP';
-          n.textContent = 'مستويا «صعب» و«خبير» لمشتركي VIP — ';
+          var en = (document.documentElement.lang || 'ar').slice(0, 2) !== 'ar';
+          a.href = en ? '/en/vip' : '/vip'; a.textContent = en ? 'Subscribe to VIP' : 'الاشتراك في VIP';
+          n.textContent = en ? 'Hard and Expert levels are for VIP members — ' : 'مستويا «صعب» و«خبير» لمشتركي VIP — ';
           n.appendChild(a);
           var host = root.querySelector('.tabs');
           if (host && host.parentNode) host.parentNode.insertBefore(n, host.nextSibling);
@@ -680,7 +681,7 @@ try { if (navigator.serviceWorker) { navigator.serviceWorker.register = function
       function withEntitlement(cb) {
         if (window.SCEntitlement) { cb(window.SCEntitlement); return; }
         var tag = document.createElement('script');
-        tag.src = '/vip-entitlement.js?v=1';
+        tag.src = '/vip-entitlement.js?v=2';
         tag.onload = function () { cb(window.SCEntitlement || null); };
         tag.onerror = function () { cb(null); };
         document.head.appendChild(tag);

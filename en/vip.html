@@ -41,8 +41,13 @@
 .vip-wallet{margin-top:8px!important;font-size:1.1rem}
 .vip-wallet b{font-size:1.25rem;letter-spacing:.04em}
 .vip-check{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0 8px}
-.vip-check input{flex:1 1 190px;min-width:170px;font:inherit;font-size:1.05rem;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--panel);color:var(--text)}
+.vip-check input,.vip-check .btn,#vipPay input,#vipPay select,#vipPay button,#vipCheck button,#vipCopyWallet{min-height:44px;box-sizing:border-box}
+.vip-check input{flex:1 1 190px;min-width:0;max-width:100%;font:inherit;font-size:1.05rem;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--panel);color:var(--text)}
 .vip-check .btn{flex:1 1 auto}
+#vipPay input,#vipPay select{width:100%;max-width:100%;font:inherit;font-size:1.05rem;padding:12px 14px}
+#vipPay input[type=file]{padding:10px 8px}
+.vip-wallet-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:8px}
+.vip-table-wrap{max-width:100%;overflow-x:auto}
 .codeinput{letter-spacing:.12em;font-family:ui-monospace,Menlo,Consolas,monospace;text-transform:uppercase;text-align:center}
 </style>
 <link rel="stylesheet" href="/navgroups.css">
@@ -139,7 +144,36 @@
   <section class="band">
     <div class="wrap">
       <h1 data-i18n="vip_h1">VIP membership</h1>
-      <p class="lead" data-i18n="vip_lead">The site and the app are free. The paid plan is optional and raises one limit only: puzzles and hints.</p>
+      <p class="lead" data-i18n="vip_lead">The site and the app are completely free, and VIP is optional. It unlocks Hard and Expert puzzles, removes the daily puzzle and hint limits, and opens the 4-week training program, learning paths, and advanced stats. There are no ads either way, and no core section is locked on the free plan.</p>
+
+      <div class="card" style="margin-top:22px">
+        <h2 style="margin-top:0" data-i18n="vip_features_t">What you get with VIP</h2>
+        <ul class="checks">
+          <li><b>Unlimited puzzles</b> — the free plan is 10 puzzles a day. <a href="/en/puzzles">Open puzzles</a></li>
+          <li><b>Unlimited hints</b> — the free plan is 3 hints a day. <a href="/puzzle-trainer">Puzzle trainer</a></li>
+          <li><b>Hard and Expert puzzle levels</b> — locked on the free plan so ranking stays fair. <a href="/en/puzzles">Try puzzles</a></li>
+          <li><b>4-week training program</b> — a daily plan tied to the site sections. Week 1 is open to everyone; weeks 2, 3 and 4 are VIP. <a href="/vip-program">Open the program</a></li>
+          <li><b>Learning paths</b> — tactics, strategy, endgames and openings. <a href="/paths">Open the paths</a></li>
+          <li><b>Advanced stats</b>, the weekly plan, and badges. <a href="/mystats">Open my stats</a></li>
+        </ul>
+        <p class="small muted" style="margin-bottom:0">No promises for a feature that is not working. A new VIP feature is listed here the day it works and has been tested.</p>
+      </div>
+
+      <h2 style="margin-top:34px">Free and VIP side by side</h2>
+      <div class="vip-table-wrap">
+      <table class="table" style="max-width:640px">
+        <thead><tr><th style="width:auto">Item</th><th style="width:auto">Free</th><th style="width:auto">VIP</th></tr></thead>
+        <tbody>
+          <tr><td>Puzzles per day</td><td><span class="latin-num" dir="ltr">10</span></td><td><b>Unlimited</b></td></tr>
+          <tr><td>Hints per day</td><td><span class="latin-num" dir="ltr">3</span></td><td><b>Unlimited</b></td></tr>
+          <tr><td>Puzzle level</td><td>Easy + Medium</td><td><b>+ Hard and Expert</b></td></tr>
+          <tr><td>Training program</td><td>Week 1</td><td><b>All four weeks</b></td></tr>
+          <tr><td>Learning paths</td><td>Locked</td><td><b>Open</b></td></tr>
+          <tr><td>Advanced stats</td><td>Locked</td><td><b>Open</b></td></tr>
+          <tr><td>Play, learning and library</td><td>Fully open</td><td>Fully open</td></tr>
+        </tbody>
+      </table>
+      </div>
 
       <div class="card" id="vipOffer" style="margin-top:22px;border-color:var(--gold)">
         <h2 style="margin-top:0">Price</h2>
@@ -147,20 +181,43 @@
           <li><b>Month:</b> <span class="latin-num" dir="ltr">50</span> EGP — 30 days from activation.</li>
           <li><b>Year:</b> <span class="latin-num" dir="ltr">399</span> EGP — 365 days from activation.</li>
         </ul>
-        <p style="margin:0">No auto-renewal and no automatic charges. You pay once and the plan ends by itself.</p>
+        <p style="margin:0">No auto-renewal and no automatic charges. You pay once, and the subscription ends by itself on the due date.</p>
+      </div>
+
+      <h2 style="margin-top:34px">How this price compares</h2>
+      <p class="small muted">Prices are from each platform’s own pages on 24 December 2026, except Chess.com Egypt, which comes from an independent tracker (regionpricing.com, 16 December 2026) because that price appears after sign-in. Prices change; the link is next to each name.</p>
+      <div class="vip-table-wrap">
+      <table class="table" style="max-width:760px">
+        <thead><tr><th style="width:auto">Platform</th><th style="width:auto">Monthly</th><th style="width:auto">Yearly</th></tr></thead>
+        <tbody>
+          <tr><td><a href="https://lichess.org/patron" target="_blank" rel="noopener">Lichess</a></td><td>Completely free</td><td>Free — patronage is voluntary and only gives a badge</td></tr>
+          <tr><td><a href="https://www.chess.com/membership" target="_blank" rel="noopener">Chess.com</a> (Egypt)</td><td><span class="latin-num" dir="ltr">109.99</span> EGP</td><td><span class="latin-num" dir="ltr">799.99</span> EGP</td></tr>
+          <tr><td><a href="https://www.chesstempo.com/membership.html" target="_blank" rel="noopener">ChessTempo</a> Gold</td><td><span class="latin-num" dir="ltr">$4</span></td><td><span class="latin-num" dir="ltr">$35</span></td></tr>
+          <tr><td><a href="https://www.chessable.com/pro/" target="_blank" rel="noopener">Chessable PRO</a></td><td><span class="latin-num" dir="ltr">$11.99</span></td><td><span class="latin-num" dir="ltr">$74.99</span></td></tr>
+          <tr><td><a href="https://arabchessacademy.thinkific.com/collections/Bundles" target="_blank" rel="noopener">Arab Chess Academy</a></td><td>Course bundles <span class="latin-num" dir="ltr">$50–70</span> one-time</td><td>—</td></tr>
+          <tr><td><a href="https://www.chesserium.com/ar/subscribe/" target="_blank" rel="noopener">Chesserium</a> (Arabic program)</td><td><span class="latin-num" dir="ltr">$3.75</span></td><td><span class="latin-num" dir="ltr">$45</span></td></tr>
+          <tr><td><b>Chess Encyclopedia VIP</b></td><td><b><span class="latin-num" dir="ltr">50</span> EGP</b></td><td><b><span class="latin-num" dir="ltr">399</span> EGP</b></td></tr>
+        </tbody>
+      </table>
       </div>
 
       <h2 style="margin-top:34px" id="howTo">How to become VIP in two minutes</h2>
       <ol class="checks" style="margin-bottom:14px">
-        <li><b>Send the money</b> by Vodafone Cash to <b class="latin-num" dir="ltr" style="font-size:1.1em">01015484014</b> — name: <b>the site owner</b>.</li>
-        <li><b>Copy the transaction number</b> from the Vodafone Cash message you get.</li>
-        <li><b>Send the request</b> with the form below: your number, the plan, the transaction number, and a screenshot if you can.</li>
-        <li><b>Wait for activation</b> — we check requests every hour and usually activate within an hour or two of the request arriving. As soon as it is active your account opens by itself; you do not need to do anything.</li>
+        <li><b>Send the amount</b> by Vodafone Cash:
+          <span class="vip-wallet-row"><b class="latin-num" dir="ltr" id="vipWallet" style="font-size:1.1em">01015484014</b>
+          <button class="btn" type="button" id="vipCopyWallet">Copy</button></span>
+          Name: <b>the site owner</b>.</li>
+        <li><b>Copy the transaction number</b> from the Vodafone Cash message you receive after the transfer.</li>
+        <li><b>Send the request</b> with the form below: your account, your number, the plan, the transaction number, and a screenshot if you can. Sign in before sending so the benefits unlock by themselves on every device.</li>
+        <li><b>Wait for activation</b> — we check requests every hour and usually activate within an hour or two of the request arriving. As soon as it is active, the account opens the benefits by itself; you do not need to do anything.</li>
       </ol>
 
       <div class="card" id="vipFormCard">
         <h3 style="margin-top:0">Send the membership request</h3>
         <form id="vipPay" autocomplete="off">
+          <p id="vpSignedNote" class="small muted"></p>
+          <p id="vpUserWrap"><label for="vpUser">Username on the site</label>
+            <input id="vpUser" type="text" maxlength="20" autocomplete="username" placeholder="Optional if you are not signed in"></p>
           <p><label for="vpPhone">The phone number you paid from</label>
             <input id="vpPhone" type="tel" inputmode="numeric" maxlength="14" dir="ltr" placeholder="01xxxxxxxxx" required></p>
           <p><label for="vpPlan">Plan</label>
@@ -174,22 +231,29 @@
         </form>
       </div>
 
-      <h2 style="margin-top:34px" data-i18n="vip_features_t">What VIP gives you today</h2>
-      <ul class="checks">
-        <li data-i18n="vip_f1">Unlimited puzzles — free is 10 a day.</li>
-        <li data-i18n="vip_f2">Unlimited hints — free is 3 a day.</li>
-      </ul>
-      <p class="small muted">No promises for anything that is not built. A new VIP feature appears here the day it works and is tested.</p>
+      <h2 style="margin-top:34px">Frequently asked questions</h2>
+      <h3>Does the subscription renew by itself?</h3>
+      <p>No. You pay once, and there is no automatic charge. When the period ends, the account returns to the free plan by itself and all your progress stays as it is.</p>
+      <h3>Can I play from a phone and a computer?</h3>
+      <p>Yes. The subscription is tied to your account and opens the same benefits on every device you sign in from.</p>
+      <h3>How long does activation take?</h3>
+      <p>Usually an hour or two after the request arrives, and 24 hours at most. If the transfer is confirmed and the subscription is not activated within 24 hours, we refund the full amount to the same Vodafone Cash wallet.</p>
+      <h3>Does the rest of the site stay free?</h3>
+      <p>Yes. Play, learning, the library and the encyclopedia stay completely free. VIP is an optional extra on top.</p>
 
-          </div>
+      <div class="card" style="margin-top:26px">
+        <h3 style="margin-top:0">Training program — all four weeks</h3>
+        <p style="margin-bottom:10px">A daily plan from the basics through advanced tactics, tied to the site sections. Week 1 is open to everyone; the rest is VIP.</p>
+        <p style="margin:0"><a class="btn btn-primary" href="/vip-program">Open the training program</a></p>
+      </div>
+    </div>
   </section>
 
   <section class="band">
     <div class="wrap">
       <h2 style="margin-top:40px" data-i18n="vip_check_t">Check your subscription</h2>
-      <p class="small muted" data-i18n="vip_check_p">Enter the phone number the subscription was activated on.</p>
+      <p class="small muted" id="vipCheckHint">If you are signed in, we show your account status right away. If not, sign in first.</p>
       <form id="vipCheck" class="vip-check" autocomplete="off">
-        <input id="vipPhone" type="tel" inputmode="numeric" maxlength="14" dir="ltr" placeholder="01xxxxxxxxx" aria-label="Phone number">
         <button class="btn btn-primary" type="submit" data-i18n="vip_check_btn">Check my status</button>
       </form>
       <p id="vipResult" class="status info" role="status" aria-live="polite"></p>
@@ -209,7 +273,7 @@
     <a class="foot-one" href="https://rawabti.pages.dev" rel="noopener">All my links</a>
     <p class="small ftr-rights">© <span id="year">2026</span> Sami Saleh — All rights reserved.</p>
     <div class="flinks">
-      <a class="foot-one" href="https://rawabti.pages.dev" rel="noopener">كل روابطي</a>
+      <a class="foot-one" href="https://rawabti.pages.dev" rel="noopener">All links</a>
       <a href="/en/about" data-i18n="nav_about">About the app</a>
       <a href="/en/rights" data-i18n="nav_rights">Copyright</a>
       <a href="/en/privacy" data-i18n="nav_privacy">Privacy</a>
@@ -217,13 +281,14 @@
       <a href="/en/contact" data-i18n="nav_contact">Contact</a>
     </div>
   </div>
-  <nav class="langlinks" aria-label="Language"><a href="/" hreflang="ar" lang="ar">Arabic</a><span class="cur" aria-current="page" lang="en">English</span></nav>
+  <nav class="langlinks" aria-label="Language"><a href="/vip" hreflang="ar" lang="ar">Arabic</a><span class="cur" aria-current="page" lang="en">English</span></nav>
 </footer>
 
 <script defer src="/release.js"></script>
 <script defer src="/busy.js?v=2"></script>
+<script defer src="/auth.js?v=2"></script>
 <script defer src="/app.js?v=67"></script><script defer src="/pagelang.js?v=21"></script>
-<script src="/vip.js?v=9" defer></script>
+<script src="/vip.js?v=10" defer></script>
 <script src="/histnav.js?v=4" defer></script>
 
 <script src="/ar-numerals.js" defer></script>

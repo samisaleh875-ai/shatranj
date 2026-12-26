@@ -17,6 +17,9 @@
   var FREE = { reviewsPerDay: 3, puzzlesPerDay: 10, hintsPerDay: 3, studiesTotal: 5, openingsPerDay: 3 };
   var USAGE_KEY = 'sc.vipusage.v1';
   var VIP_PAGE = '/vip';
+  try {
+    if ((document.documentElement.lang || 'ar').slice(0, 2) !== 'ar') VIP_PAGE = '/en/vip';
+  } catch (e) {}
 
   var state = 'unknown';
   var user = null;
@@ -127,9 +130,11 @@
       el = document.createElement('div');
       el.id = id;
       el.setAttribute('role', 'status');
+      var enNote = false;
+      try { enNote = (document.documentElement.lang || 'ar').slice(0, 2) !== 'ar'; } catch (e2) {}
       el.style.cssText = 'position:fixed;inset-inline:12px;bottom:16px;z-index:9999;max-width:440px;margin:0 auto;' +
         'background:#16323d;border:1px solid #e0b552;border-radius:12px;padding:12px 14px;color:#eef6f8;' +
-        'font:inherit;font-size:.92rem;line-height:1.7;box-shadow:0 10px 30px rgba(0,0,0,.35);direction:rtl';
+        'font:inherit;font-size:.92rem;line-height:1.7;box-shadow:0 10px 30px rgba(0,0,0,.35);direction:' + (enNote ? 'ltr' : 'rtl');
       document.body.appendChild(el);
     }
     el.innerHTML = '';
@@ -139,7 +144,9 @@
     if (opts.link !== false) {
       var a = document.createElement('a');
       a.href = VIP_PAGE;
-      a.textContent = 'اشترك في VIP';
+      var enLink = false;
+      try { enLink = (document.documentElement.lang || 'ar').slice(0, 2) !== 'ar'; } catch (e3) {}
+      a.textContent = enLink ? 'Subscribe to VIP' : 'اشترك في VIP';
       a.style.color = '#e0b552';
       a.style.fontWeight = '700';
       el.appendChild(a);
