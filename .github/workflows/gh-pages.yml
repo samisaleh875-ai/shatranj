@@ -229,6 +229,8 @@ jobs:
           node scripts/test-api-bridge.mjs
           node scripts/audit-routes.mjs
           node scripts/audit-deployment-seo.mjs
+          node scripts/audit-owner-rules.mjs
+          node scripts/audit-color-mix.mjs
       - name: بوابة النشر — أي رفض = مفيش نشر
         run: |
           set -euo pipefail
@@ -245,6 +247,18 @@ jobs:
           node tools/site-gate.mjs --url http://127.0.0.1:8099/en/puzzles.html --widths 360,390,430,768,800,853,911,1366 --publish \
             --build-ok "${{ job.status == 'success' }}" \
             --tests-ok "${{ job.status == 'success' }}" --out gate-en-puzzles.json
+          node tools/site-gate.mjs --url http://127.0.0.1:8099/download.html --widths 360,390,430,768,800,853,911,1366 --publish \
+            --build-ok "${{ job.status == 'success' }}" \
+            --tests-ok "${{ job.status == 'success' }}" --out gate-download.json
+          node tools/site-gate.mjs --url http://127.0.0.1:8099/en/download.html --widths 360,390,430,768,800,853,911,1366 --publish \
+            --build-ok "${{ job.status == 'success' }}" \
+            --tests-ok "${{ job.status == 'success' }}" --out gate-en-download.json
+          node tools/site-gate.mjs --url http://127.0.0.1:8099/vip.html --widths 360,390,430,768,800,853,911,1366 --publish \
+            --build-ok "${{ job.status == 'success' }}" \
+            --tests-ok "${{ job.status == 'success' }}" --out gate-vip.json
+          node tools/site-gate.mjs --url http://127.0.0.1:8099/encyclopedia/ --widths 360,390,430,768,800,853,911,1366 --publish \
+            --build-ok "${{ job.status == 'success' }}" \
+            --tests-ok "${{ job.status == 'success' }}" --out gate-encyclopedia.json
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -274,6 +288,7 @@ jobs:
                   open(f, 'w', encoding='utf-8').write(s); n += 1
           print('بصمة البناء:', bid, '— صفحات:', n)
           PYEOF
+          node scripts/audit-fresh-build.mjs
       - uses: actions/upload-pages-artifact@v3
         with:
           path: out

@@ -904,10 +904,15 @@ try { if (navigator.serviceWorker) { navigator.serviceWorker.register = function
     if (L.bytes > 0) sub.push(ar ? 'الحجم ' + (L.bytes / 1048576).toFixed(1) + ' ميجا'
                                : (L.bytes / 1048576).toFixed(1) + ' MB');
     if (needUninstall) sub.push(ar ? 'نسختك تجريبية، فامسحها مرة واحدة الأول.' : 'Your build is debug-signed: uninstall it once first.');
+    if (cur === '1.28.0') sub.push(ar ? 'لو نسختك 1.28.0 امسحها الأول، لأن التحديث مش هيتثبت فوقها.' : 'If you have 1.28.0, uninstall it first: this update cannot install over that version.');
     var subHtml = sub.length ? '<small>' + sub.join(' · ') + '</small>' : '';
     var t = ar
-      ? '<span class="au-txt">نسخة جديدة (' + L.version + '): دوس تحديث وتتثبت فوق القديمة.' + subHtml + '</span>'
-      : '<span class="au-txt">New version (' + L.version + '): tap update, it installs over the old one.' + subHtml + '</span>';
+      ? (cur === '1.28.0'
+          ? '<span class="au-txt">نسخة جديدة (' + L.version + '): امسح 1.28.0 الأول وبعدين ثبّت التحديث.' + subHtml + '</span>'
+          : '<span class="au-txt">نسخة جديدة (' + L.version + '): دوس تحديث وتتثبت فوق القديمة.' + subHtml + '</span>')
+      : (cur === '1.28.0'
+          ? '<span class="au-txt">New version (' + L.version + '): uninstall 1.28.0 first, then install the update.' + subHtml + '</span>'
+          : '<span class="au-txt">New version (' + L.version + '): tap update, it installs over the old one.' + subHtml + '</span>');
     bar.innerHTML = t +
       '<a class="au-go" href="' + L.url + '"' + (L.filename ? ' download="' + L.filename + '"' : ' download') + '>' + (ar ? 'تحديث' : 'Update') + '</a>' +
       '<button class="au-x" type="button" aria-label="' + (ar ? 'إغلاق' : 'Close') + '">×</button>';
