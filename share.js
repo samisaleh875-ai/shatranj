@@ -17,9 +17,9 @@
     var l = curLang();
     if (l === 'ar' || l === 'ur') return {
       btn: 'شارك الموقع',
-      title: 'شارك شطرنج برو',
+      title: 'شارك موسوعة الشطرنج',
       sub: 'اللينك ده بيفتح لأي حد، من غير تسجيل.',
-      text: 'شطرنج برو: العب شطرنج في المتصفح من غير تحميل، ألغاز يومية، تحليل مباريات، وموسوعة افتتاحيات.',
+      text: 'موسوعة الشطرنج: العب شطرنج في المتصفح من غير تحميل، ألغاز يومية، تحليل مباريات، وموسوعة افتتاحيات.',
       copy: 'انسخ اللينك',
       copied: 'اتنسخ',
       native: 'مشاركة',
@@ -28,14 +28,14 @@
       fb: 'فيسبوك',
       x: 'إكس',
       close: 'إغلاق',
-      vipTitle: 'شارك شطرنج برو مع أصحابك',
+      vipTitle: 'شارك موسوعة الشطرنج مع أصحابك',
       vipSub: 'كل حاجة مجانية. اللينك بيفتح على طول من غير تحميل.'
     };
     return {
       btn: 'Share',
-      title: 'Share Shatranj Pro',
+      title: 'Share Chess Encyclopedia',
       sub: 'Anyone can open this link. No sign-up.',
-      text: 'Shatranj Pro: play chess in your browser, nothing to install. Daily puzzles, game review, and an openings encyclopedia.',
+      text: 'Chess Encyclopedia: play chess in your browser, nothing to install. Daily puzzles, game review, and an openings encyclopedia.',
       copy: 'Copy link',
       copied: 'Copied',
       native: 'Share',
@@ -44,7 +44,7 @@
       fb: 'Facebook',
       x: 'X',
       close: 'Close',
-      vipTitle: 'Share Shatranj Pro with friends',
+      vipTitle: 'Share Chess Encyclopedia with friends',
       vipSub: 'Everything is free. The link opens right away, nothing to install.'
     };
   }
@@ -189,7 +189,7 @@
       nb.className = 'btn btn-primary sh-b';
       nb.textContent = T.native;
       nb.addEventListener('click', function () {
-        navigator.share({ title: 'Shatranj Pro', text: text, url: url }).then(function () { close(); }).catch(function () {});
+        navigator.share({ title: curLang() === 'ar' ? 'موسوعة الشطرنج' : 'Chess Encyclopedia', text: text, url: url }).then(function () { close(); }).catch(function () {});
       });
       row.appendChild(nb);
     }

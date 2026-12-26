@@ -41,8 +41,13 @@
 .vip-wallet{margin-top:8px!important;font-size:1.1rem}
 .vip-wallet b{font-size:1.25rem;letter-spacing:.04em}
 .vip-check{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0 8px}
-.vip-check input{flex:1 1 190px;min-width:170px;font:inherit;font-size:1.05rem;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--panel);color:var(--text)}
+.vip-check input,.vip-check .btn,#vipPay input,#vipPay select,#vipPay button,#vipCheck button,#vipCopyWallet{min-height:44px;box-sizing:border-box}
+.vip-check input{flex:1 1 190px;min-width:0;max-width:100%;font:inherit;font-size:1.05rem;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--panel);color:var(--text)}
 .vip-check .btn{flex:1 1 auto}
+#vipPay input,#vipPay select{width:100%;max-width:100%;font:inherit;font-size:1.05rem;padding:12px 14px}
+#vipPay input[type=file]{padding:10px 8px}
+.vip-wallet-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:8px}
+.vip-table-wrap{max-width:100%;overflow-x:auto}
 .codeinput{letter-spacing:.12em;font-family:ui-monospace,Menlo,Consolas,monospace;text-transform:uppercase;text-align:center}
 </style>
 <link rel="stylesheet" href="/navgroups.css">
@@ -141,7 +146,7 @@
   <section class="band">
     <div class="wrap">
       <h1 data-i18n="vip_h1">اشتراك VIP</h1>
-      <p class="lead">الموقع والتطبيق مجانيين بالكامل، والـVIP اختياري. بيفتح الألغاز «صعب» و«خبير»، وبيشيل الحد اليومي من الألغاز والتلميحات، وبيفتح برنامج تدريب ٤ أسابيع. مفيش إعلانات في الحالتين، ومفيش قسم أساسي مقفول على المجاني.</p>
+      <p class="lead">الموقع والتطبيق مجانيين بالكامل، والـVIP اختياري. بيفتح الألغاز «صعب» و«خبير»، وبيشيل الحد اليومي من الألغاز والتلميحات، وبيفتح برنامج تدريب ٤ أسابيع ومسارات التعلّم والإحصائيات المتقدمة. مفيش إعلانات في الحالتين، ومفيش قسم أساسي مقفول على المجاني.</p>
 
       <div class="card" style="margin-top:22px">
         <h2 style="margin-top:0" data-i18n="vip_features_t">إيه اللي بتاخده مع VIP</h2>
@@ -149,12 +154,15 @@
           <li><b>ألغاز بلا حد يومي</b> — المجاني ١٠ ألغاز في اليوم. <a href="/puzzles">افتح الألغاز</a></li>
           <li><b>تلميحات بلا حد يومي</b> — المجاني ٣ تلميحات في اليوم. <a href="/puzzle-trainer">مدرّب الألغاز</a></li>
           <li><b>مستويا «صعب» و«خبير»</b> في الألغاز — مقفولين على المجاني عشان الترتيب يبقى عادل. <a href="/puzzles">جرّب الألغاز</a></li>
-          <li><b>برنامج تدريب ٤ أسابيع</b> — خطة يومية مربوطة بأقسام الموقع، بتعلّم عليها وبتتحفظ. <a href="/vip-program">افتح البرنامج</a></li>
+          <li><b>برنامج تدريب ٤ أسابيع</b> — خطة يومية مربوطة بأقسام الموقع، بتعلّم عليها وبتتحفظ. الأسبوع الأول مفتوح للكل، والأسابيع ٢ و٣ و٤ مع VIP. <a href="/vip-program">افتح البرنامج</a></li>
+          <li><b>مسارات التعلّم</b> — تكتيك واستراتيجية ونهايات وافتتاحيات. <a href="/paths">افتح المسارات</a></li>
+          <li><b>إحصائيات متقدمة</b> وخطة الأسبوع والشارات. <a href="/mystats">افتح إحصائياتي</a></li>
         </ul>
         <p class="small muted" style="margin-bottom:0">مفيش وعود بميزة مش شغالة. أي ميزة VIP جديدة تتحط هنا يوم ما تشتغل وتتجرب.</p>
       </div>
 
       <h2 style="margin-top:34px">المجاني وVIP جنب بعض</h2>
+      <div class="vip-table-wrap">
       <table class="table" style="max-width:640px">
         <thead><tr><th style="width:auto">الحاجة</th><th style="width:auto">المجاني</th><th style="width:auto">VIP</th></tr></thead>
         <tbody>
@@ -162,9 +170,12 @@
           <tr><td>تلميحات في اليوم</td><td><span class="latin-num" dir="ltr">3</span></td><td><b>بلا حد</b></td></tr>
           <tr><td>مستوى الألغاز</td><td>سهل + متوسط</td><td><b>+ صعب وخبير</b></td></tr>
           <tr><td>برنامج التدريب</td><td>الأسبوع الأول</td><td><b>الأسابيع الأربعة</b></td></tr>
+          <tr><td>مسارات التعلّم</td><td>مقفولة</td><td><b>مفتوحة</b></td></tr>
+          <tr><td>الإحصائيات المتقدمة</td><td>مقفولة</td><td><b>مفتوحة</b></td></tr>
           <tr><td>اللعب والتعلّم والمكتبة</td><td>مفتوح بالكامل</td><td>مفتوح بالكامل</td></tr>
         </tbody>
       </table>
+      </div>
 
       <div class="card" id="vipOffer" style="margin-top:22px;border-color:var(--gold)">
         <h2 style="margin-top:0">السعر</h2>
@@ -177,6 +188,7 @@
 
       <h2 style="margin-top:34px">السعر ده فين من المنصات التانية</h2>
       <p class="small muted">الأسعار من صفحات المنصات نفسها في ٢٤ ديسمبر ٢٠٢٦، إلا Chess.com فسعر مصر من متتبع أسعار مستقل (regionpricing.com، ١٦ ديسمبر ٢٠٢٦) لأن السعر بيتحدد بعد الدخول. الأسعار بتتغير، واللينك جنب كل واحد.</p>
+      <div class="vip-table-wrap">
       <table class="table" style="max-width:760px">
         <thead><tr><th style="width:auto">المنصة</th><th style="width:auto">شهري</th><th style="width:auto">سنوي</th></tr></thead>
         <tbody>
@@ -189,18 +201,25 @@
           <tr><td><b>موسوعة الشطرنج VIP</b></td><td><b><span class="latin-num" dir="ltr">50</span> ج.م</b></td><td><b><span class="latin-num" dir="ltr">399</span> ج.م</b></td></tr>
         </tbody>
       </table>
+      </div>
 
       <h2 style="margin-top:34px" id="howTo">إزاي تبقى VIP في دقيقتين</h2>
       <ol class="checks" style="margin-bottom:14px">
-        <li><b>حوّل المبلغ</b> على فودافون كاش: <b class="latin-num" dir="ltr" style="font-size:1.1em">01015484014</b> — الاسم: <b>مالك الموقع</b>.</li>
+        <li><b>حوّل المبلغ</b> على فودافون كاش:
+          <span class="vip-wallet-row"><b class="latin-num" dir="ltr" id="vipWallet" style="font-size:1.1em">01015484014</b>
+          <button class="btn" type="button" id="vipCopyWallet">نسخ الرقم</button></span>
+          الاسم: <b>مالك الموقع</b>.</li>
         <li><b>خد رقم العملية</b> من رسالة فودافون كاش اللي بتوصلك بعد التحويل.</li>
-        <li><b>ابعت الطلب</b> من الفورم تحت: رقمك، الخطة، رقم العملية، وصورة الإثبات لو قدرت.</li>
-        <li><b>استنى التفعيل</b> — بنراجع الطلبات كل ساعة، وبنفعّل عادةً خلال ساعة أو اتنين من وصول الطلب. أول ما يتفعّل، حسابك بيفتح الحد اليومي لوحده، ومش محتاج تعمل حاجة.</li>
+        <li><b>ابعت الطلب</b> من الفورم تحت: حسابك، رقمك، الخطة، رقم العملية، وصورة الإثبات لو قدرت. سجّل دخول قبل الطلب عشان المزايا تتفتح لوحدها على كل أجهزتك.</li>
+        <li><b>استنى التفعيل</b> — بنراجع الطلبات كل ساعة، وبنفعّل عادةً خلال ساعة أو اتنين من وصول الطلب. أول ما يتفعّل، الحساب بيفتح المزايا لوحده، ومش محتاج تعمل حاجة.</li>
       </ol>
 
       <div class="card" id="vipFormCard">
         <h3 style="margin-top:0">ابعت طلب الاشتراك</h3>
         <form id="vipPay" autocomplete="off">
+          <p id="vpSignedNote" class="small muted"></p>
+          <p id="vpUserWrap"><label for="vpUser">اسم المستخدم على الموقع</label>
+            <input id="vpUser" type="text" maxlength="20" autocomplete="username" placeholder="اختياري لو مش مسجّل دخول"></p>
           <p><label for="vpPhone">رقم الموبايل اللي حوّلت منه</label>
             <input id="vpPhone" type="tel" inputmode="numeric" maxlength="14" dir="ltr" placeholder="01xxxxxxxxx" required></p>
           <p><label for="vpPlan">الخطة</label>
@@ -218,7 +237,7 @@
       <h3>الاشتراك بيتجدد لوحده؟</h3>
       <p>لأ. بتدفع مرة واحدة، ومفيش أي خصم تلقائي. لما المدة تخلص، بيرجع حسابك للمجاني لوحده وكل تقدمك بيفضل زي ما هو.</p>
       <h3>أقدر ألعب من الموبايل والكمبيوتر؟</h3>
-      <p>أيوه. الاشتراك مربوط برقم الموبايل اللي فعّلته بيه، وبيفتح نفس الميزات على أي جهاز بتدخل بيه بحسابك.</p>
+      <p>أيوه. الاشتراك مربوط بحسابك، وبيفتح نفس الميزات على أي جهاز بتدخل منه.</p>
       <h3>التفعيل بياخد قد إيه؟</h3>
       <p>عادةً ساعة أو اتنين من وصول الطلب، وأقصى حاجة ٢٤ ساعة. لو التحويل اتأكد والاشتراك ما اتفعّلش في ٢٤ ساعة، بنرجّع المبلغ كامل على نفس محفظة فودافون كاش.</p>
       <h3>بقية الموقع بتفضل مجانية؟</h3>
@@ -235,9 +254,8 @@
   <section class="band">
     <div class="wrap">
       <h2 style="margin-top:40px" data-i18n="vip_check_t">اتأكد من اشتراكك</h2>
-      <p class="small muted" data-i18n="vip_check_p">اكتب رقم الموبايل اللي اتفعّل عليه الاشتراك.</p>
+      <p class="small muted" id="vipCheckHint">لو مسجّل دخول، بنعرض حالة اشتراك حسابك على طول. لو لأ، سجّل دخول الأول.</p>
       <form id="vipCheck" class="vip-check" autocomplete="off">
-        <input id="vipPhone" type="tel" inputmode="numeric" maxlength="14" dir="ltr" placeholder="01xxxxxxxxx" aria-label="رقم الموبايل">
         <button class="btn btn-primary" type="submit" data-i18n="vip_check_btn">اعرف حالة اشتراكي</button>
       </form>
       <p id="vipResult" class="status info" role="status" aria-live="polite"></p>
@@ -265,13 +283,14 @@
       <a href="/feedback">آراء واقتراحات</a>
     </div>
   </div>
-  <nav class="langlinks" aria-label="اللغة"><span class="cur" aria-current="page" lang="ar">العربية</span><a href="/en/" hreflang="en" lang="en">English</a></nav>
+  <nav class="langlinks" aria-label="اللغة"><span class="cur" aria-current="page" lang="ar">العربية</span><a href="/en/vip" hreflang="en" lang="en">English</a></nav>
 </footer>
 
 <script defer src="release.js"></script>
 <script defer src="/busy.js?v=2"></script>
+<script defer src="/auth.js?v=2"></script>
 <script defer src="/app.js?v=67"></script><script defer src="/pagelang.js?v=21"></script>
-<script src="/vip.js?v=9" defer></script>
+<script src="/vip.js?v=10" defer></script>
 <script src="/histnav.js?v=4" defer></script>
 
 <script src="/ar-numerals.js" defer></script>
