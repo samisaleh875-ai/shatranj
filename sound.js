@@ -97,8 +97,9 @@
     var b = document.getElementById('soundBtn'); if (!b) return;
     b.innerHTML = muted ? OFF : ON;
     b.setAttribute('aria-pressed', String(muted));
-    b.setAttribute('aria-label', muted ? 'شغّل الأصوات' : 'اكتم الأصوات');
-    b.title = muted ? 'الأصوات مكتومة. اضغط للتشغيل' : 'اضغط لكتم الأصوات';
+    var enSound = (document.documentElement.lang || 'ar').slice(0, 2) === 'en';
+    b.setAttribute('aria-label', muted ? (enSound ? 'Unmute sounds' : 'شغّل الأصوات') : (enSound ? 'Mute sounds' : 'اكتم الأصوات'));
+    b.title = muted ? (enSound ? 'Sounds are muted. Click to unmute' : 'الأصوات مكتومة. اضغط للتشغيل') : (enSound ? 'Click to mute sounds' : 'اضغط لكتم الأصوات');
   }
   function mount() {
     var bar = document.querySelector('header.site .bar');

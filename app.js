@@ -30,10 +30,40 @@ try { if (navigator.serviceWorker) { navigator.serviceWorker.register = function
     return 'ltr';
   }
 
+  function siteRoot() {
+    var p = location.pathname || '/';
+    if (p === '/shatranj' || p.indexOf('/shatranj/') === 0) return '/shatranj';
+    return '';
+  }
+  function pathAfterRoot(path) {
+    var root = siteRoot();
+    var rest = path || '/';
+    if (root) {
+      if (rest === root) rest = '/';
+      else if (rest.indexOf(root + '/') === 0) rest = rest.slice(root.length) || '/';
+    }
+    return rest || '/';
+  }
+  function localeOfPath(path) {
+    var rest = pathAfterRoot(path || location.pathname || '/');
+    var match = rest.match(/^\/(en|es)(?=\/|$)/);
+    return match ? match[1] : 'ar';
+  }
+  function slugOfPath(path) {
+    var rest = pathAfterRoot(path || location.pathname || '/');
+    return rest.replace(/^\/(?:en|es)(?=\/|$)/, '') || '/';
+  }
+  function localizedPath(code, slug) {
+    var root = siteRoot();
+    var clean = slug || '/';
+    if (clean.charAt(0) !== '/') clean = '/' + clean;
+    if (!code || code === 'ar') return root + (clean === '/' ? '/' : clean);
+    return root + '/' + code + (clean === '/' ? '/' : clean);
+  }
+
   function pageLocale() {
     if (LANGS.some(function (item) { return item.code === declaredContentLang; })) return declaredContentLang;
-    var match = (location.pathname || '/').match(/^\/(en|es)(?=\/|$)/);
-    return match ? match[1] : 'ar';
+    return localeOfPath(location.pathname || '/');
   }
 
   function languageNotice(contentLocale) {
@@ -194,9 +224,10 @@ try { if (navigator.serviceWorker) { navigator.serviceWorker.register = function
        If a counterpart is missing, stay on the Arabic source route and apply the
        available dictionary rather than sending visitors to a broken URL. */
     var path = location.pathname || '/';
-    var currentPrefix = (path.match(/^\/(en|es)(?=\/|$)/) || [])[1] || 'ar';
-    var basePath = path.replace(/^\/(?:en|es)(?=\/|$)/, '') || '/';
-    var targetPath = code === 'ar' ? basePath : '/' + code + (basePath === '/' ? '/' : basePath);
+    var currentPrefix = localeOfPath(path);
+    var slug = slugOfPath(path);
+    var basePath = localizedPath('ar', slug);
+    var targetPath = localizedPath(code, slug);
 
     function saveLanguage() {
       if (!isCurrentRequest()) return;
@@ -277,7 +308,7 @@ try { if (navigator.serviceWorker) { navigator.serviceWorker.register = function
     var nav = document.querySelector('header.site nav.main');
     if (!nav || nav.querySelector('a[data-page="search"]')) return;
     var a = document.createElement('a');
-    a.href = lang === 'ar' ? '/search' : '/search?lang=' + encodeURIComponent(lang);
+    a.href = localizedPath(lang === 'ar' ? 'ar' : lang, '/search') + (lang === 'ar' ? '' : '?lang=' + encodeURIComponent(lang));
     a.setAttribute('data-page', 'search');
     a.className = 'navsearch';
     a.setAttribute('data-i18n', 'nav_search');
@@ -299,7 +330,7 @@ try { if (navigator.serviceWorker) { navigator.serviceWorker.register = function
     var on = (st === null) || (st === '1');   /* افتراضيًا مباشر، وبس الـAPI يقدر يقول مش شغال */
     var t = a.querySelector('.live-txt');
     if (t) t.textContent = on ? (en ? 'Championship Live' : 'البطولة مباشر') : (en ? 'Last game' : 'آخر جولة');
-    a.href = en ? '/en/encyclopedia/live' : '/encyclopedia/live';
+    a.href = localizedPath(en ? 'en' : 'ar', '/encyclopedia/live');
     a.title = on ? (en ? 'The championship is streaming now' : 'البطولة بتتبث دلوقتي') : (en ? 'Last game' : 'آخر جولة');
     document.body.classList.toggle('live-now', on);
     if (LIVE_CHIP) {
@@ -390,8 +421,9 @@ try { if (navigator.serviceWorker) { navigator.serviceWorker.register = function
       var btn = document.getElementById('shThemeToggle');
       if (btn) {
         var dark = mode === 'dark';
-        btn.setAttribute('aria-label', dark ? 'التبديل إلى الوضع النهاري' : 'التبديل إلى الوضع الليلي');
-        btn.setAttribute('title', dark ? 'الوضع الليلي — اضغط للنهاري' : 'الوضع النهاري — اضغط لليلي');
+        var enTheme = (document.documentElement.lang || 'ar').slice(0, 2) === 'en';
+        btn.setAttribute('aria-label', dark ? (enTheme ? 'Switch to light mode' : 'التبديل إلى الوضع النهاري') : (enTheme ? 'Switch to dark mode' : 'التبديل إلى الوضع الليلي'));
+        btn.setAttribute('title', dark ? (enTheme ? 'Dark mode — click for light' : 'الوضع الليلي — اضغط للنهاري') : (enTheme ? 'Light mode — click for dark' : 'الوضع النهاري — اضغط لليلي'));
         btn.setAttribute('aria-pressed', String(dark));
         btn.innerHTML = dark
           ? '<svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.8"/><path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>'
@@ -421,8 +453,9 @@ try { if (navigator.serviceWorker) { navigator.serviceWorker.register = function
       var btn = document.getElementById('shThemeToggle');
       if (!btn) return;
       var dark = mode === 'dark';
-      btn.setAttribute('aria-label', dark ? 'التبديل إلى الوضع النهاري' : 'التبديل إلى الوضع الليلي');
-      btn.setAttribute('title', dark ? 'الوضع الليلي — اضغط للنهاري' : 'الوضع النهاري — اضغط لليلي');
+      var enTheme = (document.documentElement.lang || 'ar').slice(0, 2) === 'en';
+      btn.setAttribute('aria-label', dark ? (enTheme ? 'Switch to light mode' : 'التبديل إلى الوضع النهاري') : (enTheme ? 'Switch to dark mode' : 'التبديل إلى الوضع الليلي'));
+      btn.setAttribute('title', dark ? (enTheme ? 'Dark mode — click for light' : 'الوضع الليلي — اضغط للنهاري') : (enTheme ? 'Light mode — click for dark' : 'الوضع النهاري — اضغط لليلي'));
       btn.setAttribute('aria-pressed', String(dark));
       btn.innerHTML = '<svg class="sh-theme-icon" viewBox="0 0 32 32" fill="none" aria-hidden="true"><path class="sh-theme-moon" d="M14.1 4.3a11.5 11.5 0 1 0 13.6 13.6A10.1 10.1 0 0 1 14.1 4.3Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle class="sh-theme-sun" cx="21.8" cy="10.2" r="4.1" stroke="currentColor" stroke-width="1.7"/><path class="sh-theme-rays" d="M21.8 2v2M21.8 16.4v2M13.6 10.2h2M28 10.2h2M16 4.4l1.4 1.4M26.2 14.6l1.4 1.4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>';
     }
@@ -495,15 +528,16 @@ try { if (navigator.serviceWorker) { navigator.serviceWorker.register = function
     /* على الموبايل: زرار لغة صغير في الشريط فوق بيفتح قائمة اللغات */
     var quick = null, pop = null;
     function closePop() { if (pop && pop.parentNode) pop.parentNode.removeChild(pop); pop = null; }
+    var GLOBE_SVG = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a14 14 0 0 1 0 18"/><path d="M12 3a14 14 0 0 0 0 18"/></svg>';
     function paintQuick() {
       if (!quick) return;
-      var hit = null;
-      for (var i = 0; i < LANGS.length; i++) { if (LANGS[i].code === lang) { hit = LANGS[i]; break; } }
-      var nm = hit ? hit.name : (lang || 'ar').toUpperCase().slice(0, 2);
-      quick.innerHTML = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5h10a3 3 0 0 1 3 3v3a3 3 0 0 1-3 3H9l-4 3v-3.3a3 3 0 0 1-1-2.2v-3a3 3 0 0 1 3-3Z"/><path d="M8 11l2-4 2 4M8.8 9.5h2.4"/><path d="M15.5 14.5h2.2a3 3 0 0 1 3 3v1l-2.4-1.2h-2.8"/></svg>';
-      var _ln = window.T ? window.T('lang_aria') : '';
-      quick.setAttribute('aria-label', ((_ln && _ln !== 'lang_aria') ? _ln : '\u0627\u0644\u0644\u063a\u0629') + ': ' + nm);
-      quick.title = nm;
+      var next = lang === 'en' ? 'ar' : 'en';
+      quick.innerHTML = GLOBE_SVG;
+      var label = next === 'en' ? 'Switch to English' : 'التبديل إلى العربية';
+      var _ln = window.T ? window.T(next === 'en' ? 'lang_to_en' : 'lang_to_ar') : '';
+      if (_ln && _ln !== 'lang_to_en' && _ln !== 'lang_to_ar') label = _ln;
+      quick.setAttribute('aria-label', label);
+      quick.title = label;
     }
     function openPop() {
       closePop();
@@ -552,21 +586,34 @@ try { if (navigator.serviceWorker) { navigator.serviceWorker.register = function
 
     function placeLang() {
       if (!sel) return;
-      /* أيقونة اللغة واحدة على كل المقاسات — كرة أرضية تفتح القايمة.
+      /* أيقونة اللغة واحدة على كل المقاسات — كرة أرضية تبدّل عربي/إنجليزي.
          الـselect الأصلي بيفضل في الصفحة (مخفي) عشان أي كود تاني بيقرا منه. */
       try { sel.style.display = 'none'; } catch (e) {}
       var _wrap = document.querySelector('header.site .langwrap') || document.querySelector('.langwrap');
       if (_wrap) { if (sel.parentNode !== _wrap) _wrap.insertBefore(sel, _wrap.firstChild); }
       else if (sel.parentNode !== nav) nav.appendChild(sel);
+      var staleIcon = document.querySelector('header.site .lang-icon');
+      if (staleIcon && staleIcon.parentNode) staleIcon.parentNode.removeChild(staleIcon);
       if (!quick) {
         quick = document.createElement('button');
         quick.type = 'button';
         quick.className = 'langquick';
         var _la = window.T ? window.T('lang_aria') : '';
         quick.setAttribute('aria-label', (_la && _la !== 'lang_aria') ? _la : '\u0627\u0644\u0644\u063a\u0629');
+        function toggleFromPage() {
+          var onEnglish = localeOfPath(location.pathname) === 'en' || document.documentElement.getAttribute('data-force-lang') === 'en';
+          window.setLang(onEnglish ? 'ar' : 'en');
+        }
         quick.addEventListener('click', function (e) {
           e.stopPropagation();
-          if (pop) closePop(); else openPop();
+          closePop();
+          toggleFromPage();
+        });
+        quick.addEventListener('keydown', function (e) {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            toggleFromPage();
+          }
         });
         bar.insertBefore(quick, btn);
       }
@@ -656,7 +703,7 @@ try { if (navigator.serviceWorker) { navigator.serviceWorker.register = function
           n.style.cssText = 'margin:8px 0 0;font-size:.95rem;line-height:1.7';
           var a = document.createElement('a');
           var en = (document.documentElement.lang || 'ar').slice(0, 2) !== 'ar';
-          a.href = en ? '/en/vip' : '/vip'; a.textContent = en ? 'Subscribe to VIP' : 'الاشتراك في VIP';
+          a.href = localizedPath(en ? 'en' : 'ar', '/vip'); a.textContent = en ? 'Subscribe to VIP' : 'الاشتراك في VIP';
           n.textContent = en ? 'Hard and Expert levels are for VIP members — ' : 'مستويا «صعب» و«خبير» لمشتركي VIP — ';
           n.appendChild(a);
           var host = root.querySelector('.tabs');

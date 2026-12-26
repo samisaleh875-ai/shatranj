@@ -5,8 +5,10 @@
   var TICK = '<span class="sc-tick"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.6l3.1 3.1L13 4.9"/></svg></span>';
 
   var SRC = window.SAMI_PALETTES || {};
-  var THEMES = Object.keys(SRC).map(function(k){
-    return {k: k, n: SRC[k].name, bg: SRC[k].bg, a: SRC[k].accent};
+  var FEATURED = (window.SamiPalette && window.SamiPalette.featured) || ['digital','temerald','velvet','crimson','arctic','obsidian'];
+  var enNames = (document.documentElement.lang || "ar").slice(0, 2) === "en";
+  var THEMES = FEATURED.filter(function(k){ return SRC[k]; }).map(function(k){
+    return {k: k, n: (enNames && SRC[k].nameEn) ? SRC[k].nameEn : SRC[k].name, bg: SRC[k].bg, a: SRC[k].accent};
   });
 
   function canon(id){
@@ -28,8 +30,9 @@
 
   function build(wrap){
     var btn = wrap.querySelector(".sc-btn");
-    btn.setAttribute("title", "منظومة الألوان الرقمية الذكية");
-    btn.setAttribute("aria-label", "فتح منظومة الألوان الرقمية");
+    var enUi = (document.documentElement.lang || "ar").slice(0, 2) === "en";
+    btn.setAttribute("title", enUi ? "Digital colour system" : "منظومة الألوان الرقمية الذكية");
+    btn.setAttribute("aria-label", enUi ? "Open the digital colour system" : "فتح منظومة الألوان الرقمية");
     btn.setAttribute("aria-haspopup", "dialog");
     btn.setAttribute("aria-expanded", "false");
     if (btn.dataset.built) { sync(wrap); return; }
@@ -45,8 +48,10 @@
     btn.innerHTML = '<svg class="sc-wheel-icon" viewBox="0 0 40 40" fill="none" aria-hidden="true"><rect x="4" y="5" width="32" height="30" rx="9" fill="#102a3a" stroke="#55c8e8" stroke-width="1.4"/><path d="M11 14h18M11 20h18M11 26h18" stroke="#d9eaf3" stroke-width="2" stroke-linecap="round"/><circle cx="17" cy="14" r="3.1" fill="#f1c96d" stroke="#102a3a" stroke-width="1.3"/><circle cx="25" cy="20" r="3.1" fill="#56d5d0" stroke="#102a3a" stroke-width="1.3"/><circle cx="15" cy="26" r="3.1" fill="#62bdf2" stroke="#102a3a" stroke-width="1.3"/><path d="M29 8.5l.8 1.7 1.7.8-1.7.8-.8 1.7-.8-1.7-1.7-.8 1.7-.8z" fill="#f1c96d"/></svg>';
     var menu = document.createElement("div");
     menu.className = "sc-menu"; menu.hidden = true;
-    menu.setAttribute("role","dialog"); menu.setAttribute("aria-label","منظومة الألوان الرقمية الذكية");
-    menu.innerHTML = '<div class="sc-menu-head"><span class="sc-menu-mark" aria-hidden="true">◈</span><span><b>منظومة ألوان الموقع</b><small>لوحات متناسقة بإضاءة رقمية — ١٦ سمة</small></span></div>';
+    menu.setAttribute("role","dialog"); menu.setAttribute("aria-label", enUi ? "Digital colour system" : "منظومة الألوان الرقمية الذكية");
+    menu.innerHTML = enUi
+      ? '<div class="sc-menu-head"><span class="sc-menu-mark" aria-hidden="true">◈</span><span><b>Site colour system</b><small>Modern digital palettes — 6 themes</small></span></div>'
+      : '<div class="sc-menu-head"><span class="sc-menu-mark" aria-hidden="true">◈</span><span><b>منظومة ألوان الموقع</b><small>لوحات رقمية حديثة — ٦ سمات</small></span></div>';
     wrap._scMenu = menu;
     var grid = document.createElement("div"); grid.className = "sc-grid";
     THEMES.forEach(function(t){
@@ -66,9 +71,13 @@
     menu.appendChild(grid);
 
     var foot = document.createElement("div"); foot.className = "sc-foot";
-    foot.innerHTML = '<button class="sc-fsbtn" data-fs="down" aria-label="تصغير الخط">أ−</button>' +
-                     '<span class="sc-fsval" data-fsval>١٠٠٪</span>' +
-                     '<button class="sc-fsbtn" data-fs="up" aria-label="تكبير الخط">أ+</button>';
+    foot.innerHTML = enUi
+      ? '<button class="sc-fsbtn" data-fs="down" aria-label="Smaller text">A−</button>' +
+        '<span class="sc-fsval" data-fsval>100%</span>' +
+        '<button class="sc-fsbtn" data-fs="up" aria-label="Larger text">A+</button>'
+      : '<button class="sc-fsbtn" data-fs="down" aria-label="تصغير الخط">أ−</button>' +
+        '<span class="sc-fsval" data-fsval>١٠٠٪</span>' +
+        '<button class="sc-fsbtn" data-fs="up" aria-label="تكبير الخط">أ+</button>';
     menu.appendChild(foot);
     wrap.appendChild(menu);
     btn.dataset.built = "1";
@@ -81,7 +90,7 @@
     function applyPct(){
       pct = Math.max(85, Math.min(140, pct));
       document.documentElement.style.fontSize = pct + "%";
-      label.textContent = ar(pct) + "٪";
+      label.textContent = enUi ? (pct + "%") : (ar(pct) + "٪");
       try{ localStorage.setItem("sami.font", String(pct)); }catch(e){}
     }
     applyPct();
