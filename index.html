@@ -16,7 +16,8 @@
 <meta name="apple-mobile-web-app-title" content="شطرنج">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="icon" href="/brand/shatranj-v1/favicon.ico?v=20261226j" sizes="16x16 32x32 48x48 64x64"><link rel="icon" type="image/png" sizes="192x192" href="/brand/shatranj-v1/icon-192.png?v=20261226j">
-<link rel="stylesheet" href="style.css?v=20261226j">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="style.css?v=20261226m">
 <link rel="stylesheet" href="/install-app.css">
 <!--seo-->
 <link rel="canonical" href="https://samisaleh875-ai.github.io/shatranj/">
@@ -36,9 +37,9 @@
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "موسوعة الشطرنج", "url": "https://samisaleh875-ai.github.io/shatranj/", "inLanguage": "ar", "publisher": {"@type": "Organization", "name": "موسوعة الشطرنج", "url": "https://samisaleh875-ai.github.io/shatranj/"}}</script>
 <!--/seo-->
 <link rel="stylesheet" href="/navgroups.css">
-<script>try{var _k='sami.a11y.v1';if(!localStorage.getItem(_k)){var f=parseInt(localStorage.getItem('sc_fs')||'0',10)||0;var c=localStorage.getItem('sc_hc')==='1';if(f||c){localStorage.setItem(_k,JSON.stringify({index:Math.min(6,f+1),contrast:c}));}}var _t=localStorage.getItem('sc_theme');if((_t==='light'||_t==='dark')&&!localStorage.getItem('sh_theme')){localStorage.setItem('sh_theme',JSON.stringify(_t));}}catch(e){}</script><script src="/colors-bridge.js?v=20261226j"></script><script defer src="/sami-a11y.js?v=20261226j" data-mount="accessibility-slot" data-side="start"></script>
+<script>try{var _k='sami.a11y.v1';if(!localStorage.getItem(_k)){var f=parseInt(localStorage.getItem('sc_fs')||'0',10)||0;var c=localStorage.getItem('sc_hc')==='1';if(f||c){localStorage.setItem(_k,JSON.stringify({index:Math.min(6,f+1),contrast:c}));}}var _t=localStorage.getItem('sc_theme');if((_t==='light'||_t==='dark')&&!localStorage.getItem('sh_theme')){localStorage.setItem('sh_theme',JSON.stringify(_t));}}catch(e){}</script><script src="/colors-bridge.js?v=20261226m"></script><script defer src="/sami-a11y.js?v=20261226j" data-mount="accessibility-slot" data-side="start"></script>
 <link rel="alternate" hreflang="ar" href="https://samisaleh875-ai.github.io/shatranj/"><link rel="alternate" hreflang="en" href="https://samisaleh875-ai.github.io/shatranj/en/"><link rel="alternate" hreflang="x-default" href="https://samisaleh875-ai.github.io/shatranj/"><link rel="stylesheet" href="/sami-color-icon.css?v=20261226j">
-<link rel="stylesheet" href="/digital-hub.css?v=20261226j">
+<link rel="stylesheet" href="/digital-hub.css?v=20261226m">
 </head>
 <body data-page="index">
 <a class="skip" href="#main" data-i18n="skip">تخطَّ إلى المحتوى</a>
@@ -142,13 +143,16 @@
      <a class="btn btn-ghost" href="/vip-lab" data-dh-lab data-i18n="hub_vip">استكشف مختبر VIP</a>
     </div>
    </div>
-   <aside class="dh-console" data-i18n-aria="hub_console_aria" aria-label="الوقت المحلي ولوحة العرض التفاعلية">
-    <div class="dh-console-top"><span data-i18n="hub_live_console">الوقت المحلي</span><span class="dh-state"><i class="dh-pulse" aria-hidden="true"></i> <span data-i18n="hub_interactive">لوحة قابلة للتدوير</span></span></div>
-    <div class="dh-clock" data-dh-clock>--:--:--</div>
-    <div class="dh-date" data-dh-date data-i18n="hub_loading_date">جارٍ تحميل التاريخ…</div>
-    <div class="dh-board" data-dh-mini-board></div>
-   </aside>
+   <figure class="dh-art">
+    <img src="/brand/shatranj-v1/hero-arena.webp" alt="موسوعة الشطرنج العالمية" width="1280" height="720" loading="eager" decoding="async" fetchpriority="high">
+   </figure>
   </div>
+  <aside class="dh-console" data-i18n-aria="hub_console_aria" aria-label="الوقت المحلي ولوحة العرض التفاعلية">
+   <div class="dh-console-top"><span data-i18n="hub_live_console">الوقت المحلي</span><span class="dh-state"><i class="dh-pulse" aria-hidden="true"></i> <span data-i18n="hub_interactive">لوحة قابلة للتدوير</span></span></div>
+   <div class="dh-clock" data-dh-clock>--:--:--</div>
+   <div class="dh-date" data-dh-date data-i18n="hub_loading_date">جارٍ تحميل التاريخ…</div>
+   <div class="dh-board" data-dh-mini-board></div>
+  </aside>
   <div class="dh-tabs" role="group" data-i18n-aria="hub_tabs_aria" aria-label="مجموعات الأقسام">
    <button class="dh-tab" type="button" data-dh-tab="play" aria-pressed="true" data-i18n="hub_tab_play">اللعب والمنافسة</button>
    <button class="dh-tab" type="button" data-dh-tab="train" aria-pressed="false" data-i18n="hub_tab_train">التدريب والتطوير</button>
@@ -171,6 +175,26 @@
   </div>
   <div class="dh-bottom"><span data-i18n="hub_footer_note">واجهة تجريبية مضافة دون تغيير محرك اللعب أو محتوى الأقسام.</span><a href="/vip-lab" data-dh-lab><span data-i18n="hub_footer_vip">عرض تجربة العضوية المميزة</span> <span aria-hidden="true">←</span></a></div>
  </div>
+</section>
+
+<section class="band ns-showcase" id="newSections" aria-labelledby="nsTitle">
+  <div class="wrap">
+    <p class="ns-kicker"><i class="ns-pulse" aria-hidden="true"></i> الموسوعة الرقمية · الموجة ١–٣</p>
+    <h2 id="nsTitle">أقسام الموسوعة العالمية الجديدة</h2>
+    <p class="ns-lead">عشرة أقسام جديدة للتدريب والتحليل والقوانين، ظاهرة هنا مباشرة من أول زيارة.</p>
+    <div class="ns-grid">
+      <a class="ns-card" href="/motifs"><span class="ns-badge" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m12 2 2.1 7.9L22 12l-7.9 2.1L12 22l-2.1-7.9L2 12l7.9-2.1L12 2Z"/></svg></span><span class="ns-copy"><b>الأنماط التكتيكية</b><small>١٦ نمطًا مع تدريبات</small></span></a>
+      <a class="ns-card" href="/mate-patterns"><span class="ns-badge" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3v4M8 7h8l1 4H7l1-4Zm-2 4h12l1 8H5l1-8Zm-2 10h16"/></svg></span><span class="ns-copy"><b>أنماط الكش مات</b><small>شبكات المات الأشهر خطوة بخطوة</small></span></a>
+      <a class="ns-card" href="/opening-trainer"><span class="ns-badge" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 21h13M7 18h11l-1-4-3-2 1-5-4-4-5 3 2 4-3 3 2 5Z"/><path d="m11 7 2 1m-5 5 4-1"/></svg></span><span class="ns-copy"><b>مدرّب الافتتاحيات</b><small>تكرار متباعد لحفظ الخطوط</small></span></a>
+      <a class="ns-card" href="/endgames"><span class="ns-badge" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M3 9h18M3 15h18M9 3v18m6-18v18"/></svg></span><span class="ns-copy"><b>موسوعة النهايات</b><small>ضد ستوكفيش وجداول النهايات</small></span></a>
+      <a class="ns-card" href="/blindfold"><span class="ns-badge" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/><path d="m4 4 16 16"/></svg></span><span class="ns-copy"><b>تدريب التصوّر</b><small>تخيّل الرقعة دون النظر إليها</small></span></a>
+      <a class="ns-card" href="/analyze"><span class="ns-badge" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 17c3-10 6-10 9 0s6 10 9 0"/><path d="M3 7h18"/></svg></span><span class="ns-copy"><b>محرّر الرقعة والتحليل</b><small>حرّر الموقف وحلّله فورًا</small></span></a>
+      <a class="ns-card" href="/pairing"><span class="ns-badge" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 7h8M8 12h8M8 17h5"/><rect x="4" y="4" width="16" height="16" rx="3"/></svg></span><span class="ns-copy"><b>مولّد قرعة البطولات</b><small>نظام سويسري ودوري كامل</small></span></a>
+      <a class="ns-card" href="/variants"><span class="ns-badge" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 7h7v7H4zM13 10h7v7h-7z"/><path d="M9 14h6"/></svg></span><span class="ns-copy"><b>شطرنج ٩٦٠ والأنواع</b><small>شطرنج ٩٦٠ وأنواع أخرى للعب</small></span></a>
+      <a class="ns-card" href="/laws"><span class="ns-badge" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4h10v16H7z"/><path d="M10 8h4M10 12h4M10 16h3"/></svg></span><span class="ns-copy"><b>قوانين الشطرنج FIDE</b><small>القوانين الرسمية بصياغة واضحة</small></span></a>
+      <a class="ns-card" href="/printables"><span class="ns-badge" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 8V4h10v4"/><rect x="5" y="8" width="14" height="8" rx="2"/><path d="M8 16h8v4H8z"/></svg></span><span class="ns-copy"><b>أوراق المذاكرة للطباعة</b><small>أوراق جاهزة للطباعة والمراجعة</small></span></a>
+    </div>
+  </div>
 </section>
 
 <section class="band vipband" id="vipHome"><div class="wrap"><div class="apk-strip" style="border-color:var(--gold)">
@@ -467,7 +491,7 @@
 
 </main>
 
-<section class="band enindex" aria-label="فهرس الموسوعة"><div class="wrap"><h2>فهرس الموسوعة</h2><nav class="idxgrid"><a href="/encyclopedia/">كل الدروس</a><a href="/openings">موسوعة الافتتاحيات</a><a href="/endgames">موسوعة النهايات</a><a href="/opening-trainer">مدرّب الافتتاحيات</a><a href="/blindfold">تدريب التصوّر</a><a href="/pairing">مولّد القرعة</a><a href="/tactics">التكتيكات</a><a href="/champions">أبطال العالم</a><a href="/legends">أساطير الشطرنج</a><a href="/history">تاريخ الشطرنج</a><a href="/rules">قواعد اللعب</a><a href="/glossary">مصطلحات الشطرنج</a><a href="/books">الكتب والمكتبة</a><a href="/museum">المتحف</a><a href="/tournaments">البطولات</a><a href="/news">أخبار الشطرنج</a><a href="/videos">فيديو ودروس</a><a href="/wallpapers">خلفيات</a><a href="/puzzles">الألغاز</a><a href="/levels">مستويات الألغاز</a><a href="/motifs">الأنماط التكتيكية</a><a href="/mate-patterns">أنماط الكش مات</a><a href="/analyze">تحليل ومحرر الرقعة</a><a href="/daily">لغز اليوم</a><a href="/learn">تعلّم من الصفر</a><a href="/plan">خطة تدريب</a><a href="/tools">كل الأدوات</a><a href="/variants">شطرنج 960 والأنواع</a><a href="/laws">قوانين الشطرنج</a><a href="/printables">أوراق الدراسة</a><a href="/coords">مدرّب الإحداثيات</a><a href="/mate3">كش مات في ٣</a><a href="/opening-tree">شجرة الافتتاحيات</a><a href="/quiz">اختبار</a><a href="/mistakes">أخطاء شائعة</a><a href="/stats">إحصاءات</a><a href="/leaderboard">لوحة الصدارة</a><a href="/en/">English version</a><a href="/search">بحث</a><a href="/player">ملف اللاعب</a><a href="/live">اللعب الحي</a><a href="/stats">إحصاءات</a><a href="/openings-stats">إحصاءات الافتتاحيات</a><a href="/encyclopedia/board-and-pieces">الرقعة والقطع — البداية</a><a href="/encyclopedia/check-mate-castling">الكش والمات والتبييت</a><a href="/encyclopedia/piece-values">قيمة القطع والتبادل</a><a href="/encyclopedia/notation">تسجيل النقلات وقراءة المباريات</a><a href="/encyclopedia/opening-principles">مبادئ الافتتاح</a><a href="/encyclopedia/tactics-fork-pin">الشوكة والتثبيت</a><a href="/encyclopedia/thinking-checklist">إزاي تفكر في نقلة</a></nav></div></section>
+<section class="band enindex" aria-label="فهرس الموسوعة"><div class="wrap"><h2>فهرس الموسوعة</h2><nav class="idxgrid"><a href="/encyclopedia/">كل الدروس</a><a href="/openings">موسوعة الافتتاحيات</a><a href="/endgames">موسوعة النهايات</a><a href="/opening-trainer">مدرّب الافتتاحيات</a><a href="/blindfold">تدريب التصوّر</a><a href="/pairing">مولّد القرعة</a><a href="/tactics">التكتيكات</a><a href="/champions">أبطال العالم</a><a href="/legends">أساطير الشطرنج</a><a href="/history">تاريخ الشطرنج</a><a href="/rules">قواعد اللعب</a><a href="/glossary">مصطلحات الشطرنج</a><a href="/books">الكتب والمكتبة</a><a href="/museum">المتحف</a><a href="/tournaments">البطولات</a><a href="/news">أخبار الشطرنج</a><a href="/videos">فيديو ودروس</a><a href="/wallpapers">خلفيات</a><a href="/puzzles">الألغاز</a><a href="/levels">مستويات الألغاز</a><a href="/motifs">الأنماط التكتيكية</a><a href="/mate-patterns">أنماط الكش مات</a><a href="/analyze">تحليل ومحرر الرقعة</a><a href="/daily">لغز اليوم</a><a href="/learn">تعلّم من الصفر</a><a href="/plan">خطة تدريب</a><a href="/tools">كل الأدوات</a><a href="/variants">شطرنج 960 والأنواع</a><a href="/laws">قوانين الشطرنج</a><a href="/printables">أوراق الدراسة</a><a href="/coords">مدرّب الإحداثيات</a><a href="/mate3">كش مات في ٣</a><a href="/opening-tree">شجرة الافتتاحيات</a><a href="/quiz">اختبار</a><a href="/mistakes">أخطاء شائعة</a><a href="/stats">إحصاءات</a><a href="/leaderboard">لوحة الصدارة</a><a href="/en/">English version</a><a href="/search">بحث</a><a href="/player">ملف اللاعب</a><a href="/live">اللعب الحي</a><a href="/openings-stats">إحصاءات الافتتاحيات</a><a href="/encyclopedia/board-and-pieces">الرقعة والقطع — البداية</a><a href="/encyclopedia/check-mate-castling">الكش والمات والتبييت</a><a href="/encyclopedia/piece-values">قيمة القطع والتبادل</a><a href="/encyclopedia/notation">تسجيل النقلات وقراءة المباريات</a><a href="/encyclopedia/opening-principles">مبادئ الافتتاح</a><a href="/encyclopedia/tactics-fork-pin">الشوكة والتثبيت</a><a href="/encyclopedia/thinking-checklist">إزاي تفكر في نقلة</a></nav></div></section>
 
 <footer class="site">
   <div class="wrap">

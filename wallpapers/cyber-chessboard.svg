@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1920" viewBox="0 0 1080 1920">
+  <rect width="1080" height="1920" fill="#060d18"/>
+  <g>
+    <rect x="60" y="420" width="120" height="120" fill="#12324c"/><rect x="180" y="420" width="120" height="120" fill="#1d5f86"/>
+    <rect x="300" y="420" width="120" height="120" fill="#12324c"/><rect x="420" y="420" width="120" height="120" fill="#1d5f86"/>
+    <rect x="540" y="420" width="120" height="120" fill="#12324c"/><rect x="660" y="420" width="120" height="120" fill="#1d5f86"/>
+    <rect x="780" y="420" width="120" height="120" fill="#12324c"/><rect x="900" y="420" width="120" height="120" fill="#1d5f86"/>
+    <rect x="60" y="540" width="120" height="120" fill="#1d5f86"/><rect x="180" y="540" width="120" height="120" fill="#12324c"/>
+    <rect x="300" y="540" width="120" height="120" fill="#1d5f86"/><rect x="420" y="540" width="120" height="120" fill="#12324c"/>
+    <rect x="540" y="540" width="120" height="120" fill="#1d5f86"/><rect x="660" y="540" width="120" height="120" fill="#12324c"/>
+    <rect x="780" y="540" width="120" height="120" fill="#1d5f86"/><rect x="900" y="540" width="120" height="120" fill="#12324c"/>
+    <rect x="60" y="660" width="120" height="120" fill="#12324c"/><rect x="180" y="660" width="120" height="120" fill="#1d5f86"/>
+    <rect x="300" y="660" width="120" height="120" fill="#12324c"/><rect x="420" y="660" width="120" height="120" fill="#1d5f86"/>
+    <rect x="540" y="660" width="120" height="120" fill="#12324c"/><rect x="660" y="660" width="120" height="120" fill="#1d5f86"/>
+    <rect x="780" y="660" width="120" height="120" fill="#12324c"/><rect x="900" y="660" width="120" height="120" fill="#1d5f86"/>
+    <rect x="60" y="780" width="120" height="120" fill="#1d5f86"/><rect x="180" y="780" width="120" height="120" fill="#12324c"/>
+    <rect x="300" y="780" width="120" height="120" fill="#1d5f86"/><rect x="420" y="780" width="120" height="120" fill="#12324c"/>
+    <rect x="540" y="780" width="120" height="120" fill="#1d5f86"/><rect x="660" y="780" width="120" height="120" fill="#12324c"/>
+    <rect x="780" y="780" width="120" height="120" fill="#1d5f86"/><rect x="900" y="780" width="120" height="120" fill="#12324c"/>
+    <rect x="60" y="900" width="120" height="120" fill="#12324c"/><rect x="180" y="900" width="120" height="120" fill="#1d5f86"/>
+    <rect x="300" y="900" width="120" height="120" fill="#12324c"/><rect x="420" y="900" width="120" height="120" fill="#1d5f86"/>
+    <rect x="540" y="900" width="120" height="120" fill="#12324c"/><rect x="660" y="900" width="120" height="120" fill="#1d5f86"/>
+    <rect x="780" y="900" width="120" height="120" fill="#12324c"/><rect x="900" y="900" width="120" height="120" fill="#1d5f86"/>
+    <rect x="60" y="1020" width="120" height="120" fill="#1d5f86"/><rect x="180" y="1020" width="120" height="120" fill="#12324c"/>
+    <rect x="300" y="1020" width="120" height="120" fill="#1d5f86"/><rect x="420" y="1020" width="120" height="120" fill="#12324c"/>
+    <rect x="540" y="1020" width="120" height="120" fill="#1d5f86"/><rect x="660" y="1020" width="120" height="120" fill="#12324c"/>
+    <rect x="780" y="1020" width="120" height="120" fill="#1d5f86"/><rect x="900" y="1020" width="120" height="120" fill="#12324c"/>
+    <rect x="60" y="1140" width="120" height="120" fill="#12324c"/><rect x="180" y="1140" width="120" height="120" fill="#1d5f86"/>
+    <rect x="300" y="1140" width="120" height="120" fill="#12324c"/><rect x="420" y="1140" width="120" height="120" fill="#1d5f86"/>
+    <rect x="540" y="1140" width="120" height="120" fill="#12324c"/><rect x="660" y="1140" width="120" height="120" fill="#1d5f86"/>
+    <rect x="780" y="1140" width="120" height="120" fill="#12324c"/><rect x="900" y="1140" width="120" height="120" fill="#1d5f86"/>
+    <rect x="60" y="1260" width="120" height="120" fill="#1d5f86"/><rect x="180" y="1260" width="120" height="120" fill="#12324c"/>
+    <rect x="300" y="1260" width="120" height="120" fill="#1d5f86"/><rect x="420" y="1260" width="120" height="120" fill="#12324c"/>
+    <rect x="540" y="1260" width="120" height="120" fill="#1d5f86"/><rect x="660" y="1260" width="120" height="120" fill="#12324c"/>
+    <rect x="780" y="1260" width="120" height="120" fill="#1d5f86"/><rect x="900" y="1260" width="120" height="120" fill="#12324c"/>
+  </g>
+  <rect x="52" y="412" width="976" height="976" fill="none" stroke="#38e0ff" stroke-width="8"/>
+  <text x="540" y="280" text-anchor="middle" fill="#f0c05a" font-size="54" font-family="Arial, sans-serif">CYBER BOARD</text>
+</svg>
