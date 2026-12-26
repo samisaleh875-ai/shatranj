@@ -1912,3 +1912,17 @@ html[lang="en"] body{line-height:1.7}
     transition:none!important;transform:none!important;
   }
 }
+/* Grouped-nav fallback: keep each menu inside the viewport when navgroups.css
+   is missing. Production dropdown rules load later and still own open/close. */
+nav.main .navg{
+  min-width:0;
+  max-width:100%;
+}
+nav.main .navg-list{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:2px;
+  min-width:0;
+  max-width:100%;
+}

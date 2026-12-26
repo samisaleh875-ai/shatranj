@@ -54,7 +54,8 @@
 .score-table{width:100%;border-collapse:collapse;font-size:.92rem}
 .score-table th,.score-table td{border:1px solid var(--line);padding:6px 8px;text-align:center;min-width:0}
 .score-table td.mv{height:28px}
-.coord-board{direction:ltr;display:grid;grid-template-columns:22px repeat(8,minmax(0,1fr));max-width:360px;margin:10px auto;border:2px solid var(--line)}
+.coord-board{direction:ltr;display:grid;grid-template-columns:22px repeat(8,minmax(0,1fr));width:100%;max-width:min(360px,100%);margin:10px auto;border:2px solid var(--line)}
+.coord-board span{min-width:0}
 .coord-board span{aspect-ratio:1/1;display:flex;align-items:center;justify-content:center;font-size:.78rem;border:1px solid rgba(127,127,127,.25)}
 .coord-board .lab{background:transparent;border:0;font-weight:700}
 .check-list{list-style:none;margin:0;padding:0}
