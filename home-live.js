@@ -108,7 +108,7 @@
       var n = d ? (d.moves || []).length : 0;
       elMoves.textContent = n
         ? (en ? (n + ' moves recorded') : (num(n) + ' نقلة مسجّلة'))
-        : (en ? 'No moves are recorded. This board is an archive view, not a live game.' : 'لا توجد نقلات مسجّلة. هذه لوحة أرشيفية وليست مباراة مباشرة.');
+        : (en ? 'The 2026 World Championship is over: Javokhir Sindarov beat Gukesh 7½–5½ on 10 December 2026 in Geneva.' : 'انتهت بطولة العالم 2026: جافوخير سينداروف كسب جوكيش ٧٫٥–٥٫٥ يوم 10 ديسمبر 2026 في جنيف.');
     }
     var elFlagTxt = document.getElementById('liveFlagTxt');
     if (elFlagTxt) {
