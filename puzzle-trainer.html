@@ -42,7 +42,7 @@
 .ptr-stat{font-size:1.05rem}
 .ptr-stat b{font-size:1.5rem;font-weight:800;color:var(--gold,#e0b552)}
 .ptr-board{max-width:460px;margin:0 auto 14px}
-#board{width:100%;aspect-ratio:1/1;display:grid;grid-template-columns:repeat(8,1fr);border-radius:10px;overflow:hidden;border:2px solid var(--line,#1f4451)}
+#board{width:100%;aspect-ratio:1/1;display:grid;grid-template-columns:repeat(8,1fr);grid-template-rows:repeat(8,1fr);border-radius:10px;overflow:hidden;border:2px solid var(--line,#1f4451)}
 .ptr-meta{margin:6px 0 12px;display:flex;gap:8px;flex-wrap:wrap}
 .ptr-cc0{margin-top:18px}
 .status{font-weight:700;min-height:1.6em}
@@ -147,6 +147,7 @@
         <div class="ptr-stat"><span class="small muted">تقييمك</span> <b id="ptrRating" class="latin-num" dir="ltr">1200</b></div>
         <div class="ptr-stat"><span class="small muted">ألغاز اتحلت</span> <b id="ptrSolved" class="latin-num" dir="ltr">0</b></div>
       </div>
+      <p><label class="small muted" for="ptrTheme">نوع اللغز</label> <select id="ptrTheme" class="btn btn-ghost"><option value="">كل الأنواع</option></select></p>
       <div class="ptr-board"><div id="board"></div></div>
       <p id="status" class="status info">بنجهّز لغز…</p>
       <div id="meta" class="ptr-meta"></div>
@@ -186,7 +187,7 @@
 
 <script src="/ar-numerals.js" defer></script>
 <script src="/counter.js?v=13" defer></script>
-<script src="/puzzle-trainer.js?v=6" defer></script>
+<script src="/puzzle-trainer.js?v=7" defer></script>
 <script src="/share.js" defer></script>
 <script>window.SAMI_INSTALL={name:'موسوعة الشطرنج',apk:'/download/latest.apk',manifest:'/manifest.webmanifest',sw:'/sw.js'};</script>
 <script src="/install-app.js?v=67" defer></script>

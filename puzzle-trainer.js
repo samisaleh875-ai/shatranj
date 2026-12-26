@@ -31,10 +31,33 @@
 
   var player = null, cur = null, wrongs = 0, done = false;
 
-  function pick(list) {
+  var THEMES = [
+    ['fork', 'الشوكة', 'Fork'], ['pin', 'التثبيت', 'Pin'], ['skewer', 'السيخ', 'Skewer'],
+    ['discoveredAttack', 'الهجوم المكشوف', 'Discovered attack'], ['sacrifice', 'التضحية', 'Sacrifice'],
+    ['hangingPiece', 'قطعة بلا حماية', 'Hanging piece'], ['deflection', 'إبعاد المدافع', 'Deflection'],
+    ['attraction', 'الاستدراج', 'Attraction'], ['mateIn1', 'مات في نقلة', 'Mate in 1'],
+    ['mateIn2', 'مات في نقلتين', 'Mate in 2'], ['backRankMate', 'مات الصف الأخير', 'Back-rank mate'],
+    ['promotion', 'الترقية', 'Promotion'], ['endgame', 'النهايات', 'Endgame']
+  ];
+  var elTheme = document.getElementById('ptrTheme');
+  if (elTheme) {
+    var saved = '';
+    try { saved = localStorage.getItem(LS + '_theme') || ''; } catch (e) {}
+    THEMES.forEach(function (x) {
+      var o = document.createElement('option');
+      o.value = x[0]; o.textContent = L(x[1], x[2]);
+      elTheme.appendChild(o);
+    });
+    if (THEMES.some(function (x) { return x[0] === saved; })) elTheme.value = saved;
+  }
+
+  function pick(all) {
+    var th = elTheme ? elTheme.value : '';
+    var list = th ? all.filter(function (p) { return String(p.th || '').split(' ').indexOf(th) >= 0; }) : all;
+    if (!list.length) list = all;
     var near = list.filter(function (p) { return Math.abs(p.r - st.r) <= 120 && st.ids.indexOf(p.id) < 0; });
     if (near.length < 8) near = list.filter(function (p) { return Math.abs(p.r - st.r) <= 250; });
-    if (!near.length) near = list;
+    if (!near.length) near = list.slice().sort(function (a, b) { return Math.abs(a.r - st.r) - Math.abs(b.r - st.r); }).slice(0, 20);
     return near[Math.floor(Math.random() * near.length)];
   }
 
@@ -93,6 +116,7 @@
       var orig = player.setStatus.bind(player);
       player.setStatus = function (key, kind, suffix) {
         orig(key, kind, suffix);
+        if (key === 'puzzleWrong') wrongs++;
         if (key === 'puzzleSolved' && !done) {
           done = true;
           var before = st.r;
@@ -155,6 +179,16 @@
     ticket(function (d) {
       if (d && d.allowed === false) { limitMsg(d); return; }
       if (window.RATED_PUZZLES) start(window.RATED_PUZZLES);
+    });
+  });
+
+  /* تغيير النوع بيحمّل لغز جديد من غير خصم تقييم */
+  if (elTheme) elTheme.addEventListener('change', function () {
+    try { localStorage.setItem(LS + '_theme', elTheme.value); } catch (e) {}
+    if (!window.RATED_PUZZLES) return;
+    ticket(function (d) {
+      if (d && d.allowed === false) { limitMsg(d); return; }
+      start(window.RATED_PUZZLES);
     });
   });
 
