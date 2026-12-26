@@ -464,7 +464,7 @@ for(c=0;c<8;c++){h+='<div class="enc-lbl">'+files[c]+'</div>';}
 h+='<div class="enc-lbl"></div>';
 el.innerHTML=h;}
 function text(sans,k){var n=Math.ceil(k/2),out='';
-if(k===0){return 'وضع البداية';}
+if(k===0){return (document.documentElement.lang||'').slice(0,2)==='en'?'Starting position':'وضع البداية';}
 for(var i=0;i<k;i++){out+=((i%2===0)?(' '+((i/2)+1)+'. '):' ')+sans[i];}
 return out;}
 document.querySelectorAll('.enc-pgn').forEach(function(root){

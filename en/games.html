@@ -145,14 +145,14 @@
 .gm-card .board{max-width:400px}
 </style>
       <section class="card">
-        <p style="margin:0"><b data-i18n="games_04">3 small games</b> بتقوّي حسك بالرقعة من غير ما تلعب ماتش: جولة الفارس (عدّي على كل مربع بحركة الحصان)، الوزيرات الثمانية (حط 8 وزيرات ما بيتهددوش بعض)، وحفظ الموقف (بص على قطع وافتكر مكانها). كلها شغالة على جهازك، مفيش حساب ولا نت بعد ما الصفحة تفتح.</p>
+        <p style="margin:0"><b data-i18n="games_04">3 small games</b> that sharpen your feel for the board without playing a match: the knight's tour (visit every square with knight moves), the eight queens (place 8 queens so none attacks another), and remember the position (look at the pieces, then recall their squares). They all run on your device. No account, and no internet after the page has opened.</p>
       </section>
 
       <section class="card gm-card">
         <h2 style="margin-top:0" data-i18n="games_05">1) The knight's tour</h2>
         <p class="small muted" data-i18n="games_06">The knight starts in a corner. Move it with the usual knight move, and every square you land on is marked with a number. The aim: visit all 25 squares without landing on the same square twice. The small dots are the legal moves.</p>
         <div class="gm-wrap">
-          <div class="gm-row"><span>المربعات: <b id="gmTourCount" data-i18n="games_07">0 of 25</b></span><span>الوقت: <b id="gmTourTime">00:00</b></span></div>
+          <div class="gm-row"><span>Squares: <b id="gmTourCount" data-i18n="games_07">0 of 25</b></span><span>Time: <b id="gmTourTime">00:00</b></span></div>
           <p class="gm-status" id="gmTourStatus" aria-live="polite"></p>
           <div class="board-wrap"><div class="board" id="gmTourBoard"></div></div>
           <div class="gm-ctl">
@@ -167,7 +167,7 @@
         <h2 style="margin-top:0" data-i18n="games_10">2) The eight queens</h2>
         <p class="small muted" data-i18n="games_11">Put 8 queens on the board so that no two attack each other (same row, column or diagonal). A queen that is under attack is marked in red. Tap a square again to take the queen off.</p>
         <div class="gm-wrap">
-          <div class="gm-row"><span>الوزيرات: <b id="gmQCount" data-i18n="games_12">0 of 8</b></span><span>الوقت: <b id="gmQTime">00:00</b></span></div>
+          <div class="gm-row"><span>Queens: <b id="gmQCount" data-i18n="games_12">0 of 8</b></span><span>Time: <b id="gmQTime">00:00</b></span></div>
           <p class="gm-status" id="gmQStatus" aria-live="polite"></p>
           <div class="board-wrap"><div class="board" id="gmQBoard"></div></div>
           <div class="gm-ctl"><button class="btn btn-primary" type="button" id="gmQReset" data-i18n="games_13">Reset</button></div>
@@ -179,7 +179,7 @@
         <h2 style="margin-top:0" data-i18n="games_14">3) Remember the position</h2>
         <p class="small muted" data-i18n="games_15">Pieces appear on the board for 5 seconds and then disappear. Tap the squares you remember having a piece. Each round adds one piece, and the total builds up.</p>
         <div class="gm-wrap">
-          <div class="gm-row"><span>مجموعك: <b id="gmMemScore">0</b></span></div>
+          <div class="gm-row"><span>Score: <b id="gmMemScore">0</b></span></div>
           <p class="gm-status" id="gmMemStatus" aria-live="polite" data-i18n="games_16">Press Start to begin the first round.</p>
           <div class="board-wrap"><div class="board" id="gmMemBoard"></div></div>
           <div class="gm-ctl"><button class="btn btn-primary" type="button" id="gmMemBtn" data-i18n="games_17">Start</button></div>
@@ -209,7 +209,7 @@
   <nav class="langlinks" aria-label="Language"><a href="/" hreflang="ar" lang="ar">Arabic</a><span class="cur" aria-current="page" lang="en">English</span></nav>
 </footer>
 
-<script defer src="/games.js?v=1"></script>
+<script defer src="/games.js?v=20261226a"></script>
 <script defer src="/auth.js?v=2"></script>
 <script defer src="/release.js"></script>
 <script defer src="/busy.js?v=2"></script>

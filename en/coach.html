@@ -251,7 +251,7 @@ html[data-theme="light"] .ch-fen{background:#fff}
 <script src="/install-app.js?v=67" defer></script>
 <script>window.addEventListener('load',function(){if(window.SamiInstall){SamiInstall.auto();}});</script>
 <script>
-(function(){try{var P=JSON.parse(localStorage.getItem('ch_lv_prog')||'{}');var els=document.querySelectorAll('[data-prog]');for(var i=0;i<els.length;i++){var n=els[i].getAttribute('data-prog');var d=(P[n]&&P[n].d)||[];if(d.length)els[i].textContent='خلصت '+d.length+' تمرين';}}catch(e){}})();
+(function(){try{var P=JSON.parse(localStorage.getItem('ch_lv_prog')||'{}');var els=document.querySelectorAll('[data-prog]');for(var i=0;i<els.length;i++){var n=els[i].getAttribute('data-prog');var d=(P[n]&&P[n].d)||[];if(d.length)els[i].textContent='Finished '+d.length+' exercise'+(d.length===1?'':'s');}}catch(e){}})();
 </script>
 <script src="/navgroups.js" defer></script>
 <script src="/update.js?v=298" defer></script>

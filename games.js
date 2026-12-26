@@ -17,6 +17,8 @@
   function pad(n) { return (n < 10 ? '0' : '') + n; }
   function fmt(ms) { var s = Math.max(0, Math.round(ms / 1000)); return pad(Math.floor(s / 60)) + ':' + pad(s % 60); }
   var FILES = 'abcdefgh';
+  var EN = ((document.documentElement.lang || '') + '').slice(0, 2) === 'en';
+  function t(ar, en) { return EN ? en : ar; }
 
   /* ================= 1) جولة الفارس ================= */
   var tb = $('gmTourBoard');
@@ -44,12 +46,12 @@
       }
       var lg = legal();
       for (j = 0; j < lg.length; j++) { dot = document.createElement('span'); dot.className = 'dot'; tc[idx(lg[j][0], lg[j][1])].appendChild(dot); }
-      $('gmTourCount').textContent = tSeen.length + ' من ' + (N * N);
+      $('gmTourCount').textContent = tSeen.length + t(' من ', ' of ') + (N * N);
     }
     function clock() { $('gmTourTime').textContent = tDone ? $('gmTourTime').textContent : fmt(Date.now() - tStart); }
     function tBest() {
       var b = readNum('gmTourBest');
-      $('gmTourBest').textContent = b ? 'أفضل وقت ليك: ' + fmt(b * 1000) + '.' : 'لسه مفيش وقت مسجّل. أول جولة كاملة بتتسجل.';
+      $('gmTourBest').textContent = b ? t('أفضل وقت ليك: ', 'Your best time: ') + fmt(b * 1000) + '.' : t('لسه مفيش وقت مسجّل. أول جولة كاملة بتتسجل.', 'No time recorded yet. The first completed tour is saved.');
     }
     function reset() {
       var corners = [[N - 1, 0], [N - 1, N - 1], [0, 0], [0, N - 1]];
@@ -59,7 +61,7 @@
       if (tTimer) clearInterval(tTimer);
       tTimer = setInterval(clock, 250);
       $('gmTourTime').textContent = '00:00';
-      $('gmTourStatus').textContent = 'الفارس في ' + FILES[s[1]] + (N - s[0]) + '. لف على الـ25 مربع، كل مربع مرة واحدة.';
+      $('gmTourStatus').textContent = t('الفارس في ', 'The knight is on ') + FILES[s[1]] + (N - s[0]) + t('. لف على الـ25 مربع، كل مربع مرة واحدة.', '. Visit all 25 squares, each square once.');
       paint(); tBest();
     }
     function tap(r, c) {
@@ -73,12 +75,12 @@
         var sec = Math.max(1, Math.round((Date.now() - tStart) / 1000));
         $('gmTourTime').textContent = fmt(sec * 1000);
         var b = readNum('gmTourBest');
-        var msg = 'خلصت الجولة كلها في ' + fmt(sec * 1000) + '.';
-        if (!b || sec < b) { writeNum('gmTourBest', sec); msg += ' ده أحسن وقت ليك!'; }
+        var msg = t('خلصت الجولة كلها في ', 'You finished the tour in ') + fmt(sec * 1000) + '.';
+        if (!b || sec < b) { writeNum('gmTourBest', sec); msg += t(' ده أحسن وقت ليك!', ' That is your best time!'); }
         $('gmTourStatus').textContent = msg; tBest();
       } else if (!legal().length) {
         tDone = true; clearInterval(tTimer);
-        $('gmTourStatus').textContent = 'خلصت الحركات. وصلت ' + tSeen.length + ' مربع من ' + (N * N) + '. دوس «إعادة» وجرب تاني.';
+        $('gmTourStatus').textContent = t('خلصت الحركات. وصلت ', 'No more moves. You reached ') + tSeen.length + t(' مربع من ', ' of ') + (N * N) + t('. دوس «إعادة» وجرب تاني.', ' squares. Press Reset and try again.');
       }
       paint();
     }
@@ -146,28 +148,28 @@
           if (bad[k]) el.classList.add('bad');
         }
       }
-      $('gmQCount').textContent = n + ' من 8';
+      $('gmQCount').textContent = n + t(' من 8', ' of 8');
       if (n === 8 && !Object.keys(bad).length && !qDone) {
         qDone = true; clearInterval(qTimer);
         var sec = Math.max(1, Math.round((Date.now() - qStart) / 1000));
         $('gmQTime').textContent = fmt(sec * 1000);
-        var b0 = readNum('gmQBest'), msg = 'تمام! 8 وزيرات من غير تهديد في ' + fmt(sec * 1000) + '.';
-        if (!b0 || sec < b0) { writeNum('gmQBest', sec); msg += ' أحسن وقت ليك!'; }
+        var b0 = readNum('gmQBest'), msg = t('تمام! 8 وزيرات من غير تهديد في ', 'Done! 8 queens with no attacks in ') + fmt(sec * 1000) + '.';
+        if (!b0 || sec < b0) { writeNum('gmQBest', sec); msg += t(' أحسن وقت ليك!', ' Your best time!'); }
         $('gmQStatus').textContent = msg; qBest(); beep('good');
       } else if (!qDone) {
-        $('gmQStatus').textContent = n === 8 ? '8 وزيرات، بس فيه تهديد بينهم. شيل واحدة وجرب تاني.' : 'دوس على أي مربع عشان تحط وزير، ودوس تاني عشان تشيله.';
+        $('gmQStatus').textContent = n === 8 ? t('8 وزيرات، بس فيه تهديد بينهم. شيل واحدة وجرب تاني.', '8 queens, but some attack each other. Remove one and try again.') : t('دوس على أي مربع عشان تحط وزير، ودوس تاني عشان تشيله.', 'Tap a square to place a queen, and tap again to remove it.');
       }
     }
     function qBest() {
       var b = readNum('gmQBest');
-      $('gmQBest').textContent = b ? 'أفضل وقت ليك: ' + fmt(b * 1000) + '.' : 'لسه مفيش وقت مسجّل.';
+      $('gmQBest').textContent = b ? t('أفضل وقت ليك: ', 'Your best time: ') + fmt(b * 1000) + '.' : t('لسه مفيش وقت مسجّل.', 'No time recorded yet.');
     }
     function qReset() {
       qSet = {}; qDone = false; qStart = Date.now();
       if (qTimer) clearInterval(qTimer);
       qTimer = setInterval(function () { if (!qDone) $('gmQTime').textContent = fmt(Date.now() - qStart); }, 300);
       $('gmQTime').textContent = '00:00';
-      $('gmQStatus').textContent = 'دوس على أي مربع عشان تحط وزير، ودوس تاني عشان تشيله.';
+      $('gmQStatus').textContent = t('دوس على أي مربع عشان تحط وزير، ودوس تاني عشان تشيله.', 'Tap a square to place a queen, and tap again to remove it.');
       qPaint(); qBest();
     }
     (function buildQ() {
@@ -208,7 +210,7 @@
     }
     function mBest() {
       var b = readNum('gmMemBest');
-      $('gmMemBest').textContent = b ? 'أفضل مجموع ليك: ' + b + ' قطعة صح.' : 'لسه مفيش مجموع مسجّل.';
+      $('gmMemBest').textContent = b ? t('أفضل مجموع ليك: ', 'Your best score: ') + b + t(' قطعة صح.', ' pieces correct.') : t('لسه مفيش مجموع مسجّل.', 'No score recorded yet.');
     }
     function newRound() {
       if (mTimer) { clearInterval(mTimer); mTimer = null; }
@@ -223,16 +225,16 @@
       }
       mPaint(true);
       $('gmMemScore').textContent = mScore;
-      $('gmMemBtn').textContent = 'الجولة ' + mRound + ' شغالة…';
+      $('gmMemBtn').textContent = t('الجولة ', 'Round ') + mRound + t(' شغالة…', ' in progress…');
       $('gmMemBtn').disabled = true;
-      $('gmMemStatus').textContent = 'بص على الموقف كويس. هيتخفي بعد ' + mLeft + ' ثواني.';
+      $('gmMemStatus').textContent = t('بص على الموقف كويس. هيتخفي بعد ', 'Study the position. It will hide in ') + mLeft + t(' ثواني.', ' seconds.');
       mTimer = setInterval(function () {
         mLeft--;
-        if (mLeft > 0) { $('gmMemStatus').textContent = 'بص على الموقف كويس. هيتخفي بعد ' + mLeft + ' ثواني.'; return; }
+        if (mLeft > 0) { $('gmMemStatus').textContent = t('بص على الموقف كويس. هيتخفي بعد ', 'Study the position. It will hide in ') + mLeft + t(' ثواني.', ' seconds.'); return; }
         clearInterval(mTimer); mTimer = null;
         mPhase = 'recall'; mPaint(false);
-        $('gmMemStatus').textContent = 'فين كانت القطع؟ دوس على ' + mCount + ' مربعات.';
-        $('gmMemBtn').disabled = false; $('gmMemBtn').textContent = 'شوف النتيجة';
+        $('gmMemStatus').textContent = t('فين كانت القطع؟ دوس على ', 'Where were the pieces? Tap ') + mCount + t(' مربعات.', ' squares.');
+        $('gmMemBtn').disabled = false; $('gmMemBtn').textContent = t('شوف النتيجة', 'See the result');
       }, 1000);
     }
     function submit() {
@@ -250,10 +252,10 @@
       for (k in mPick) if (!mPieces[k]) mc[k].classList.add('miss');
       mScore += correct;
       var b = readNum('gmMemBest'), extra = '';
-      if (mScore > b) { writeNum('gmMemBest', mScore); extra = ' ده أحسن مجموع ليك!'; }
+      if (mScore > b) { writeNum('gmMemBest', mScore); extra = t(' ده أحسن مجموع ليك!', ' That is your best score!'); }
       $('gmMemScore').textContent = mScore;
-      $('gmMemStatus').textContent = 'طلعت ' + correct + ' من ' + mCount + '. مجموعك ' + mScore + '.' + extra;
-      $('gmMemBtn').textContent = 'الجولة الجاية';
+      $('gmMemStatus').textContent = t('طلعت ', 'You got ') + correct + t(' من ', ' of ') + mCount + t('. مجموعك ', '. Your score is ') + mScore + '.' + extra;
+      $('gmMemBtn').textContent = t('الجولة الجاية', 'Next round');
       mBest();
       beep(correct >= Math.ceil(mCount / 2) ? 'good' : 'bad');
     }
@@ -270,7 +272,7 @@
             if (mPick[i]) { delete mPick[i]; mc[i].classList.remove('pick'); }
             else { mPick[i] = 1; mc[i].classList.add('pick'); }
             var n = Object.keys(mPick).length;
-            $('gmMemStatus').textContent = 'فين كانت القطع؟ دوس على ' + mCount + ' مربعات. (' + n + '/' + mCount + ')';
+            $('gmMemStatus').textContent = t('فين كانت القطع؟ دوس على ', 'Where were the pieces? Tap ') + mCount + t(' مربعات.', ' squares.') + ' (' + n + '/' + mCount + ')';
             beep('good');
             if (n === mCount) setTimeout(submit, 250);
           });
@@ -282,7 +284,7 @@
       if (mPhase === 'recall') submit(); else if (mPhase !== 'show') newRound();
     });
     mBest();
-    $('gmMemBtn').textContent = 'ابدأ';
+    $('gmMemBtn').textContent = t('ابدأ', 'Start');
   }
   /* حجم القطع على مقاس المربع زي باقي الرقع */
   function fitBoards() {
