@@ -15,10 +15,13 @@
       d.setAttribute('role', 'status');
       d.style.cssText = 'position:fixed;inset-inline:0;bottom:0;z-index:9999;background:#7a1f1f;color:#fff;' +
         'font:600 15px/1.5 system-ui,sans-serif;text-align:center;padding:10px 14px;box-shadow:0 -2px 8px rgba(0,0,0,.25);border-radius:14px 14px 0 0';
-      d.appendChild(document.createTextNode('الموقع مزحوم دلوقتي ومش قادر يرد. جرّب تحدّث الصفحة بعد شوية — مفيش حاجة ضاعت.'));
+      var en = ((document.documentElement.lang || '') + '').slice(0, 2) === 'en';
+      d.appendChild(document.createTextNode(en
+        ? 'The site is busy right now and cannot reply. Try refreshing the page in a moment — nothing was lost.'
+        : 'الموقع مزحوم دلوقتي ومش قادر يرد. جرّب تحدّث الصفحة بعد شوية — مفيش حاجة ضاعت.'));
       var btn = document.createElement('button');
       btn.type = 'button';
-      btn.textContent = 'جرّب تاني';
+      btn.textContent = en ? 'Try again' : 'جرّب تاني';
       btn.style.cssText = 'margin-inline-start:12px;background:#fff;color:#7a1f1f;border:0;border-radius:8px;' +
         'padding:6px 14px;font:700 15px system-ui,sans-serif;cursor:pointer';
       btn.onclick = function () { location.reload(); };

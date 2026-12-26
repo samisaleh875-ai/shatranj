@@ -482,14 +482,19 @@ html[data-theme="light"] .ns-card{
 /* Owner hero artwork: 2-column from 768px, stacked on phones. Chrome 109 safe. */
 .dh-hero{grid-template-columns:minmax(0,1.05fr) minmax(280px,.95fr);align-items:center}
 .dh-art{
-  margin:0;min-width:0;width:100%;
+  display:block;margin:0;min-width:0;width:100%;line-height:0;
   border-radius:18px;overflow:hidden;
   border:1px solid rgba(56,224,255,.42);
   box-shadow:0 0 0 1px rgba(240,192,90,.28),0 18px 42px rgba(0,0,0,.38),0 0 28px rgba(56,224,255,.16);
   background:#060d18;
 }
+.dh-art{
+  display:block;
+  line-height:0;
+  aspect-ratio:16/9;
+}
 .dh-art img{
-  width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;display:block;
+  width:100%;height:100%;aspect-ratio:16/9;object-fit:cover;object-position:center;display:block;
 }
 .dh-console{margin-top:22px}
 @media(min-width:768px){

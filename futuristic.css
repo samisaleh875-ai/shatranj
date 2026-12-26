@@ -211,8 +211,8 @@ body[data-page="index"] .dh-actions .btn-ghost{
 }
 
 body[data-page="index"] .dh-telemetry{
-  display:flex;
-  flex-wrap:wrap;
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
   gap:8px;
   margin:16px 0 0;
   padding:0;
@@ -300,11 +300,14 @@ body[data-page="index"] .dh-bracket.bl:after,
 body[data-page="index"] .dh-bracket.br:after{bottom:0}
 body[data-page="index"] .dh-art{
   position:relative;
+  display:block;
   margin:0;
+  line-height:0;
   border-radius:18px;
   overflow:hidden;
   border:1px solid rgba(180,230,255,.55);
   background:#040711;
+  aspect-ratio:16/9;
   box-shadow:
     0 0 0 1px rgba(245,196,81,.28),
     0 24px 50px rgba(0,0,0,.48),
@@ -312,9 +315,10 @@ body[data-page="index"] .dh-art{
 }
 body[data-page="index"] .dh-art img{
   width:100%;
-  height:auto;
+  height:100%;
   aspect-ratio:16/9;
   object-fit:cover;
+  object-position:center;
   display:block;
 }
 
@@ -524,6 +528,12 @@ body[data-page="index"] .ns-bento-card.hero .ns-copy{max-width:62%;position:rela
 body[data-page="index"] .ns-bento-card.compact .ns-copy{min-width:0}
 body[data-page="index"] .ns-bento-card.compact b{margin:0 0 2px;font-size:.95rem}
 
+@media(min-width:768px) and (max-width:1023px){
+  body[data-page="index"] .dh-telemetry{
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+  }
+}
 @media(max-width:1023px){
   body[data-page="index"] .ns-bento{grid-template-columns:repeat(2,minmax(0,1fr))}
   body[data-page="index"] .ns-bento-card.hero,
@@ -531,6 +541,7 @@ body[data-page="index"] .ns-bento-card.compact b{margin:0 0 2px;font-size:.95rem
   body[data-page="index"] .ns-bento-card.compact{grid-column:span 1}
   body[data-page="index"] .ns-bento-card.hero{min-height:220px}
   body[data-page="index"] .ns-holo-art{width:min(40%,160px);opacity:.7}
+  body[data-page="index"] .dh-telemetry{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media(max-width:767px){
   body[data-page="index"] .dh-hero{grid-template-columns:1fr;gap:18px}
@@ -538,7 +549,8 @@ body[data-page="index"] .ns-bento-card.compact b{margin:0 0 2px;font-size:.95rem
   body[data-page="index"] .ns-bento{grid-template-columns:1fr}
   body[data-page="index"] .ns-bento-card.hero .ns-copy{max-width:100%}
   body[data-page="index"] .ns-holo-art{position:relative;inset:auto;width:100%;max-width:280px;margin-top:8px}
-  body[data-page="index"] .dh-telemetry li{min-width:calc(50% - 8px);flex:1 1 42%}
+  body[data-page="index"] .dh-telemetry{grid-template-columns:repeat(2,minmax(0,1fr))}
+  body[data-page="index"] .dh-telemetry li{min-width:0}
 }
 
 /* Encyclopedia index glass tiles */
