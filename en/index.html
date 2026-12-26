@@ -7,7 +7,7 @@
 <meta name="description" data-desc-key="home_desc" content="Play chess against the computer with no sign-up and no ads, solve a daily chess puzzle, and learn openings, tactics and the games of the world champions.">
 <!-- preview build: remove the next line when the site goes public -->
 <meta name="robots" content="index,follow">
-<meta name="theme-color" content="#0a171d">
+<meta name="theme-color" content="#040711">
 <link rel="manifest" href="/manifest.webmanifest?v=3">
 <link rel="apple-touch-icon" href="/brand/shatranj-v1/apple-touch-icon.png?v=2">
 <meta name="mobile-web-app-capable" content="yes">
@@ -36,12 +36,14 @@
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "Shatranj Encyclopedia", "url": "https://mawso3at-alshatranj.pages.dev/en/", "inLanguage": "en", "publisher": {"@type": "Organization", "name": "Shatranj Encyclopedia", "url": "https://mawso3at-alshatranj.pages.dev/en/"}}</script>
 <!--/seo-->
 <link rel="stylesheet" href="/navgroups.css">
-<script>try{var _k='sami.a11y.v1';if(!localStorage.getItem(_k)){var f=parseInt(localStorage.getItem('sc_fs')||'0',10)||0;var c=localStorage.getItem('sc_hc')==='1';if(f||c){localStorage.setItem(_k,JSON.stringify({index:Math.min(6,f+1),contrast:c}));}}var _t=localStorage.getItem('sc_theme');if((_t==='light'||_t==='dark')&&!localStorage.getItem('sh_theme')){localStorage.setItem('sh_theme',JSON.stringify(_t));}}catch(e){}</script><script src="/colors-bridge.js?v=20261226m"></script><script defer src="/sami-a11y.js?v=3.0" data-mount="accessibility-slot" data-side="start"></script>
+<script>try{var _k='sami.a11y.v1';if(!localStorage.getItem(_k)){var f=parseInt(localStorage.getItem('sc_fs')||'0',10)||0;var c=localStorage.getItem('sc_hc')==='1';if(f||c){localStorage.setItem(_k,JSON.stringify({index:Math.min(6,f+1),contrast:c}));}}var _t=localStorage.getItem('sc_theme');if((_t==='light'||_t==='dark')&&!localStorage.getItem('sh_theme')){localStorage.setItem('sh_theme',JSON.stringify(_t));}}catch(e){}</script><script src="/colors-bridge.js?v=20261226f2"></script><script defer src="/sami-a11y.js?v=3.0" data-mount="accessibility-slot" data-side="start"></script>
 <link rel="alternate" hreflang="ar" href="https://mawso3at-alshatranj.pages.dev/"><link rel="alternate" hreflang="en" href="https://mawso3at-alshatranj.pages.dev/en/"><link rel="alternate" hreflang="x-default" href="https://mawso3at-alshatranj.pages.dev/">
 <link rel="stylesheet" href="/sami-color-icon.css?v=9">
 <link rel="stylesheet" href="/digital-hub.css?v=20261226m">
+<link rel="stylesheet" href="/futuristic.css?v=20261226f2">
 </head>
 <body data-page="index">
+<canvas id="sh-future-canvas" data-overlay aria-hidden="true"></canvas>
 <a class="skip" href="#main" data-i18n="skip">Skip to content</a>
 
 <header class="site">
@@ -137,16 +139,29 @@
  <div class="dh-wrap">
   <div class="dh-hero">
    <div>
-    <span class="dh-kicker"><i class="dh-pulse" aria-hidden="true"></i> <span data-i18n="hub_kicker">Digital chess arena · DIGITAL ARENA</span></span>
+    <span class="dh-status"><i aria-hidden="true"></i> <span data-i18n="hub_kicker">ARENA OS 2026 · LIVE ENGINE</span></span>
     <h2 id="dhTitle"><span data-i18n="hub_title_1">The whole world of chess…</span><br><span data-i18n="hub_title_2">in one interface.</span></h2>
     <p class="dh-lead" data-i18n="hub_lead">Play, train, analyse and explore. Your quick gateway to the encyclopedia, in one digital experience that adapts to your phone.</p>
     <div class="dh-actions">
-     <a class="btn btn-primary" href="#play"><span data-i18n="hub_play">Play now</span> <span aria-hidden="true">←</span></a>
-     <a class="btn btn-ghost" href="/vip-lab" data-dh-lab data-i18n="hub_vip">Explore the VIP Lab</a>
+     <a class="btn btn-primary" href="#play"><span data-i18n="hub_play">Play Now</span> <span aria-hidden="true">→</span></a>
+     <a class="btn btn-ghost" href="/vip-lab" data-dh-lab data-i18n="hub_vip">Explore VIP Lab</a>
     </div>
+    <ul class="dh-telemetry">
+     <li><b class="latin-num" dir="ltr">3,864</b><span data-i18n="hub_stat_openings">Openings</span></li>
+     <li><b class="latin-num" dir="ltr">2,590</b><span data-i18n="hub_stat_puzzles">Puzzles</span></li>
+     <li><b class="latin-num" dir="ltr">500</b><span data-i18n="hub_stat_eco">ECO codes</span></li>
+     <li><b>Stockfish</b><span data-i18n="hub_stat_engine">Live engine</span></li>
+    </ul>
    </div>
-   <figure class="dh-art">
-    <img src="/brand/shatranj-v1/hero-arena.webp" alt="Global Chess Encyclopedia" width="1280" height="720" loading="eager" decoding="async" fetchpriority="high">
+   <figure class="dh-holo" data-holo-tilt>
+    <span class="dh-holo-ring" aria-hidden="true"></span>
+    <span class="dh-bracket tl" aria-hidden="true"></span>
+    <span class="dh-bracket tr" aria-hidden="true"></span>
+    <span class="dh-bracket bl" aria-hidden="true"></span>
+    <span class="dh-bracket br" aria-hidden="true"></span>
+    <span class="dh-art">
+     <img src="/brand/shatranj-v1/hero-arena.webp" alt="Global Chess Encyclopedia" width="1280" height="720" loading="eager" decoding="async" fetchpriority="high">
+    </span>
    </figure>
   </div>
   <aside class="dh-console" data-i18n-aria="hub_console_aria" aria-label="Local time and preview status">
@@ -184,17 +199,27 @@
     <p class="ns-kicker"><i class="ns-pulse" aria-hidden="true"></i> <span data-i18n="ns_kicker">Digital encyclopedia · Wave 1–3</span></p>
     <h2 id="nsTitle" data-i18n="ns_title">New Global Encyclopedia Sections</h2>
     <p class="ns-lead" data-i18n="ns_lead">Ten new training, analysis, and rules sections, visible here on the first visit.</p>
-    <div class="ns-grid">
-      <a class="ns-card" href="/en/motifs"><span class="ns-badge" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m12 2 2.1 7.9L22 12l-7.9 2.1L12 22l-2.1-7.9L2 12l7.9-2.1L12 2Z"/></svg></span><span class="ns-copy"><b>Tactical Motifs</b><small>16 motifs plus drills</small></span></a>
-      <a class="ns-card" href="/en/mate-patterns"><span class="ns-badge" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3v4M8 7h8l1 4H7l1-4Zm-2 4h12l1 8H5l1-8Zm-2 10h16"/></svg></span><span class="ns-copy"><b>Checkmate Patterns</b><small>Classic mating nets, step by step</small></span></a>
-      <a class="ns-card" href="/en/opening-trainer"><span class="ns-badge" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 21h13M7 18h11l-1-4-3-2 1-5-4-4-5 3 2 4-3 3 2 5Z"/><path d="m11 7 2 1m-5 5 4-1"/></svg></span><span class="ns-copy"><b>Opening Trainer</b><small>Spaced repetition for opening lines</small></span></a>
-      <a class="ns-card" href="/en/endgames"><span class="ns-badge" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M3 9h18M3 15h18M9 3v18m6-18v18"/></svg></span><span class="ns-copy"><b>Endgames</b><small>Vs Stockfish and tablebases</small></span></a>
-      <a class="ns-card" href="/en/blindfold"><span class="ns-badge" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/><path d="m4 4 16 16"/></svg></span><span class="ns-copy"><b>Blindfold Trainer</b><small>Visualise the board without looking</small></span></a>
-      <a class="ns-card" href="/en/analyze"><span class="ns-badge" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 17c3-10 6-10 9 0s6 10 9 0"/><path d="M3 7h18"/></svg></span><span class="ns-copy"><b>Board Editor &amp; Analysis</b><small>Edit a position and analyse it at once</small></span></a>
-      <a class="ns-card" href="/en/pairing"><span class="ns-badge" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 7h8M8 12h8M8 17h5"/><rect x="4" y="4" width="16" height="16" rx="3"/></svg></span><span class="ns-copy"><b>Tournament Pairing</b><small>Swiss and round-robin draws</small></span></a>
-      <a class="ns-card" href="/en/variants"><span class="ns-badge" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 7h7v7H4zM13 10h7v7h-7z"/><path d="M9 14h6"/></svg></span><span class="ns-copy"><b>Chess960 &amp; Variants</b><small>Chess960 and other playable variants</small></span></a>
-      <a class="ns-card" href="/en/laws"><span class="ns-badge" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4h10v16H7z"/><path d="M10 8h4M10 12h4M10 16h3"/></svg></span><span class="ns-copy"><b>FIDE Laws of Chess</b><small>Official laws in clear language</small></span></a>
-      <a class="ns-card" href="/en/printables"><span class="ns-badge" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 8V4h10v4"/><rect x="5" y="8" width="14" height="8" rx="2"/><path d="M8 16h8v4H8z"/></svg></span><span class="ns-copy"><b>Printable Study Sheets</b><small>Ready-to-print review sheets</small></span></a>
+    <div class="ns-bento">
+      <a class="ns-bento-card hero gold" href="/en/analyze">
+        <span class="ns-badge-pill" data-i18n="ns_badge_engine">STOCKFISH · LIVE ANALYSIS</span>
+        <span class="ns-orb" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 17c3-10 6-10 9 0s6 10 9 0"/><path d="M3 7h18"/></svg></span>
+        <span class="ns-copy"><b data-i18n="ns_analyze">Board Editor &amp; Analysis</b><small data-i18n="ns_analyze_d">Edit a position and analyse it at once</small><span class="ns-cta" data-i18n="ns_open">Open the engine →</span></span>
+        <svg class="ns-holo-art" viewBox="0 0 220 140" aria-hidden="true"><defs><linearGradient id="gAnEn" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f5c451"/><stop offset="1" stop-color="#32e0ff"/></linearGradient></defs><rect x="18" y="18" width="104" height="104" rx="8" fill="none" stroke="url(#gAnEn)" stroke-width="1.4"/><path d="M18 44h104M18 70h104M18 96h104M44 18v104M70 18v104M96 18v104" stroke="rgba(50,224,255,.45)" /><circle cx="70" cy="70" r="16" fill="none" stroke="#f5c451" stroke-width="1.6"/><path d="M138 38h64M138 58h48M138 78h58M138 98h40" stroke="#32e0ff" stroke-width="2" opacity=".8"/><path d="M138 112c18-22 28-8 46-26 10-10 18-6 28-18" fill="none" stroke="#f5c451" stroke-width="2"/></svg>
+      </a>
+      <a class="ns-bento-card hero cyan" href="/en/opening-trainer">
+        <span class="ns-badge-pill" data-i18n="ns_badge_srs">SPACED REPETITION · LINES</span>
+        <span class="ns-orb" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 21h13M7 18h11l-1-4-3-2 1-5-4-4-5 3 2 4-3 3 2 5Z"/><path d="m11 7 2 1m-5 5 4-1"/></svg></span>
+        <span class="ns-copy"><b data-i18n="ns_otrainer">Opening Trainer</b><small data-i18n="ns_otrainer_d">Spaced repetition for opening lines</small><span class="ns-cta" data-i18n="ns_open_train">Start training →</span></span>
+        <svg class="ns-holo-art" viewBox="0 0 220 140" aria-hidden="true"><circle cx="110" cy="70" r="46" fill="none" stroke="#32e0ff" stroke-width="1.4"/><circle cx="110" cy="70" r="28" fill="none" stroke="#f5c451" stroke-width="1.4"/><circle cx="110" cy="70" r="10" fill="#32e0ff"/><path d="M110 24v18M110 98v18M64 70h18M138 70h18" stroke="#f5c451" stroke-width="1.6"/><path d="M48 108c22-10 38-34 62-34s40 24 62 34" fill="none" stroke="rgba(50,224,255,.7)" stroke-width="1.5"/></svg>
+      </a>
+      <a class="ns-bento-card medium violet" href="/en/motifs"><span class="ns-orb" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m12 2 2.1 7.9L22 12l-7.9 2.1L12 22l-2.1-7.9L2 12l7.9-2.1L12 2Z"/></svg></span><span class="ns-copy"><b data-i18n="ns_motifs">Tactical Motifs</b><small data-i18n="ns_motifs_d">16 motifs plus drills</small></span></a>
+      <a class="ns-bento-card medium amber" href="/en/mate-patterns"><span class="ns-orb" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3v4M8 7h8l1 4H7l1-4Zm-2 4h12l1 8H5l1-8Zm-2 10h16"/></svg></span><span class="ns-copy"><b data-i18n="ns_mates">Checkmate Patterns</b><small data-i18n="ns_mates_d">Classic mating nets, step by step</small></span></a>
+      <a class="ns-bento-card medium emerald" href="/en/endgames"><span class="ns-orb" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M3 9h18M3 15h18M9 3v18m6-18v18"/></svg></span><span class="ns-copy"><b data-i18n="ns_endgames">Endgames</b><small data-i18n="ns_endgames_d">Vs Stockfish and tablebases</small></span></a>
+      <a class="ns-bento-card medium cyan" href="/en/blindfold"><span class="ns-orb" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/><path d="m4 4 16 16"/></svg></span><span class="ns-copy"><b data-i18n="ns_blindfold">Blindfold Trainer</b><small data-i18n="ns_blindfold_d">Visualise the board without looking</small></span></a>
+      <a class="ns-bento-card compact gold" href="/en/pairing"><span class="ns-orb" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 7h8M8 12h8M8 17h5"/><rect x="4" y="4" width="16" height="16" rx="3"/></svg></span><span class="ns-copy"><b data-i18n="ns_pairing">Tournament Pairing</b><small data-i18n="ns_pairing_d">Swiss and round-robin draws</small></span></a>
+      <a class="ns-bento-card compact violet" href="/en/variants"><span class="ns-orb" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 7h7v7H4zM13 10h7v7h-7z"/><path d="M9 14h6"/></svg></span><span class="ns-copy"><b data-i18n="ns_variants">Chess960 &amp; Variants</b><small data-i18n="ns_variants_d">Chess960 and other playable variants</small></span></a>
+      <a class="ns-bento-card compact emerald" href="/en/laws"><span class="ns-orb" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4h10v16H7z"/><path d="M10 8h4M10 12h4M10 16h3"/></svg></span><span class="ns-copy"><b data-i18n="ns_laws">FIDE Laws of Chess</b><small data-i18n="ns_laws_d">Official laws in clear language</small></span></a>
+      <a class="ns-bento-card compact amber" href="/en/printables"><span class="ns-orb" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 8V4h10v4"/><rect x="5" y="8" width="14" height="8" rx="2"/><path d="M8 16h8v4H8z"/></svg></span><span class="ns-copy"><b data-i18n="ns_print">Printable Study Sheets</b><small data-i18n="ns_print_d">Ready-to-print review sheets</small></span></a>
     </div>
   </div>
 </section>
@@ -517,6 +542,7 @@
   <script src="/sami-colors.js?v=101" data-site="shatranj" data-name="Shatranj Encyclopedia" data-icon="/brand/shatranj-v1/header.webp" defer></script>
 <script src="/sami-color-icon.js?v=10" defer></script>
 <script src="/digital-hub.js?v=5" defer></script>
+<script src="/futuristic-bg.js?v=20261226f" defer></script>
 <script src="/fresh-check.js" defer></script>
 </body>
 </html>

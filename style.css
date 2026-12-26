@@ -1,7 +1,7 @@
 @import url("https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;800;900&family=Plus+Jakarta+Sans:wght@500;700;800&display=swap");
 /* Site styles. Cairo + Plus Jakarta Sans with system fallbacks. */
 :root{
-  --bg:#050a14; --bg2:#0a1326; --panel:#0e1a30; --panel2:#12223d;
+  --bg:#040711; --bg2:#070d1c; --panel:#0a1224; --panel2:#101c34;
   --ink:#f4f8ff; --muted:#b6cce4; --line:#2a4468;
   --green:#1aa7c4; --green2:#0d6f8c; --gold:#f5c451; --gold2:#d4a63a;
   --warn:#f0a24a; --ok:#3fbf8f; --bad:#e46a5a;
@@ -11,7 +11,7 @@
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
 body{
-  margin:0; background:linear-gradient(180deg,#050a14 0%,#0a1326 55%,#050a14 100%);
+  margin:0; background:linear-gradient(180deg,#040711 0%,#070d1c 55%,#040711 100%);
   color:var(--ink);
   font-family:"Cairo","Segoe UI","Noto Sans Arabic",Tahoma,Arial,sans-serif;
   font-size:1.125rem; line-height:1.75; letter-spacing:0;
