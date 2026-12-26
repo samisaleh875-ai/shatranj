@@ -26,7 +26,8 @@
     temerald:{name:"زمرد البطولة",mode:"dark",bg:"#07140f",card:"#163026",ink:"#eef8f2",muted:"#b7d0c4",accent:"#3dcf8e",accent2:"#7ee0b0",hd1:"#0e2a1e",hd2:"#1b4a34",onHd:"#fdf9ee"},
     sapphire:{name:"ياقوت ليلي عميق",mode:"dark",bg:"#07101c",card:"#152033",ink:"#eef4fb",muted:"#b4c4d6",accent:"#5aa2ff",accent2:"#8cbcff",hd1:"#10243f",hd2:"#1b3d68",onHd:"#fdf9ee"},
     ivory:{name:"رق عاجي دافئ",mode:"light",bg:"#f6efe0",card:"#fffaf1",ink:"#1b1710",muted:"#5a5144",accent:"#8a5a12",accent2:"#6d460c",hd1:"#5a3b10",hd2:"#6e4a16",onHd:"#fdf9ee"},
-    velvet:{name:"مخمل منتصف الليل",mode:"dark",bg:"#120814",card:"#241628",ink:"#f6eef8",muted:"#cbb8d0",accent:"#d48cff",accent2:"#e4b3ff",hd1:"#2a1433",hd2:"#4a2458",onHd:"#fdf9ee"}
+    velvet:{name:"مخمل منتصف الليل",mode:"dark",bg:"#120814",card:"#241628",ink:"#f6eef8",muted:"#cbb8d0",accent:"#d48cff",accent2:"#e4b3ff",hd1:"#2a1433",hd2:"#4a2458",onHd:"#fdf9ee"},
+    digital:{name:"رقمي حديث",mode:"dark",bg:"#060d18",card:"#102038",ink:"#f4f8ff",muted:"#b9d0e6",accent:"#38e0ff",accent2:"#f0c05a",hd1:"#0a1628",hd2:"#16304c",onHd:"#f4f8ff"}
   };
 
   /* ترحيل أسماء الباليتات القديمة لسمة من الـ16 */
@@ -35,7 +36,7 @@
     night:'night',cream:'cream',mint:'mint',graphite:'graphite',plum:'plum',forest:'forest',
     ocean:'ocean',lavender:'lavender',peach:'peach',slate:'slate',warmgray:'warmgray',
     coolgray:'coolgray',paper:'paper',obsidian:'obsidian',temerald:'temerald',
-    sapphire:'sapphire',ivory:'ivory',velvet:'velvet'};
+    sapphire:'sapphire',ivory:'ivory',velvet:'velvet',digital:'digital'};
   function canon(id) {
     if (!id) return null;
     var k = ALIAS[id] || id;
@@ -110,6 +111,27 @@
         animation-iteration-count:1 !important;transition-duration:.01ms !important;
       }
     }
+    html[data-jqt="digital"] body:not(#_nx){
+      background-color:#060d18 !important;
+      background-image:
+        radial-gradient(ellipse at 10% -12%,rgba(56,224,255,.32),transparent 34rem),
+        radial-gradient(ellipse at 92% -4%,rgba(240,192,90,.20),transparent 28rem),
+        linear-gradient(180deg,#060d18,#0a1628 50%,#060d18),
+        linear-gradient(rgba(56,224,255,.075) 1px,transparent 1px),
+        linear-gradient(90deg,rgba(56,224,255,.075) 1px,transparent 1px) !important;
+      background-size:auto,auto,auto,32px 32px,32px 32px !important;
+      color:#f4f8ff !important;
+    }
+    html[data-jqt="digital"] .dh-card:not(#_nx),
+    html[data-jqt="digital"] .dh-console:not(#_nx),
+    html[data-jqt="digital"] .ns-card:not(#_nx),
+    html[data-jqt="digital"] .idxgrid a:not(#_nx){
+      background-image:linear-gradient(145deg,#12283f,#0b1a2c) !important;
+      background-color:#102038 !important;
+      border-color:rgba(56,224,255,.30) !important;
+      color:#f4f8ff !important;
+      box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 14px 30px rgba(0,0,0,.26) !important;
+    }
   `;
 
   var WAVE3_CSS = [
@@ -117,7 +139,8 @@
     'html[data-jqt="temerald"]{color-scheme:dark;--si-bg:#07140f;--si-bg2:#10241b;--si-card:#163026;--si-soft:#123024;--si-line:#2d4a3c;--si-ink:#eef8f2;--si-muted:#b7d0c4;--si-surface:#163026;--si-surface2:#123024;--si-hd1:#0e2a1e;--si-hd2:#1b4a34;--si-on-hd:#fdf9ee;--si-on-accent:#062016;--t-bg1:#07140f;--t-bg2:#10241b;--t-card:#163026;--t-soft:#123024;--t-line:#2d4a3c;--t-ink:#eef8f2;--t-muted:#b7d0c4;--t-accent:#3dcf8e;--t-accent2:#7ee0b0;--chess-square-light:#c9d8cc;--chess-square-dark:#2a6a4c;--chess-square-frame:#05100c;--chess-board-frame:#05100c;--chess-square-label-light:#243028;--chess-square-label-dark:#fdf9ee;--chess-square-select:rgba(61,207,142,.5);--chess-square-last:rgba(24,132,105,.34);--chess-square-hint:rgba(61,207,142,.92)}',
     'html[data-jqt="sapphire"]{color-scheme:dark;--si-bg:#07101c;--si-bg2:#101a2b;--si-card:#152033;--si-soft:#13243a;--si-line:#2c415c;--si-ink:#eef4fb;--si-muted:#b4c4d6;--si-surface:#152033;--si-surface2:#13243a;--si-hd1:#10243f;--si-hd2:#1b3d68;--si-on-hd:#fdf9ee;--si-on-accent:#071422;--t-bg1:#07101c;--t-bg2:#101a2b;--t-card:#152033;--t-soft:#13243a;--t-line:#2c415c;--t-ink:#eef4fb;--t-muted:#b4c4d6;--t-accent:#5aa2ff;--t-accent2:#8cbcff;--chess-square-light:#c5d2e2;--chess-square-dark:#2d5688;--chess-square-frame:#050b14;--chess-board-frame:#050b14;--chess-square-label-light:#243044;--chess-square-label-dark:#fdf9ee;--chess-square-select:rgba(90,162,255,.5);--chess-square-last:rgba(24,132,105,.34);--chess-square-hint:rgba(90,162,255,.92)}',
     'html[data-jqt="ivory"]{color-scheme:light;--si-bg:#f6efe0;--si-bg2:#ebe2d0;--si-card:#fffaf1;--si-soft:#efe4cf;--si-line:#d4c6ae;--si-ink:#1b1710;--si-muted:#5a5144;--si-surface:#fffaf1;--si-surface2:#efe4cf;--si-hd1:#5a3b10;--si-hd2:#6e4a16;--si-on-hd:#fdf9ee;--si-on-accent:#fdf9ee;--t-bg1:#f6efe0;--t-bg2:#ebe2d0;--t-card:#fffaf1;--t-soft:#efe4cf;--t-line:#d4c6ae;--t-ink:#1b1710;--t-muted:#5a5144;--t-accent:#8a5a12;--t-accent2:#6d460c;--chess-square-light:#fbf6ea;--chess-square-dark:#b08958;--chess-square-frame:#4a3210;--chess-board-frame:#4a3210;--chess-square-label-light:#5a4a32;--chess-square-label-dark:#1b1710;--chess-square-select:rgba(138,90,18,.4);--chess-square-last:rgba(24,132,105,.28);--chess-square-hint:rgba(138,90,18,.85)}',
-    'html[data-jqt="velvet"]{color-scheme:dark;--si-bg:#120814;--si-bg2:#1c1020;--si-card:#241628;--si-soft:#2a1830;--si-line:#463050;--si-ink:#f6eef8;--si-muted:#cbb8d0;--si-surface:#241628;--si-surface2:#2a1830;--si-hd1:#2a1433;--si-hd2:#4a2458;--si-on-hd:#fdf9ee;--si-on-accent:#1a0c20;--t-bg1:#120814;--t-bg2:#1c1020;--t-card:#241628;--t-soft:#2a1830;--t-line:#463050;--t-ink:#f6eef8;--t-muted:#cbb8d0;--t-accent:#d48cff;--t-accent2:#e4b3ff;--chess-square-light:#d8c8de;--chess-square-dark:#6a3d78;--chess-square-frame:#0c0610;--chess-board-frame:#0c0610;--chess-square-label-light:#2c2030;--chess-square-label-dark:#fdf9ee;--chess-square-select:rgba(212,140,255,.5);--chess-square-last:rgba(24,132,105,.34);--chess-square-hint:rgba(212,140,255,.92)}'
+    'html[data-jqt="velvet"]{color-scheme:dark;--si-bg:#120814;--si-bg2:#1c1020;--si-card:#241628;--si-soft:#2a1830;--si-line:#463050;--si-ink:#f6eef8;--si-muted:#cbb8d0;--si-surface:#241628;--si-surface2:#2a1830;--si-hd1:#2a1433;--si-hd2:#4a2458;--si-on-hd:#fdf9ee;--si-on-accent:#1a0c20;--t-bg1:#120814;--t-bg2:#1c1020;--t-card:#241628;--t-soft:#2a1830;--t-line:#463050;--t-ink:#f6eef8;--t-muted:#cbb8d0;--t-accent:#d48cff;--t-accent2:#e4b3ff;--chess-square-light:#d8c8de;--chess-square-dark:#6a3d78;--chess-square-frame:#0c0610;--chess-board-frame:#0c0610;--chess-square-label-light:#2c2030;--chess-square-label-dark:#fdf9ee;--chess-square-select:rgba(212,140,255,.5);--chess-square-last:rgba(24,132,105,.34);--chess-square-hint:rgba(212,140,255,.92)}',
+    'html[data-jqt="digital"]{color-scheme:dark;--si-bg:#060d18;--si-bg2:#0a1628;--si-card:#102038;--si-soft:#16304c;--si-line:#2a4a6c;--si-ink:#f4f8ff;--si-muted:#b9d0e6;--si-surface:#102038;--si-surface2:#16304c;--si-hd1:#0a1628;--si-hd2:#16304c;--si-on-hd:#f4f8ff;--si-on-accent:#041521;--t-bg1:#060d18;--t-bg2:#0a1628;--t-card:#102038;--t-soft:#16304c;--t-line:#2a4a6c;--t-ink:#f4f8ff;--t-muted:#b9d0e6;--t-accent:#38e0ff;--t-accent2:#f0c05a;--chess-square-light:#d5e6f2;--chess-square-dark:#1d5f86;--chess-square-frame:#040910;--chess-board-frame:#040910;--chess-square-label-light:#1a3348;--chess-square-label-dark:#f4f8ff;--chess-square-select:rgba(240,192,90,.58);--chess-square-last:rgba(56,224,255,.28);--chess-square-hint:rgba(240,192,90,.92)}'
   ].join('\n');
 
   function style() {
@@ -157,6 +180,22 @@
   /* تهيئة أول تحميل: مزامنة data-theme مع الباليتة المحفوظة أو الممرّرة من سكربت التوافق المبكر.
      من دون ذلك تبقى قواعد الوضع الفاتح/الداكن الخاصة بالمكونات خارج نمط الألوان الأساسي. */
   var cur = canon(saved || document.documentElement.getAttribute('data-jqt'));
+  if (!cur) {
+    var explicitLight = false;
+    try {
+      var prefs = JSON.parse(localStorage.getItem('sami.a11y.v2') || '{}');
+      if (prefs && prefs.appearance === 'light') explicitLight = true;
+      var themePref = localStorage.getItem('sh_theme');
+      if (themePref) {
+        try { themePref = JSON.parse(themePref); } catch (eTheme) {}
+        if (themePref === 'light') explicitLight = true;
+      }
+    } catch (ePref) {}
+    if (!explicitLight) {
+      apply('digital', { persist: false });
+      cur = 'digital';
+    }
+  }
   if (cur) {
     var initialMode = PALETTES[cur].mode;
     document.documentElement.setAttribute('data-jqt', cur);
@@ -320,7 +359,7 @@
   function toggleMode() {
     var k = canon(document.documentElement.getAttribute('data-jqt'));
     var m = modeOf(k) || 'light';
-    var target = (m === 'dark') ? 'cream' : 'night';
+    var target = (m === 'dark') ? 'cream' : 'digital';
     apply(target);
     document.dispatchEvent(new CustomEvent('sami:appearance-change', { detail: { appearance: modeOf(target) } }));
     document.dispatchEvent(new CustomEvent('sami:theme', { detail: { theme: target, name: PALETTES[target].name } }));

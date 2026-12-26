@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1920" viewBox="0 0 1080 1920">
+  <defs>
+    <radialGradient id="c" cx="18%" cy="8%" r="55%"><stop offset="0" stop-color="#38e0ff" stop-opacity=".55"/><stop offset="1" stop-color="#060d18" stop-opacity="0"/></radialGradient>
+    <radialGradient id="g" cx="88%" cy="6%" r="48%"><stop offset="0" stop-color="#f0c05a" stop-opacity=".42"/><stop offset="1" stop-color="#060d18" stop-opacity="0"/></radialGradient>
+    <linearGradient id="b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#060d18"/><stop offset=".55" stop-color="#0a1628"/><stop offset="1" stop-color="#060d18"/></linearGradient>
+  </defs>
+  <rect width="1080" height="1920" fill="url(#b)"/>
+  <rect width="1080" height="1920" fill="url(#c)"/>
+  <rect width="1080" height="1920" fill="url(#g)"/>
+  <g fill="none" stroke="#38e0ff" stroke-opacity=".16" stroke-width="1">
+    <path d="M0 80h1080M0 160h1080M0 240h1080M0 320h1080M0 400h1080M0 480h1080M0 560h1080M0 640h1080M0 720h1080M0 800h1080M0 880h1080M0 960h1080M0 1040h1080M0 1120h1080M0 1200h1080M0 1280h1080M0 1360h1080M0 1440h1080M0 1520h1080M0 1600h1080M0 1680h1080M0 1760h1080M0 1840h1080"/>
+    <path d="M80 0v1920M160 0v1920M240 0v1920M320 0v1920M400 0v1920M480 0v1920M560 0v1920M640 0v1920M720 0v1920M800 0v1920M880 0v1920M960 0v1920"/>
+  </g>
+  <circle cx="540" cy="980" r="210" fill="none" stroke="#f0c05a" stroke-width="3" opacity=".55"/>
+  <circle cx="540" cy="980" r="148" fill="none" stroke="#38e0ff" stroke-width="2" opacity=".45"/>
+</svg>
