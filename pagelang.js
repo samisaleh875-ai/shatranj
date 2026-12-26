@@ -42,7 +42,7 @@
     'فلاديمير كرامنيك':'Vladimir Kramnik','ميخائيل بوتفنيك':'Mikhail Botvinnik','فاسيلي سميسلوف':'Vasily Smyslov',
     'تيجران بيتروسيان':'Tigran Petrosian','بوريس سباسكي':'Boris Spassky','خوسيه راؤول كابابلانكا':'José Raúl Capablanca',
     'ألكسندر أليخين':'Alexander Alekhine','ماكس أويفي':'Max Euwe','إيمانويل لاسكر':'Emanuel Lasker',
-    'فيلهلم شتاينيتز':'Wilhelm Steinitz','دينج ليرين':'Ding Liren','جوكيش دوماراجو':'Gukesh Dommaraju',
+    'فيلهلم شتاينيتز':'Wilhelm Steinitz','دينج ليرين':'Ding Liren','جوكيش دوماراجو':'Gukesh Dommaraju','جافوخير سينداروف':'Javokhir Sindarov',
     /* الافتتاحيات */
     'الصقلية':'The Sicilian','الإيطالية':'The Italian','الإسبانية':'The Spanish','الفرنسية':'The French',
     'الكارو-كان':'The Caro-Kann','الهندية الملكية':"The King's Indian",'النمر الهندي':'The Nimzo-Indian',
@@ -134,7 +134,7 @@
     '. الكود المصدري عند الأصل:': '. The source code is at the original project:',
     '. التحليل بيتم على جهازك ومفيش حاجة بتتبعت لأي حد.': '. The analysis runs on your device and nothing is sent to anyone.',
     '— الموقف قدامك زي ما كان قدام البطل، وانت تختار النقلة، والموقع يقولك ليه صح أو غلط.': '— the position in front of you as the champion saw it, you pick the move, and the site tells you why it is right or wrong.',
-    'جوكيش بيدافع عن اللقب دلوقتي في جنيف بسويسرا ضد الأوزبكي جافوخير سينداروف، في مباراة من 24 نوفمبر لـ12 ديسمبر 2026. القايمة فوق بتعكس اللقب لحد آخر مباراة اتحسمت (سنغافورة 2024).': "Gukesh is defending the title now in Geneva, Switzerland against Uzbekistan's Javokhir Sindarov, in a match running from 24 November to 12 December 2026. The list above reflects the title up to the last match decided (Singapore 2024).",
+    'جافوخير سينداروف كسب جوكيش دوماراجو ٧٫٥–٥٫٥ في جنيف بسويسرا، وحسم اللقب يوم 10 ديسمبر 2026 في الجولة 13. سينداروف هو بطل العالم رقم 19 من 2026، وجوكيش كان البطل رقم 18 من 2024 لـ2026.': "Javokhir Sindarov beat Gukesh Dommaraju 7½–5½ in Geneva, Switzerland, and clinched the title on 10 December 2026 in game 13. Sindarov is the 19th world champion (2026–present). Gukesh was the 18th world champion (2024–2026).",
     'بطل العالم': 'World Champion',
     '، وخصم فيشر في أشهر مباراة في التاريخ.': ", and Fischer's opponent in the most famous match in history.",
     'المعلومات في الصفحات دي متطابقة مع المراجع العامة:': 'The information on these pages matches the public references:',

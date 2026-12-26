@@ -373,7 +373,7 @@ function fill(d){
     if(d.result&&d.result!=='*'){t+=en?' · result '+d.result:' · النتيجة '+d.result.replace('-','–');}
     line.textContent=t;
   }
-  if(mv){mv.textContent=n?(en?(n+' moves played'):(num(n)+' نقلة اتلعبت')):(en?'No moves yet — the round has not started.':'مفيش نقلات لسه — الجولة ما بدأتش.');}
+  if(mv){mv.textContent=n?(en?(n+' moves played'):(num(n)+' نقلة اتلعبت')):(en?'The 2026 World Championship is over: Javokhir Sindarov beat Gukesh 7½–5½ on 10 December 2026 in Geneva.':'انتهت بطولة العالم 2026: جافوخير سينداروف كسب جوكيش ٧٫٥–٥٫٥ يوم 10 ديسمبر 2026 في جنيف.');}
   if(up&&d.fetchedAt){up.textContent=en?('Data updated: '+cairo(d.fetchedAt)+' Cairo time'):('آخر تحديث للبيانات: '+cairo(d.fetchedAt)+' بتوقيت القاهرة');}
   if(fl){fl.textContent=d.live?(en?'Live now':'مباشر الآن'):(en?'No round in play':'مفيش جولة جارية دلوقتي');}
 }
@@ -404,10 +404,10 @@ document.addEventListener('visibilitychange',function(){if(!document.hidden){tic
   <div class="wrap">
     <p class="small" data-i18n="footer_tagline">Shatranj Encyclopedia — completely free</p>
     <p class="small muted mt-note" data-i18n="mt_note"></p>
-    <a class="foot-one" href="https://rawabti.pages.dev" rel="noopener">All my links</a>
+    <a class="foot-one" href="https://samisaleh875-ai.github.io/rawabti/" rel="noopener">All my links</a>
     <p class="small ftr-rights">© <span id="year">2026</span> Sami Saleh — All rights reserved.</p>
     <div class="flinks">
-      <a class="foot-one" href="https://rawabti.pages.dev" rel="noopener">All links</a>
+      <a class="foot-one" href="https://samisaleh875-ai.github.io/rawabti/" rel="noopener">All links</a>
       <a href="/about" data-i18n="nav_about">About the app</a>
       <a href="/rights" data-i18n="nav_rights">Copyright</a>
       <a href="/privacy" data-i18n="nav_privacy">Privacy</a>
