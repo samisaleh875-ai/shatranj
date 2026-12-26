@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head><script>try{var s=localStorage.getItem("sami.a11y.v2"),p=null;if(s){try{p=(JSON.parse(s)||{}).palette}catch(e){}}if(!p)p=localStorage.getItem("jq_theme");if(p&&/^(bronze|sky|gold|emerald)$/.test(p))document.documentElement.setAttribute("data-jqt",p);}catch(e){}</script><script>try{var _q=(location.search.match(/[?&]lang=([a-z]{2})/)||[])[1];var _f=document.documentElement.getAttribute("data-force-lang");var _d=(document.documentElement.getAttribute("lang")||"ar").slice(0,2);var _l=_f||_q||localStorage.getItem("sc_lang")||_d;window.__langReady=function(){document.documentElement.removeAttribute("data-i18n-pending");};if(_l&&_l!=="ar"&&_l!==_d){document.documentElement.setAttribute("data-i18n-pending","1");var _st=document.createElement("style");_st.textContent="html[data-i18n-pending] body>*:not(script):not(style){visibility:hidden}"+"html[data-i18n-pending] body::before{content:\"\";position:fixed;left:50%;top:45%;width:34px;height:34px;margin:-17px 0 0 -17px;border:3px solid rgba(128,128,128,.28);border-top-color:var(--gold,#e0b552);border-radius:50%;animation:lspin .8s linear infinite;z-index:9999}"+"@keyframes lspin{to{transform:rotate(360deg)}}";(document.head||document.documentElement).appendChild(_st);window.__LANG_PRELOAD_P=fetch("/lang/"+_l+".json").then(function(r){return r.ok?r.json():null;}).then(function(j){return j?{code:_l,dict:j}:null;}).catch(function(){return null;});setTimeout(function(){try{window.__langReady();}catch(e){}},3000);}}catch(e){}</script>
-<meta name="build" content="dev">
+<meta name="build" content="source">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title data-title-key="tools_01">أدوات الشطرنج: حاسبة إيلو، قاعدة المربع، عارض FEN | موسوعة الشطرنج</title>
@@ -39,6 +39,7 @@
 <script>try{var _k='sami.a11y.v1';if(!localStorage.getItem(_k)){var f=parseInt(localStorage.getItem('sc_fs')||'0',10)||0;var c=localStorage.getItem('sc_hc')==='1';if(f||c){localStorage.setItem(_k,JSON.stringify({index:Math.min(6,f+1),contrast:c}));}}var _t=localStorage.getItem('sc_theme');if((_t==='light'||_t==='dark')&&!localStorage.getItem('sh_theme')){localStorage.setItem('sh_theme',JSON.stringify(_t));}}catch(e){}</script><script src="/colors-bridge.js"></script><script defer src="/sami-a11y.js?v=3.0" data-mount="accessibility-slot" data-side="start"></script>
 <link rel="alternate" hreflang="ar" href="https://mawso3at-alshatranj.pages.dev/tools"><link rel="alternate" hreflang="en" href="https://mawso3at-alshatranj.pages.dev/en/tools"><link rel="alternate" hreflang="x-default" href="https://mawso3at-alshatranj.pages.dev/tools">
 <link rel="stylesheet" href="/sami-color-icon.css?v=3">
+<link rel="stylesheet" href="/motifs.css?v=1">
 </head>
 <body data-page="books">
 <a class="skip" href="#main" data-i18n="skip">تخطَّ إلى المحتوى</a>
@@ -150,6 +151,30 @@
         <div class="tool-out" id="eloOut"></div>
       </article>
 
+      <article class="card tool-card" id="perf">
+        <h2>حاسبة تقييم الأداء وفق الاتحاد الدولي</h2>
+        <p class="small muted">أدخل تقييمات الخصوم مفصولة بمسافات، أو اكتفِ بمتوسط التقييم. ثم أدخل مجموع النقاط وعدد المباريات، أو نسبة النتيجة مباشرة.</p>
+        <div class="tool-row">
+          <label class="tool-wide">تقييمات الخصوم
+            <input id="perfList" type="text" dir="ltr" placeholder="1800 1750 1900 1680" spellcheck="false">
+          </label>
+          <label>متوسط تقييم الخصوم <input id="perfAvg" type="number" inputmode="numeric" value="1800" min="100" max="3000" step="1"></label>
+          <label>مجموع النقاط <input id="perfScore" type="number" inputmode="decimal" value="3.5" min="0" max="30" step="0.5"></label>
+          <label>عدد المباريات <input id="perfGames" type="number" inputmode="numeric" value="7" min="1" max="30" step="1"></label>
+          <label>أو النسبة المئوية <input id="perfPct" type="number" inputmode="decimal" placeholder="50" min="0" max="100" step="0.1"></label>
+        </div>
+        <div class="tool-out" id="perfOut"></div>
+      </article>
+
+      <article class="card tool-card" id="expected">
+        <h2>جدول النتيجة المتوقعة</h2>
+        <p class="small muted">يوضح الجدول النسبة المتوقعة بحسب فرق التقييم. أدخل تقييمك ليظهر تقييم الخصم المقابل لكل فرق.</p>
+        <div class="tool-row">
+          <label>تقييمك <input id="expMe" type="number" inputmode="numeric" value="1600" min="100" max="3000" step="1"></label>
+        </div>
+        <div class="tool-out" id="expOut"></div>
+      </article>
+
       <article class="card tool-card" id="square">
         <h2 data-i18n="tools_09">حاسبة قاعدة المربع</h2>
         <p class="small muted" data-i18n="tools_10">اختار مربع البيدق ومربع ملك الخصم، وشوف المربع مرسوم على الرقعة وهل الملك بيلحق البيدق ولا لأ.</p>
@@ -184,6 +209,12 @@
         <div class="tool-out" id="fenOut"></div>
       </article>
 
+
+      <article class="card tool-card" id="editor">
+        <h2>محرر الرقعة</h2>
+        <p class="small muted">ضع أي موقف على الرقعة، اضبط الدور وحقوق التبييت، ثم انسخ FEN أو صدّر PGN أو شارك رابط الموقف.</p>
+        <p><a class="btn" href="/analyze#editor">افتح محرر الرقعة</a></p>
+      </article>
 
       <article class="card tool-card" id="clock">
         <h2>ساعة شطرنج</h2>

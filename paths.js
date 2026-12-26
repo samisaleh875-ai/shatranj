@@ -8,8 +8,15 @@
   var lockedNote = document.getElementById('ptLockedNote');
   var statusEl = document.getElementById('ptStatus');
   if (!box) return;
+  var EN = (document.documentElement.getAttribute('data-force-lang') === 'en') || /^\/en(\/|$)/.test(location.pathname);
+  function L(ar, en) { return EN ? en : ar; }
+  function hrefOf(path) {
+    if (!EN) return path;
+    if (path === '/studies' || path === '/motifs') return path === '/motifs' ? '/en/motifs' : '/studies';
+    return '/en' + path;
+  }
 
-  var TRACKS = [
+  var TRACKS_AR = [
     {
       id: 'tactic',
       title: 'مسار التكتيك',
@@ -63,6 +70,71 @@
     }
   ];
 
+  var TRACKS_EN = [
+    {
+      id: 'tactic',
+      title: 'Tactics track',
+      desc: 'Start with the quick rules, then learn check and tactic patterns, and finish by reviewing your mistakes.',
+      steps: [
+        { t: 'Rules in one session', d: 'If you are just starting: piece moves, check and castling.', href: '/rules' },
+        { t: 'Coordinate trainer', d: 'Learn the squares quickly before anything else.', href: '/coords' },
+        { t: 'Rated puzzles — easy and medium', d: 'Start from a puzzle near your rating, and take one hint only if you need it.', href: '/puzzles' },
+        { t: 'Tactical motifs', d: 'Fork, pin, skewer and discovered attack.', href: '/motifs' },
+        { t: 'Mate in 3', d: 'Practice calculating short combinations.', href: '/mate3' },
+        { t: 'Review a game you lost', d: 'Find the move that cost you the game and save it in Studies.', href: '/game-review' }
+      ]
+    },
+    {
+      id: 'strategy',
+      title: 'Strategy track',
+      desc: 'General principles, common mistakes, and how to read an opening as an idea rather than a list of moves.',
+      steps: [
+        { t: 'Playing principles', d: 'The centre, piece development and king safety.', href: '/rules' },
+        { t: 'Common mistakes', d: 'Errors that repeat in ordinary games.', href: '/mistakes' },
+        { t: 'Openings encyclopedia', d: 'Read the idea of each opening before you play it.', href: '/openings' },
+        { t: 'Opening tree', d: 'See the branches and continuations.', href: '/opening-tree' },
+        { t: 'Opening explorer', d: 'Play the moves yourself and see the position name and ECO code.', href: '/opening-explorer' },
+        { t: 'Save a position in Studies', d: 'Keep the positions you want to revisit.', href: '/studies' }
+      ]
+    },
+    {
+      id: 'endgame',
+      title: 'Endgame track',
+      desc: 'The phase that most often decides the game, and the one most often skipped in training.',
+      steps: [
+        { t: 'Endgame encyclopedia', d: 'Endgame types and their rules.', href: '/endgames' },
+        { t: 'Impossible positions', d: 'Practice on hard and surprising positions.', href: '/impossible' },
+        { t: 'Endgame puzzle training', d: 'Choose the endgame theme in puzzles.', href: '/puzzles' },
+        { t: 'Review an ending you played', d: 'A game review shows endgame mistakes clearly.', href: '/game-review' },
+        { t: 'The coach', d: 'A simple explanation when you get stuck.', href: '/coach' }
+      ]
+    },
+    {
+      id: 'opening',
+      title: 'Opening track',
+      desc: 'From opening principles to choosing an opening you can play with confidence.',
+      steps: [
+        { t: 'Opening principles', d: 'Why we develop pieces and occupy the centre.', href: '/rules' },
+        { t: 'Openings encyclopedia', d: 'Names, codes and ideas.', href: '/openings' },
+        { t: 'Opening tree', d: 'Continuations of each opening.', href: '/opening-tree' },
+        { t: 'Opening explorer', d: 'Try the moves and see the position.', href: '/opening-explorer' },
+        { t: 'Guess the opening', d: 'A quick quiz on opening names.', href: '/opening-quiz' },
+        { t: 'The coach', d: 'A short explanation of the plan you are playing.', href: '/coach' }
+      ]
+    }
+  ];
+
+  var TRACKS = (EN ? TRACKS_EN : TRACKS_AR).map(function (track) {
+    return {
+      id: track.id,
+      title: track.title,
+      desc: track.desc,
+      steps: track.steps.map(function (s) {
+        return { t: s.t, d: s.d, href: hrefOf(s.href) };
+      })
+    };
+  });
+
   function readProgress() {
     var raw = null;
     try { raw = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) { raw = null; }
@@ -91,7 +163,7 @@
       head.appendChild(el('h2', '', track.title));
       var done = 0;
       track.steps.forEach(function (s, i) { if (prog[track.id] && prog[track.id][i]) done++; });
-      head.appendChild(el('span', 'pt-count', num(done) + ' من ' + num(track.steps.length)));
+      head.appendChild(el('span', 'pt-count', num(done) + L(' من ', ' of ') + num(track.steps.length)));
       card.appendChild(head);
       card.appendChild(el('p', 'small muted', track.desc));
 
@@ -107,7 +179,7 @@
         var cb = el('input');
         cb.type = 'checkbox';
         cb.checked = !!(prog[track.id] && prog[track.id][i]);
-        cb.setAttribute('aria-label', 'تم إنجاز: ' + s.t);
+        cb.setAttribute('aria-label', L('تم إنجاز: ', 'Completed: ') + s.t);
         cb.addEventListener('change', function () {
           var p = readProgress();
           if (!p[track.id]) p[track.id] = {};
@@ -118,7 +190,7 @@
         var body = el('div', 'pt-body');
         body.appendChild(el('b', '', s.t));
         body.appendChild(el('span', 'small muted', s.d));
-        var a = el('a', '', 'افتح');
+        var a = el('a', '', L('افتح', 'Open'));
         a.href = s.href;
         body.appendChild(a);
         li.appendChild(cb);
@@ -132,7 +204,7 @@
     });
 
     if (statusEl) {
-      statusEl.textContent = 'خلصت ' + num(totalDone) + ' من ' + num(totalSteps) + ' خطوة في المسارات الأربعة.';
+      statusEl.textContent = L('أكملت ', 'You completed ') + num(totalDone) + L(' من ', ' of ') + num(totalSteps) + L(' خطوة في المسارات الأربعة.', ' steps across the four tracks.');
     }
   }
 

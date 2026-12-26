@@ -10,7 +10,11 @@
 
   function $(id) { return document.getElementById(id); }
   function el(tag, cls, txt) { var d = document.createElement(tag); if (cls) d.className = cls; if (txt != null) d.textContent = txt; return d; }
-  function ar(n) { return String(n).replace(/[0-9]/g, function (d) { return '٠١٢٣٤٥٦٧٨٩'[+d]; }); }
+  var EN = (document.documentElement.getAttribute('data-force-lang') === 'en') || /^\/en(\/|$)/.test(location.pathname);
+  function L(a, e) { return EN ? e : a; }
+  var LEVEL_EN = { 1: 'Beginner', 2: 'Learner', 3: 'Intermediate', 4: 'Advanced', 5: 'Skilled', 6: 'Strong', 7: 'Expert', 8: 'Professional', 9: 'Master', 10: 'Grandmaster', 11: 'Elite', 12: 'Legendary' };
+  function levelName(lv) { return EN ? (LEVEL_EN[lv.n] || lv.name) : lv.name; }
+  function ar(n) { return EN ? String(n) : String(n).replace(/[0-9]/g, function (d) { return '٠١٢٣٤٥٦٧٨٩'[+d]; }); }
 
   /* ---------- الحساب: لو مسجّل دخول، التقدّم بيتخزن في مساحة خاصة بالحساب ---------- */
   var user = null;
@@ -74,7 +78,7 @@
     var doneLevels = 0;
     for (var i = 1; i <= DATA.length; i++) if (isDone(i)) doneLevels++;
     $('lvCurNum').textContent = ar(cur);
-    $('lvCurName').textContent = DATA[cur - 1] ? DATA[cur - 1].name : '';
+    $('lvCurName').textContent = DATA[cur - 1] ? levelName(DATA[cur - 1]) : '';
     $('lvDoneLevels').textContent = ar(doneLevels);
     $('lvTotalLevels').textContent = ar(DATA.length);
     $('lvSolvedTotal').textContent = ar(totalSolved());
@@ -83,7 +87,7 @@
     var bar = $('lvBar');
     bar.style.width = pct + '%';
     bar.parentNode.setAttribute('aria-valuenow', String(pct));
-    $('lvBarPct').textContent = ar(pct) + '٪';
+    $('lvBarPct').textContent = ar(pct) + (EN ? '%' : '٪');
   }
 
   function paintMap() {
@@ -95,8 +99,8 @@
       var head = el('div', 'lv-card-head');
       head.appendChild(el('span', 'lv-num', ar(lv.n)));
       var tt = el('div', 'lv-tt');
-      tt.appendChild(el('h3', null, lv.name));
-      tt.appendChild(el('p', 'lv-range', 'من ' + ar(lv.lo) + ' إلى ' + ar(lv.hi - 1)));
+      tt.appendChild(el('h3', null, levelName(lv)));
+      tt.appendChild(el('p', 'lv-range', L('من ', 'From ') + ar(lv.lo) + L(' إلى ', ' to ') + ar(lv.hi - 1)));
       head.appendChild(tt);
       card.appendChild(head);
 
@@ -107,16 +111,16 @@
       fill.style.width = Math.round(100 * sc / lv.puzzles.length) + '%';
       track.appendChild(fill);
       prog.appendChild(track);
-      prog.appendChild(el('span', 'lv-count', ar(sc) + ' من ' + ar(lv.puzzles.length)));
+      prog.appendChild(el('span', 'lv-count', ar(sc) + L(' من ', ' of ') + ar(lv.puzzles.length)));
       card.appendChild(prog);
 
       var state_ = el('p', 'lv-state');
-      if (done) state_.textContent = 'مكتمل ✓';
-      else if (open) state_.textContent = sc > 0 ? 'مفتوح — كمّل من مكانك' : 'مفتوح — ابدأ';
-      else state_.textContent = 'مقفول — يتفتح بعد إتمام المستوى ' + ar(lv.n - 1);
+      if (done) state_.textContent = L('مكتمل ✓', 'Completed ✓');
+      else if (open) state_.textContent = sc > 0 ? L('مفتوح — تابع من موضعك', 'Open — continue where you left off') : L('مفتوح — ابدأ', 'Open — start');
+      else state_.textContent = L('مغلق — يُفتح بعد إتمام المستوى ', 'Locked — opens after completing level ') + ar(lv.n - 1);
       card.appendChild(state_);
 
-      var btn = el('button', 'btn ' + (open ? (done ? 'btn-ghost' : 'btn-primary') : 'btn-ghost lv-btn-locked'), done ? 'العب تاني' : (open ? 'ابدأ المستوى' : 'مقفول'));
+      var btn = el('button', 'btn ' + (open ? (done ? 'btn-ghost' : 'btn-primary') : 'btn-ghost lv-btn-locked'), done ? L('العب مرة أخرى', 'Play again') : (open ? L('ابدأ المستوى', 'Start level') : L('مغلق', 'Locked')));
       btn.type = 'button';
       btn.setAttribute('data-level', String(lv.n));
       if (!open) { btn.disabled = true; btn.setAttribute('aria-disabled', 'true'); }
@@ -136,7 +140,7 @@
     $('lvPlayScreen').hidden = false;
     $('lvHero').hidden = true;
     $('lvDoneBox').hidden = true;
-    $('lvPlayTitle').textContent = 'المستوى ' + ar(n) + ' — ' + curLevel.name;
+    $('lvPlayTitle').textContent = L('المستوى ', 'Level ') + ar(n) + ' — ' + levelName(curLevel);
     idx = firstUnsolved(n);
     if (!pp) {
       pp = new window.Chess.PuzzlePlayer($('lvPlayRoot'), []);
@@ -161,19 +165,19 @@
     if (!p) return;
     wrong = 0;
     pp.load({ id: p.id, fen: p.fen, moves: p.moves, tier: 'level', rating: p.rating });
-    $('status').textContent = 'دورك: لاقي أفضل نقلة.';
+    $('status').textContent = L('دورك: ابحث عن أفضل نقلة.', 'Your turn: find the best move.');
     $('status').className = 'status info lv-status';
     paintPlayProgress();
     $('lvNext').hidden = true;
     $('lvShowSol').hidden = false;
     $('lvHint').hidden = false;
-    $('lvSolvedNote').hidden = true;
+    if ($('lvSolvedNote')) $('lvSolvedNote').hidden = true;
   }
 
   function paintPlayProgress() {
     var sc = solvedCount(curLevel.n);
     solvedThis = sc;
-    $('lvPlayCount').textContent = ar(sc) + ' من ' + ar(curLevel.puzzles.length);
+    $('lvPlayCount').textContent = ar(sc) + L(' من ', ' of ') + ar(curLevel.puzzles.length);
     var fill = $('lvPlayFill');
     fill.style.width = Math.round(100 * sc / curLevel.puzzles.length) + '%';
     var dots = $('lvDots');
@@ -183,7 +187,7 @@
     curLevel.puzzles.forEach(function (p, i) {
       var d = el('button', 'lv-dot' + (solvedIds[p.id] ? ' ok' : '') + (i === idx ? ' cur' : ''), ar(i + 1));
       d.type = 'button';
-      d.setAttribute('aria-label', 'لغز ' + ar(i + 1) + (solvedIds[p.id] ? ' — محلول' : ''));
+      d.setAttribute('aria-label', L('لغز ', 'Puzzle ') + ar(i + 1) + (solvedIds[p.id] ? L(' — محلول', ' — solved') : ''));
       d.addEventListener('click', function () { idx = i; loadPuzzle(); });
       dots.appendChild(d);
     });
@@ -198,7 +202,7 @@
     paintPlayProgress();
     paintHero();
     paintMap();
-    $('status').textContent = 'صح! اللغز اتحل.';
+    $('status').textContent = L('صحيح! حُلّ اللغز.', 'Correct! Puzzle solved.');
     $('status').className = 'status ok lv-status';
     $('lvNext').hidden = false;
     $('lvNext').focus();
@@ -215,21 +219,21 @@
     var box = $('lvDoneBox');
     box.hidden = false;
     var passed = sc >= PASS;
-    $('lvDoneTitle').textContent = passed ? 'خلصت المستوى ' + ar(curLevel.n) + ' ✓' : 'لسه محتاج ' + ar(PASS - sc) + ' ألغاز';
+    $('lvDoneTitle').textContent = passed ? L('أكملت المستوى ', 'You completed level ') + ar(curLevel.n) + ' ✓' : L('ما زلت تحتاج ', 'You still need ') + ar(PASS - sc) + L(' ألغاز', ' puzzles');
     $('lvDoneText').textContent = passed
-      ? 'حليت ' + ar(sc) + ' من ' + ar(total) + '. المستوى ' + ar(curLevel.n + 1) + ' اتفتح.'
-      : 'حليت ' + ar(sc) + ' من ' + ar(total) + '. محتاج ' + ar(PASS) + ' على الأقل عشان المستوى اللي بعده يتفتح.';
+      ? L('حللت ', 'You solved ') + ar(sc) + L(' من ', ' of ') + ar(total) + L('. فُتح المستوى ', '. Level ') + ar(curLevel.n + 1) + L('.', ' is now open.')
+      : L('حللت ', 'You solved ') + ar(sc) + L(' من ', ' of ') + ar(total) + L('. تحتاج ', '. You need at least ') + ar(PASS) + L(' على الأقل حتى يُفتح المستوى التالي.', ' to unlock the next level.');
     var b = $('lvDoneBtn');
     if (passed && curLevel.n < DATA.length) {
-      b.textContent = 'المستوى ' + ar(curLevel.n + 1) + ' ←';
+      b.textContent = L('المستوى ', 'Level ') + ar(curLevel.n + 1);
       b.onclick = function () { openLevel(curLevel.n + 1); };
       b.hidden = false;
     } else if (passed) {
-      b.textContent = 'رجوع للمستويات';
+      b.textContent = L('العودة إلى المستويات', 'Back to levels');
       b.onclick = backToMap;
       b.hidden = false;
     } else {
-      b.textContent = 'أعد المحاولة';
+      b.textContent = L('أعد المحاولة', 'Try again');
       b.onclick = function () { idx = firstUnsolved(curLevel.n); $('lvDoneBox').hidden = true; loadPuzzle(); };
       b.hidden = false;
     }
@@ -249,11 +253,11 @@
     paintHero(); paintMap();
     $('lvBack').addEventListener('click', backToMap);
     $('lvNext').addEventListener('click', nextPuzzle);
-    $('lvHint').addEventListener('click', function () { pp.hint(); $('status').textContent = 'دي القطعة اللي محتاجة تتحرك.'; });
+    $('lvHint').addEventListener('click', function () { pp.hint(); $('status').textContent = L('هذه القطعة التي تحتاج إلى الحركة.', 'This is the piece that needs to move.'); });
     $('lvShowSol').addEventListener('click', function () {
       pp.solution();
       var mv = curLevel.puzzles[idx].moves.trim().split(/\s+/).slice(1);
-      $('status').textContent = 'الحل: ' + mv.join(' ← ') + ' (اللغز ده مش بيتحسب محلول)';
+      $('status').textContent = L('الحل: ', 'Solution: ') + mv.join(EN ? ' → ' : ' ← ') + L(' (هذا اللغز لا يُحسب محلولًا)', ' (this puzzle is not counted as solved)');
       $('status').className = 'status bad lv-status';
       $('lvNext').hidden = false;
       $('lvShowSol').hidden = true;
