@@ -1855,3 +1855,74 @@ footer.site{
     padding-block:6px;
   }
 }
+
+/* Wave 3 digital visual layer: ambient light, chess-grid texture, living UI.
+   Chrome 109 safe: every color-mix() is preceded by a solid fallback. */
+html body{
+  background-color:var(--bg);
+  background-image:
+    radial-gradient(ellipse at 10% -8%,rgba(78,195,255,.14),transparent 36rem),
+    radial-gradient(ellipse at 92% 0%,rgba(224,181,82,.10),transparent 30rem),
+    linear-gradient(180deg,var(--bg),var(--bg2) 52%,var(--bg)),
+    linear-gradient(rgba(255,255,255,.018) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(255,255,255,.018) 1px,transparent 1px);
+  background-size:auto,auto,auto,28px 28px,28px 28px;
+  background-attachment:fixed,fixed,scroll,scroll,scroll;
+}
+html[data-theme="light"] body{
+  background-image:
+    radial-gradient(ellipse at 10% -8%,rgba(22,110,160,.10),transparent 36rem),
+    radial-gradient(ellipse at 92% 0%,rgba(160,110,30,.08),transparent 30rem),
+    linear-gradient(180deg,var(--bg),var(--bg2) 52%,var(--bg)),
+    linear-gradient(rgba(20,40,55,.035) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(20,40,55,.035) 1px,transparent 1px);
+}
+header.site{
+  box-shadow:0 10px 28px rgba(0,0,0,.18),inset 0 -1px rgba(255,255,255,.04);
+}
+.hero,.w3-hero,section.band:first-of-type{
+  position:relative;
+}
+.card,.panel,.tool-card,.volcard,.w3-card,.print-sheet{
+  box-shadow:0 1px 0 rgba(255,255,255,.04),0 12px 28px rgba(0,0,0,.16);
+  transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease;
+}
+.card:hover,.volcard:hover,.w3-card:hover{
+  transform:translateY(-2px);
+  box-shadow:0 1px 0 rgba(255,255,255,.05),0 16px 34px rgba(0,0,0,.20);
+}
+h1,h2,h3{letter-spacing:-.012em}
+html[lang="ar"] body{line-height:1.85}
+html[lang="en"] body{line-height:1.7}
+.w3-pill,.badge,.enc-tag{
+  border-radius:999px;
+  box-shadow:inset 0 0 0 1px var(--line);
+}
+.btn,.themebtn,.langsel,button{
+  transition:transform .16s ease,box-shadow .16s ease,border-color .16s ease,background-color .16s ease;
+}
+.btn:hover,.themebtn:hover{transform:translateY(-1px)}
+:where(a,button,input,select,textarea,[tabindex]):focus-visible{
+  outline:2px solid var(--t-accent,var(--gold));
+  outline-offset:3px;
+}
+@media(prefers-reduced-motion:reduce){
+  html body{background-attachment:scroll}
+  .card,.panel,.tool-card,.volcard,.w3-card,.print-sheet,.btn,.themebtn,.langsel,button{
+    transition:none!important;transform:none!important;
+  }
+}
+/* Grouped-nav fallback: keep each menu inside the viewport when navgroups.css
+   is missing. Production dropdown rules load later and still own open/close. */
+nav.main .navg{
+  min-width:0;
+  max-width:100%;
+}
+nav.main .navg-list{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:2px;
+  min-width:0;
+  max-width:100%;
+}
