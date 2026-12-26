@@ -4,6 +4,37 @@
   'use strict';
   var MAP = {
     'مستويات الألغاز':'Puzzle levels','مسار المستويات':'Level path',
+    'تدريب التصوّر':'Visualisation trainer','إحصائياتي':'My stats','مولّد القرعة':'Pairing generator',
+    'قوانين الشطرنج':'Laws of Chess','شطرنج 960 والأنواع':'Chess960 and variants','شطرنج ٩٦٠ والأنواع':'Chess960 and variants',
+    'أوراق الدراسة':'Study sheets','عارض الافتتاحيات':'Opening explorer','مدرّب الافتتاحيات':'Opening trainer',
+    'مدرب الألغاز':'Puzzle trainer','دروس فيديو':'Video lessons','آراء واقتراحات':'Feedback and suggestions',
+    'الأنماط التكتيكية':'Tactical Motifs','١٦ نمطًا مع تدريبات':'16 motifs plus drills',
+    'أنماط الكش مات':'Checkmate Patterns','شبكات المات الأشهر خطوة بخطوة':'Classic mating nets, step by step',
+    'تكرار متباعد لحفظ الخطوط':'Spaced repetition for opening lines',
+    'موسوعة النهايات':'Endgames','ضد ستوكفيش وجداول النهايات':'Vs Stockfish and tablebases',
+    'تخيّل الرقعة دون النظر إليها':'Visualise the board without looking',
+    'محرّر الرقعة والتحليل':'Board Editor & Analysis','حرّر الموقف وحلّله فورًا':'Edit a position and analyse it at once',
+    'مولّد قرعة البطولات':'Tournament Pairing','نظام سويسري ودوري كامل':'Swiss and round-robin draws',
+    'شطرنج ٩٦٠ وأنواع أخرى للعب':'Chess960 and other playable variants',
+    'قوانين الشطرنج FIDE':'FIDE Laws of Chess','القوانين الرسمية بصياغة واضحة':'Official laws in clear language',
+    'أوراق المذاكرة للطباعة':'Printable Study Sheets','أوراق جاهزة للطباعة والمراجعة':'Ready-to-print review sheets',
+    'أقسام الموسوعة العالمية الجديدة':'New Global Encyclopedia Sections',
+    'عشرة أقسام جديدة للتدريب والتحليل والقوانين، ظاهرة هنا مباشرة من أول زيارة.':'Ten new training, analysis, and rules sections, visible here on the first visit.',
+    'الموسوعة الرقمية · الموجة ١–٣':'Digital encyclopedia · Wave 1–3',
+    'فهرس الموسوعة':'Encyclopedia index','كل الدروس':'All lessons','موسوعة الافتتاحيات':'Openings encyclopedia',
+    'التكتيكات':'Tactics','أبطال العالم':'World champions','أساطير الشطرنج':'Chess legends','تاريخ الشطرنج':'History of chess',
+    'قواعد اللعب':'Rules of play','مصطلحات الشطرنج':'Chess glossary','الكتب والمكتبة':'Books and library',
+    'المتحف':'Museum','البطولات':'Tournaments','أخبار الشطرنج':'Chess news','فيديو ودروس':'Videos and lessons',
+    'خلفيات':'Wallpapers','الألغاز':'Puzzles','تحليل ومحرر الرقعة':'Analysis and board editor',
+    'لغز اليوم':'Puzzle of the day','تعلّم من الصفر':'Learn from zero','خطة تدريب':'Training plan',
+    'كل الأدوات':'All tools','مدرّب الإحداثيات':'Coordinate trainer','كش مات في ٣':'Mate in 3','كش مات في 3':'Mate in 3',
+    'شجرة الافتتاحيات':'Opening tree','اختبار':'Quiz','أخطاء شائعة':'Common mistakes','إحصاءات':'Stats',
+    'لوحة الصدارة':'Leaderboard','English version':'English version','بحث':'Search','ملف اللاعب':'Player profile',
+    'اللعب الحي':'Live play','إحصاءات الافتتاحيات':'Opening stats',
+    'الرقعة والقطع — البداية':'Board and pieces — the start','الكش والمات والتبييت':'Check, mate and castling',
+    'قيمة القطع والتبادل':'Piece values and trading','تسجيل النقلات وقراءة المباريات':'Notation and reading games',
+    'مبادئ الافتتاح':'Opening principles','الشوكة والتثبيت':'The fork and the pin','إزاي تفكر في نقلة':'How to think about a move',
+    'مولّد القرعة':'Pairing generator',
 
     /* أسماء الأبطال */
     'ماجنوس كارلسن':'Magnus Carlsen','جاري كاسباروف':'Garry Kasparov','بوبي فيشر':'Bobby Fischer',
@@ -456,9 +487,9 @@ var COACH={"المدرّب العربي": "The Arabic coach", "خلصت": "Done"
     return s;
   }
   function catfix(s) {
-    Object.keys(CATS).forEach(function (k) {
-      if (s.indexOf(k) !== -1) s = s.split(k).join(CATS[k]);
-    });
+    /* Exact whole-string matches only. Substring replacement used to turn
+       مدرّب الافتتاحيات into مدرّب الopenings and موسوعة النهايات into موسوعة الendgames. */
+    if (CATS[s]) return CATS[s];
     return s;
   }
 
@@ -533,10 +564,8 @@ var COACH={"المدرّب العربي": "The Arabic coach", "خلصت": "Done"
     for (var i = 0; i < RULES.length; i++) {
       if (RULES[i][0].test(s)) return tailfix(s.replace(RULES[i][0], RULES[i][1]));
     }
-    if (s.length <= 40) {
-      var cf = catfix(s);
-      if (cf !== s) return cf;
-    }
+    var cf = catfix(s);
+    if (cf !== s) return cf;
     return null;
   }
 

@@ -234,7 +234,7 @@
       var empty = document.createElement('li');
       empty.className = 'muted';
       var emptyText = T('play_no_moves');
-      if (!emptyText || emptyText === 'play_no_moves') emptyText = 'لم تُسجّل أي نقلة بعد.';
+      if (!emptyText || emptyText === 'play_no_moves') emptyText = ((document.documentElement.lang || 'ar').slice(0, 2) === 'en') ? 'No moves yet' : 'لم تُسجّل أي نقلة بعد.';
       empty.textContent = emptyText;
       elMoveList.appendChild(empty);
       return;
@@ -476,7 +476,7 @@
 
   /* Keyboard operation for the live game board: arrows move by visible squares; Enter/Space selects. */
   boardEl.setAttribute('tabindex', '0');
-  boardEl.setAttribute('aria-label', 'لوحة الشطرنج. استخدم الأسهم للتنقل بين المربعات، ثم Enter أو المسافة للاختيار.');
+  boardEl.setAttribute('aria-label', ((document.documentElement.lang || 'ar').slice(0, 2) === 'en') ? 'Chess board. Use the arrow keys to move between squares, then Enter or Space to select.' : 'لوحة الشطرنج. استخدم الأسهم للتنقل بين المربعات، ثم Enter أو المسافة للاختيار.');
   boardEl.addEventListener('keydown', function (e) {
     var keys = ['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Enter', ' '];
     if (keys.indexOf(e.key) < 0) return;
