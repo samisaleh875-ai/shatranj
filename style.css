@@ -343,7 +343,7 @@ table.champs tr.era-row td{color:var(--muted);font-size:.92rem;background:rgba(2
     border:1px solid var(--line);border-radius:12px;background:var(--panel);
     color:var(--ink);font-size:1.3rem;line-height:1;cursor:pointer
   }
-  .navtoggle:hover,.navtoggle:focus-visible{border-color:var(--gold);color:var(--gold);outline:none}
+  .navtoggle:hover,.navtoggle:focus-visible{border-color:var(--gold);color:var(--gold)}
   nav.main{
     display:none;position:absolute;inset-inline-start:0;inset-inline-end:0;top:100%;
     flex-direction:column;flex-wrap:nowrap;gap:0;padding:4px 0 10px;
@@ -450,7 +450,8 @@ html[data-theme="light"] .sq-track{background:#e8e2d3}
   padding:0;border:1px solid var(--line);border-radius:12px;background:var(--panel);
   color:var(--ink);font-size:1.15rem;line-height:1;cursor:pointer
 }
-.themebtn:hover,.themebtn:focus-visible{border-color:var(--gold);color:var(--gold);outline:none}
+.themebtn:hover,.themebtn:focus-visible{border-color:var(--gold);color:var(--gold)}
+.themebtn:focus-visible,.navtoggle:focus-visible,.langsel:focus-visible,.apk-hdr:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 
 /* نقلة اليوم */
 .dm-choices{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}
@@ -1832,4 +1833,25 @@ footer.site{
   :where(.toolbar .btn,.filters .btn,.actions .btn){max-width:100%;white-space:normal}
   :where(table){font-size:.92em}
   :where(th,td){padding:8px 7px}
+}
+@media(max-width:911px){
+  footer.site .flinks a,
+  nav.langlinks a,
+  header.site nav.main a,
+  header.site nav.main .navg-b,
+  .btn, a.btn, button.btn{
+    min-height:44px;
+    display:inline-flex;
+    align-items:center;
+  }
+  footer.site .flinks a{padding:8px 4px}
+  nav.langlinks a{padding:8px 10px}
+  .chip, .tab, .sq-opt, .dm-choice{min-height:44px}
+  header.site .brand{min-height:44px}
+  main a:not(.btn):not(.brand){
+    min-height:44px;
+    display:inline-flex;
+    align-items:center;
+    padding-block:6px;
+  }
 }
