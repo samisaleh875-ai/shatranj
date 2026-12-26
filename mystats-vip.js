@@ -12,9 +12,11 @@
   var planBox = $('msPlan'), planLocked = $('msPlanLocked');
   var badgesBox = $('msBadges'), noteEl = $('msVipNote');
   var PLAN_KEY = 'sc.weeklyplan.v1';
+  var EN = (document.documentElement.lang === 'en') || /^\/en(\/|$)/.test(location.pathname);
+  function T(ar, en) { return EN ? en : ar; }
 
   function num(n) {
-    try { return Number(n || 0).toLocaleString('ar-EG-u-nu-latn'); } catch (e) { return String(n || 0); }
+    try { return Number(n || 0).toLocaleString(EN ? 'en-GB' : 'ar-EG-u-nu-latn'); } catch (e) { return String(n || 0); }
   }
   function pct(a, b) { return b ? Math.round(100 * a / b) + '%' : '—'; }
 
@@ -44,7 +46,7 @@
     if (advBox) advBox.hidden = true;
     if (planBox) planBox.hidden = true;
     if (badgesBox) badgesBox.innerHTML = '';
-    if (noteEl) noteEl.textContent = 'الشارات بتفتح مع الاشتراك المميز.';
+    if (noteEl) noteEl.textContent = T('الشارات بتفتح مع الاشتراك المميز.', 'Badges open with the VIP subscription.');
   }
 
   function el(tag, cls, text) {
@@ -58,8 +60,8 @@
     var byTc = {}, byOpp = {}, i;
     for (i = 0; i < games.length; i++) {
       var g = games[i];
-      var tc = g.time_control || 'غير محدد';
-      var opp = (g.opp_label || 'غير محدد').trim();
+      var tc = g.time_control || T('غير محدد', 'Unspecified');
+      var opp = (g.opp_label || T('غير محدد', 'Unspecified')).trim();
       if (!byTc[tc]) byTc[tc] = { n: 0, w: 0, d: 0, l: 0 };
       if (!byOpp[opp]) byOpp[opp] = { n: 0, w: 0, d: 0, l: 0 };
       byTc[tc].n++; byOpp[opp].n++;
@@ -86,10 +88,10 @@
 
     advBox.innerHTML = '';
     var kpi = el('div', 'ms-kpi');
-    [['آخر ' + num(recent.length) + ' مباراة', (net >= 0 ? '+' : '') + num(net) + ' تقييم'],
-     ['أفضل مباراة', (best > 0 ? '+' : '') + num(best)],
-     ['أضعف وقت', worstTc ? worstTc.tc : '—'],
-     ['عدد المباريات المسجّلة', num(games.length)]].forEach(function (pair) {
+    [[T('آخر ', 'Last ') + num(recent.length) + T(' مباراة', ' games'), (net >= 0 ? '+' : '') + num(net) + T(' تقييم', ' rating')],
+     [T('أفضل مباراة', 'Best game'), (best > 0 ? '+' : '') + num(best)],
+     [T('أضعف وقت', 'Weakest time control'), worstTc ? worstTc.tc : '—'],
+     [T('عدد المباريات المسجّلة', 'Recorded games'), num(games.length)]].forEach(function (pair) {
       var d = el('div');
       d.appendChild(el('b', '', pair[1]));
       d.appendChild(el('span', 'small muted', pair[0]));
@@ -97,14 +99,15 @@
     });
     advBox.appendChild(kpi);
 
-    advBox.appendChild(table('حسب الوقت', ['الوقت', 'مباريات', 'فوز', 'تعادل', 'خسارة', 'نسبة الفوز'],
+    advBox.appendChild(table(T('حسب الوقت', 'By time control'), [T('الوقت', 'Time'), T('مباريات', 'Games'), T('فوز', 'Wins'), T('تعادل', 'Draws'), T('خسارة', 'Losses'), T('نسبة الفوز', 'Win rate')],
       Object.keys(byTc).map(function (k) { var r = byTc[k]; return [k, num(r.n), num(r.w), num(r.d), num(r.l), pct(r.w, r.n)]; })));
 
-    advBox.appendChild(table('حسب الخصم', ['الخصم', 'مباريات', 'فوز', 'خسارة', 'نسبة الفوز'],
+    advBox.appendChild(table(T('حسب الخصم', 'By opponent'), [T('الخصم', 'Opponent'), T('مباريات', 'Games'), T('فوز', 'Wins'), T('خسارة', 'Losses'), T('نسبة الفوز', 'Win rate')],
       Object.keys(byOpp).map(function (k) { var r = byOpp[k]; return [k, num(r.n), num(r.w), num(r.l), pct(r.w, r.n)]; })));
 
     var gap = el('p', 'small muted');
-    gap.textContent = 'ملاحظة صريحة: الافتتاحية ونوع الموقف مش مسجّلين في بيانات المباريات على السيرفر دلوقتي، فمفيش أرقام ليهم هنا. لما التسجيل يتوسّع هتظهر في نفس الجدول.';
+    gap.textContent = T('ملاحظة صريحة: الافتتاحية ونوع الموقف مش مسجّلين في بيانات المباريات على السيرفر دلوقتي، فمفيش أرقام ليهم هنا. لما التسجيل يتوسّع هتظهر في نفس الجدول.',
+      'Openings and position types are not stored in the server game records yet, so they are not shown here. They will appear in the same table when recording expands.');
     advBox.appendChild(gap);
     advBox.hidden = false;
     if (advLocked) advLocked.hidden = true;
@@ -114,7 +117,7 @@
   function table(title, headers, rows) {
     var wrap = el('div');
     wrap.appendChild(el('p', 'small muted', title));
-    if (!rows.length) { wrap.appendChild(el('p', 'small muted', 'مفيش بيانات كفاية لسه.')); return wrap; }
+    if (!rows.length) { wrap.appendChild(el('p', 'small muted', T('مفيش بيانات كفاية لسه.', 'Not enough data yet.'))); return wrap; }
     var t = el('table');
     var thead = el('thead'), tr = el('tr');
     headers.forEach(function (h) { tr.appendChild(el('th', '', h)); });
@@ -134,16 +137,16 @@
     var plan = readPlan();
     var tasks = [];
     if (ctx.losses > 0) {
-      tasks.push({ id: 'review', t: 'راجع مباراة خسرتها', d: 'افتح مراجعة المباراة وحلّل الأخطاء النقلات اللي كلّفتك اللعب.', href: '/game-review', label: 'مراجعة مباراة' });
+      tasks.push({ id: 'review', t: T('راجع مباراة خسرتها', 'Review a game you lost'), d: T('افتح مراجعة المباراة وحلّل الأخطاء النقلات اللي كلّفتك اللعب.', 'Open game review and analyse the moves that cost you the game.'), href: EN ? '/en/game-review' : '/game-review', label: T('مراجعة مباراة', 'Game review') });
     }
     tasks.push({
       id: 'tc',
-      t: ctx.worstTc && ctx.worstTc.n ? 'درّب على الوقت اللي بتخسر فيه أكتر: ' + ctx.worstTc.tc : 'درّب على وقت واحد ثابت الأسبوع ده',
-      d: 'حل ألغاز بنفس الوقت اللي بيلعب فيه أكتر، وخد تلميح واحد بس في كل لغز.',
-      href: '/puzzles', label: 'ألغاز'
+      t: ctx.worstTc && ctx.worstTc.n ? T('درّب على الوقت اللي بتخسر فيه أكتر: ', 'Train the time control where you lose most: ') + ctx.worstTc.tc : T('درّب على وقت واحد ثابت الأسبوع ده', 'Train one steady time control this week'),
+      d: T('حل ألغاز بنفس الوقت اللي بيلعب فيه أكتر، وخد تلميح واحد بس في كل لغز.', 'Solve puzzles at the time control you play most, and take only one hint per puzzle.'),
+      href: EN ? '/en/puzzles' : '/puzzles', label: T('ألغاز', 'Puzzles')
     });
-    tasks.push({ id: 'studies', t: 'احفظ موقف من مبارياتك في دراساتي', d: 'افتح التحليل، حمّل موقف، واحفظه عشان ترجع له.', href: '/analyze', label: 'التحليل' });
-    tasks.push({ id: 'endgame', t: 'درس نهايات واحد', d: 'النهايات أكتر حاجة بتتنسي. خد نوع نهاية واحد واتمرن عليه.', href: '/endgames', label: 'النهايات' });
+    tasks.push({ id: 'studies', t: T('احفظ موقف من مبارياتك في دراساتي', 'Save a position from your games in My studies'), d: T('افتح التحليل، حمّل موقف، واحفظه عشان ترجع له.', 'Open analysis, load a position, and save it so you can return to it.'), href: EN ? '/en/analyze' : '/analyze', label: T('التحليل', 'Analysis') });
+    tasks.push({ id: 'endgame', t: T('درس نهايات واحد', 'One endgame lesson'), d: T('النهايات أكتر حاجة بتتنسي. خد نوع نهاية واحد واتمرن عليه.', 'Endgames are easy to forget. Pick one ending type and practise it.'), href: EN ? '/en/endgames' : '/endgames', label: T('النهايات', 'Endgames') });
 
     planBox.innerHTML = '';
     var done = 0;
@@ -175,7 +178,7 @@
     function updateProgress() {
       var n = 0;
       tasks.forEach(function (t) { if (plan.done[t.id]) n++; });
-      prog.textContent = 'خلصت ' + num(n) + ' من ' + num(tasks.length) + ' مهام الأسبوع (' + weekKey() + ').';
+      prog.textContent = T('خلصت ', 'Finished ') + num(n) + T(' من ', ' of ') + num(tasks.length) + T(' مهام الأسبوع (', ' weekly tasks (') + weekKey() + ').';
     }
     updateProgress();
     planBox.hidden = false;
@@ -190,22 +193,22 @@
     var rating = Number(user && user.rating) || 0;
 
     var list = [
-      { id: 'firstwin', t: 'أول فوز', on: wins >= 1, how: 'اكسب مباراة واحدة' },
-      { id: 'ten', t: '١٠ مباريات', on: gamesCount >= 10, how: 'العب ١٠ مباريات' },
-      { id: 'fifty', t: '٥٠ لغز', on: puzzles >= 50, how: 'حل ٥٠ لغز' },
-      { id: 'streak7', t: 'سلسلة ٧ أيام', on: streak >= 7, how: 'حل لغز كل يوم ٧ أيام ورا بعض' },
-      { id: 'r1200', t: 'تقييم ١٢٠٠+', on: rating >= 1200, how: 'وصّل تقييمك لـ١٢٠٠' },
-      { id: 'studies5', t: '٥ دراسات', on: studiesCount >= 5, how: 'احفظ ٥ دراسات في دراساتي' }
+      { id: 'firstwin', t: T('أول فوز', 'First win'), on: wins >= 1, how: T('اكسب مباراة واحدة', 'Win one game') },
+      { id: 'ten', t: T('١٠ مباريات', '10 games'), on: gamesCount >= 10, how: T('العب ١٠ مباريات', 'Play 10 games') },
+      { id: 'fifty', t: T('٥٠ لغز', '50 puzzles'), on: puzzles >= 50, how: T('حل ٥٠ لغز', 'Solve 50 puzzles') },
+      { id: 'streak7', t: T('سلسلة ٧ أيام', '7-day streak'), on: streak >= 7, how: T('حل لغز كل يوم ٧ أيام ورا بعض', 'Solve a puzzle every day for 7 days') },
+      { id: 'r1200', t: T('تقييم ١٢٠٠+', 'Rating 1200+'), on: rating >= 1200, how: T('وصّل تقييمك لـ١٢٠٠', 'Reach a rating of 1200') },
+      { id: 'studies5', t: T('٥ دراسات', '5 studies'), on: studiesCount >= 5, how: T('احفظ ٥ دراسات في دراساتي', 'Save 5 studies') }
     ];
     badgesBox.innerHTML = '';
     var earned = 0;
     list.forEach(function (b) {
       if (b.on) earned++;
       var chip = el('span', 'ms-badge' + (b.on ? ' on' : ''), (b.on ? '★ ' : '☆ ') + b.t);
-      chip.title = b.on ? 'حصلت عليها' : 'لسه: ' + b.how;
+      chip.title = b.on ? T('حصلت عليها', 'Earned') : T('لسه: ', 'Still needed: ') + b.how;
       badgesBox.appendChild(chip);
     });
-    if (noteEl) noteEl.textContent = 'حصلت على ' + num(earned) + ' من ' + num(list.length) + ' شارة. الباقي مكتوب في تفاصيل كل شارة.';
+    if (noteEl) noteEl.textContent = T('حصلت على ', 'You have earned ') + num(earned) + T(' من ', ' of ') + num(list.length) + T(' شارة. الباقي مكتوب في تفاصيل كل شارة.', ' badges. Hover a badge to see how to earn the rest.');
   }
 
   function boot() {
@@ -232,7 +235,7 @@
           });
         })
         .catch(function () {
-          if (noteEl) noteEl.textContent = 'مش قادرين نجيب بياناتك دلوقتي. جرّب تحديث الصفحة.';
+          if (noteEl) noteEl.textContent = T('مش قادرين نجيب بياناتك دلوقتي. جرّب تحديث الصفحة.', 'We cannot load your data right now. Try reloading the page.');
         });
     });
   }

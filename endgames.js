@@ -1,4 +1,4 @@
-/* endgames.js — عرض موسوعة النهايات + تمرين «دورك إنت» على الرقعة. */
+/* endgames.js — endgame encyclopaedia, scripted drills, and play vs Stockfish */
 (function () {
   'use strict';
   var C = window.Chess, DATA = window.Endgames || [];
@@ -32,6 +32,253 @@
     if (curCat !== 'all' && e.cat !== curCat) return false;
     if (!q) return true;
     return (e.title + ' ' + e.goal + ' ' + e.idea).indexOf(q) > -1;
+  }
+
+  function fenOf(p) {
+    var rows = [], r, f, e, s, x;
+    for (r = 0; r < 8; r++) {
+      s = ''; e = 0;
+      for (f = 0; f < 8; f++) {
+        x = p.b[r * 8 + f];
+        if (!x) { e++; continue; }
+        if (e) { s += e; e = 0; }
+        s += x.c === 'w' ? x.t.toUpperCase() : x.t;
+      }
+      if (e) s += e;
+      rows.push(s);
+    }
+    return rows.join('/') + ' ' + p.turn + ' ' + (p.castling || '-') + ' ' + (p.ep != null ? C.sqName(p.ep) : '-') + ' ' + (p.half || 0) + ' ' + (p.full || 1);
+  }
+  function pieceCount(fen) {
+    var b = (fen || '').split(' ')[0] || '', n = 0, i;
+    for (i = 0; i < b.length; i++) if (/[a-zA-Z]/.test(b.charAt(i))) n++;
+    return n;
+  }
+  function uciOf(m) { return C.sqName(m.from) + C.sqName(m.to) + (m.promo || ''); }
+  function parseUci(pos, u) {
+    if (!u || u === '(none)') return null;
+    var L = C.legalMoves(pos), i;
+    for (i = 0; i < L.length; i++) if (uciOf(L[i]) === u) return L[i];
+    for (i = 0; i < L.length; i++) if (C.sqName(L[i].from) + C.sqName(L[i].to) === u.slice(0, 4)) return L[i];
+    return null;
+  }
+  function gameOver(pos) {
+    var legal = C.legalMoves(pos);
+    if (legal.length) return null;
+    if (C.inCheck(pos)) return T('كش مات.', 'Checkmate.');
+    return T('تعادل بالجمود.', 'Stalemate.');
+  }
+
+  var sf = null, sfReady = null;
+  function SF() {
+    this.w = new Worker('/sf/stockfish-18-lite-single.js');
+    this.handlers = [];
+    this.chain = Promise.resolve();
+    var self = this;
+    this.w.onmessage = function (e) {
+      var l = typeof e.data === 'string' ? e.data : '';
+      if (!l) return;
+      for (var i = self.handlers.length - 1; i >= 0; i--) if (self.handlers[i](l)) self.handlers.splice(i, 1);
+    };
+    this.w.onerror = function () { self.broken = true; };
+  }
+  SF.prototype.send = function (s) { this.w.postMessage(s); };
+  SF.prototype.wait = function (token, ms) {
+    var self = this;
+    return new Promise(function (res, rej) {
+      var t = setTimeout(function () { rej(new Error('timeout')); }, ms);
+      self.handlers.push(function (l) { if (l.indexOf(token) === 0) { clearTimeout(t); res(); return true; } return false; });
+    });
+  };
+  SF.prototype.init = function () {
+    var self = this;
+    var a = this.wait('uciok', 60000);
+    this.send('uci');
+    return a.then(function () {
+      self.send('setoption name Threads value 1');
+      self.send('setoption name Hash value 16');
+      var b = self.wait('readyok', 20000);
+      self.send('isready');
+      return b;
+    });
+  };
+  SF.prototype.best = function (fen, ms) {
+    var self = this;
+    var job = function () {
+      return new Promise(function (res) {
+        var h = function (l) {
+          if (l.indexOf('bestmove') === 0) {
+            res(l.split(/\s+/)[1]);
+            return true;
+          }
+          return false;
+        };
+        self.handlers.push(h);
+        self.send('position fen ' + fen);
+        self.send('go movetime ' + (ms || 400));
+      });
+    };
+    var p = this.chain.then(job, job);
+    this.chain = p.catch(function () {});
+    return p;
+  };
+  function ensureSf() {
+    if (sfReady) return sfReady;
+    try {
+      sf = new SF();
+      sfReady = sf.init().catch(function () { sf = null; });
+    } catch (e) {
+      sf = null;
+      sfReady = Promise.resolve();
+    }
+    return sfReady;
+  }
+
+  function tbLookup(fen) {
+    if (pieceCount(fen) > 7) return Promise.resolve(null);
+    return fetch('https://tablebase.lichess.ovh/standard?fen=' + encodeURIComponent(fen), { cache: 'force-cache' })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .catch(function () { return null; });
+  }
+  function tbText(d, fen) {
+    if (!d) return T('تعذّر جلب حكم القاعدة الآن.', 'The tablebase verdict is unavailable right now.');
+    var turn = (fen.split(' ')[1] === 'b') ? T('الأسود', 'Black') : T('الأبيض', 'White');
+    if (d.checkmate) return T('كش مات.', 'Checkmate.');
+    if (d.stalemate) return T('تعادل بالجمود.', 'Draw by stalemate.');
+    if (d.insufficient_material) return T('تعادل لنقص القطع.', 'Draw by insufficient material.');
+    if (d.category === 'win') return T('فوز لصاحب الدور (' + turn + ')', 'Win for the side to move (' + turn + ')');
+    if (d.category === 'loss') return T('خسارة لصاحب الدور (' + turn + ')', 'Loss for the side to move (' + turn + ')');
+    return T('تعادل مع اللعب الصحيح.', 'Draw with correct play.');
+  }
+
+  function attachPlay(box, e) {
+    var wrap = document.createElement('div');
+    wrap.className = 'eg-play';
+    wrap.innerHTML =
+      '<p><button type="button" class="btn eg-sfbtn">' + T('العب ضد المحرك', 'Play vs Stockfish') + '</button></p>' +
+      '<div class="eg-sfpanel" hidden>' +
+      '<p class="small tr-muted">' + T('العب الموقف حتى المات أو التعادل. الحكم يظهر من قاعدة النهايات عندما يكون عدد القطع 7 أو أقل.', 'Play the position to mate or a draw. The tablebase verdict appears when seven or fewer pieces remain.') + '</p>' +
+      '<div class="eg-boardwrap"><div class="board eg-sfboard"></div></div>' +
+      '<p class="eg-tb-live" aria-live="polite"></p>' +
+      '<p class="cl-fb eg-sffb" aria-live="polite"></p>' +
+      '<div class="tr-row">' +
+      '<button type="button" class="btn eg-sfhint">' + T('تلميح', 'Hint') + '</button>' +
+      '<button type="button" class="btn eg-sfundo">' + T('تراجع', 'Undo') + '</button>' +
+      '<button type="button" class="btn eg-sfreset">' + T('من البداية', 'Restart') + '</button>' +
+      '</div></div>';
+    box.appendChild(wrap);
+
+    var panel = wrap.querySelector('.eg-sfpanel');
+    var boardEl = wrap.querySelector('.eg-sfboard');
+    var live = wrap.querySelector('.eg-tb-live');
+    var fb = wrap.querySelector('.eg-sffb');
+    var board = null;
+    var pos = null, stack = [], sel = -1, targets = [], busy = false, user = 'w';
+
+    function render() {
+      if (!board) board = new C.Board(boardEl, { silent: true });
+      board.setFlip(user === 'b');
+      board.render(pos, {
+        sel: sel, targets: targets,
+        check: C.inCheck(pos) ? C.kingSquare(pos.b, pos.turn) : null
+      });
+    }
+    function refreshTb() {
+      var fen = fenOf(pos);
+      live.textContent = T('جارٍ حساب الحكم…', 'Checking the verdict…');
+      tbLookup(fen).then(function (d) {
+        live.textContent = T('الحكم: ', 'Verdict: ') + tbText(d, fen);
+        if (d && d.moves && d.moves[0]) live.textContent += T(' · أفضل نقلة: ', ' · Best move: ') + d.moves[0].san;
+      });
+    }
+    function afterMove() {
+      render();
+      refreshTb();
+      var over = gameOver(pos);
+      if (over) { fb.textContent = over; busy = false; return; }
+      if (pos.turn !== user) engineMove();
+      else { busy = false; fb.textContent = T('دورك.', 'Your move.'); }
+    }
+    function engineMove() {
+      busy = true;
+      fb.textContent = T('المحرك يفكر…', 'The engine is thinking…');
+      var fen = fenOf(pos);
+      ensureSf().then(function () {
+        if (sf && !sf.broken) return sf.best(fen, 450);
+        if (window.AI && window.AI.choose) {
+          var pick = window.AI.choose(pos, { depth: 2 });
+          return pick && pick.move ? uciOf(pick.move) : null;
+        }
+        var legal = C.legalMoves(pos);
+        return legal.length ? uciOf(legal[0]) : null;
+      }).then(function (u) {
+        var mv = parseUci(pos, u);
+        if (mv) { stack.push(fenOf(pos)); pos = C.makeMove(pos, mv); }
+        afterMove();
+      }).catch(function () {
+        busy = false;
+        fb.textContent = T('تعذّر تشغيل المحرك.', 'The engine could not move.');
+      });
+    }
+    function load() {
+      pos = C.parseFEN(e.fen);
+      user = pos.turn;
+      stack = []; sel = -1; targets = []; busy = false;
+      render(); refreshTb();
+      fb.textContent = T('العب ضد Stockfish من هذا الموقف.', 'Play this position against Stockfish.');
+      if (pos.turn !== user) engineMove();
+    }
+
+    wrap.querySelector('.eg-sfbtn').addEventListener('click', function () {
+      panel.hidden = !panel.hidden;
+      if (!panel.hidden) { ensureSf(); load(); }
+    });
+    wrap.querySelector('.eg-sfreset').addEventListener('click', load);
+    wrap.querySelector('.eg-sfundo').addEventListener('click', function () {
+      if (stack.length < 1 || busy) return;
+      pos = C.parseFEN(stack.pop());
+      if (stack.length && pos.turn !== user) pos = C.parseFEN(stack.pop());
+      sel = -1; targets = [];
+      render(); refreshTb();
+    });
+    wrap.querySelector('.eg-sfhint').addEventListener('click', function () {
+      var fen = fenOf(pos);
+      tbLookup(fen).then(function (d) {
+        if (d && d.moves && d.moves[0] && d.moves[0].uci) {
+          var mv = parseUci(pos, d.moves[0].uci);
+          if (mv) { sel = mv.from; targets = [mv.to]; render(); fb.textContent = T('التلميح من القاعدة: ', 'Tablebase hint: ') + d.moves[0].san; return; }
+        }
+        ensureSf().then(function () {
+          if (sf && !sf.broken) return sf.best(fen, 300);
+          return null;
+        }).then(function (u) {
+          var mv = parseUci(pos, u);
+          if (mv) { sel = mv.from; targets = [mv.to]; render(); fb.textContent = T('تلميح المحرك.', 'Engine hint.'); }
+        });
+      });
+    });
+    boardEl.addEventListener('click', function (ev) {
+      if (busy || panel.hidden || !pos || pos.turn !== user) return;
+      var d = ev.target && ev.target.closest ? ev.target.closest('.sq') : null;
+      if (!d) return;
+      var k = parseInt(d.getAttribute('data-sq'), 10);
+      if (sel < 0) {
+        var pce = pos.b[k];
+        if (!pce || pce.c !== user) return;
+        sel = k;
+        targets = C.legalMoves(pos).filter(function (m) { return m.from === k; }).map(function (m) { return m.to; });
+        render(); return;
+      }
+      if (k === sel) { sel = -1; targets = []; render(); return; }
+      if (targets.indexOf(k) < 0) { sel = -1; targets = []; render(); return; }
+      var legal = C.legalMoves(pos), mv = null, i;
+      for (i = 0; i < legal.length; i++) if (legal[i].from === sel && legal[i].to === k) { mv = legal[i]; break; }
+      if (!mv) return;
+      stack.push(fenOf(pos));
+      pos = C.makeMove(pos, mv);
+      sel = -1; targets = [];
+      afterMove();
+    });
   }
 
   function card(e) {
@@ -108,6 +355,7 @@
       pr.querySelector('.cl-again').addEventListener('click', function () { pload(0); });
       pload(0);
     }
+    attachPlay(box, e);
     return box;
   }
 
@@ -125,7 +373,6 @@
     if (window.Tablebase) window.Tablebase.loadAll(root);
     if (window.IntersectionObserver) watchPrac();
   }
-  // إخفاء زر تثبيت التطبيق لما يكون تمرين على الرقعة في الشاشة (نفس سلوك المدرّب)
   function watchPrac() {
     var els = root.querySelectorAll('.eg-prac');
     if (!els.length) return;

@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en" dir="ltr" data-force-lang="en">
 <head><script>try{var s=localStorage.getItem("sami.a11y.v2"),p=null;if(s){try{p=(JSON.parse(s)||{}).palette}catch(e){}}if(!p)p=localStorage.getItem("jq_theme");if(p&&/^(bronze|sky|gold|emerald)$/.test(p))document.documentElement.setAttribute("data-jqt",p);}catch(e){}</script><script>try{var _q=(location.search.match(/[?&]lang=([a-z]{2})/)||[])[1];var _f=document.documentElement.getAttribute("data-force-lang");var _d=(document.documentElement.getAttribute("lang")||"ar").slice(0,2);var _l=_f||_q||localStorage.getItem("sc_lang")||_d;window.__langReady=function(){document.documentElement.removeAttribute("data-i18n-pending");};if(_l&&_l!=="ar"&&_l!==_d){document.documentElement.setAttribute("data-i18n-pending","1");var _st=document.createElement("style");_st.textContent="html[data-i18n-pending] body>*:not(script):not(style){visibility:hidden}"+"html[data-i18n-pending] body::before{content:\"\";position:fixed;left:50%;top:45%;width:34px;height:34px;margin:-17px 0 0 -17px;border:3px solid rgba(128,128,128,.28);border-top-color:var(--gold,#e0b552);border-radius:50%;animation:lspin .8s linear infinite;z-index:9999}"+"@keyframes lspin{to{transform:rotate(360deg)}}";(document.head||document.documentElement).appendChild(_st);window.__LANG_PRELOAD_P=fetch("/lang/"+_l+".json").then(function(r){return r.ok?r.json():null;}).then(function(j){return j?{code:_l,dict:j}:null;}).catch(function(){return null;});setTimeout(function(){try{window.__langReady();}catch(e){}},3000);}}catch(e){}</script>
+<meta name="build" content="dev">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title data-title-key="openings_01">Openings encyclopaedia | Shatranj Encyclopedia</title>
@@ -86,6 +87,7 @@
 <a href="/en/mistakes" data-page="mistakes" data-i18n="nav_mistakes">Common Mistakes</a>
 <a href="/en/museum" data-page="museum" data-i18n="nav_museum">Museum</a>
 <a href="/en/opening-tree" data-page="opening-tree" data-i18n="nav_opening_tree">Opening tree</a>
+<a href="/en/opening-trainer" data-page="opening-trainer">Opening trainer</a>
 <a href="/en/coach" data-page="coach" data-i18n="nav_coach">Coach</a>
 <a href="/en/endgames" data-page="endgames" data-i18n="nav_endgames">Endgames</a>
 <a href="/en/encyclopedia" data-page="enc" data-i18n="nav_enc">Encyclopedia</a>
@@ -126,6 +128,7 @@
     <div class="wrap">
       <h1 data-i18n="openings_02">Openings encyclopaedia</h1>
       <p class="lead" data-i18n="openings_03">A chess openings encyclopaedia: search by name or by moves, see every branch of an opening and the idea behind it, and analyse any position.</p>
+      <p><a class="btn" href="/en/opening-trainer">Train your lines with spaced repetition</a></p>
       <div class="op-grid">
         <div class="panel">
           <div class="board-wrap"><div class="board" id="opBoard"></div></div>
@@ -190,5 +193,6 @@
 <script src="/update.js?v=298" defer></script>
   <script src="/sami-colors.js?v=94" data-site="shatranj" data-name="موسوعة الشطرنج" data-icon="/brand/shatranj-v1/header.webp" defer></script>
 <script src="/sami-color-icon.js?v=4" defer></script>
+<script src="/fresh-check.js" defer></script>
 </body>
 </html>

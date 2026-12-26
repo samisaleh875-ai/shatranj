@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en" dir="ltr" data-force-lang="en">
 <head><script>try{var s=localStorage.getItem("sami.a11y.v2"),p=null;if(s){try{p=(JSON.parse(s)||{}).palette}catch(e){}}if(!p)p=localStorage.getItem("jq_theme");if(p&&/^(bronze|sky|gold|emerald)$/.test(p))document.documentElement.setAttribute("data-jqt",p);}catch(e){}</script><script>try{var _q=(location.search.match(/[?&]lang=([a-z]{2})/)||[])[1];var _f=document.documentElement.getAttribute("data-force-lang");var _d=(document.documentElement.getAttribute("lang")||"ar").slice(0,2);var _l=_f||_q||localStorage.getItem("sc_lang")||_d;window.__langReady=function(){document.documentElement.removeAttribute("data-i18n-pending");};if(_l&&_l!=="ar"&&_l!==_d){document.documentElement.setAttribute("data-i18n-pending","1");var _st=document.createElement("style");_st.textContent="html[data-i18n-pending] body>*:not(script):not(style){visibility:hidden}"+"html[data-i18n-pending] body::before{content:\"\";position:fixed;left:50%;top:45%;width:34px;height:34px;margin:-17px 0 0 -17px;border:3px solid rgba(128,128,128,.28);border-top-color:var(--gold,#e0b552);border-radius:50%;animation:lspin .8s linear infinite;z-index:9999}"+"@keyframes lspin{to{transform:rotate(360deg)}}";(document.head||document.documentElement).appendChild(_st);window.__LANG_PRELOAD_P=fetch("/lang/"+_l+".json").then(function(r){return r.ok?r.json():null;}).then(function(j){return j?{code:_l,dict:j}:null;}).catch(function(){return null;});setTimeout(function(){try{window.__langReady();}catch(e){}},3000);}}catch(e){}</script>
+<meta name="build" content="dev">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title data-title-key="tools_01">Chess Tools: Elo Calculator, Square Rule, FEN Viewer | Shatranj Encyclopedia</title>
@@ -181,6 +182,22 @@
         <div class="tool-out" id="fenOut"></div>
       </article>
 
+      <article class="card tool-card" id="pairing">
+        <h2>Tournament pairing generator</h2>
+        <p class="small muted">Round-robin Berger tables or a Swiss system, with result entry, standings and export.</p>
+        <p><a class="btn" href="/en/pairing">Open the generator</a></p>
+      </article>
+      <article class="card tool-card" id="opening-trainer">
+        <h2>Opening trainer</h2>
+        <p class="small muted">Add lines from the openings database and review them on a Leitner schedule.</p>
+        <p><a class="btn" href="/en/opening-trainer">Open the trainer</a></p>
+      </article>
+      <article class="card tool-card" id="blindfold">
+        <h2>Visualisation trainer</h2>
+        <p class="small muted">Square colour, piece reach and mental replay, with an optional hidden board.</p>
+        <p><a class="btn" href="/en/blindfold">Open the trainer</a></p>
+      </article>
+
       <p class="card small muted"><b data-i18n="tools_16">About the sources:</b> These tools are all the site's own code and calculations, with no material or images from anyone else, so there are no third-party licences. The Elo formula is the official one published by FIDE, and the square rule comes from standard endgame theory.</p>
     </div>
   </section>
@@ -225,5 +242,6 @@
 <script src="/update.js?v=298" defer></script>
   <script src="/sami-colors.js?v=94" data-site="shatranj" data-name="موسوعة الشطرنج" data-icon="/brand/shatranj-v1/header.webp" defer></script>
 <script src="/sami-color-icon.js?v=4" defer></script>
+<script src="/fresh-check.js" defer></script>
 </body>
 </html>
