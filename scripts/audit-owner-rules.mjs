@@ -58,23 +58,23 @@ const sitemap = fs.readFileSync(path.join(ROOT, 'sitemap.xml'), 'utf8');
 if (sitemap.includes('/es/')) add('sitemap.xml', 'sitemap-es', 'sitemap still lists /es/ URLs');
 
 const latest = path.join(ROOT, 'download', 'latest.apk');
-const numbered = path.join(ROOT, 'download', 'ShatranjPro-1.28.1.apk');
+const numbered = path.join(ROOT, 'download', 'ShatranjPro-1.28.2.apk');
 const version = JSON.parse(fs.readFileSync(path.join(ROOT, 'version.json'), 'utf8'));
 if (!fs.existsSync(numbered)) {
-  add('download/ShatranjPro-1.28.1.apk', 'apk-missing', 'numbered 1.28.1 APK is missing');
+  add('download/ShatranjPro-1.28.2.apk', 'apk-missing', 'numbered 1.28.2 APK is missing');
 } else {
   const latestBuf = fs.readFileSync(latest);
   const numberedBuf = fs.readFileSync(numbered);
   const latestHash = crypto.createHash('sha256').update(latestBuf).digest('hex');
   const numberedHash = crypto.createHash('sha256').update(numberedBuf).digest('hex');
   if (latestBuf.length !== numberedBuf.length || latestHash !== numberedHash) {
-    add('download/ShatranjPro-1.28.1.apk', 'apk-mismatch', 'numbered APK is not a byte-for-byte copy of latest.apk');
+    add('download/ShatranjPro-1.28.2.apk', 'apk-mismatch', 'numbered APK is not a byte-for-byte copy of latest.apk');
   }
   if (version.latest?.sha256 !== latestHash || version.latest?.bytes !== latestBuf.length) {
     add('version.json', 'apk-version-mismatch', 'version.json hash/size does not match latest.apk');
   }
-  if (version.latest?.filename !== 'ShatranjPro-1.28.1.apk') {
-    add('version.json', 'apk-filename', 'version.json filename is not ShatranjPro-1.28.1.apk');
+  if (version.latest?.filename !== 'ShatranjPro-1.28.2.apk') {
+    add('version.json', 'apk-filename', 'version.json filename is not ShatranjPro-1.28.2.apk');
   }
 }
 
