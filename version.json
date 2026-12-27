@@ -1,12 +1,22 @@
 {
-  "version": "sc-v376",
-  "built": "2026-12-24T21:10:00+02:00",
+  "version": "sc-v158",
+  "built": "2026-12-27T02:40:00+00:00",
   "latest": {
-    "version": "1.28.1",
+    "version": "1.28.2",
     "url": "/shatranj/download/latest.apk",
-    "bytes": 3984432,
-    "sha256": "366b496c8318595ce4dbe8c111712d67e4ba689ddd9a93a9a32a00c68075d3df",
-    "filename": "ShatranjPro-1.28.1.apk",
-    "date": "2026-12-16"
-  }
+    "bytes": 3636221,
+    "sha256": "ee8cff2071bde9ddccf03995af72c5539c559faec0dfe0c4d5ba0a275f062807",
+    "filename": "ShatranjPro-1.28.2.apk",
+    "date": "2026-12-27"
+  },
+  "schema": 1,
+  "app": "شطرنج برو",
+  "package": "com.shatranjpro.app",
+  "versionCode": 33,
+  "versionName": "1.28.2",
+  "apk": "/shatranj/download/latest.apk",
+  "bytes": 3636221,
+  "sha256": "ee8cff2071bde9ddccf03995af72c5539c559faec0dfe0c4d5ba0a275f062807",
+  "updated": "2026-12-27",
+  "notes": ""
 }
