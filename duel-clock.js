@@ -74,9 +74,19 @@
   function switchSide() {
     if (!running) return;
     if (incMs) left[side] += incMs;
-    side = pos.turn;
+    side = side === 'w' ? 'b' : 'w';
     delayLeft = delayMs;
     paintClocks();
+  }
+  function tapClock(who) {
+    if (left.w <= 0 || left.b <= 0) return;
+    if (!running) {
+      startClock();
+      return;
+    }
+    if (who !== side) return;
+    switchSide();
+    setMsg(L('انتقلت الساعة إلى الطرف الآخر.', 'The clock moved to the other side.'));
   }
   function applyPreset(min, inc, delay) {
     baseMs = min * 60000;
@@ -92,7 +102,12 @@
     sel = -1; targets = []; pending = null;
     paintBoard();
     if (!running) startClock();
-    else switchSide();
+    else {
+      if (incMs) left[side] += incMs;
+      side = pos.turn;
+      delayLeft = delayMs;
+      paintClocks();
+    }
     var legal = C.legalMoves(pos);
     if (!legal.length) {
       running = false; stopLoop();
@@ -134,6 +149,8 @@
     });
   });
   document.getElementById('dcStart').addEventListener('click', startClock);
+  elW.addEventListener('click', function () { tapClock('w'); });
+  elB.addEventListener('click', function () { tapClock('b'); });
   document.getElementById('dcReset').addEventListener('click', reset);
   document.getElementById('dcFs').addEventListener('click', function () {
     var root = document.getElementById('dcRoot');
@@ -160,6 +177,7 @@
     play: function (uci) {
       var mv = W.parseUci(pos, uci);
       if (mv) applyMove(mv);
-    }
+    },
+    tap: tapClock
   };
 })();

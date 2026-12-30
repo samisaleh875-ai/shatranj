@@ -2,8 +2,12 @@
 .w6-clockgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
 .w6-clock{
   min-height:120px;border-radius:16px;border:2px solid var(--line);background:var(--panel);
-  color:inherit;font:inherit;cursor:pointer;padding:12px;text-align:center
+  color:inherit;font:inherit;cursor:pointer;padding:16px 12px;text-align:center;
+  touch-action:manipulation
 }
+.w6-clock span{display:block;font-weight:800}
+.w6-clock small{display:block;margin-top:6px;font-size:.9rem;color:var(--muted)}
+.w6-clock.is-on small{color:#f4f8ff}
 .w6-clock b{display:block;font-size:clamp(1.8rem,7vw,3rem);font-variant-numeric:tabular-nums;direction:ltr;unicode-bidi:isolate}
 .w6-clock.is-on{border-color:#32e0ff;background:#123044;color:#f4f8ff}
 .w6-clock.is-low b{color:#e46a5a}
@@ -22,10 +26,12 @@ html[data-theme="light"] .w6-list button,html[data-jqt="arctic"] .w6-list button
 html[data-theme="light"] .w6-clock.is-on,html[data-jqt="arctic"] .w6-clock.is-on{
   background:#0b6f86;border-color:#0b6f86;color:#fffaf3
 }
+html[data-theme="light"] .w6-clock.is-on small,html[data-jqt="arctic"] .w6-clock.is-on small{color:#fffaf3}
+html[data-theme="light"] .w6-clock small,html[data-jqt="arctic"] .w6-clock small{color:#3d5166}
 html[data-theme="light"] .w6-clock.is-low b,html[data-jqt="arctic"] .w6-clock.is-low b{color:#a33b32}
 @media(max-width:430px){
   .w6-clockgrid{grid-template-columns:1fr}
-  .w6-clock{min-height:96px}
+  .w6-clock{min-height:112px}
 }
 @media(min-width:768px){
   .w6-clock{min-height:140px}
