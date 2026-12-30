@@ -35,6 +35,17 @@
   }
   function bookLang() { return $('bsLang').value === 'en' ? 'en' : 'ar'; }
   function bookDir() { return bookLang() === 'en' ? 'ltr' : 'rtl'; }
+  function siteUrl(rel) {
+    var path = location.pathname || '/';
+    var root = '/';
+    var marker = '/shatranj/';
+    var at = path.indexOf(marker);
+    if (at >= 0) root = path.slice(0, at + marker.length);
+    else if (path === '/shatranj') root = '/shatranj/';
+    else if (/\/en(?:\/|$)/.test(path)) root = path.replace(/\/en(?:\/.*)?$/, '/') || '/';
+    else root = path.replace(/\/[^/]*$/, '/') || '/';
+    return root + String(rel || '').replace(/^\/+/, '');
+  }
 
   function normalizeDraft(text) {
     return String(text || '').replace(/\\n/g, '\n').replace(/\r/g, '');
@@ -285,7 +296,7 @@
     if (chapters.length >= MAX) { status(T('بلغت الحد الأقصى للفصول.', 'Chapter limit reached.')); return; }
     btn.disabled = true;
     btn.textContent = T('جارٍ الاستخراج', 'Extracting');
-    fetch('/' + item.path).then(function (r) {
+    fetch(siteUrl(item.path)).then(function (r) {
       if (!r.ok) throw new Error('HTTP ' + r.status);
       return r.text();
     }).then(function (html) {
@@ -644,7 +655,7 @@
   if (!$('bsHeader').value) $('bsHeader').value = 'yes';
   if (!$('bsDiagram').value) $('bsDiagram').value = '92';
   bind();
-  fetch(EN ? '/book-library-en.json' : '/book-library-ar.json').then(function (r) { return r.json(); }).then(function (data) {
+  fetch(siteUrl(EN ? 'book-library-en.json' : 'book-library-ar.json')).then(function (r) { return r.json(); }).then(function (data) {
     library = Array.isArray(data.items) ? data.items : [];
     renderLibrary();
   }).catch(function () { status(T('تعذر تحميل مكتبة المواد.', 'Could not load the source library.')); });
