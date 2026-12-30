@@ -26,9 +26,18 @@ html[data-theme="light"] .w6-list button,html[data-jqt="arctic"] .w6-list button
 html[data-theme="light"] .w6-clock.is-on,html[data-jqt="arctic"] .w6-clock.is-on{
   background:#0b6f86;border-color:#0b6f86;color:#fffaf3
 }
-html[data-theme="light"] .w6-clock.is-on small,html[data-jqt="arctic"] .w6-clock.is-on small{color:#fffaf3}
 html[data-theme="light"] .w6-clock small,html[data-jqt="arctic"] .w6-clock small{color:#3d5166}
 html[data-theme="light"] .w6-clock.is-low b,html[data-jqt="arctic"] .w6-clock.is-low b{color:#a33b32}
+html[data-theme="light"] .w6-clock.is-on span,
+html[data-jqt="arctic"] .w6-clock.is-on span,
+html[data-theme="light"] .w6-clock.is-on b,
+html[data-jqt="arctic"] .w6-clock.is-on b,
+html[data-theme="light"] .w6-clock.is-on.is-low b,
+html[data-jqt="arctic"] .w6-clock.is-on.is-low b,
+html[data-theme="light"] .w6-clock.is-on small:not(#_nx),
+html[data-jqt="arctic"] .w6-clock.is-on small:not(#_nx){
+  color:#fffaf3 !important
+}
 @media(max-width:430px){
   .w6-clockgrid{grid-template-columns:1fr}
   .w6-clock{min-height:112px}
