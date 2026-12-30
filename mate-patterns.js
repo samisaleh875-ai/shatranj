@@ -7,7 +7,7 @@
   if (!C || !listEl || !DATA.length) return;
 
   var EN = (document.documentElement.getAttribute('data-force-lang') === 'en') ||
-    /^\/en(\/|$)/.test(location.pathname);
+    /^\/(?:shatranj\/)?en(\/|$)/.test(location.pathname);
   function L(ar, en) { return EN ? en : ar; }
   function copyOf(item) { return EN ? item.en : item.ar; }
 

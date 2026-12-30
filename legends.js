@@ -5,8 +5,22 @@
   var boardEl = document.getElementById('lgBoard');
   if (!C || !L || !boardEl || !DATA.length) return;
 
-  var EN = (document.documentElement.lang === 'en') || /^\/en(\/|$)/.test(location.pathname);
+  var EN = (document.documentElement.lang === 'en') || /^\/(?:shatranj\/)?en(\/|$)/.test(location.pathname);
   function nm(game) { return (EN && game.en) ? game.en : game.ar; }
+  var NAME = {
+    'أدولف أندرسن': 'Adolf Anderssen',
+    'بول مورفي': 'Paul Morphy',
+    'دونالد بيرن': 'Donald Byrne',
+    'الدوق كارل و الكونت إيزوار': 'Duke Karl and Count Isouard',
+    'بوبي فيشر': 'Bobby Fischer',
+    'جان دوفريزن': 'Jean Dufresne',
+    'ليونيل كيزيريتسكي': 'Lionel Kieseritzky',
+    'باريس': 'Paris',
+    'برلين': 'Berlin',
+    'لندن': 'London',
+    'نيويورك': 'New York'
+  };
+  function label(s) { return EN && NAME[s] ? NAME[s] : s; }
   var board = new C.Board(boardEl, {});
   var elPick = document.getElementById('lgPick');
   var elMoves = document.getElementById('lgMoves');
@@ -20,18 +34,18 @@
 
   var cur = DATA[0], g = null, idx = 0, timer = null, mvBtns = [];
 
-  function side(c) { return c === 'w' ? 'الأبيض' : 'الأسود'; }
+  function side(c) { return c === 'w' ? (EN ? 'White' : 'الأبيض') : (EN ? 'Black' : 'الأسود'); }
   function num(i) { return Math.ceil(i / 2); }
 
-  function stop() { if (timer) { clearInterval(timer); timer = null; } if (btnPlay) btnPlay.textContent = '▶ تشغيل تلقائي'; }
+  function stop() { if (timer) { clearInterval(timer); timer = null; } if (btnPlay) btnPlay.textContent = EN ? '▶ Autoplay' : '▶ تشغيل تلقائي'; }
 
   function load(game) {
     stop();
     cur = game;
     g = L.load(L.splitGames(game.pgn)[0]);
-    if (g && g.error) { elNote.textContent = 'مشكلة في قراءة المباراة.'; return; }
+    if (g && g.error) { elNote.textContent = EN ? 'This game could not be read.' : 'مشكلة في قراءة المباراة.'; return; }
     elHead.textContent = nm(game);
-    elInfo.innerHTML = '<b>' + game.white + '</b> ' + (EN ? 'vs' : 'ضد') + ' <b>' + game.black + '</b> — ' + game.place + ' ' + game.year +
+    elInfo.innerHTML = '<b>' + label(game.white) + '</b> ' + (EN ? 'vs' : 'ضد') + ' <b>' + label(game.black) + '</b> — ' + label(game.place) + ' ' + game.year +
       ' · ' + (game.result === '1-0' ? (EN ? 'White won' : 'الأبيض كسب') : game.result === '0-1' ? (EN ? 'Black won' : 'الأسود كسب') : (EN ? 'Draw' : 'تعادل'));
     buildList();
     idx = 0;
@@ -74,15 +88,15 @@
       b.classList.toggle('on', i === idx - 1);
       b.classList.toggle('done', i < idx - 1);
     });
-    elCount.textContent = 'النقلة ' + idx + ' من ' + total;
+    elCount.textContent = EN ? ('Move ' + idx + ' of ' + total) : ('النقلة ' + idx + ' من ' + total);
 
     var note = cur.notes && cur.notes[String(idx)];
     if (idx === 0) {
-      elNote.innerHTML = '<b>البداية.</b> ' + cur.about;
+      elNote.innerHTML = '<b>' + (EN ? 'Start.' : 'البداية.') + '</b> ' + (EN && cur.about_en ? cur.about_en : (EN ? '' : cur.about));
     } else {
       var mv2 = g.moves[idx - 1];
       var head = '<b>' + num(idx) + (pos.turn === 'w' ? '... ' : '. ') + mv2.san + '</b> — ';
-      elNote.innerHTML = head + (note ? note.replace(/^\d+\.[^\s]*\s/, '') : 'نقلة عادية، مفيش شرح مخصوص ليها. اضغط «التالي» لحد ما توصل لنقلة مشروحة (اللي بلون مختلف في القائمة).');
+      elNote.innerHTML = head + ((note && !EN) ? note.replace(/^\d+\.[^\s]*\s/, '') : (EN ? 'Follow the game move by move. Highlighted moves are the key moments.' : (note ? note.replace(/^\d+\.[^\s]*\s/, '') : 'نقلة عادية، مفيش شرح مخصوص ليها. اضغط «التالي» لحد ما توصل لنقلة مشروحة (اللي بلون مختلف في القائمة).')));
     }
   }
 
@@ -94,7 +108,7 @@
   if (btnLast) btnLast.addEventListener('click', function () { stop(); idx = g.moves.length; render(); });
   if (btnPlay) btnPlay.addEventListener('click', function () {
     if (timer) { stop(); return; }
-    btnPlay.textContent = '⏸ وقف';
+    btnPlay.textContent = EN ? '⏸ Pause' : '⏸ وقف';
     timer = setInterval(function () {
       if (idx >= g.moves.length) { stop(); return; }
       idx++; render();

@@ -7,7 +7,7 @@
   var rows = [], view = [], shown = 0, eco = 'all', q = '';
 
   function esc(x) { return String(x == null ? '' : x).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
-  var EN = (document.documentElement.getAttribute('data-force-lang') === 'en') || /^\/en(\/|$)/.test(location.pathname);
+  var EN = (document.documentElement.getAttribute('data-force-lang') === 'en') || /^\/(?:shatranj\/)?en(\/|$)/.test(location.pathname);
   function L(ar, en) { return EN ? en : ar; }
   function ar(en) { return EN ? en : (window.arOpeningName || function (x) { return x; })(en); }
   function link(uci) { return (EN ? '/en/opening-explorer?m=' : '/opening-explorer?m=') + encodeURIComponent(uci); }

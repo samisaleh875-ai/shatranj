@@ -4,7 +4,9 @@
   var SC = window.SCAuth, root = document.getElementById('plRoot');
   if (!SC || !root) return;
   var name = new URLSearchParams(location.search).get('u') || '';
-  if (!name || name.length > 20) { root.textContent = 'اسم اللاعب في الرابط غير صالح.'; return; }
+  var EN = (document.documentElement.getAttribute('data-force-lang') === 'en') || ((document.documentElement.lang || '').slice(0, 2) === 'en') || /^\/(?:shatranj\/)?en(\/|$)/.test(location.pathname);
+  function tx(ar, en) { return EN ? en : ar; }
+  if (!name || name.length > 20) { root.textContent = tx('اسم اللاعب في الرابط غير صالح.', 'The player name in the link is not valid.'); return; }
 
   function showMessage(message) {
     root.replaceChildren();
@@ -14,7 +16,7 @@
     root.appendChild(p);
   }
 
-  root.textContent = 'بحمّل بيانات اللاعب...';
+  root.textContent = tx('بحمّل بيانات اللاعب...', 'Loading player data...');
   Promise.all([
     SC.api('/api/profile?u=' + encodeURIComponent(name)),
     SC.api('/api/history?u=' + encodeURIComponent(name))

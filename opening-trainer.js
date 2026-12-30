@@ -3,7 +3,7 @@
   'use strict';
   var C = window.Chess;
   if (!C) return;
-  var EN = (document.documentElement.lang === 'en') || /^\/en(\/|$)/.test(location.pathname);
+  var EN = (document.documentElement.lang === 'en') || /^\/(?:shatranj\/)?en(\/|$)/.test(location.pathname);
   function T(ar, en) { return EN ? en : ar; }
   var KEY = 'sc.opening.trainer.v1';
   var BOX_MS = [0, 0, 86400000, 259200000, 604800000, 1209600000];

@@ -3,7 +3,7 @@
 (function () {
   'use strict';
   /* نصوص الواجهة: عربي على الصفحات العربية، إنجليزي على /en/... */
-  var EN = (document.documentElement.getAttribute('data-force-lang') === 'en') || /^\/en(\/|$)/.test(location.pathname);
+  var EN = (document.documentElement.getAttribute('data-force-lang') === 'en') || /^\/(?:shatranj\/)?en(\/|$)/.test(location.pathname);
   function L(ar, en) { return EN ? en : ar; }
   var C = window.Chess;
   /* الحاوية اسمها puzzle في صفحات الألغاز وdailyPuzzle في الرئيسية — بنقبل الاتنين */

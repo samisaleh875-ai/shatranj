@@ -32,15 +32,16 @@
     up: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 14l6-6 6 6"/></svg>',
     down: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 10l6 6 6-6"/></svg>'
   };
+  var EN = (document.documentElement.getAttribute('data-force-lang') === 'en') || ((document.documentElement.lang || '').slice(0, 2) === 'en') || /^\/(?:shatranj\/)?en(\/|$)/.test(location.pathname);
   var pad = document.createElement('div');
   pad.className = 'navpad';
   pad.setAttribute('role', 'group');
-  pad.setAttribute('aria-label', 'أزرار التنقل');
+  pad.setAttribute('aria-label', EN ? 'Page navigation' : 'أزرار التنقل');
   pad.innerHTML =
-    '<button type="button" class="npbtn" id="npBack" aria-label="رجوع" title="رجوع">' + IC.back + '</button>' +
-    '<button type="button" class="npbtn" id="npFwd" aria-label="تقدم" title="تقدم">' + IC.fwd + '</button>' +
-    '<button type="button" class="npbtn" id="npUp" aria-label="أول الصفحة" title="أول الصفحة">' + IC.up + '</button>' +
-    '<button type="button" class="npbtn" id="npDown" aria-label="آخر الصفحة" title="آخر الصفحة">' + IC.down + '</button>';
+    '<button type="button" class="npbtn" id="npBack" aria-label="' + (EN ? 'Back' : 'رجوع') + '" title="' + (EN ? 'Back' : 'رجوع') + '">' + IC.back + '</button>' +
+    '<button type="button" class="npbtn" id="npFwd" aria-label="' + (EN ? 'Forward' : 'تقدم') + '" title="' + (EN ? 'Forward' : 'تقدم') + '">' + IC.fwd + '</button>' +
+    '<button type="button" class="npbtn" id="npUp" aria-label="' + (EN ? 'Top of page' : 'أول الصفحة') + '" title="' + (EN ? 'Top of page' : 'أول الصفحة') + '">' + IC.up + '</button>' +
+    '<button type="button" class="npbtn" id="npDown" aria-label="' + (EN ? 'Bottom of page' : 'آخر الصفحة') + '" title="' + (EN ? 'Bottom of page' : 'آخر الصفحة') + '">' + IC.down + '</button>';
   var foot = document.querySelector('footer.site-footer') || document.querySelector('footer');
   if (foot && foot.parentNode) foot.parentNode.insertBefore(pad, foot);
   else document.body.appendChild(pad);

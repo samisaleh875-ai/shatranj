@@ -21,7 +21,7 @@
 
   if (!S || !elList) return;
 
-  var EN = (document.documentElement.lang === 'en') || /^\/en(\/|$)/.test(location.pathname);
+  var EN = (document.documentElement.lang === 'en') || /^\/(?:shatranj\/)?en(\/|$)/.test(location.pathname);
   function T(ar, en) { return EN ? en : ar; }
   var TYPE_LABEL = EN
     ? { analysis: 'Position analysis', review: 'Game review', position: 'Position', note: 'Note' }

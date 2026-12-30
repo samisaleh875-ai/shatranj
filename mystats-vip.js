@@ -12,7 +12,7 @@
   var planBox = $('msPlan'), planLocked = $('msPlanLocked');
   var badgesBox = $('msBadges'), noteEl = $('msVipNote');
   var PLAN_KEY = 'sc.weeklyplan.v1';
-  var EN = (document.documentElement.lang === 'en') || /^\/en(\/|$)/.test(location.pathname);
+  var EN = (document.documentElement.lang === 'en') || /^\/(?:shatranj\/)?en(\/|$)/.test(location.pathname);
   function T(ar, en) { return EN ? en : ar; }
 
   function num(n) {

@@ -4,7 +4,7 @@ window.Endgames = [
   "id": "qk",
   "cat": "mate",
   "title": "King and queen vs king",
-  "fen": "7k/8/6K1/8/8/8/8/Q7 w - - 0 1",
+  "fen": "7k/8/6K1/8/8/8/8/1Q6 w - - 0 1",
   "goal": "Deliver mate to a lone king with your queen and your king.",
   "idea": "The queen cannot mate on her own. Your king has to stand a knight's move away from the enemy king and cover the queen while she checks. First bring your king up, and at the end the queen checks from a square your king protects.",
   "rule": "The kings are a knight's move apart, and the queen checks from a square next to the enemy king.",
@@ -15,14 +15,14 @@ window.Endgames = [
   ],
   "practice": [
    {
-    "fen": "7k/8/6K1/8/8/8/8/Q7 w - - 0 1",
-    "to": "a8",
-    "ask": "Move the queen from a1 to a8, that is the final mate.",
+    "fen": "7k/8/6K1/8/8/8/8/1Q6 w - - 0 1",
+    "to": "b8",
+    "ask": "Move the queen from b1 to b8, that is the final mate.",
     "hint": "Your king on g6 covers g7 and h7.",
     "ok": "Checkmate: the queen is protected by the king."
    },
    {
-    "fen": "7k/8/6K1/8/8/8/8/7Q w - - 0 1",
+    "fen": "7k/Q7/6K1/8/8/8/8/8 w - - 0 1",
     "to": "h7",
     "ask": "The same mate on the h-file.",
     "hint": "The king on g6 protects h7.",
@@ -124,7 +124,7 @@ window.Endgames = [
   "id": "qedge",
   "cat": "mate",
   "title": "King and queen: the king on the edge",
-  "fen": "7k/8/6K1/8/8/8/8/7Q w - - 0 1",
+  "fen": "7k/Q7/6K1/8/8/8/8/8 w - - 0 1",
   "goal": "Deliver the final mate with the queen once the king is on the edge.",
   "idea": "A king on the edge loses half its squares. The queen checks from a square beside it, protected by your king, and every square the king can reach is covered.",
   "rule": "Enemy king on the edge plus your king a knight's move away plus a protected queen is mate.",
@@ -135,7 +135,7 @@ window.Endgames = [
   ],
   "practice": [
    {
-    "fen": "7k/8/6K1/8/8/8/8/7Q w - - 0 1",
+    "fen": "7k/Q7/6K1/8/8/8/8/8 w - - 0 1",
     "to": "h7",
     "ask": "Move the queen to h7 and mate.",
     "hint": "The king on g6 protects h7.",
@@ -237,7 +237,7 @@ window.Endgames = [
   "id": "tworooks",
   "cat": "rook",
   "title": "Two rooks vs king",
-  "fen": "7k/8/8/8/8/8/8/R3K2R w - - 0 1",
+  "fen": "7k/8/8/8/8/8/8/R3K1R1 w - - 0 1",
   "goal": "Mate quickly with two rooks and no help from the king.",
   "idea": "Two rooks mate on their own: one cuts off the rank behind the king and the other checks along the rank in front of it. The king steps back one rank at a time until it reaches the edge.",
   "rule": "One rook cuts off, the other checks. Nothing can block the check, so the king keeps walking to the edge.",

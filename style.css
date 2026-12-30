@@ -352,7 +352,12 @@ table.champs tr.era-row td{color:var(--muted);font-size:.92rem;background:rgba(2
     box-shadow:0 14px 28px rgba(0,0,0,.45);
     max-height:calc(100vh - 56px);overflow-y:auto;overscroll-behavior:contain
   }
-  nav.main.open{display:flex}
+  nav.main.open{display:flex;z-index:95}
+  html.nav-open,body.nav-open{overflow:hidden}
+  body.nav-open:before{
+    content:"";position:fixed;inset:0;background:rgba(4,8,16,.48);z-index:70;pointer-events:auto
+  }
+  html[data-theme="light"] body.nav-open:before{background:rgba(16,32,51,.28)}
   nav.main a{
     padding:13px 18px;border-radius:0;border:0;font-size:1.02rem;
     border-bottom:1px solid rgba(255,255,255,.05);
@@ -443,7 +448,8 @@ html[data-theme="light"] code{background:rgba(0,0,0,.06)}
 html[data-theme="light"] .themebtn,html[data-theme="light"] .navtoggle{background:#fff}
 html[data-theme="light"] .sq-track{background:#e8e2d3}
 @media(max-width:760px){
-  html[data-theme="light"] nav.main{background:#fffdf8;box-shadow:0 14px 28px rgba(30,40,45,.14)}
+  html[data-theme="light"] nav.main,html[data-theme="light"] nav.main.open{background:#fffdf8;box-shadow:0 14px 28px rgba(30,40,45,.14)}
+  html[data-theme="dark"] nav.main,html[data-theme="dark"] nav.main.open{background:#0a1224;box-shadow:0 14px 28px rgba(0,0,0,.45)}
   html[data-theme="light"] nav.main a{border-bottom-color:rgba(0,0,0,.07)}
 }
 .themebtn{
@@ -919,6 +925,7 @@ body.no-fab .si-fab{display:none!important}
 /* أزرار التنقل الثابتة */
 body.has-navpad{padding-bottom:80px}
 .navpad{position:fixed;z-index:40;bottom:12px;inset-inline-end:12px;display:flex;gap:6px;padding:6px;border-radius:14px;background:var(--panel);border:1px solid var(--line);box-shadow:0 8px 22px rgba(0,0,0,.28)}
+body:has(#busyBar) .navpad{bottom:72px}
 .npbtn{width:44px;height:44px;min-width:44px;display:flex;align-items:center;justify-content:center;padding:0;border-radius:10px;border:1px solid var(--line);background:var(--panel2);color:var(--ink);cursor:pointer}
 .npbtn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 .npbtn:hover:not(:disabled){border-color:var(--gold);color:var(--gold)}

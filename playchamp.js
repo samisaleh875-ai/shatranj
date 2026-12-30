@@ -10,7 +10,7 @@
   var items = DATA.items || [];
   if (!items.length) return;
 
-  var ENPAGE = (document.documentElement.lang === 'en') || /^\/en(\/|$)/.test(location.pathname);
+  var ENPAGE = (document.documentElement.lang === 'en') || /^\/(?:shatranj\/)?en(\/|$)/.test(location.pathname);
   var FALL_EN = {pc_pick:'Tap one of your pieces, then tap the square you want to move it to.',pc_ok:'Yes, that is the champion\u2019s move.',pc_bad:'Not the champion\u2019s move. Look at the position again and try.',pc_hint:'Hint',pc_after:'What happened next'};
   var FALL_AR = {pc_pick:"اضغط على قطعة من قطعك، وبعدين اضغط على المربع اللي عايز تنقلها فيه.",pc_ok:"أيوه، دي نقلة البطل.",pc_bad:"دي مش نقلة البطل. بص في الموقف تاني وجرّب.",pc_hint:"مساعدة",pc_after:"اللي حصل بعدها"};
   var FALL = ENPAGE ? FALL_EN : FALL_AR;
@@ -99,9 +99,9 @@
       if (kind === 'ok') {
         solved++;
         updScore();
-        setFb('ok', T('pc_ok') + ' ' + it.correct_ar);
+        setFb('ok', T('pc_ok') + ' ' + (ENPAGE ? 'Follow the next moves to see why it works.' : it.correct_ar));
       } else {
-        setFb('rev', it.correct_ar);
+        setFb('rev', ENPAGE ? ('The champion played ' + it.answer.san + '. Follow the next moves to see why.') : it.correct_ar);
       }
       setStatus(it.answer.san);
       showFollow();
@@ -132,6 +132,7 @@
             targets = [];
             draw({ sel: mv.from });
             var why = it.wrong[uci] || it.wrong[uci.slice(0, 4)];
+            if (ENPAGE && why && /[\u0600-\u06FF]/.test(why)) why = '';
             setFb('bad', why || T('pc_bad'));
             setStatus(T('pc_bad'));
             if (retryBtn) retryBtn.hidden = false;
@@ -160,7 +161,7 @@
     if (hintBtn) hintBtn.addEventListener('click', function () {
       hintOn = !hintOn;
       if (hintOn) {
-        setFb('hint', it.hint_ar);
+        setFb('hint', ENPAGE ? 'Look at the piece that is holding the position together, then try the champion’s idea.' : it.hint_ar);
         hintBtn.textContent = T('pc_hint') + ' ✓';
       } else {
         setFb('', '');

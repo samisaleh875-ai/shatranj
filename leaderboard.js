@@ -40,10 +40,12 @@
     root.appendChild(p);
   }
 
-  root.textContent = 'بحمّل لوحة الصدارة...';
+  var EN = (document.documentElement.getAttribute('data-force-lang') === 'en') || ((document.documentElement.lang || '').slice(0, 2) === 'en') || /^\/(?:shatranj\/)?en(\/|$)/.test(location.pathname);
+  function tx(ar, en) { return EN ? en : ar; }
+  root.textContent = tx('بحمّل لوحة الصدارة...', 'Loading the leaderboard...');
   cachedJson('/api/leaderboard', 60000).then(function (response) {
     if (!Array.isArray(response.players)) {
-      showMessage(typeof response.message === 'string' ? response.message.slice(0, 180) : 'مش قادر أحمّل اللوحة دلوقتي.');
+      showMessage(typeof response.message === 'string' ? response.message.slice(0, 180) : tx('مش قادر أحمّل اللوحة دلوقتي.', 'The leaderboard could not be loaded right now.'));
       return;
     }
     var players = response.players.filter(function (player) {
@@ -54,7 +56,7 @@
     if (!players.length) {
       var empty = document.createElement('p');
       empty.className = 'muted';
-      empty.textContent = 'اللوحة فاضية لحد دلوقتي. اعمل حساب، العب مباراة أو حل لغز، وكن أول واحد فيها.';
+      empty.textContent = tx('اللوحة فاضية لحد دلوقتي. اعمل حساب، العب مباراة أو حل لغز، وكن أول واحد فيها.', 'The board is empty so far. Create an account, play a game or solve a puzzle, and be the first name on it.');
       root.appendChild(empty);
       return;
     }
@@ -78,7 +80,7 @@
       name.textContent = (validCountry(player.country) ? SC.flag(player.country) + ' ' : '') + player.username;
       var stats = document.createElement('span');
       stats.className = 'small muted';
-      stats.textContent = count(player.games_played) + ' مباراة · ' + count(player.puzzles_solved) + ' لغز';
+      stats.textContent = count(player.games_played) + tx(' مباراة · ', ' games · ') + count(player.puzzles_solved) + tx(' لغز', ' puzzles');
       var nameWrap = document.createElement('span');
       nameWrap.className = 'lb-nm';
       nameWrap.appendChild(name);
@@ -94,6 +96,6 @@
     });
     root.appendChild(list);
   }).catch(function () {
-    showMessage('حصلت مشكلة أثناء تحميل لوحة الصدارة. اتأكد من الاتصال وحاول تاني.');
+    showMessage(tx('حصلت مشكلة أثناء تحميل لوحة الصدارة. اتأكد من الاتصال وحاول تاني.', 'Something went wrong while loading the leaderboard. Check the connection and try again.'));
   });
 })();

@@ -10,7 +10,7 @@
 
   function $(id) { return document.getElementById(id); }
   function el(tag, cls, txt) { var d = document.createElement(tag); if (cls) d.className = cls; if (txt != null) d.textContent = txt; return d; }
-  var EN = (document.documentElement.getAttribute('data-force-lang') === 'en') || /^\/en(\/|$)/.test(location.pathname);
+  var EN = (document.documentElement.getAttribute('data-force-lang') === 'en') || /^\/(?:shatranj\/)?en(\/|$)/.test(location.pathname);
   function L(a, e) { return EN ? e : a; }
   var LEVEL_EN = { 1: 'Beginner', 2: 'Learner', 3: 'Intermediate', 4: 'Advanced', 5: 'Skilled', 6: 'Strong', 7: 'Expert', 8: 'Professional', 9: 'Master', 10: 'Grandmaster', 11: 'Elite', 12: 'Legendary' };
   function levelName(lv) { return EN ? (LEVEL_EN[lv.n] || lv.name) : lv.name; }

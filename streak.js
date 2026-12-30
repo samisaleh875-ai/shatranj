@@ -6,7 +6,7 @@
   if (!C || !root || !window.Puzzles || !window.Puzzles.length) return;
 
   var EN = (document.documentElement.getAttribute('data-force-lang') === 'en') ||
-    /^\/en(\/|$)/.test(location.pathname) ||
+    /^\/(?:shatranj\/)?en(\/|$)/.test(location.pathname) ||
     (document.documentElement.lang || '').slice(0, 2) === 'en';
   function L(ar, en) { return EN ? en : ar; }
 

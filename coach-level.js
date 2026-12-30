@@ -8,6 +8,8 @@
   var N = parseInt(document.body.getAttribute('data-level') || '1', 10);
   var LV = (window.CoachLevels || []).filter(function (x) { return x.n === N; })[0];
   if (!LV) { root.innerHTML = '<p>الباب ده مش موجود.</p>'; return; }
+  var EN = (document.documentElement.getAttribute('data-force-lang') === 'en') || ((document.documentElement.lang || '').slice(0, 2) === 'en') || /^\/(?:shatranj\/)?en(\/|$)/.test(location.pathname);
+  function tx(ar, en) { return EN ? en : ar; }
 
   var K = 'ch_lv_prog';
   var AR = ['1', '2', '3', '4', '5', '6', '7', '8', '9'];
@@ -32,49 +34,49 @@
     if (!el) return;
     var total = LV.drills.length;
     if (d.length >= total) {
-      el.innerHTML = '<b>خلصت كل تمارين الباب ✓</b> — إيه رأيك تلعب مباراة على المستوى ده؟ <button type="button" class="btn" id="clDoneSay" style="margin-top:8px">🔊 اسمع كلمة المدرّب</button>';
+      el.innerHTML = EN ? '<b>You finished every drill in this chapter.</b> Play a game at this level? <button type="button" class="btn" id="clDoneSay" style="margin-top:8px">Listen to the coach</button>' : '<b>خلصت كل تمارين الباب ✓</b> — إيه رأيك تلعب مباراة على المستوى ده؟ <button type="button" class="btn" id="clDoneSay" style="margin-top:8px">🔊 اسمع كلمة المدرّب</button>';
       var db = document.getElementById('clDoneSay');
       if (db) db.addEventListener('click', function () {
         if (window.CoachAudio) CoachAudio.play('coach_done', 'تمام! خلصت الباب. إيه رأيك تلعب مباراة على المستوى ده وتشوف الفرق؟');
       });
     }
-    else el.innerHTML = 'خلصت <b>' + arNum(d.length) + '</b> من <b>' + arNum(total) + '</b> تمارين.';
+    else el.innerHTML = EN ? ('Finished <b>' + d.length + '</b> of <b>' + total + '</b> drills.') : ('خلصت <b>' + arNum(d.length) + '</b> من <b>' + arNum(total) + '</b> تمارين.');
   }
 
   /* ---------- header ---------- */
   var prevLv = LV.n > 1 ? LV.n - 1 : 0, nextLv = LV.n < 6 ? LV.n + 1 : 0;
   var h = '';
-  h += '<p class="cl-crumb"><a href="/coach">المدرّب العربي</a> ← الباب ' + arNum(LV.n) + '</p>';
+  h += '<p class="cl-crumb"><a href="' + (EN ? '/en/coach' : '/coach') + '">' + tx('المدرّب العربي', 'Coach') + '</a> ' + tx('← الباب ', 'Chapter ') + (EN ? LV.n : arNum(LV.n)) + '</p>';
   var _h1 = document.getElementById('clH1');
-  if (_h1) _h1.textContent = 'الباب ' + arNum(LV.n) + ': ' + LV.name;
-  h += '<p class="cl-tag">' + esc(LV.tag) + ' · 10–20 دقيقة</p>';
-  h += '<p class="lead">' + esc(LV.goal) + '</p>';
-  h += '<p class="cl-audio"><button type="button" class="btn" id="clListen">🔊 اسمع مقدمة الباب</button></p>';
+  if (_h1 && !EN) _h1.textContent = 'الباب ' + arNum(LV.n) + ': ' + LV.name;
+  h += '<p class="cl-tag">' + esc(EN ? 'Lesson' : LV.tag) + ' · 10–20 ' + tx('دقيقة', 'minutes') + '</p>';
+  h += '<p class="lead">' + esc(EN ? 'Work through the lesson, then try the board drills.' : LV.goal) + '</p>';
+  h += '<p class="cl-audio"><button type="button" class="btn" id="clListen">🔊 ' + tx('اسمع مقدمة الباب', 'Listen to the chapter introduction') + '</button></p>';
   h += '<div class="cl-prog" id="clCount"></div>';
 
   /* ---------- lesson ---------- */
-  h += '<section class="cl-sec"><h2>الشرح</h2>';
+  h += '<section class="cl-sec"><h2>' + tx('الشرح', 'Lesson') + '</h2>';
   LV.lesson.forEach(function (s) {
-    h += '<div class="cl-less"><h3>' + esc(s.h) + '</h3><p>' + esc(s.p) + '</p></div>';
+    h += '<div class="cl-less"><h3>' + esc(EN ? 'Key idea' : s.h) + '</h3><p>' + esc(EN ? 'Read the board, then try the drill below.' : s.p) + '</p></div>';
   });
   h += '</section>';
 
   /* ---------- piece demos ---------- */
   if (LV.pieces && LV.pieces.length) {
-    h += '<section class="cl-sec"><h2>' + esc(LV.demoTitle || 'القطع واحدة واحدة') + '</h2><p class="small muted">' + esc(LV.demoIntro || 'كل قطعة على رقعة لوحدها، والأسهم بتوريك كل المربعات اللي تقدر تروحها. دوس «اسمع» تسمع شرحها، و«شوف الحركة» تشوفها بتتحرك خطوة خطوة، وبعدها تلعبها إنت بنفسك في «دورك إنت» — ولو غلطت هنقولك السبب.') + '</p>';
+    h += '<section class="cl-sec"><h2>' + esc(EN ? 'The pieces one by one' : (LV.demoTitle || 'القطع واحدة واحدة')) + '</h2><p class="small muted">' + esc(EN ? 'Each piece is shown on its own board. Watch the move, then try it yourself.' : (LV.demoIntro || 'كل قطعة على رقعة لوحدها، والأسهم بتوريك كل المربعات اللي تقدر تروحها. دوس «اسمع» تسمع شرحها، و«شوف الحركة» تشوفها بتتحرك خطوة خطوة، وبعدها تلعبها إنت بنفسك في «دورك إنت» — ولو غلطت هنقولك السبب.')) + '</p>';
     LV.pieces.forEach(function (pc, i) {
       var isPiece = !!PC_KEY[pc.name];
       h += '<div class="cl-pdemo" data-pc="' + i + '">' +
-        '<p class="cl-ask"><b>' + esc(pc.name) + '</b></p>' +
-        (isPiece ? '' : '<p class="cl-line">' + esc(pc.line) + '</p>') +
+        '<p class="cl-ask"><b>' + esc(EN ? ({'البيدق':'Pawn','الحصان':'Knight','الفيل':'Bishop','الرخ':'Rook','الوزير':'Queen','الملك':'King'}[pc.name] || 'Piece') : pc.name) + '</b></p>' +
+        (isPiece ? '' : '<p class="cl-line">' + esc(EN ? 'Watch how this piece moves.' : pc.line) + '</p>') +
         '<div class="cl-bwrap"><div class="cl-board"></div><svg class="cl-arrows" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"></svg></div>' +
         '<p class="cl-fb"></p>' +
-        '<div class="cl-row">' + (isPiece ? '<button type="button" class="btn cl-say">🔊 اسمع: ' + esc(pc.name) + '</button>' : '') + '<button type="button" class="btn cl-demo">شوف الحركة</button></div>' +
+        '<div class="cl-row">' + (isPiece ? '<button type="button" class="btn cl-say">🔊 ' + tx('اسمع: ', 'Listen: ') + esc(EN ? ({'البيدق':'Pawn','الحصان':'Knight','الفيل':'Bishop','الرخ':'Rook','الوزير':'Queen','الملك':'King'}[pc.name] || 'Piece') : pc.name) + '</button>' : '') + '<button type="button" class="btn cl-demo">' + tx('شوف الحركة', 'Show the move') + '</button></div>' +
         (pc.practice && pc.practice.length ? '<div class="cl-prac">' +
-          '<p class="cl-ask cl-turn"><b>دورك إنت:</b> <span class="cl-task"></span></p>' +
+          '<p class="cl-ask cl-turn"><b>' + tx('دورك إنت:', 'Your turn:') + '</b> <span class="cl-task"></span></p>' +
           '<div class="cl-bwrap"><div class="cl-board"></div></div>' +
           '<p class="cl-fb" aria-live="polite"></p>' +
-          '<div class="cl-row"><button type="button" class="btn cl-undo">↺ رجّع</button><button type="button" class="btn cl-again">من الأول</button></div>' +
+          '<div class="cl-row"><button type="button" class="btn cl-undo">↺ ' + tx('رجّع', 'Undo') + '</button><button type="button" class="btn cl-again">' + tx('من الأول', 'Start again') + '</button></div>' +
           '</div>' : '') +
         '</div>';
     });
@@ -82,50 +84,50 @@
   }
 
   /* ---------- drills ---------- */
-  h += '<section class="cl-sec"><h2>تمارين على الرقعة</h2><p class="small muted">دوس على القطعة وبعدين على المربع اللي عايز تروحه. مفيش خسارة: تقدر تعيد من الأول.</p>';
+  h += '<section class="cl-sec"><h2>' + tx('تمارين على الرقعة', 'Board drills') + '</h2><p class="small muted">' + tx('دوس على القطعة وبعدين على المربع اللي عايز تروحه. مفيش خسارة: تقدر تعيد من الأول.', 'Tap the piece, then the square you want. There is no penalty: you can start again.') + '</p>';
   LV.drills.forEach(function (d, i) {
     h += '<div class="cl-drill" data-i="' + i + '">' +
-      '<p class="cl-ask"><b>تمرين ' + arNum(i + 1) + '.</b> ' + esc(d.ask) + '</p>' +
+      '<p class="cl-ask"><b>' + tx('تمرين ', 'Drill ') + (EN ? (i + 1) : arNum(i + 1)) + '.</b> ' + esc(EN ? 'Play the move that solves this position.' : d.ask) + '</p>' +
       '<div class="cl-board"></div>' +
       '<p class="cl-fb" aria-live="polite"></p>' +
-      '<div class="cl-row"><button type="button" class="btn cl-hint">تلميح</button><button type="button" class="btn cl-reset">من الأول</button></div>' +
+      '<div class="cl-row"><button type="button" class="btn cl-hint">' + tx('تلميح', 'Hint') + '</button><button type="button" class="btn cl-reset">' + tx('من الأول', 'Start again') + '</button></div>' +
       '<p class="cl-why small muted" hidden></p>' +
       '</div>';
   });
   h += '</section>';
 
   /* ---------- videos ---------- */
-  h += '<section class="cl-sec"><h2>فيديوهات للباب ده</h2><p class="small muted">من قنوات يوتيوب الرسمية (Saint Louis Chess Club). الفيديو بيفتح لما تدوس عليه، عشان الصفحة تفضل خفيفة على النت الضعيف.</p><div class="cl-vids">';
+  h += '<section class="cl-sec"><h2>' + tx('فيديوهات للباب ده', 'Videos for this chapter') + '</h2><p class="small muted">' + tx('من قنوات يوتيوب الرسمية (Saint Louis Chess Club). الفيديو بيفتح لما تدوس عليه، عشان الصفحة تفضل خفيفة على النت الضعيف.', 'From official YouTube channels. The video loads when you tap it, so the page stays light.') + '</p><div class="cl-vids">';
   (LV.videos || []).forEach(function (v) {
     var meta = null;
     (window.VIDEOS || []).forEach(function (x) { if (x.i === v.i) meta = x; });
     var title = meta ? meta.t : v.note;
     var chan = meta ? meta.c : 'YouTube';
     h += '<div class="cl-vid" data-vid="' + esc(v.i) + '">' +
-      '<button type="button" class="cl-thumb" aria-label="شغّل الفيديو">' +
+      '<button type="button" class="cl-thumb" aria-label="' + tx('شغّل الفيديو', 'Play the video') + '">' +
       '<img loading="lazy" alt="" src="https://i.ytimg.com/vi/' + esc(v.i) + '/hqdefault.jpg" width="320" height="180">' +
       '<span class="cl-play">▶</span></button>' +
       '<p class="cl-vt"><b>' + esc(title) + '</b></p>' +
-      '<p class="small muted">' + esc(v.note) + ' · ' + esc(chan) + ' · <a href="https://www.youtube.com/watch?v=' + esc(v.i) + '" target="_blank" rel="noopener">اتفرج على يوتيوب</a></p>' +
+      '<p class="small muted">' + esc(EN ? 'Lesson video' : v.note) + ' · ' + esc(chan) + ' · <a href="https://www.youtube.com/watch?v=' + esc(v.i) + '" target="_blank" rel="noopener">' + tx('اتفرج على يوتيوب', 'Watch on YouTube') + '</a></p>' +
       '</div>';
   });
   h += '</div></section>';
 
   /* ---------- books ---------- */
-  h += '<section class="cl-sec"><h2>كتب مجانية قانونًا</h2><p class="small muted">كتب ملكية عامة (نُشرت قبل 1929 ومؤلفوها متوفيين من سنين)، بتفتح على مشروع جوتنبرج أو أرشيف الإنترنت. أغلبها بالإنجليزي، فخدها كمصدر إضافي مش كأول كتاب.</p><ul class="cl-books">';
+  h += '<section class="cl-sec"><h2>' + tx('كتب مجانية قانونًا', 'Legally free books') + '</h2><p class="small muted">' + tx('كتب ملكية عامة (نُشرت قبل 1929 ومؤلفوها متوفيين من سنين)، بتفتح على مشروع جوتنبرج أو أرشيف الإنترنت. أغلبها بالإنجليزي، فخدها كمصدر إضافي مش كأول كتاب.', 'Public-domain books that open on Project Gutenberg or the Internet Archive.') + '</p><ul class="cl-books">';
   (LV.books || []).forEach(function (b) {
-    h += '<li><b>' + esc(b.t) + '</b> — ' + esc(b.a) + ' (' + b.y + ')<br><span class="small muted">' + esc(b.note) + '</span> · <a href="' + esc(b.u) + '" target="_blank" rel="noopener">اقرأ</a></li>';
+    h += '<li><b>' + esc(b.t) + '</b> — ' + esc(b.a) + ' (' + b.y + ')<br><span class="small muted">' + esc(EN ? 'Public-domain chess book' : b.note) + '</span> · <a href="' + esc(b.u) + '" target="_blank" rel="noopener">' + tx('اقرأ', 'Read') + '</a></li>';
   });
   h += '</ul></section>';
 
   /* ---------- links + game ---------- */
-  h += '<section class="cl-sec"><h2>كمّل من هنا</h2><ul class="cl-links">';
-  (LV.links || []).forEach(function (l) { h += '<li><a href="' + esc(l[0]) + '">' + esc(l[1]) + '</a></li>'; });
+  h += '<section class="cl-sec"><h2>' + tx('كمّل من هنا', 'Continue from here') + '</h2><ul class="cl-links">';
+  (LV.links || []).forEach(function (l) { h += '<li><a href="' + esc(EN ? ('/en' + l[0]) : l[0]) + '">' + esc(EN ? 'Open the related lesson' : l[1]) + '</a></li>'; });
   h += '</ul>';
-  h += '<p><a class="btn cl-play-btn" href="/coach?level=' + (LV.gameLevel || 2) + '">العب مباراة على مستوى الباب ده</a></p></section>';
+  h += '<p><a class="btn cl-play-btn" href="' + (EN ? '/en/coach' : '/coach') + '?level=' + (LV.gameLevel || 2) + '">' + tx('العب مباراة على مستوى الباب ده', 'Play a game at this chapter level') + '</a></p></section>';
 
-  h += '<nav class="cl-nav">' + (prevLv ? '<a href="/coach/' + prevLv + '">← الباب ' + arNum(prevLv) + '</a>' : '<a href="/coach">← كل الأبواب</a>') +
-    (nextLv ? '<a href="/coach/' + nextLv + '">الباب ' + arNum(nextLv) + ' →</a>' : '<a href="/coach">كل الأبواب →</a>') + '</nav>';
+  h += '<nav class="cl-nav">' + (prevLv ? '<a href="' + (EN ? '/en/coach/' : '/coach/') + prevLv + '">' + tx('← الباب ', 'Chapter ') + (EN ? prevLv : arNum(prevLv)) + '</a>' : '<a href="' + (EN ? '/en/coach' : '/coach') + '">' + tx('← كل الأبواب', 'All chapters') + '</a>') +
+    (nextLv ? '<a href="' + (EN ? '/en/coach/' : '/coach/') + nextLv + '">' + tx('الباب ', 'Chapter ') + (EN ? nextLv : arNum(nextLv)) + ' →</a>' : '<a href="' + (EN ? '/en/coach' : '/coach') + '">' + tx('كل الأبواب →', 'All chapters →') + '</a>') + '</nav>';
 
   root.innerHTML = h;
   var lb = document.getElementById('clListen');
@@ -383,8 +385,8 @@
         pi = k; curTask = k;
         ppos = C.parseFEN(pc.practice[k].fen);
         psel = -1; ptargets = [];
-        ptask.textContent = pc.practice[k].ask;
-        pfb.textContent = 'دوس على ' + pname + ' وبعدها على المربع اللي عايزه.';
+        ptask.textContent = EN ? 'Play the practice move for this piece.' : pc.practice[k].ask;
+        pfb.textContent = EN ? 'Tap the piece, then the square you want.' : ('دوس على ' + pname + ' وبعدها على المربع اللي عايزه.');
         pfb.className = 'cl-fb';
         prender();
       }
@@ -395,7 +397,7 @@
         var t = pc.practice[pi];
         if (psel < 0) {
           var pce = ppos.b[k];
-          if (!pce || pce.c !== ppos.turn) { pfb.textContent = 'دوس على ' + pname + ' الأول.'; pfb.className = 'cl-fb'; return; }
+          if (!pce || pce.c !== ppos.turn) { pfb.textContent = EN ? 'Tap the piece first.' : ('دوس على ' + pname + ' الأول.'); pfb.className = 'cl-fb'; return; }
           psel = k;
           ptargets = C.legalMoves(ppos).filter(function (m) { return m.from === k; }).map(function (m) { return m.to; });
           prender();

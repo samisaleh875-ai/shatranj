@@ -5,7 +5,8 @@
   var root = document.getElementById('acRoot');
   if (!SC || !root) return;
 
-  var AR = (document.documentElement.lang || 'ar').slice(0, 2) === 'ar';
+  var AR = !((document.documentElement.getAttribute('data-force-lang') === 'en') || ((document.documentElement.lang || '').slice(0, 2) === 'en') || /^\/(?:shatranj\/)?en(\/|$)/.test(location.pathname));
+  function tx(ar, en) { return AR ? ar : en; }
   var LBL = AR ? { show: 'إظهار كلمة السر', hide: 'إخفاء كلمة السر' }
                : { show: 'Show password', hide: 'Hide password' };
   var pendingCode = false; // كود استرجاع ظاهر ولسه المستخدم ما أكّدش إنه حفظه
@@ -130,7 +131,7 @@
     root.innerHTML = '';
     var card = $('section', 'card ac-card');
     var tabs = $('div', 'ac-tabs'); tabs.setAttribute('role', 'tablist');
-    [['login', 'دخول'], ['register', 'حساب جديد']].forEach(function (t) {
+    [['login', tx('دخول', 'Sign in')], ['register', tx('حساب جديد', 'New account')]].forEach(function (t) {
       var b = $('button', 'ac-tab', t[1]); b.type = 'button'; b.setAttribute('role', 'tab');
       b.setAttribute('aria-selected', String(mode === t[0] || (mode === 'recover' && false)));
       b.addEventListener('click', function () { guestView(t[0]); });
@@ -145,12 +146,12 @@
     var form = $('form'); form.noValidate = true;
     var btn;
     if (mode === 'login') {
-      card.appendChild($('h2', null, 'ادخل لحسابك'));
-      form.appendChild(field('اسم المستخدم', 'text', 'acUser', { auto: 'username', max: 20 }));
-      form.appendChild(field('كلمة السر', 'password', 'acPass', { auto: 'current-password', max: 128 }));
-      btn = $('button', 'btn btn-primary btn-xl', 'دخول'); btn.type = 'submit';
+      card.appendChild($('h2', null, tx('ادخل لحسابك', 'Sign in to your account')));
+      form.appendChild(field(tx('اسم المستخدم', 'Username'), 'text', 'acUser', { auto: 'username', max: 20 }));
+      form.appendChild(field(tx('كلمة السر', 'Password'), 'password', 'acPass', { auto: 'current-password', max: 128 }));
+      btn = $('button', 'btn btn-primary btn-xl', tx('دخول', 'Sign in')); btn.type = 'submit';
       form.appendChild(msg); form.appendChild(btn);
-      var fg = $('p', 'small'); var a = $('a', null, 'نسيت كلمة السر؟'); a.href = '#'; a.addEventListener('click', function (e) { e.preventDefault(); guestView('recover'); }); fg.appendChild(a);
+      var fg = $('p', 'small'); var a = $('a', null, tx('نسيت كلمة السر؟', 'Forgot your password?')); a.href = '#'; a.addEventListener('click', function (e) { e.preventDefault(); guestView('recover'); }); fg.appendChild(a);
       form.appendChild(fg);
       form.addEventListener('submit', function (e) {
         e.preventDefault(); setMsg(msg, '');
@@ -204,7 +205,7 @@
     }
     card.appendChild(form);
     root.appendChild(card);
-    var intro = $('p', 'small muted ac-note', 'اللعب والألغاز والتحليل شغالين لأي زائر من غير حساب. الحساب بيحفظ تقدمك وتقييمك وبيدخلك لوحة الصدارة.');
+    var intro = $('p', 'small muted ac-note', tx('اللعب والألغاز والتحليل شغالين لأي زائر من غير حساب. الحساب بيحفظ تقدمك وتقييمك وبيدخلك لوحة الصدارة.', 'Play, puzzles and analysis work for any visitor without an account. An account saves your progress and rating, and puts you on the leaderboard.'));
     root.appendChild(intro);
   }
 
@@ -298,6 +299,6 @@
   function render() {
     if (SC.user) memberView(); else guestView(location.hash === '#register' ? 'register' : 'login');
   }
-  root.appendChild($('p', 'muted', 'بحمّل...'));
+  root.appendChild($('p', 'muted', tx('بحمّل...', 'Loading...')));
   SC.ready.then(render);
 })();

@@ -1,7 +1,7 @@
 (function(){
 var D=window.TOURN||[],cat='all',q='',y1=0,y2=9999,desc=true,shown=30,STEP=30;
 var $=function(i){return document.getElementById(i)};
-var EN=(document.documentElement.lang==='en')||/^\/en(\/|$)/.test(location.pathname);
+var EN=(document.documentElement.lang==='en')||/^\/(?:shatranj\/)?en(\/|$)/.test(location.pathname);
 function T(ar,en){return EN?en:ar}
 var CL={wc:T('بطولة العالم','World Championship'),cup:T('كأس العالم','World Cup'),ol:T('أولمبياد','Olympiad'),big:T('بطولة كبيرة','Major tournament')};
 function norm(s){return String(s).replace(/[\u064B-\u0652\u0640]/g,'').replace(/[أإآ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').toLowerCase()}

@@ -4,7 +4,7 @@
   'use strict';
   var KEY = 'sc.vip.program.v1';
   var TOTAL = 16;
-  var EN = (document.documentElement.lang === 'en') || /^\/en(\/|$)/.test(location.pathname);
+  var EN = (document.documentElement.lang === 'en') || /^\/(?:shatranj\/)?en(\/|$)/.test(location.pathname);
   function T(ar, en) { return EN ? en : ar; }
 
   function load() {

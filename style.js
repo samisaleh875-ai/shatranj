@@ -7,6 +7,30 @@
   if (!Q || !root) return;
 
   function T(k) { return window.T ? window.T(k) : k; }
+  var EN = (document.documentElement.getAttribute('data-force-lang') === 'en') || ((document.documentElement.lang || '').slice(0, 2) === 'en') || /^\/(?:shatranj\/)?en(\/|$)/.test(location.pathname);
+  var QEN = {
+    'الدور بدأ، وقدامك نقلة هادية بتقوّي مركزك، ونقلة تانية بتهدد ملك الخصم. تختار إيه؟': 'The game has started. One quiet move strengthens your centre, and another threatens the enemy king. Which do you choose?',
+    'التهديد على طول — الهجوم هو اللي بيجيب الفوز': 'The threat at once — attack is what wins',
+    'الهادية — المركز الأول وبعدين الهجوم': 'The quiet move — centre first, then the attack',
+    'أقعد أحسب الاتنين للآخر وأختار اللي بيضمن': 'Calculate both to the end and choose the safer one',
+    'خصمك ضحّى بقطعة وفتح على ملكك. أول رد فعلك؟': 'Your opponent sacrificed a piece and opened lines against your king. What is your first reaction?',
+    'آخد القطعة وأدافع بهدوء': 'Take the piece and defend calmly',
+    'أرجّع القطعة وأقلب الهجوم عليه': 'Give the piece back and turn the attack around',
+    'أوقف وأحسب الخط كله لآخره': 'Stop and calculate the whole line',
+    'افتتاحيتك المفضلة؟': 'What is your favourite opening?',
+    'غامبيت وافتتاحيات حادة من أول نقلة': 'Gambits and sharp openings from the first move',
+    'بنا هادي ومركز قوي': 'Quiet development and a strong centre',
+    'بحفظ خطوط كتير وألعب اللي عارفه': 'I memorise many lines and play what I know',
+    'بتحب الدور يخلص إزاي؟': 'How do you like a game to finish?',
+    'هجوم على الملك وكش مات': 'An attack on the king and checkmate',
+    'نهاية ملك وبيادق محسوبة': 'A calculated king-and-pawn ending',
+    'تضحية تحسم الدور': 'A sacrifice that decides the game',
+    'بعد خسارة دور، أول حاجة بتعملها؟': 'After losing a game, what do you do first?',
+    'أراجع الغلطة وأفهمها': 'Review the mistake and understand it',
+    'ألعب دور تاني على طول': 'Play another game straight away',
+    'أفتح دور لبطل وأشوف هو عمل إيه': 'Open a champion game and see what he did'
+  };
+  function qText(s) { return EN && QEN[s] ? QEN[s] : s; }
   function el(tag, cls, text) {
     var n = document.createElement(tag);
     if (cls) n.className = cls;
@@ -26,14 +50,14 @@
   function renderQuestions() {
     Q.questions.forEach(function (q, qi) {
       var sec = el('section', 'card sq-q');
-      sec.appendChild(el('h2', '', (qi + 1) + '. ' + q.q_ar));
+      sec.appendChild(el('h2', '', (qi + 1) + '. ' + qText(q.q_ar)));
       var box = el('div', 'sq-opts');
       q.options.forEach(function (o, oi) {
         var b = el('button', 'sq-opt');
         b.type = 'button';
         b.setAttribute('aria-pressed', 'false');
         b.appendChild(el('span', 'sq-mark', '\u25C7'));
-        b.appendChild(el('span', 'sq-txt', o.t_ar));
+        b.appendChild(el('span', 'sq-txt', qText(o.t_ar)));
         b.addEventListener('click', function () {
           answers[qi] = oi;
           var all = box.querySelectorAll('.sq-opt');

@@ -2,6 +2,8 @@
 (function () {
   'use strict';
   var C = window.Chess;
+  var EN = (document.documentElement.getAttribute('data-force-lang') === 'en') || ((document.documentElement.lang || '').slice(0, 2) === 'en') || /^\/(?:shatranj\/)?en(\/|$)/.test(location.pathname);
+  function tx(ar, en) { return EN ? en : ar; }
   var root = document.getElementById('impRoot');
   var all = window.IMPOSSIBLE || [];
   if (!C || !root || !all.length) return;
@@ -15,10 +17,10 @@
   var elMsg = document.getElementById('impMsg');
   var idx = 0, solved = [];
 
-  function fmt(n) { try { return Number(n).toLocaleString('ar-EG-u-nu-latn'); } catch (e) { return String(n); } }
+  function fmt(n) { try { return Number(n).toLocaleString(EN ? 'en' : 'ar-EG-u-nu-latn'); } catch (e) { return String(n); } }
   function diffText(d) {
-    if (d === 0) return 'المادة متساوية';
-    return d > 0 ? 'أنت زيادة ' + fmt(d) : 'أنت ناقصك ' + fmt(-d);
+    if (d === 0) return tx('المادة متساوية', 'Material is equal');
+    return d > 0 ? tx('أنت زيادة ', 'You are ahead by ') + fmt(d) : tx('أنت ناقصك ', 'You are behind by ') + fmt(-d);
   }
 
   pp.recordSolved = function () {
@@ -31,8 +33,8 @@
     idx = ((i % all.length) + all.length) % all.length;
     var p = all[idx];
     pp.load(p);
-    if (elSrc) elSrc.textContent = p.src + ' · النقلة ' + fmt(p.ply);
-    if (elDiff) elDiff.textContent = diffText(p.diff) + ' · ' + fmt(p.legal) + ' نقلة قانونية';
+    if (elSrc) elSrc.textContent = p.src + tx(' · النقلة ', ' · Move ') + fmt(p.ply);
+    if (elDiff) elDiff.textContent = diffText(p.diff) + ' · ' + fmt(p.legal) + tx(' نقلة قانونية', ' legal moves');
     if (elReveal) elReveal.hidden = true;
     if (elMsg) elMsg.textContent = '';
   }
@@ -40,7 +42,7 @@
   var origAdvance = pp.advance;
   pp.advance = function () {
     origAdvance.call(pp);
-    if (elMsg) elMsg.textContent = 'صح. دي كانت النقلة الوحيدة اللي بتنجّيك من المات.';
+    if (elMsg) elMsg.textContent = tx('صح. دي كانت النقلة الوحيدة اللي بتنجّيك من المات.', 'Correct. That was the only move that saves you from mate.');
   };
 
   if (elNext) elNext.addEventListener('click', function () { load(idx + 1); });

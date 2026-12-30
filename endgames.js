@@ -5,7 +5,7 @@
   var root = document.getElementById('egRoot');
   if (!root || !C) return;
 
-  var EN = (document.documentElement.lang === 'en') || /^\/en(\/|$)/.test(location.pathname);
+  var EN = (document.documentElement.lang === 'en') || /^\/(?:shatranj\/)?en(\/|$)/.test(location.pathname);
   function T(ar, en) { return EN ? en : ar; }
   var CATS = [
     { k: 'all', t: T('الكل', 'All') },

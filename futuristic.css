@@ -111,6 +111,25 @@ body[data-page="index"] header.site .navg-list{
     border-radius:14px;
   }
 }
+@media(max-width:760px){
+  body[data-page="index"] header.site nav.main,
+  body[data-page="index"] header.site nav.main.open{
+    background:#0a1224 !important;
+    background-image:none !important;
+    color:#f4f8ff !important;
+    z-index:95;
+  }
+  html[data-theme="light"] body[data-page="index"] header.site nav.main,
+  html[data-theme="light"] body[data-page="index"] header.site nav.main.open{
+    background:#fffdf8 !important;
+    color:#102033 !important;
+  }
+  body[data-page="index"] header.site nav.main a,
+  body[data-page="index"] header.site nav.main .navg-b{
+    color:inherit !important;
+    background:transparent !important;
+  }
+}
 
 /* ——— Command-stage hero ——— */
 body[data-page="index"] .dh{

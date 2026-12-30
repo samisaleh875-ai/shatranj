@@ -80,6 +80,11 @@ jobs:
               if s2 != s:
                   s = s2
                   n['attr'] += 1
+              # Idempotent: never leave /shatranj/shatranj/ after a second rewrite pass.
+              while '/shatranj/shatranj/' in s:
+                  s = s.replace('/shatranj/shatranj/', '/shatranj/')
+              s = s.replace('"/shatranj/shatranj"', '"/shatranj"')
+              s = s.replace("'/shatranj/shatranj'", "'/shatranj'")
               # 7) canonical واحد لكل صفحة + إضافة لو ناقص وصفحة قابلة للفهرسة
               if f.lower().endswith('.html'):
                   tags = re.findall(r'<link[^>]+rel=["\']canonical["\'][^>]*>', s, re.I)

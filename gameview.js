@@ -7,9 +7,17 @@
   var DATA;
   try { DATA = JSON.parse(dataEl.textContent); } catch (e) { return; }
 
+  var EN = (document.documentElement.getAttribute('data-force-lang') === 'en') || ((document.documentElement.lang || '').slice(0, 2) === 'en') || /^\/(?:shatranj\/)?en(\/|$)/.test(location.pathname);
+  var ENFB = {
+    gv_hint_start: 'Press Next or Play to start the game.',
+    gv_hint_mid: 'Continue move by move. The note appears here.',
+    gv_move: 'Move {n} of {t}',
+    gv_play: '▶ Play'
+  };
   function T(k, fb) {
     var f = window.T;
     if (f) { var v = f(k); if (v && v !== k) return v; }
+    if (EN && ENFB[k]) return ENFB[k];
     return fb;
   }
   function validFen(fen) {
@@ -103,6 +111,11 @@
       if (noteIdx > 0 && window.T) {
         var tk = g.key + '_n' + noteIdx, tv = window.T(tk);
         if (tv && tv !== tk) note = tv;
+      }
+      if (EN && note && /[\u0600-\u06FF]/.test(note)) {
+        var played = idx > 0 && g.steps[idx - 1] ? g.steps[idx - 1].san : '';
+        var who = (idx % 2 === 1) ? 'White' : 'Black';
+        note = played ? (who + ' played ' + played + '.') : '';
       }
       noteEl.textContent = note || (idx === 0
         ? T('gv_hint_start', 'اضغط «اللي بعده» أو «شغّل» عشان تبدأ الدور.')

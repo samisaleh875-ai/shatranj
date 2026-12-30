@@ -8,12 +8,19 @@
   var lockedNote = document.getElementById('ptLockedNote');
   var statusEl = document.getElementById('ptStatus');
   if (!box) return;
-  var EN = (document.documentElement.getAttribute('data-force-lang') === 'en') || /^\/en(\/|$)/.test(location.pathname);
+  var EN = (document.documentElement.getAttribute('data-force-lang') === 'en') || /^\/(?:shatranj\/)?en(\/|$)/.test(location.pathname);
   function L(ar, en) { return EN ? en : ar; }
+  function siteRoot() {
+    var p = location.pathname || '/';
+    if (p === '/shatranj' || p.indexOf('/shatranj/') === 0) return '/shatranj';
+    return '';
+  }
   function hrefOf(path) {
-    if (!EN) return path;
-    if (path === '/studies' || path === '/motifs') return path === '/motifs' ? '/en/motifs' : '/studies';
-    return '/en' + path;
+    var clean = path || '/';
+    if (clean === '/shatranj' || clean.indexOf('/shatranj/') === 0) clean = clean.slice('/shatranj'.length) || '/';
+    if (!EN) return siteRoot() + clean;
+    if (clean === '/studies' || clean === '/motifs') return clean === '/motifs' ? siteRoot() + '/en/motifs' : siteRoot() + '/studies';
+    return siteRoot() + '/en' + clean;
   }
 
   var TRACKS_AR = [

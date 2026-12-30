@@ -1,7 +1,7 @@
 /* pairing.js — browser tournament pairings: round-robin (Berger) and Swiss */
 (function () {
   'use strict';
-  var EN = (document.documentElement.lang === 'en') || /^\/en(\/|$)/.test(location.pathname);
+  var EN = (document.documentElement.lang === 'en') || /^\/(?:shatranj\/)?en(\/|$)/.test(location.pathname);
   function T(ar, en) { return EN ? en : ar; }
   var KEY = 'sc.pairing.v1';
   var $ = function (id) { return document.getElementById(id); };
