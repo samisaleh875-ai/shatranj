@@ -64,11 +64,13 @@
   background:var(--panel);color:inherit;cursor:pointer;direction:ltr
 }
 .w5-promo{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.w5-promo[hidden]{display:none}
 .w5-legend{display:grid;gap:6px;margin:10px 0;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--panel)}
 .w5-legend code{direction:ltr;unicode-bidi:isolate}
 .w5-tablewrap{overflow:auto;margin:12px 0;border:1px solid var(--line);border-radius:12px}
 .w5-table{width:100%;border-collapse:collapse;min-width:640px}
 .w5-table th,.w5-table td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:start;vertical-align:top}
+.w5-table td.w5-ltr,.w5-table .w5-ltr{direction:ltr;unicode-bidi:isolate;text-align:start}
 .w5-table th{cursor:pointer;white-space:nowrap;background:var(--panel)}
 .w5-table tr.is-on td{background:rgba(50,224,255,.12)}
 .w5-table tr.is-bad td{color:#e46a5a}
@@ -108,6 +110,9 @@ html[data-jqt="arctic"] .w5-kicker{color:#0b6f86}
 html[data-jqt="arctic"] .w5-stat b,html[data-jqt="arctic"] .w5-target{color:#8a5a12}
 html[data-jqt="arctic"] .w5-chip[aria-pressed="true"]{background:#0b6f86;border-color:#0b6f86;color:#fffaf3}
 html[data-jqt="digital"] .w5-kicker{color:#32e0ff}
+html[data-theme="light"] #wpRoot #status.ok,
+html[data-jqt="arctic"] #wpRoot #status.ok{color:#0f6b3c}
+html[data-jqt="digital"] #wpRoot #status.ok{color:#3fbf8f}
 @media(max-width:430px){
   .w5-boardwrap,.w5-boardwrap .board{max-width:100%}
   .w5-table{min-width:520px}
