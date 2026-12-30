@@ -39,6 +39,9 @@
 .lab-table th{background:var(--panel2,var(--panel))}
 .lab-board{max-width:360px;margin:10px 0}
 .lab-fen{direction:ltr;unicode-bidi:isolate;text-align:left}
+.lab-when{display:inline-flex;flex-wrap:wrap;align-items:baseline;gap:6px}
+.lab-when small{display:inline;margin:0}
+.lab-when-sep{color:var(--muted)}
 .lab-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:14px 0}
 .lab-kpis article{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px;color:var(--ink)}
 .lab-kpis b{display:block;font-size:1.5rem;color:var(--ink)}
