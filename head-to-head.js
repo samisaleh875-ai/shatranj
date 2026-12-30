@@ -45,7 +45,7 @@
   }
   function csvCell(value) {
     var s = String(value == null ? '' : value);
-    if (/^[=+\-@]/.test(s)) s = "'" + s;
+    if (/^[=+\-@]/.test(s.replace(/^[\s]+/, ''))) s = "'" + s;
     return '"' + s.replace(/"/g, '""') + '"';
   }
   function download(name, data, type) {

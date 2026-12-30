@@ -15,7 +15,7 @@
 <link rel="stylesheet" href="/style.css?v=20261230e">
 <link rel="stylesheet" href="/install-app.css">
 <link rel="stylesheet" href="/wave5.css?v=3">
-<link rel="stylesheet" href="/labs.css?v=1">
+<link rel="stylesheet" href="/labs.css?v=2">
 <link rel="canonical" href="https://mawso3at-alshatranj.pages.dev/en/retrograde-analysis">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Shatranj Encyclopedia">
@@ -136,17 +136,17 @@
     <h1>Retrograde notebook</h1>
     <p class="lab-lead">Read a position from the present back to the past: which last move is possible, and which rights still need proof? This page is a reasoning notebook. It does not solve problems automatically and it does not certify legality for you.</p>
     <div class="lab-grid">
-      <article class="lab-card lab-wide"><h2>Example 1: the last move was a double pawn push</h2>
-        <p>After 1.e4 d5 2.e5 the position is <span class="lab-fen">rnbqkbnr/ppp1pppp/8/3pP3/8/8/PPPP1PPP/RNBQKBNR w KQkq d6 0 3</span>. En passant on d6 is legal only if Black's last move was d7-d5. White is to move and the en passant square is d6, so the last move was ...d5.</p>
-        <button type="button" class="lab-btn" data-example data-title="Last move: d7-d5" data-fen="rnbqkbnr/ppp1pppp/8/3pP3/8/8/PPPP1PPP/RNBQKBNR w KQkq d6 0 3" data-task="What was the last move?">Show the example</button>
+      <article class="lab-card lab-wide"><h2>Example 1: Dawson, 1914, mate in two</h2>
+        <p>This is T. R. Dawson's problem from the Falkirk Herald, 1914. Once the last move is shown to be f7-f5, the position is <span class="lab-fen">4k3/1p2P2p/2N1P1N1/2PpKpP1/3PpP2/4P3/4P3/8 w - f6 0 1</span>. Black's only possible last moves are d7-d5 or f7-f5. White's pawns have made ten captures, matching every missing Black piece, so the bishop from c8 could not have been captured if the last move had been d7-d5. The last move was therefore f7-f5, and the solution is 1.gxf6 e.p. and 2.f7#.</p>
+        <button type="button" class="lab-btn" data-example data-title="Dawson 1914" data-fen="4k3/1p2P2p/2N1P1N1/2PpKpP1/3PpP2/4P3/4P3/8 w - f6 0 1" data-task="Mate in two: what was Black's last move?">Show the example</button>
       </article>
       <article class="lab-card lab-wide"><h2>Example 2: an illegal position</h2>
         <p>In <span class="lab-fen">4k3/8/8/8/8/8/4q3/4K3 b - - 0 1</span> Black is to move, but White's king on e1 is in check from the queen on e2. The side that is not to move cannot be in check, because White would have left the king in check. The position cannot arise in a legal game.</p>
         <button type="button" class="lab-btn" data-example data-title="Illegal position" data-fen="4k3/8/8/8/8/8/4q3/4K3 b - - 0 1" data-task="Can Black be to move?">Show the example</button>
       </article>
       <article class="lab-card lab-wide"><h2>Example 3: Langstaff, 1922, mate in two</h2>
-        <p>The position is <span class="lab-fen">4k2r/8/5B1P/3R1KpP/8/8/8/8 w k - 0 1</span>. Black's last move was either a king or rook move, or g7-g5. The move g6-g5 is impossible, because that pawn would have been giving check. If the last move was g7-g5, castling is legal and the capture on g6 is legal: 1.hxg6 e.p., and after 1...O-O comes 2.h7#. If the king or rook moved, castling is illegal and the solution is 1.Ke6 and 2.Rd8#. The history cannot be fixed to one line, so the solution has two parts.</p>
-        <button type="button" class="lab-btn" data-example data-title="Langstaff 1922" data-fen="4k2r/8/5B1P/3R1KpP/8/8/8/8 w k - 0 1" data-task="Mate in two with partial retrograde analysis">Show the example</button>
+        <p>If the last move was g7-g5, the position is <span class="lab-fen">4k2r/8/5B1P/3R1KpP/8/8/8/8 w k g6 0 1</span>, and both castling and the capture on g6 are legal: 1.hxg6 e.p., and after 1...O-O comes 2.h7#. If the king or rook moved, the position is <span class="lab-fen">4k2r/8/5B1P/3R1KpP/8/8/8/8 w - - 0 1</span>, castling is illegal, and the solution is 1.Ke6 and 2.Rd8#. The move g6-g5 is impossible, because that pawn would have been giving check. The history cannot be fixed to one line, so the solution has two parts.</p>
+        <button type="button" class="lab-btn" data-example data-title="Langstaff 1922" data-fen="4k2r/8/5B1P/3R1KpP/8/8/8/8 w k g6 0 1" data-task="Mate in two with partial retrograde analysis">Show the example</button>
       </article>
     </div>
     <div class="lab-grid">

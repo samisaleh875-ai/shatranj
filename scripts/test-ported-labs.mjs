@@ -24,7 +24,11 @@ assert.doesNotThrow(() => C.parseFEN('8/8/8/8/8/8/8/8 w - - 0 1'));
 const epDead = C.parseFEN('rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq e6 0 2');
 const epLive = C.parseFEN('rnbqkbnr/ppp1pppp/8/3pP3/8/8/PPPP1PPP/RNBQKBNR w KQkq d6 0 3');
 assert.equal(C.legalMoves(epDead).some(m => m.ep), false);
-assert.equal(C.legalMoves(epLive).some(m => m.ep), true);
+assert.equal(C.legalMoves(epLive).some(m => m.ep && C.sqName(m.from) === 'e5' && C.sqName(m.to) === 'd6'), true);
+const dawson = C.parseFEN('4k3/1p2P2p/2N1P1N1/2PpKpP1/3PpP2/4P3/4P3/8 w - f6 0 1');
+assert.equal(C.legalMoves(dawson).some(m => m.ep && C.sqName(m.from) === 'g5' && C.sqName(m.to) === 'f6'), true);
+const langstaffEp = C.parseFEN('4k2r/8/5B1P/3R1KpP/8/8/8/8 w k g6 0 1');
+assert.equal(C.legalMoves(langstaffEp).some(m => m.ep && C.sqName(m.from) === 'h5' && C.sqName(m.to) === 'g6'), true);
 
 function replayPage(file) {
   const html = fs.readFileSync(file, 'utf8');
