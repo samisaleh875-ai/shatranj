@@ -88,15 +88,30 @@
   function renderTable() {
     if (!elTable) return;
     var rows = games.slice().sort(cmp);
+    var heads = {
+      n: L('الرقم', '#'),
+      white: L('الأبيض', 'White'),
+      black: L('الأسود', 'Black'),
+      result: L('النتيجة', 'Result'),
+      date: L('التاريخ', 'Date'),
+      event: L('الحدث', 'Event'),
+      eco: L('الافتتاح', 'ECO'),
+      moves: L('النقلات', 'Moves')
+    };
     var html = '<table class="w5-table"><thead><tr>' +
       ['n', 'white', 'black', 'result', 'date', 'event', 'eco', 'moves'].map(function (k) {
-        return '<th data-sort="' + k + '">' + k + '</th>';
+        return '<th data-sort="' + k + '">' + heads[k] + '</th>';
       }).join('') + '</tr></thead><tbody>';
     rows.forEach(function (g) {
       html += '<tr data-n="' + g.n + '"' + (current === g.n ? ' class="is-on"' : '') + '>' +
-        '<td>' + g.n + '</td><td>' + esc(g.white) + '</td><td>' + esc(g.black) + '</td><td>' + esc(g.result) +
-        '</td><td>' + esc(g.date) + '</td><td>' + esc(g.event) + '</td><td>' + esc(g.eco || g.opening) +
-        '</td><td>' + g.moves + '</td></tr>';
+        '<td class="w5-ltr" dir="ltr"><bdi>' + g.n + '</bdi></td>' +
+        '<td><bdi>' + esc(g.white) + '</bdi></td>' +
+        '<td><bdi>' + esc(g.black) + '</bdi></td>' +
+        '<td class="w5-ltr" dir="ltr"><bdi>' + esc(g.result) + '</bdi></td>' +
+        '<td class="w5-ltr" dir="ltr"><bdi>' + esc(g.date) + '</bdi></td>' +
+        '<td><bdi>' + esc(g.event) + '</bdi></td>' +
+        '<td class="w5-ltr" dir="ltr"><bdi>' + esc(g.eco || g.opening) + '</bdi></td>' +
+        '<td class="w5-ltr" dir="ltr"><bdi>' + g.moves + '</bdi></td></tr>';
     });
     html += '</tbody></table>';
     elTable.innerHTML = html;
