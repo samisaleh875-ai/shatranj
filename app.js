@@ -394,12 +394,15 @@ try { if (navigator.serviceWorker) { navigator.serviceWorker.register = function
   function setupTheme() {
     var root = document.documentElement;
     var key = 'sh_theme';
-    function byClock() {
-      var h = new Date().getHours();
-      return h >= 6 && h < 18 ? 'light' : 'dark';
-    }
     function readMode() {
       try {
+        if (window.SamiPalette && typeof window.SamiPalette.current === 'function') {
+          var pal = window.SamiPalette.current();
+          var list = window.SAMI_PALETTES || {};
+          if (pal && list[pal] && (list[pal].mode === 'light' || list[pal].mode === 'dark')) return list[pal].mode;
+        }
+        var attr = root.getAttribute('data-theme');
+        if (attr === 'light' || attr === 'dark') return attr;
         var prefs = JSON.parse(localStorage.getItem('sami.a11y.v2') || '{}');
         if (prefs && (prefs.appearance === 'light' || prefs.appearance === 'dark')) return prefs.appearance;
         var saved = localStorage.getItem(key);
@@ -408,15 +411,18 @@ try { if (navigator.serviceWorker) { navigator.serviceWorker.register = function
           if (saved === 'light' || saved === 'dark') return saved;
         }
       } catch (e) {}
-      return byClock();
+      return 'dark';
     }
     function paint(mode, persist) {
       mode = mode === 'dark' ? 'dark' : 'light';
-      root.setAttribute('data-theme', mode);
-      root.setAttribute('data-color-mode', mode);
-      /* sami-a11y owns persisted appearance. بنبلّغه بس لما المستخدم يختار بنفسه؛
-         الوضع الافتراضي (حسب الساعة) ما بيتحفظش، عشان الموقع يفضل يتبع الساعة
-         لحد ما الزائر يضغط الزر. */
+      if (persist && window.SamiPalette && typeof window.SamiPalette.toggleMode === 'function') {
+        var current = readMode();
+        if (current !== mode) window.SamiPalette.toggleMode();
+        mode = readMode();
+      } else {
+        root.setAttribute('data-theme', mode);
+        root.setAttribute('data-color-mode', mode);
+      }
       if (persist) document.dispatchEvent(new CustomEvent('sami:appearance-change', { detail: { appearance: mode } }));
       var btn = document.getElementById('shThemeToggle');
       if (btn) {
@@ -437,7 +443,12 @@ try { if (navigator.serviceWorker) { navigator.serviceWorker.register = function
       btn.id = 'shThemeToggle';
       btn.className = 'themebtn sh-theme-toggle';
       btn.addEventListener('click', function () {
-        var current = root.getAttribute('data-color-mode') || readMode();
+        if (window.SamiPalette && typeof window.SamiPalette.toggleMode === 'function') {
+          window.SamiPalette.toggleMode();
+          paint(readMode(), false);
+          return;
+        }
+        var current = root.getAttribute('data-theme') || readMode();
         paint(current === 'dark' ? 'light' : 'dark', true);
       });
       var colorWrap = wrap.querySelector('.sc-wrap');

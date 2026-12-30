@@ -9,6 +9,7 @@
     groups.forEach(function (g) {
       if (g === except) return;
       g.classList.remove('open');
+      g.removeAttribute('data-nav-lock');
       var b = g.querySelector('.navg-b');
       if (b) b.setAttribute('aria-expanded', 'false');
     });
@@ -50,7 +51,17 @@
     if (!b) return;
     b.addEventListener('click', function (e) {
       e.preventDefault();
-      toggle(g);
+      e.stopPropagation();
+      /* Hover may already have opened the panel. A click must keep it open
+         so the first tap/click never looks like a no-op. */
+      if (g.classList.contains('open') && g.getAttribute('data-nav-lock') === '1') {
+        g.classList.remove('open');
+        g.removeAttribute('data-nav-lock');
+        b.setAttribute('aria-expanded', 'false');
+      } else {
+        open(g);
+        g.setAttribute('data-nav-lock', '1');
+      }
     });
     b.addEventListener('keydown', function (e) {
       if (e.key === 'ArrowDown' || e.key === 'Enter' || e.key === ' ') {
@@ -75,16 +86,18 @@
       }
     });
     g.addEventListener('mouseenter', function () {
-      if (window.matchMedia('(pointer:fine)').matches) open(g);
+      if (window.matchMedia && window.matchMedia('(pointer:fine)').matches) open(g);
     });
     g.addEventListener('mouseleave', function () {
-      if (!window.matchMedia('(pointer:fine)').matches) return;
+      if (!(window.matchMedia && window.matchMedia('(pointer:fine)').matches)) return;
+      if (g.getAttribute('data-nav-lock') === '1') return;
       g.classList.remove('open');
       b.setAttribute('aria-expanded', 'false');
     });
     g.addEventListener('focusout', function (e) {
       if (!g.contains(e.relatedTarget)) {
         g.classList.remove('open');
+        g.removeAttribute('data-nav-lock');
         b.setAttribute('aria-expanded', 'false');
       }
     });

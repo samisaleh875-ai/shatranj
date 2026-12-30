@@ -509,3 +509,7 @@ html[data-theme="light"] .dh-art{
   box-shadow:0 12px 28px rgba(20,54,78,.12),0 0 0 1px rgba(154,107,18,.18);
   background:#eef5fb;
 }
+html[data-theme="light"] .dh-lead{color:#2c4256}
+html[data-theme="light"] .dh-telemetry li{background:#fffaf3;border-color:#c5d7e6}
+html[data-theme="light"] .dh-telemetry b{color:#8a5a12}
+html[data-theme="light"] .dh-telemetry span{color:#2c4256}
