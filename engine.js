@@ -292,13 +292,17 @@
         rFrom = (m.rookFrom != null) ? m.rookFrom : (m.castle === 'k' ? from + 3 : from - 4);
         rTo = (m.rookTo != null) ? m.rookTo : (m.castle === 'k' ? from + 1 : from - 1);
         rPiece = src[rFrom];
-        b[rTo] = rPiece; b[rFrom] = null;
+        var rDestBefore = src[rTo];
+        /* Chess960 may leave the rook in place or place it on the king's
+           origin square. Clear both origins before placing either piece. */
+        b[from] = null; b[rFrom] = null;
+        b[to] = piece; b[rTo] = rPiece;
       }
       var ks = (piece.t === 'k') ? to : ks0;
       if (ks < 0 || !attacked(b, ks, other)) out.push(m);
       b[from] = piece; b[to] = captured;
       if (epSq >= 0) b[epSq] = epPiece;
-      if (m.castle) { b[rFrom] = rPiece; b[rTo] = null; }
+      if (m.castle) { b[rFrom] = rPiece; b[rTo] = rDestBefore; }
     }
     return out;
   }
