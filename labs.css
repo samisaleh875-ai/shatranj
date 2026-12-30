@@ -47,7 +47,16 @@
 .lab-dialog form{padding:18px;display:grid;gap:12px}
 .lab-dialog::backdrop{background:rgba(4,7,17,.55)}
 .lab-vs{color:var(--muted);font-weight:800}
-html[data-theme="light"] .lab-btn.danger,html[data-jqt="arctic"] .lab-btn.danger{color:#8f2f28;border-color:#8f2f28}
+html[data-theme="dark"] .lab-btn.danger,html[data-jqt="digital"] .lab-btn.danger{color:#ffb4ae;border-color:#ffb4ae;background:#1a2438}
+html[data-theme="light"] .lab-btn.danger,html[data-jqt="arctic"] .lab-btn.danger{color:#8f2f28;border-color:#8f2f28;background:#fffaf3}
+body[data-page="composition-studio"] .lab-board .coords,
+body[data-page="retrograde-analysis"] .lab-board .coords{opacity:1;font-weight:800}
+body[data-page="composition-studio"] .lab-board .sq.light .coords,
+body[data-page="retrograde-analysis"] .lab-board .sq.light .coords{color:#102033!important}
+body[data-page="composition-studio"] .lab-board .sq.dark .coords,
+body[data-page="retrograde-analysis"] .lab-board .sq.dark .coords{color:#f4f8ff!important}
+html[data-jqt="arctic"] body[data-page="composition-studio"] .lab-board .sq.dark .coords,
+html[data-jqt="arctic"] body[data-page="retrograde-analysis"] .lab-board .sq.dark .coords{color:#102033!important}
 html[data-theme="light"] .lab-btn.primary,html[data-jqt="arctic"] .lab-btn.primary{background:#0b6f86;color:#fffaf3}
 @media(max-width:800px){
   .lab-grid,.lab-kpis{grid-template-columns:1fr 1fr}
