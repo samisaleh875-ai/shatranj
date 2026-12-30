@@ -100,7 +100,7 @@
     };
     var html = '<table class="w5-table"><thead><tr>' +
       ['n', 'white', 'black', 'result', 'date', 'event', 'eco', 'moves'].map(function (k) {
-        return '<th data-sort="' + k + '">' + heads[k] + '</th>';
+        return '<th data-sort="' + k + '"' + (k === 'n' || k === 'result' || k === 'date' || k === 'eco' || k === 'moves' ? ' class="w5-ltr"' : '') + (k === 'event' ? ' class="w5-event"' : '') + '>' + heads[k] + '</th>';
       }).join('') + '</tr></thead><tbody>';
     rows.forEach(function (g) {
       html += '<tr data-n="' + g.n + '"' + (current === g.n ? ' class="is-on"' : '') + '>' +
@@ -109,7 +109,7 @@
         '<td><bdi>' + esc(g.black) + '</bdi></td>' +
         '<td class="w5-ltr" dir="ltr"><bdi>' + esc(g.result) + '</bdi></td>' +
         '<td class="w5-ltr" dir="ltr"><bdi>' + esc(g.date) + '</bdi></td>' +
-        '<td><bdi>' + esc(g.event) + '</bdi></td>' +
+        '<td class="w5-event"><bdi>' + esc(g.event) + '</bdi></td>' +
         '<td class="w5-ltr" dir="ltr"><bdi>' + esc(g.eco || g.opening) + '</bdi></td>' +
         '<td class="w5-ltr" dir="ltr"><bdi>' + g.moves + '</bdi></td></tr>';
     });
