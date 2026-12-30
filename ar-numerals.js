@@ -18,7 +18,8 @@
     if (SKIP.test(el.tagName)) return true;
     var d = el.getAttribute && el.getAttribute('dir');
     if (d && d.toLowerCase() === 'ltr') return true;
-    if (el.classList && (el.classList.contains('latin-num') || el.classList.contains('pgn') || el.classList.contains('moves'))) return true;
+    if (el.hasAttribute && el.hasAttribute('data-no-ar-num')) return true;
+    if (el.classList && (el.classList.contains('latin-num') || el.classList.contains('pgn') || el.classList.contains('moves') || el.classList.contains('fen') || el.classList.contains('lab-fen'))) return true;
     return false;
   }
 
@@ -26,7 +27,7 @@
     if (node.nodeType === 3) {
       var p = node.parentNode;
       if (skipEl(p)) return;
-      if (p.closest && p.closest('[dir="ltr"],.latin-num,.pgn,.moves,code,pre,textarea,input,select')) return;
+      if (p.closest && p.closest('[dir="ltr"],[data-no-ar-num],.latin-num,.pgn,.moves,.fen,.lab-fen,code,pre,textarea,input,select')) return;
       if (/[0-9]/.test(node.nodeValue)) node.nodeValue = conv(node.nodeValue);
     } else if (node.nodeType === 1) {
       if (skipEl(node)) return;
