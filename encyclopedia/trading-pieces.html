@@ -1,10 +1,10 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
-<head><script>try{var s=localStorage.getItem("sami.a11y.v2"),p=null;if(s){try{p=(JSON.parse(s)||{}).palette}catch(e){}}if(!p)p=localStorage.getItem("jq_theme");if(p&&/^(bronze|sky|gold|emerald)$/.test(p))document.documentElement.setAttribute("data-jqt",p);}catch(e){}</script>
+<head><meta name="build" content="source"><script>try{var s=localStorage.getItem("sami.a11y.v2"),p=null;if(s){try{p=(JSON.parse(s)||{}).palette}catch(e){}}if(!p)p=localStorage.getItem("jq_theme");if(p&&/^(bronze|sky|gold|emerald)$/.test(p))document.documentElement.setAttribute("data-jqt",p);}catch(e){}</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>إمتى تبدّل القطع وإمتى ترفض التبادل؟ | موسوعة الشطرنج</title>
-<meta name="description" content="قواعد التبادل: مين بيستفيد من تبسيط الموقف، إمتى تبدّل عشان تدخل نهاية أحسن، وإمتى التبديل بيسلّم المبادرة.">
+<title>متى يقبل اللاعب التبادل ومتى يرفضه؟ | موسوعة الشطرنج</title>
+<meta name="description" content="فصل في مبادئ التبادل: الحساب بعد الرد، والتبادل الرابح والخاسر والمتكافئ، وأسباب القبول والرفض، مع أمثلة وتمارين ومفتاح أجوبة.">
 <!-- preview build: remove the next line when the site goes public -->
 <meta name="robots" content="index,follow">
 <meta name="theme-color" content="#0a171d">
@@ -22,15 +22,15 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="موسوعة الشطرنج">
 <meta property="og:locale" content="ar_AR">
-<meta property="og:title" content="الدرس 7: التبادل — إمتى تبدّل وإمتى ترفض | موسوعة الشطرنج">
-<meta property="og:description" content="قواعد التبادل في الشطرنج: متى تبدّل القطع ومتى ترفض، أثر التبادل على بنية البيادق والنهايات، وتبادل الوزير، مع أمثلة وتمارين.">
+<meta property="og:title" content="الدرس 7: مبادئ التبادل | موسوعة الشطرنج">
+<meta property="og:description" content="فصل في مبادئ التبادل: الحساب بعد الرد، والتبادل الرابح والخاسر والمتكافئ، وأسباب القبول والرفض، مع أمثلة وتمارين ومفتاح أجوبة.">
 <meta property="og:url" content="https://mawso3at-alshatranj.pages.dev/encyclopedia/trading-pieces">
 <meta property="og:image" content="https://samisaleh875-ai.github.io/shatranj/og/shatranj.jpg">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="موسوعة الشطرنج: دروس وألغاز ولعب شطرنج">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="الدرس 7: التبادل — إمتى تبدّل وإمتى ترفض | موسوعة الشطرنج">
-<meta name="twitter:description" content="قواعد التبادل في الشطرنج: متى تبدّل القطع ومتى ترفض، أثر التبادل على بنية البيادق والنهايات، وتبادل الوزير، مع أمثلة وتمارين.">
+<meta name="twitter:title" content="الدرس 7: مبادئ التبادل | موسوعة الشطرنج">
+<meta name="twitter:description" content="فصل في مبادئ التبادل: الحساب بعد الرد، والتبادل الرابح والخاسر والمتكافئ، وأسباب القبول والرفض، مع أمثلة وتمارين ومفتاح أجوبة.">
 <meta name="twitter:image" content="https://samisaleh875-ai.github.io/shatranj/og/shatranj.jpg">
 <!--/seo-->
 <link rel="stylesheet" href="/navgroups.css?v=20261230e">
@@ -130,6 +130,30 @@ html[data-theme="light"] .enc-pgn .pgn-pl{color:#4b4636}
 html[data-theme="light"] .enc-cap{color:#4b4636}
 html[data-theme="light"] .enc-by{color:#4b4636}
 html[data-theme="light"] .enc-list{color:#22303a}
+
+.enc-wrap .board-wrap{max-width:360px;margin:16px auto 8px}
+.enc-wrap .board{max-width:360px;width:100%}
+.enc-fig{margin:8px 0 18px}
+.enc-goals,.enc-sum,.enc-key,.enc-ex{background:#101f26;border:1px solid #23414a;border-radius:12px;padding:14px 16px;margin:16px 0}
+.enc-goals h2,.enc-sum h2,.enc-key h2{margin-top:0}
+.enc-goals ol,.enc-sum ul,.enc-ex ol{margin:0;padding-inline-start:22px;font-size:1.14rem;line-height:2;color:#e7e1d4}
+.enc-ex{margin:12px 0}
+.enc-ex h3{margin:0 0 8px;font-size:1.12rem;color:#f0c96a}
+.enc-key details{background:#12232b;border:1px solid #23414a;border-radius:10px;padding:12px 14px;margin:10px 0}
+.enc-key summary{cursor:pointer;font-weight:700;color:#f0c96a;font-size:1.08rem}
+.enc-key details p,.enc-key details li{color:#e7e1d4;line-height:1.95;font-size:1.08rem}
+.enc-turn{display:inline-block;margin-inline-start:6px;font-weight:700;color:#f0c96a}
+.enc-note p{margin:0}
+html[data-theme="light"] .enc-goals,html[data-theme="light"] .enc-sum,html[data-theme="light"] .enc-key,html[data-theme="light"] .enc-ex{background:#fff;border-color:#cfd8dc}
+html[data-theme="light"] .enc-goals ol,html[data-theme="light"] .enc-sum ul,html[data-theme="light"] .enc-ex ol,html[data-theme="light"] .enc-key details p,html[data-theme="light"] .enc-key details li{color:#22303a}
+html[data-theme="light"] .enc-key details{background:#f7f4ea;border-color:#cfd8dc}
+html[data-theme="light"] .enc-key summary,html[data-theme="light"] .enc-ex h3,html[data-theme="light"] .enc-turn{color:#8a5a00}
+html[data-theme="light"] .enc-note{background:#fff;color:#22303a}
+html[data-theme="light"] .enc-q{background:#fff;border-color:#cfd8dc}
+html[data-theme="light"] .enc-q p{color:#22303a}
+html[data-theme="light"] .enc-side a{color:#22303a}
+html[data-theme="light"] .enc-side a.on,html[data-theme="light"] .enc-side a:hover{color:#12232b}
+@media(max-width:420px){.enc-wrap .board-wrap,.enc-wrap .board{max-width:100%}}
 </style>
 
 <script>(function(){try{var l=localStorage.getItem('sc_lang');var p=location.pathname;
@@ -137,8 +161,8 @@ var onEn=(p==='/en'||p.indexOf('/en/')===0);
 if(l==='en'&&!onEn&&p.indexOf('/encyclopedia')===0){location.replace('/en'+p);return;}
 if(l&&l!=='en'&&onEn&&p.indexOf('/en/encyclopedia')===0){location.replace(p.replace(/^\/en/,'')+'?lang='+l);}
 }catch(e){}})();</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "الدرس 7: التبادل — إمتى تبدّل وإمتى ترفض", "description": "قواعد التبادل في الشطرنج: متى تبدّل القطع ومتى ترفض، أثر التبادل على بنية البيادق والنهايات، وتبادل الوزير، مع أمثلة وتمارين.", "inLanguage": "ar", "url": "https://mawso3at-alshatranj.pages.dev/encyclopedia/board-and-pieces", "author": {"@type": "Organization", "name": "موسوعة الشطرنج"}, "publisher": {"@type": "Organization", "name": "موسوعة الشطرنج", "url": "https://mawso3at-alshatranj.pages.dev/"}, "isPartOf": {"@type": "WebSite", "name": "موسوعة الشطرنج", "url": "https://mawso3at-alshatranj.pages.dev/"}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://mawso3at-alshatranj.pages.dev/encyclopedia/board-and-pieces"}}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "الرئيسية", "item": "https://mawso3at-alshatranj.pages.dev/"}, {"@type": "ListItem", "position": 2, "name": "موسوعة الشطرنج", "item": "https://mawso3at-alshatranj.pages.dev/encyclopedia/"}, {"@type": "ListItem", "position": 3, "name": "الدرس 7: التبادل — إمتى تبدّل وإمتى ترفض", "item": "https://mawso3at-alshatranj.pages.dev/encyclopedia/board-and-pieces"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "الدرس 7: مبادئ التبادل", "description": "فصل في مبادئ التبادل: الحساب بعد الرد، والتبادل الرابح والخاسر والمتكافئ، وأسباب القبول والرفض، مع أمثلة وتمارين ومفتاح أجوبة.", "inLanguage": "ar", "url": "https://mawso3at-alshatranj.pages.dev/encyclopedia/trading-pieces", "author": {"@type": "Organization", "name": "موسوعة الشطرنج"}, "publisher": {"@type": "Organization", "name": "موسوعة الشطرنج", "url": "https://mawso3at-alshatranj.pages.dev/"}, "isPartOf": {"@type": "WebSite", "name": "موسوعة الشطرنج", "url": "https://mawso3at-alshatranj.pages.dev/"}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://mawso3at-alshatranj.pages.dev/encyclopedia/trading-pieces"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "الرئيسية", "item": "https://mawso3at-alshatranj.pages.dev/"}, {"@type": "ListItem", "position": 2, "name": "موسوعة الشطرنج", "item": "https://mawso3at-alshatranj.pages.dev/encyclopedia/"}, {"@type": "ListItem", "position": 3, "name": "الدرس 7: مبادئ التبادل", "item": "https://mawso3at-alshatranj.pages.dev/encyclopedia/trading-pieces"}]}</script>
 <script>try{var _k='sami.a11y.v1';if(!localStorage.getItem(_k)){var f=parseInt(localStorage.getItem('sc_fs')||'0',10)||0;var c=localStorage.getItem('sc_hc')==='1';if(f||c){localStorage.setItem(_k,JSON.stringify({index:Math.min(6,f+1),contrast:c}));}}var _t=localStorage.getItem('sc_theme');if((_t==='light'||_t==='dark')&&!localStorage.getItem('sh_theme')){localStorage.setItem('sh_theme',JSON.stringify(_t));}}catch(e){}</script><script src="/colors-bridge.js?v=20261230e"></script><script defer src="/sami-a11y.js?v=3.0" data-mount="accessibility-slot" data-side="start"></script>
 <link rel="alternate" hreflang="ar" href="https://mawso3at-alshatranj.pages.dev/encyclopedia/trading-pieces"><link rel="alternate" hreflang="en" href="https://mawso3at-alshatranj.pages.dev/en/encyclopedia/trading-pieces"><link rel="alternate" hreflang="x-default" href="https://mawso3at-alshatranj.pages.dev/encyclopedia/trading-pieces">
 <link rel="stylesheet" href="/sami-color-icon.css?v=3">
@@ -235,341 +259,190 @@ if(l&&l!=='en'&&onEn&&p.indexOf('/en/encyclopedia')===0){location.replace(p.repl
 <div class="enc-wrap">
 <p class="enc-back"><a href="/encyclopedia/"><svg class="arw" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M4 12h15M13 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>الموسوعة</span></a></p>
 <p class="lesson-crumb">المجلد الأول: الأساسيات · الدرس 7 من 46</p>
-<h1 class="enc-h1">التبادل — إمتى تبدّل وإمتى ترفض</h1>
-<p class="enc-lead">التبادل هو القرار اللي بيتكرر في كل مباراة عشرات المرات، وأغلب اللاعبين بياخدوه من غير تفكير. الدرس ده بيحوّل السؤال من «أنا كسبان في التبادل ده؟» لـ«التبادل ده بيوصلني لموقف أحسن ولا أسوأ؟» — وده الفرق بين لاعب بيحسب ولاعب بيلعب.</p>
+<h1 class="enc-h1">مبادئ التبادل</h1>
+<p class="enc-lead">التبادل أن تذهب قطعة ويذهب مقابلها. قد يكون التبادل عادلًا، وقد يكون رابحًا، وقد يكون خاسرًا. هذا الفصل يبيّن متى يُقبل التبادل ومتى يُرفض، بالحساب قبل التنفيذ.</p>
+
 <div class="enc-sec">
-<h2>1. التبادل مش حساب بس</h2>
-<p class="enc-p">الحساب بيقول لك مين كسب قطع. لكن التبادل بيغيّر شكل الموقف كله: بيفتح ملفات، بيغيّر بنية البيادق، بيقرّب النهاية، وبيمنع أو بيفتح هجوم.</p>
-<p class="enc-p">عشان كده قبل أي تبادل، اسأل تلات أسئلة: مين أحسن بعد التبادل؟ وإيه اللي بيتغير في بنية البيادق؟ وهل التبادل بيقرّبني من موقف أعرفه وأعرف ألعبه؟</p>
+<h2>مقدمة</h2>
+<p class="enc-p">في الفصل السابق عُرفت القيم التعليمية. هنا يُستعمل ذلك الحساب في قرار متكرر: الخصم يعرض قطعة، أو يضع قطعتين وجهًا لوجه، فهل يأخذ اللاعب؟</p>
+<p class="enc-p">التبادل ليس خيرًا في ذاته ولا شرًا في ذاته. تبادل يزيل قطعة نشطة للخصم قد يريح المدافع. وتبادل يزيل قطعة نشطة للاعب قد يفرّط في الهجوم. الحكم للموقف بعد التبادل، لا لكلمة التبادل وحدها.</p>
+<p class="enc-p">القاعدة الأولى حسابية: يُنظر إلى ما يذهب وما يبقى بعد رد الخصم. والقاعدة الثانية موقفية: يُنظر إلى الملك والنشاط والبيادق بعد أن يستوي الحساب أو يرجحه أحد الطرفين.</p>
+<p class="enc-p">المواضع في هذا الفصل قصيرة ومتعمدة، حتى يظهر الحساب وحده. في المباراة الكاملة تختلط الأسباب، لكن السؤال يبقى: ماذا يحدث بعد الرد؟</p>
 </div>
+
+<div class="enc-sec enc-goals">
+<h2>أهداف التعلم</h2>
+<ol>
+<li>تعريف التبادل وتمييزه من أخذ قطعة بلا مقابل.</li>
+<li>حساب التبادل بعد رد الخصم، لا بعد النقلة الأولى فقط.</li>
+<li>قبول التبادل حين يربح وحدات، ورفضه حين يخسر وحدات.</li>
+<li>معرفة أن التبادل المتكافئ قد ينفع صاحب القطع الأنقص نشاطًا أو يضر صاحب الهجوم.</li>
+<li>رفض التبادل الذي يكشف الملك أو يفتح طريقًا خطرًا، حتى لو تعادلت الوحدات.</li>
+<li>حل تمارين على مواضع قانونية، ثم مراجعة المفتاح.</li>
+</ol>
+</div>
+
 <div class="enc-sec">
-<h2>2. امتى تبدّل</h2>
-<p class="enc-p">فيه حالات التبادل فيها مكسب واضح، حتى لو الأرقام متساوية:</p>
-<ul class="enc-list"><li><b>لما تكون متقدم ماديًا:</b> كل تبادل بيقرّبك من النهاية، وفي النهاية القطعة الزيادة بتبقى أوضح. القاعدة: لو متقدم، بدّل القطع مش البيادق.</li><li><b>لما تكون في موقف ضيق:</b> التبادل بيفتح مساحة لقطعك. اللاعب اللي قطعه محبوسة محتاج يبادل قطعة أو اتنين عشان يتنفس.</li><li><b>لما تخفف هجوم:</b> لو الخصم بيهاجم على جناح، تبادل قطعة هجومية واحدة (زي فيل بيستهدف ملكك) بيوقف الهجوم.</li><li><b>لما تكون عندك قطعة أقوى في نفس النوع:</b> تبادل الفيل بالفيل بيخلّي فيلك الأحسن هو اللي بيفضل على الرقعة.</li><li><b>لما تحسّن بنية بيادقك:</b> لو التبادل بيخليك تاخد بالبيدق ناحية المركز بدل الحرف، التبادل كسبان.</li></ul>
+<h2>ما التبادل</h2>
+<p class="enc-p">التبادل في أبسط صوره أن يأخذ اللاعب قطعة، ثم يأخذ الخصم القطعة الآخذة أو قطعة مقابلة. إذا ذهب حصان وذهب حصان، فالميزان العددي كما كان. وإذا ذهب وزير وذهب حصان، فالميزان تغير.</p>
+<p class="enc-p">أخذ قطعة بلا حماية ليس تبادلًا. هو مكسب صاف، لأن الخصم لا يسترد شيئًا. الخلط بين الصورتين يجعل اللاعب يتردد في أخذ وزير مكشوف، أو يقبل خسارة رخ مقابل فيل.</p>
+<p class="enc-p">العرض قد يأتي من الخصم حين يضع قطعته حيث يمكن أخذها. العرض ليس دعوة ملزمة. اللاعب يفحص الحماية والرد، ثم يقبل أو يرفض. القطعة التي تُركت في مرمى الأخذ قد تكون طعمًا إن كانت محمية بقطعة أرخص أو مساوية مع رد رابح.</p>
 </div>
+
 <div class="enc-sec">
-<h2>3. امتى ترفض التبادل</h2>
-<p class="enc-p">والحالات دي بتستاهل ترفض فيها حتى لو الحساب متساوي:</p>
-<ul class="enc-list"><li><b>لما الخصم يبقى في موقف ضيق:</b> التبادل بيساعده. سيبه محبوس، وزوّد الضغط.</li><li><b>لما تكون عندك زوج الفيلين في موقف مفتوح:</b> التبادل بيضيّع ميزة حقيقية. خلي الفيلين.</li><li><b>لما التبادل بيدّي الخصم بيدق مار:</b> بيدق مار في النهاية أغلى من قطعة.</li><li><b>لما تكون مهاجم:</b> كل قطعة هجومية محتاجة تفضل. تبديلها بيوقف هجومك.</li></ul>
-<div class="enc-note"><p>التبادل مش «تنضيف رقعة». كل قطعة بتتشال من الرقعة بتغيّر الموقف. اللي بيبدّل من غير سبب بيلعب مباراة الخصم مش مباراته.</p></div>
+<h2>التبادل المتكافئ</h2>
+<p class="enc-p">الفيلان في الرسم يستطيع كل منهما أخذ الآخر. النقلة <bdi class="mv" dir="ltr">Bxf4</bdi> تأخذ الفيل الأسود، ثم يرد الأسود <bdi class="mv" dir="ltr">exf4</bdi> ويأخذ الفيل الأبيض. ذهب فيل وذهب فيل. الوحدات متساوية بعد الرد.</p>
+<div class="board-wrap"><div class="board" role="img" dir="ltr" data-no-ar-num data-fen="4k3/8/8/4p3/5b2/8/8/2B1K3 w - - 0 1" data-verify="fen" data-claim-san="Bxf4" data-claim-status="play" aria-label="فيلان متقابلان. الدور على الأبيض."></div></div>
+<p class="enc-cap">بعد <bdi class="mv" dir="ltr">Bxf4 exf4</bdi> يختفي الفيلان. <span class="enc-turn">الدور على الأبيض.</span></p>
+<p class="enc-p">تكافؤ الوحدات لا يعني أن التبادل واجب. إذا كان فيل اللاعب يدافع عن الملك، وإزالته تفتح قطرًا، فالتبادل المتكافئ قد يكون ضارًا. وإذا كان فيل الخصم هو القطعة التي تضغط، فإزالته قد تكون نافعة ولو بقي الميزان كما هو.</p>
+<p class="enc-p">كذلك ينظر اللاعب إلى من بقي على الرقعة. تبادل القطع الثقيلة يقرب النهاية. من كان متقدمًا في الوحدات قد يرحب بهذا القرب، لأن القطع الباقية تكفي للفوز. ومن كان متأخرًا قد يرفض التبادل ويطلب تعقيدًا يمنحه فرصة.</p>
 </div>
+
 <div class="enc-sec">
-<h2>4. تبادل الوزير: أهم قرار</h2>
-<p class="enc-p">تبادل الوزير بيغيّر طابع المباراة بالكامل. لو انت متقدم في القطع، تبادل الوزير عادة كويس: بتقلل فرص الخصم في الهجوم، وبتقرّب النهاية اللي انت كسبان فيها.</p>
-<p class="enc-p">ولو انت متأخر، تبادل الوزير عادة وحش: بيديك فرصة أقل للتعويض. نفس المنطق لو انت محتاج تهاجم: الوزير أقوى قطعة هجومية، وتبديله بيوقف خطتك.</p>
-<p class="enc-p">وفي المواقف المتساوية، القرار بيرجع لطبيعة الموقف: لو عندك ضعف في بنية البيادق، تبادل الوزير بيحميك. ولو عندك ميزة في المساحة، سيب الوزير على الرقعة.</p>
-<div class="enc-board" role="img" aria-label="موقف متساوي تقريبًا. سؤال التبادل هنا هو سؤال «مين أحسن بعد ما الوزيرين يتشالوا؟»">
-<div class="enc-lbl">8</div>
-<div class="enc-sq l"><span class="bp">♜</span></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"><span class="bp">♝</span></div>
-<div class="enc-sq d"><span class="bp">♛</span></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"><span class="bp">♜</span></div>
-<div class="enc-sq l"><span class="bp">♚</span></div>
-<div class="enc-sq d"></div>
-<div class="enc-lbl">7</div>
-<div class="enc-sq d"><span class="bp">♟</span></div>
-<div class="enc-sq l"><span class="bp">♟</span></div>
-<div class="enc-sq d"><span class="bp">♟</span></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"><span class="bp">♟</span></div>
-<div class="enc-sq d"><span class="bp">♟</span></div>
-<div class="enc-sq l"><span class="bp">♟</span></div>
-<div class="enc-lbl">6</div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"><span class="bp">♞</span></div>
-<div class="enc-sq d"><span class="bp">♟</span></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"><span class="bp">♞</span></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-lbl">5</div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"><span class="bp">♝</span></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"><span class="bp">♟</span></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-lbl">4</div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"><span class="wp">♗</span></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"><span class="wp">♙</span></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-lbl">3</div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"><span class="wp">♘</span></div>
-<div class="enc-sq l"><span class="wp">♙</span></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"><span class="wp">♘</span></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-lbl">2</div>
-<div class="enc-sq l"><span class="wp">♙</span></div>
-<div class="enc-sq d"><span class="wp">♙</span></div>
-<div class="enc-sq l"><span class="wp">♙</span></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"><span class="wp">♙</span></div>
-<div class="enc-sq l"><span class="wp">♙</span></div>
-<div class="enc-sq d"><span class="wp">♙</span></div>
-<div class="enc-lbl">1</div>
-<div class="enc-sq d"><span class="wp">♖</span></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"><span class="wp">♗</span></div>
-<div class="enc-sq l"><span class="wp">♕</span></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"><span class="wp">♖</span></div>
-<div class="enc-sq d"><span class="wp">♔</span></div>
-<div class="enc-sq l"></div>
-<div class="enc-lbl"></div>
-<div class="enc-file">a</div>
-<div class="enc-file">b</div>
-<div class="enc-file">c</div>
-<div class="enc-file">d</div>
-<div class="enc-file">e</div>
-<div class="enc-file">f</div>
-<div class="enc-file">g</div>
-<div class="enc-file">h</div>
+<h2>التبادل الرابح والتبادل الخاسر</h2>
+<p class="enc-p">التبادل الرابح أن يعطي اللاعب أقل مما يأخذ، بعد حساب الرد. الحصان يأخذ الوزير المحمي، ثم يرد البيدق ويأخذ الحصان. ذهب حصان وذهب وزير. الوحدات في صالح من أخذ الوزير.</p>
+<div class="board-wrap"><div class="board" role="img" dir="ltr" data-no-ar-num data-fen="4k3/8/2p5/3q4/8/2N5/8/4K3 w - - 0 1" data-verify="fen" data-claim-san="Nxd5" data-claim-status="play" aria-label="حصان يأخذ وزيرًا محميًا. الدور على الأبيض."></div></div>
+<p class="enc-cap">الوزير محمي، لكن رده بالبيدق لا يعوض خسارته. <span class="enc-turn">الدور على الأبيض.</span></p>
+<p class="enc-p">التبادل الخاسر عكس ذلك. الرخ يأخذ الفيل المحمي، ثم يرد البيدق ويأخذ الرخ. ذهب رخ وذهب فيل. الرخ أغلى، فالخسارة على من بدأ بالأخذ.</p>
+<div class="board-wrap"><div class="board" role="img" dir="ltr" data-no-ar-num data-fen="4k3/8/8/1p6/b7/8/8/R3K3 w - - 0 1" data-verify="fen" data-claim-san="Rxa4" data-claim-status="play" aria-label="رخ أمام فيل محمي. الدور على الأبيض."></div></div>
+<p class="enc-cap">أخذ الرخ للفيل يعرّض الرخ للبيدق. الرفض هنا أصوب من الأخذ. <span class="enc-turn">الدور على الأبيض.</span></p>
+<p class="enc-p">الرفض لا يعني تحريك القطعة بعيدًا دائمًا. قد يكفي أن تبقى القطعة حيث هي إذا لم تكن مهددة تهديدًا رابحًا. المهم ألا تُنفذ نقلة الأخذ الخاسرة لمجرد أن الأخذ ممكن.</p>
 </div>
-<p class="enc-cap">موقف متساوي تقريبًا. سؤال التبادل هنا هو سؤال «مين أحسن بعد ما الوزيرين يتشالوا؟»</p>
-</div>
+
 <div class="enc-sec">
-<h2>5. تبادل البيادق: قاعدة مختلفة</h2>
-<p class="enc-p">البيادق مش زي القطع: مش بترجع، وكل نقلة بيدق بتغيّر بنية موقفك للأبد. عشان كده تبادل البيادق بيحتاج تفكير أطول من تبادل القطع.</p>
-<p class="enc-p">القواعد العملية: بدّل البيادق عشان تفتح ملف لرخك، أو عشان تدمّر مركز الخصم، أو عشان تدّي نفسك بيدق مار. ومتبدّلش بيادقك لو التبادل بيسيب لك بيادق مزدوجة أو معزولة من غير مقابل واضح.</p>
-<div class="enc-board" role="img" aria-label="البيادق لسه كاملة على الجناحين. أي تبادل بيدق هنا هيحدد شكل المباراة كلها.">
-<div class="enc-lbl">8</div>
-<div class="enc-sq l"><span class="bp">♜</span></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"><span class="bp">♝</span></div>
-<div class="enc-sq d"><span class="bp">♛</span></div>
-<div class="enc-sq l"><span class="bp">♚</span></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"><span class="bp">♜</span></div>
-<div class="enc-lbl">7</div>
-<div class="enc-sq d"><span class="bp">♟</span></div>
-<div class="enc-sq l"><span class="bp">♟</span></div>
-<div class="enc-sq d"><span class="bp">♟</span></div>
-<div class="enc-sq l"><span class="bp">♟</span></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"><span class="bp">♟</span></div>
-<div class="enc-sq d"><span class="bp">♟</span></div>
-<div class="enc-sq l"><span class="bp">♟</span></div>
-<div class="enc-lbl">6</div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"><span class="bp">♞</span></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"><span class="bp">♞</span></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-lbl">5</div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"><span class="bp">♝</span></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"><span class="bp">♟</span></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-lbl">4</div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"><span class="wp">♗</span></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"><span class="wp">♙</span></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-lbl">3</div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"><span class="wp">♘</span></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"><span class="wp">♘</span></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-lbl">2</div>
-<div class="enc-sq l"><span class="wp">♙</span></div>
-<div class="enc-sq d"><span class="wp">♙</span></div>
-<div class="enc-sq l"><span class="wp">♙</span></div>
-<div class="enc-sq d"><span class="wp">♙</span></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"><span class="wp">♙</span></div>
-<div class="enc-sq l"><span class="wp">♙</span></div>
-<div class="enc-sq d"><span class="wp">♙</span></div>
-<div class="enc-lbl">1</div>
-<div class="enc-sq d"><span class="wp">♖</span></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"><span class="wp">♗</span></div>
-<div class="enc-sq l"><span class="wp">♕</span></div>
-<div class="enc-sq d"><span class="wp">♔</span></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"><span class="wp">♖</span></div>
-<div class="enc-lbl"></div>
-<div class="enc-file">a</div>
-<div class="enc-file">b</div>
-<div class="enc-file">c</div>
-<div class="enc-file">d</div>
-<div class="enc-file">e</div>
-<div class="enc-file">f</div>
-<div class="enc-file">g</div>
-<div class="enc-file">h</div>
+<h2>متى يُقبل التبادل</h2>
+<p class="enc-p">يُقبل التبادل إذا ربح وحدات بعد الرد، وكان الملك آمنًا. هذا أوضح أسباب القبول، ولا يحتاج إلى تبرير بعيد.</p>
+<p class="enc-p">ويُقبل التبادل المتكافئ إذا أزال قطعة خصم أنشط من قطعة اللاعب. المدافع الذي يبادل الحصان المهاجم بحصانه قد يشتري أمانًا. النشاط هنا جزء من القيمة الفعلية، وإن بقي الرقم التعليمي كما هو.</p>
+<p class="enc-p">ويُقبل التبادل إذا قرّب نهاية رابحة. من يملك رخًا زائدًا يستفيد غالبًا من تقليل القطع، لأن الرخ الباقي يعمل بحرية أكبر، وتقل فرص الهجوم المعاكس. هذا ميل عام، ويُراجع في كل موقف.</p>
+<p class="enc-p">ويُقبل التبادل إذا أفسد خطة الخصم. قطعة تقف في مربع قوي قد يكون إبعادها بالتبادل أنفع من تركها تضغط. الثمن قطعة مقابلة، والعائد موقف أهدأ.</p>
 </div>
-<p class="enc-cap">البيادق لسه كاملة على الجناحين. أي تبادل بيدق هنا هيحدد شكل المباراة كلها.</p>
-</div>
+
 <div class="enc-sec">
-<h2>6. مثال مشروح: تبادل بيغيّر طابع المباراة</h2>
-<p class="enc-p">في الموقف اللي تحت، الطرفين مطوّرين تقريبًا بالتساوي، والمركز مقفول شوية. السؤال هنا مش «مين كسبان في التبادل» — السؤال هو «مين أحسن بعد ما القطع تتشال؟».</p>
-<p class="enc-p">لو الأبيض بدّل الوزيرين هنا، الموقف بيدخل نهاية فيها بيادق على جناحين. الطرف اللي عنده ميزة في المساحة أو في بنية البيادق هو اللي بيكسب النهاية دي. ولو الطرف اللي قطعه أضعف، التبادل بيحميه من الهجوم.</p>
-<p class="enc-p">القاعدة اللي بتغطي الحالة دي: بدّل لما التبادل يخفّف مشاكلك أو يثبّت ميزتك، وارفض لما التبادل يدّي الخصم راحة.</p>
-<div class="enc-board" role="img" aria-label="موقف متوازن: قرار التبادل هنا بيتوقف على مين أحسن في النهاية اللي بعديه.">
-<div class="enc-lbl">8</div>
-<div class="enc-sq l"><span class="bp">♜</span></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"><span class="bp">♛</span></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"><span class="bp">♜</span></div>
-<div class="enc-sq l"><span class="bp">♚</span></div>
-<div class="enc-sq d"></div>
-<div class="enc-lbl">7</div>
-<div class="enc-sq d"><span class="bp">♟</span></div>
-<div class="enc-sq l"><span class="bp">♟</span></div>
-<div class="enc-sq d"><span class="bp">♟</span></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"><span class="bp">♟</span></div>
-<div class="enc-sq d"><span class="bp">♟</span></div>
-<div class="enc-sq l"><span class="bp">♟</span></div>
-<div class="enc-lbl">6</div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"><span class="bp">♞</span></div>
-<div class="enc-sq d"><span class="bp">♟</span></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"><span class="bp">♞</span></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-lbl">5</div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"><span class="bp">♝</span></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"><span class="bp">♟</span></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-lbl">4</div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"><span class="wp">♗</span></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"><span class="wp">♙</span></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-lbl">3</div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"><span class="wp">♘</span></div>
-<div class="enc-sq l"><span class="wp">♙</span></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"><span class="wp">♘</span></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-lbl">2</div>
-<div class="enc-sq l"><span class="wp">♙</span></div>
-<div class="enc-sq d"><span class="wp">♙</span></div>
-<div class="enc-sq l"><span class="wp">♙</span></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"><span class="wp">♙</span></div>
-<div class="enc-sq l"><span class="wp">♙</span></div>
-<div class="enc-sq d"><span class="wp">♙</span></div>
-<div class="enc-lbl">1</div>
-<div class="enc-sq d"><span class="wp">♖</span></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"><span class="wp">♗</span></div>
-<div class="enc-sq l"><span class="wp">♕</span></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"><span class="wp">♖</span></div>
-<div class="enc-sq d"><span class="wp">♔</span></div>
-<div class="enc-sq l"></div>
-<div class="enc-lbl"></div>
-<div class="enc-file">a</div>
-<div class="enc-file">b</div>
-<div class="enc-file">c</div>
-<div class="enc-file">d</div>
-<div class="enc-file">e</div>
-<div class="enc-file">f</div>
-<div class="enc-file">g</div>
-<div class="enc-file">h</div>
+<h2>متى يُرفض التبادل</h2>
+<p class="enc-p">يُرفض التبادل إذا خسر وحدات بعد الرد. هذا سبب كاف، ولو بدا الأخذ مغريًا في النقلة الأولى.</p>
+<p class="enc-p">ويُرفض التبادل المتكافئ إذا كانت قطعة اللاعب تقوم بعمل لا تقوم به القطعة المقابلة. وزير يدافع عن الملك لا يُبادل بوزير بعيد إذا صار الملك بعدها مكشوفًا. الوحدات متعادلة، والخطر غير متعادل.</p>
+<p class="enc-p">ويُرفض التبادل إذا كان اللاعب متأخرًا في الوحدات ويحتاج إلى قطع كثيرة ليصنع فرصة. تقليل القطع هنا يخدم المتقدم. الاستثناء قائم إذا كان التبادل نفسه يربح وحدات أو يمنع ماتًا.</p>
+<p class="enc-p">ويُرفض التبادل إذا فتح عمودًا أو قطرًا نحو الملك. الرخ الذي يترك مكانه ليبادل قد يكشف صفًا كان مستورًا. الحساب العددي وحده لا يرى هذا الكشف.</p>
+<p class="enc-p">في الرسم التالي يقف الوزير الأسود على <bdi class="mv" dir="ltr">d5</bdi> بلا حماية، والوزير الأبيض على <bdi class="mv" dir="ltr">d2</bdi> يراه على العمود نفسه. النقلة <bdi class="mv" dir="ltr">Qxd5</bdi> تأخذ الوزير، والملك الأسود لا يصل إلى <bdi class="mv" dir="ltr">d5</bdi> ليسترده. هذا مكسب صاف، وليس تبادلًا. الرفض هنا جائز في القانون، لأن القانون لا يوجب الأخذ، لكنه يترك مكسبًا قائمًا.</p>
+<div class="board-wrap"><div class="board" role="img" dir="ltr" data-no-ar-num data-fen="4k3/8/8/3q4/8/8/3Q4/4K3 w - - 0 1" data-verify="fen" data-claim-san="Qxd5" data-claim-status="play" aria-label="وزير أسود بلا حماية على عمود الوزير الأبيض. الدور على الأبيض."></div></div>
+<p class="enc-cap">الوزير الأسود غير محمي. <bdi class="mv" dir="ltr">Qxd5</bdi> مكسب، لا تبادل. <span class="enc-turn">الدور على الأبيض.</span></p>
+<p class="enc-p">لا يوجد قانون يوجب قبول العرض أو تنفيذ الأخذ. القانون يوجب النقلة القانونية فقط. أما القبول والرفض فقرار من قرارات اللعب، ويُبنى على الحساب والموقف. وإذا كان الأخذ يربح وزيرًا بلا رد، فتركه يحتاج إلى سبب أقوى من مجرد الرغبة في نقلة أخرى.</p>
 </div>
-<p class="enc-cap">موقف متوازن: قرار التبادل هنا بيتوقف على مين أحسن في النهاية اللي بعديه.</p>
-</div>
+
 <div class="enc-sec">
-<h2>7. تبادل القطع الصغيرة: الحصان والفيل</h2>
-<p class="enc-p">تبادل الفيل بالحصان من أشهر قرارات وسط المباراة. لو الموقف مفتوح وبيادق على جناحين، الفيلين مع بعض أقوى من فيل وحصان. ولو الموقف مقفول والبيادق متشابكة في النص، الحصان بيلاقي مربعات قوية والفيل بيتحبس.</p>
-<p class="enc-p">ولما تبدّل فيل بحصان، بص على لون مربعاتك: لو ضيّعت الفيل اللي بيغطي لون معين، المربعات من اللون ده بتبقى ضعيفة للأبد، والخصم بيحط قطعه فيها.</p>
-<p class="enc-p">وقاعدة عملية: متبدّلش آخر فيل عندك لو الموقف لسه فيه بيادق على الجناحين. الفيل بيساعد في تأمين الترقية وفي وقف البيادق المارة.</p>
+<h2>أخطاء شائعة</h2>
+<ul class="enc-list">
+<li>قبول كل تبادل لأن القطع المتشابهة تبدو متعادلة، دون نظر إلى النشاط والملك.</li>
+<li>رفض كل تبادل لأن اللاعب يحب الهجوم، حتى حين يكون التبادل رابحًا في الوحدات.</li>
+<li>حساب النقلة الأولى وحدها، ونسيان رد الخصم.</li>
+<li>أخذ فيل برخ ثم خسارة الرخ، والظن أن الأخذ نجاح لأنه حدث.</li>
+<li>مبادلة القطعة المدافعة عن الملك، ثم اكتشاف أن الطريق صار مفتوحًا.</li>
+<li>تبسيط الموقف والمتأخر في الوحدات، فيسهل على المتقدم أن يحول الزيادة إلى فوز.</li>
+<li>الظن أن العرض يجب أن يُقبل. العرض يُفحص، ثم يُقبل أو يُرفض.</li>
+</ul>
 </div>
+
+<div class="enc-sec enc-sum">
+<h2>خلاصة الفصل</h2>
+<ul>
+<li>التبادل يُحسب بعد الرد، لا بعد الأخذ الأول.</li>
+<li>أخذ قطعة بلا حماية مكسب، وليس تبادلًا.</li>
+<li>التبادل الرابح يعطي أقل مما يأخذ. والتبادل الخاسر يعطي أكثر مما يأخذ.</li>
+<li>التبادل المتكافئ يُقبل أو يُرفض بحسب النشاط والملك والنهاية.</li>
+<li>المتقدم في الوحدات ينتفع غالبًا بتقليل القطع، والمتأخر يحتاج غالبًا إلى إبقائها.</li>
+<li>لا يجب قبول العرض. القرار للاعب بعد الفحص.</li>
+</ul>
+</div>
+
 <div class="enc-sec">
-<h2>8. تبادل البيادق: الأهم في اللعبة</h2>
-<p class="enc-p">تبادل البيادق هو اللي بيرسم خريطة الموقف. كل بيدق بيتشال بيسيب مربع فاضي أو ملف مفتوح، والملفات المفتوحة هي الطرق اللي بتوصل منها القطع للملك.</p>
-<p class="enc-p">ولو بتدافع، بدّل بيادقك في الملفات اللي فيها ضغط. ده بيقصّر خط الدفاع ويقلل المربعات اللي الخصم بيستخدمها. ولو انت مهاجم، افتح ملف قدام ملك الخصم وارفض تبديل البيادق اللي بتقفل الملف.</p>
+<h2>تمارين</h2>
+<p class="enc-p">احسب الرد قبل الحكم. واذكر هل التبادل رابح أو خاسر أو متكافئ في الوحدات.</p>
+
+<div class="enc-ex" data-exercise="1">
+<h3>التمرين 1</h3>
+<p class="enc-p">ما الفرق بين أخذ قطعة بلا حماية وبين التبادل؟</p>
 </div>
-<div class="enc-sec">
-<h2>9. خلاصة</h2>
-<p class="enc-p">بدّل لما التبادل يخفف مشاكلك أو يثبّت ميزتك، وارفض لما يدّي الخصم راحة. احسب القيم، وبعدها احسب النشاط والبنية. وأهم حاجة: التبادل قرار استراتيجي، مش رد فعل على تهديد.</p>
+
+<div class="enc-ex" data-exercise="2">
+<h3>التمرين 2</h3>
+<p class="enc-p">بعد <bdi class="mv" dir="ltr">Bxf4 exf4</bdi>، هل تغير ميزان الوحدات بسبب الفيلين؟</p>
+<div class="board-wrap"><div class="board" role="img" dir="ltr" data-no-ar-num data-fen="4k3/8/8/4p3/5b2/8/8/2B1K3 w - - 0 1" data-verify="fen" data-claim-san="Bxf4" data-claim-status="play" aria-label="تبادل فيلين. الدور على الأبيض."></div></div>
+<p class="enc-cap"><span class="enc-turn">الدور على الأبيض.</span></p>
 </div>
-<div class="enc-sec"><h2>أخطاء المبتدئين الشائعة</h2>
-<p class="enc-p"><b>1. تبديل كل حاجة عشان «تبقى مرتاح».</b> الراحة مش هدف. الهدف موقف أحسن. اللاعب اللي بيبدّل كل حاجة بيوصل لنهاية مش عارف يلعبها، وبيقف قصاد لاعب بيعرف يلعبها كويس.</p>
-<p class="enc-p"><b>2. تبديل الفيل بالحصان من غير سبب.</b> زوج الفيلين ميزة حقيقية في المواقف المفتوحة. تبدّل فيل بحصان وانت مش مضطر، وبتضيّع الميزة دي.</p>
-<p class="enc-p"><b>3. تبديل الوزير وانت محتاج تهاجم.</b> لو خطتك هجوم على الملك، الوزير هو القطعة اللي بتعمل المات. تبديله بيسيبك بقطع مش كفاية لتوصيل الهجوم لآخره.</p>
+
+<div class="enc-ex" data-exercise="3">
+<h3>التمرين 3</h3>
+<p class="enc-p">هل <bdi class="mv" dir="ltr">Nxd5</bdi> تبادل رابح للأبيض بعد رد البيدق؟ لماذا؟</p>
+<div class="board-wrap"><div class="board" role="img" dir="ltr" data-no-ar-num data-fen="4k3/8/2p5/3q4/8/2N5/8/4K3 w - - 0 1" data-verify="fen" data-claim-san="Nxd5" data-claim-status="play" aria-label="حصان ووزير. الدور على الأبيض."></div></div>
+<p class="enc-cap"><span class="enc-turn">الدور على الأبيض.</span></p>
 </div>
-<div class="enc-sec"><h2>تمارين</h2>
-<div class="enc-q"><p><b>تمرين 1.</b> انت متقدم برخ زيادة والخصم عنده وزير. تبدّل الوزير؟</p>
-<details><summary>الجواب</summary><p>غالبًا أيوه، بشرط إن الرخ الزيادة تفضل على الرقعة. تبادل الوزير بيقلل فرص الخصم في الهجوم، وبيخليك تدخل نهاية رخ مقابل قطع صغيرة وانت متقدم — وهي نهايات مكسوبة في أغلب الحالات.</p></details></div>
-<div class="enc-q"><p><b>تمرين 2.</b> الخصم قطعه كلها محبوسة ورا بيادقه. تبادل معاه؟</p>
-<details><summary>الجواب</summary><p>لأ. تبادل القطع بيدي الخصم مساحة وتنفّس. الأفضل تزوّد الضغط وتفتح ملف أو تخترق ببيدق، وتسيبه محبوس.</p></details></div>
-<div class="enc-q"><p><b>تمرين 3.</b> عندك فيلين والموقف مفتوح، والخصم عارض تبادل فيل بفيل. توافق؟</p>
-<details><summary>الجواب</summary><p>لأ، إلا لو التبادل بيعمل حاجة أكبر (زي كسب بيدق أو تدمير مركز). زوج الفيلين في موقف مفتوح ميزة، وتبديل واحد منهم بيضيّعها.</p></details></div>
-<div class="enc-q"><p><b>تمرين 4.</b> تبادل بيدق بيدق بيسيب لك بيادق مزدوجة قدام ملكك. تعملها؟</p>
-<details><summary>الجواب</summary><p>لأ في الغالب. البيادق المزدوجة قدام الملك بتضعّف الحماية، والملف اللي بيتفتح بيبقى باب للهجوم. لو محتاج تفتح ملف، افتحه ناحية تانية.</p></details></div>
-<div class="enc-q"><p><b>تمرين 5.</b> إيه الفرق بين تبادل القطع وتبادل البيادق؟</p>
-<details><summary>الجواب</summary><p>القطع بترجع في مواقف تانية وبتتطور من جديد، والبيادق مش بترجع: كل نقلة بيدق بتحسم شكل البنية للأبد. عشان كده تبادل البيادق قرار أطول أثرًا.</p></details></div>
-<div class="enc-q"><p><b>تمرين 6.</b> امتى تبادل الوزير وانت متأخر في القطع؟</p>
-<details><summary>الجواب</summary><p>غالبًا لأ. تبادل الوزير بيقلل فرصك في التعويض، لأن الوزير أقوى قطعة هجومية. الأفضل تحتفظ بيه وتدوّر على نشاط أو تعويض بمهاجمة ضعف.</p></details></div>
-<div class="enc-q"><p><b>تمرين 7.</b> إيه أثر التبادل على بنية البيادق؟</p>
-<details><summary>الجواب</summary><p>التبادل بيفتح ملفات وبيخلّي البيادق تتقدم أو تتضاعف. لو التبادل بيسيب لك بيادق مزدوجة أو معزولة من غير مقابل، التبادل وحش حتى لو الحساب متساوي.</p></details></div>
-<div class="enc-q"><p><b>تمرين 8.</b> إمتى تفضّل الحصان على الفيل؟</p>
-<details><summary>الجواب</summary><p>لما الموقف يبقى مقفول والبيادق متشابكة في النص، أو لما يكون فيه مربع قوي (outpost) الحصان يقدر يقف فيه من غير ما يتطرد. في المواقف المفتوحة، الفيل عادة أفضل.</p></details></div>
-<div class="enc-q"><p><b>تمرين 9.</b> إمتى تبدّل بيادق وانت بتدافع؟</p>
-<details><summary>الجواب</summary><p>في الملفات اللي فيها ضغط على ملكك، عشان تقصّر خط الدفاع وتقلل المربعات المتاحة للخصم. التبديل في الملفات اللي مش مضغوطة ساعات بيساعد الخصم.</p></details></div>
+
+<div class="enc-ex" data-exercise="4">
+<h3>التمرين 4</h3>
+<p class="enc-p">لماذا يُرفض <bdi class="mv" dir="ltr">Rxa4</bdi> في هذا الموقف رغم أن الأخذ قانوني؟</p>
+<div class="board-wrap"><div class="board" role="img" dir="ltr" data-no-ar-num data-fen="4k3/8/8/1p6/b7/8/8/R3K3 w - - 0 1" data-verify="fen" data-claim-san="Rxa4" data-claim-status="play" aria-label="رخ وفيل. الدور على الأبيض."></div></div>
+<p class="enc-cap"><span class="enc-turn">الدور على الأبيض.</span></p>
 </div>
+
+<div class="enc-ex" data-exercise="5">
+<h3>التمرين 5</h3>
+<p class="enc-p">لاعب متقدم برخ زائد. لماذا يميل غالبًا إلى تبادل القطع الأخرى؟</p>
+</div>
+
+<div class="enc-ex" data-exercise="6">
+<h3>التمرين 6</h3>
+<p class="enc-p">هل <bdi class="mv" dir="ltr">Qxd5</bdi> تبادل أم مكسب صاف؟ وهل القانون يوجب على الأبيض تنفيذ هذا الأخذ؟</p>
+<div class="board-wrap"><div class="board" role="img" dir="ltr" data-no-ar-num data-fen="4k3/8/8/3q4/8/8/3Q4/4K3 w - - 0 1" data-verify="fen" data-claim-san="Qxd5" data-claim-status="play" aria-label="وزيران. الدور على الأبيض."></div></div>
+<p class="enc-cap"><span class="enc-turn">الدور على الأبيض.</span></p>
+</div>
+
+<div class="enc-ex" data-exercise="7">
+<h3>التمرين 7</h3>
+<p class="enc-p">اذكر سببين لرفض تبادل متكافئ في الوحدات.</p>
+</div>
+</div>
+
+<div class="enc-sec enc-key">
+<h2>مفتاح الأجوبة</h2>
+<p class="enc-p">الحساب العددي يستعمل القيم التعليمية: حصان 3، فيل 3، رخ 5، وزير 9.</p>
+<details data-answer="1">
+<summary>جواب التمرين 1</summary>
+<p>أخذ القطعة بلا حماية مكسب صاف، لأن الخصم لا يسترد قطعة. التبادل أن تذهب قطعة ويذهب مقابلها بعد الرد.</p>
+</details>
+<details data-answer="2" data-check-fen="4k3/8/8/4p3/5b2/8/8/2B1K3 w - - 0 1" data-san="Bxf4" data-claim-status="play">
+<summary>جواب التمرين 2</summary>
+<p>لا. الفيلان متساويان في السلم التعليمي، وبعد الرد يختفيان معًا. الميزان من جهة الفيلين يبقى كما كان.</p>
+</details>
+<details data-answer="3" data-check-fen="4k3/8/2p5/3q4/8/2N5/8/4K3 w - - 0 1" data-san="Nxd5" data-claim-status="play">
+<summary>جواب التمرين 3</summary>
+<p>نعم. بعد <bdi class="mv" dir="ltr">Nxd5 cxd5</bdi> يخسر الأبيض حصانًا ويربح وزيرًا. الحصان 3 والوزير 9، فالتبادل رابح.</p>
+</details>
+<details data-answer="4" data-check-fen="4k3/8/8/1p6/b7/8/8/R3K3 w - - 0 1" data-san="Rxa4" data-claim-status="play">
+<summary>جواب التمرين 4</summary>
+<p>لأن الفيل محمي بالبيدق، والرد <bdi class="mv" dir="ltr">bxa4</bdi> يأخذ الرخ. الرخ 5 والفيل 3، فالنتيجة خسارة.</p>
+</details>
+<details data-answer="5">
+<summary>جواب التمرين 5</summary>
+<p>لأن تقليل القطع يقلل فرص الهجوم المعاكس، ويجعل الرخ الزائد أوضح أثرًا في النهاية. هذا ميل عام، ويُراجع إذا كان التبادل نفسه يضر الملك.</p>
+</details>
+<details data-answer="6" data-check-fen="4k3/8/8/3q4/8/8/3Q4/4K3 w - - 0 1" data-san="Qxd5" data-claim-status="play">
+<summary>جواب التمرين 6</summary>
+<p>هو مكسب صاف، لأن الوزير الأسود غير محمي، والملك لا يستطيع استرداده من <bdi class="mv" dir="ltr">d5</bdi>. القانون لا يوجب الأخذ، لكن ترك الوزير المكشوف يفرّط في المكسب.</p>
+</details>
+<details data-answer="7">
+<summary>جواب التمرين 7</summary>
+<p>سبب أول: القطعة التي ستذهب تدافع عن الملك، وإزالتها تكشفه. سبب ثان: اللاعب متأخر في الوحدات ويحتاج إلى قطع كثيرة ليصنع فرصة. ويكفي سبب واحد صحيح إذا ذُكر بوضوح، والجواب الكامل يذكر السببين.</p>
+</details>
+</div>
+
 <div class="enc-sec enc-rel"><h2>مواضيع قريبة</h2><ul style="list-style:none;padding:0;margin:0;display:grid;gap:10px">
 <li style="margin:0"><a href="/encyclopedia/piece-values" style="color:inherit;text-decoration:none;border-bottom:1px solid rgba(224,181,82,.35)">الدرس 5: قيمة القطع والتبادل</a></li>
-<li style="margin:0"><a href="/encyclopedia/thinking-checklist" style="color:inherit;text-decoration:none;border-bottom:1px solid rgba(224,181,82,.35)">الدرس 6: إزاي تفكر في نقلة</a></li>
+<li style="margin:0"><a href="/encyclopedia/thinking-checklist" style="color:inherit;text-decoration:none;border-bottom:1px solid rgba(224,181,82,.35)">الدرس 6: منهج التفكير قبل النقلة</a></li>
 <li style="margin:0"><a href="/encyclopedia/board-and-pieces" style="color:inherit;text-decoration:none;border-bottom:1px solid rgba(224,181,82,.35)">الدرس 1: الرقعة والقطع</a></li>
 <li style="margin:0"><a href="/encyclopedia/draws-and-rules" style="color:inherit;text-decoration:none;border-bottom:1px solid rgba(224,181,82,.35)">الدرس 3: التعادل وقواعد المباراة</a></li>
 </ul></div>
 <nav class="lesson-nav" aria-label="التنقل بين الدروس">
-<a class="ln-prev" href="/encyclopedia/thinking-checklist"><span class="ln-dir" aria-hidden="true">→</span> <span class="ln-lbl">الدرس 6</span> <span class="ln-title">إزاي تفكر في نقلة: قائمة الفحص</span></a>
+<a class="ln-prev" href="/encyclopedia/thinking-checklist"><span class="ln-dir" aria-hidden="true">→</span> <span class="ln-lbl">الدرس 6</span> <span class="ln-title">منهج التفكير قبل النقلة</span></a>
 <a class="ln-up" href="/encyclopedia/#vol-1">كل دروس الأساسيات</a>
 <a class="ln-next" href="/encyclopedia/full-game"><span class="ln-lbl">الدرس 8</span> <span class="ln-title">مباراة كاملة من النقلة الأولى إلى الأخيرة</span> <span class="ln-dir" aria-hidden="true">←</span></a>
 </nav>
@@ -654,7 +527,7 @@ upd();});
 <script src="/update.js?v=298" defer></script>
 
 <script>(function(){
-var ORDER=[["board-and-pieces","الرقعة والقطع"],["check-mate-castling","الكش والمات والتبييت"],["draws-and-rules","التعادل وقواعد المباراة"],["notation","تسجيل النقلات"],["piece-values","قيمة القطع"],["thinking-checklist","إزاي تفكر في نقلة"],["trading-pieces","التبادل"],["full-game","مباراة كاملة"],["world-championship","تاريخ بطولة العالم"],["opening-principles","مبادئ الافتتاح"],["open-games","الافتتاحيات المفتوحة"],["semi-open","الصقلية ونصف المفتوحة"],["closed-openings","المواقف المغلقة"],["traps","الأفخاخ المشهورة"],["opening-mistakes","أخطاء الافتتاح"],["repertoire","بناء مجموعة افتتاحيات"],["tactics-fork-pin","الشوكة والتثبيت"],["sacrifices","التضحيات"],["pawns","البيادق والبنية"],["open-files","العمود المفتوح"],["bishop-pair","زوج الأسقفة"],["king-attack","الهجوم على الملك"],["outpost","المربع الأمامي"]];
+var ORDER=[["board-and-pieces","الرقعة والقطع"],["check-mate-castling","الكش والمات والتبييت"],["draws-and-rules","التعادل وقواعد المباراة"],["notation","تسجيل النقلات"],["piece-values","قيمة القطع"],["thinking-checklist","منهج التفكير قبل النقلة"],["trading-pieces","التبادل"],["full-game","مباراة كاملة"],["world-championship","تاريخ بطولة العالم"],["opening-principles","مبادئ الافتتاح"],["open-games","الافتتاحيات المفتوحة"],["semi-open","الصقلية ونصف المفتوحة"],["closed-openings","المواقف المغلقة"],["traps","الأفخاخ المشهورة"],["opening-mistakes","أخطاء الافتتاح"],["repertoire","بناء مجموعة افتتاحيات"],["tactics-fork-pin","الشوكة والتثبيت"],["sacrifices","التضحيات"],["pawns","البيادق والبنية"],["open-files","العمود المفتوح"],["bishop-pair","زوج الأسقفة"],["king-attack","الهجوم على الملك"],["outpost","المربع الأمامي"]];
 var wrap=document.querySelector('.enc-wrap'); if(!wrap) return;
 var slug=(location.pathname.split('/').pop()||'').replace('.html','');
 // فهرس جانبي
@@ -686,5 +559,6 @@ wrap.appendChild(ask);
 })();</script>
   <script src="/sami-colors.js?v=94" data-site="shatranj" data-name="موسوعة الشطرنج" data-icon="/brand/shatranj-v1/header.webp" defer></script>
 <script src="/sami-color-icon.js?v=4" defer></script>
+<script src="/fresh-check.js" defer></script>
 </body>
 </html>
