@@ -613,5 +613,13 @@
   "ns_woodpecker": "Woodpecker Method",
   "ns_woodpecker_d": "A fixed set and faster cycles",
   "ns_pgn": "PGN Batch Analysis",
-  "ns_pgn_d": "Local import and analysis"
+  "ns_pgn_d": "Local import and analysis",
+  "ns_guess": "Guess the Master Move",
+  "ns_guess_d": "Classic games and engine evaluation",
+  "ns_book": "Book Reply",
+  "ns_book_d": "Opening move with spaced review",
+  "ns_memory": "Board Memory",
+  "ns_memory_d": "A flash, then a hidden-board question",
+  "ns_duelclock": "Clocked Duel",
+  "ns_duelclock_d": "Two-player board with a clock"
 }

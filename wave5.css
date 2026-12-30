@@ -71,6 +71,11 @@
 .w5-table{width:100%;border-collapse:collapse;min-width:640px}
 .w5-table th,.w5-table td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:start;vertical-align:top}
 .w5-table td.w5-ltr,.w5-table .w5-ltr{direction:ltr;unicode-bidi:isolate;text-align:start}
+html[dir="rtl"] .w5-table th,html[dir="rtl"] .w5-table td{padding:10px 14px}
+html[dir="rtl"] .w5-table td.w5-ltr,html[dir="rtl"] .w5-table th.w5-ltr{
+  padding-left:16px;padding-right:16px;text-align:center
+}
+html[dir="rtl"] .w5-table td.w5-event,html[dir="rtl"] .w5-table th.w5-event{padding-inline-start:18px;min-width:9em}
 .w5-table th{cursor:pointer;white-space:nowrap;background:var(--panel)}
 .w5-table tr.is-on td{background:rgba(50,224,255,.12)}
 .w5-table tr.is-bad td{color:#e46a5a}
