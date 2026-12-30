@@ -605,5 +605,13 @@
   "ns_streak": "Puzzle Rush & Streak",
   "ns_streak_d": "Three minutes, survival, or one life",
   "ns_rating": "FIDE Rating Calculator",
-  "ns_rating_d": "Rating change and tournament performance"
+  "ns_rating_d": "Rating change and tournament performance",
+  "ns_notation": "Notation Trainer",
+  "ns_notation_d": "Read, write, and name squares",
+  "ns_egdrill": "Endgame Drills",
+  "ns_egdrill_d": "Random positions vs Stockfish",
+  "ns_woodpecker": "Woodpecker Method",
+  "ns_woodpecker_d": "A fixed set and faster cycles",
+  "ns_pgn": "PGN Batch Analysis",
+  "ns_pgn_d": "Local import and analysis"
 }
