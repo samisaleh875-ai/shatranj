@@ -2294,3 +2294,20 @@ footer.site{
   .card,.panel,.tool-card,.hub-card,.champ-card,.btn,.button{transition:none;transform:none}
   .card:hover,.panel:hover,.tool-card:hover,.hub-card:hover,.champ-card:hover{transform:none}
 }
+
+/* Encyclopedia diagrams: coordinate labels stay fully opaque and high-contrast.
+   Palette sheets paint .coords with !important, so the label colors are set
+   through the inherited board variables rather than another color fight. */
+body[data-page="encyclopedia"] .board .coords{opacity:1;font-weight:800}
+body[data-page="encyclopedia"] .sq.light .coords{color:#102033}
+body[data-page="encyclopedia"] .sq.dark .coords{color:#041018}
+html[data-jqt="arctic"] body[data-page="encyclopedia"],
+html[data-theme="light"] body[data-page="encyclopedia"]{
+  --chess-square-label-light:#102033;
+  --chess-square-label-dark:#041018;
+}
+html[data-jqt="digital"] body[data-page="encyclopedia"],
+html[data-theme="dark"] body[data-page="encyclopedia"]{
+  --chess-square-label-light:#041521;
+  --chess-square-label-dark:#ffffff;
+}
