@@ -556,5 +556,11 @@
   "play_move_history": "Historial de jugadas",
   "play_no_moves": "Aún no hay jugadas",
   "play_result_title": "Resumen de la partida",
-  "play_result_moves": "Jugada completa"
+  "play_result_moves": "Jugada completa",
+  "ns_vision": "Visión del tablero",
+  "ns_vision_d": "Coordenadas, color de casilla y ruta del caballo",
+  "ns_streak": "Puzzle rush y racha",
+  "ns_streak_d": "Tres minutos, supervivencia o una vida",
+  "ns_rating": "Calculadora de Elo FIDE",
+  "ns_rating_d": "Cambio de Elo y rendimiento del torneo"
 }

@@ -573,9 +573,9 @@
   "nav_puzzle_trainer": "Puzzle trainer",
   "nav_pairing": "Pairing generator",
   "nav_feedback": "Feedback and suggestions",
-  "ns_kicker": "Digital encyclopedia · Wave 1–3",
+  "ns_kicker": "Digital encyclopedia · Wave 1–4",
   "ns_title": "New Global Encyclopedia Sections",
-  "ns_lead": "Ten new training, analysis, and rules sections, visible here on the first visit.",
+  "ns_lead": "Training, analysis, and rules sections, plus the Wave 4 interactive tools, visible here on the first visit.",
   "ns_motifs": "Tactical Motifs",
   "ns_motifs_d": "16 motifs plus drills",
   "ns_mates": "Checkmate Patterns",
@@ -599,5 +599,11 @@
   "ns_badge_engine": "STOCKFISH · LIVE ANALYSIS",
   "ns_badge_srs": "SPACED REPETITION · LINES",
   "ns_open": "Open the engine →",
-  "ns_open_train": "Start training →"
+  "ns_open_train": "Start training →",
+  "ns_vision": "Board Vision",
+  "ns_vision_d": "Coordinates, square colour, and knight paths",
+  "ns_streak": "Puzzle Rush & Streak",
+  "ns_streak_d": "Three minutes, survival, or one life",
+  "ns_rating": "FIDE Rating Calculator",
+  "ns_rating_d": "Rating change and tournament performance"
 }
