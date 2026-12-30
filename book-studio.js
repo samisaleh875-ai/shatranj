@@ -192,6 +192,7 @@
         });
         return;
       }
+      if (node.classList && node.classList.contains('enc-by')) return;
       if (node.classList && node.classList.contains('enc-board') && !node.classList.contains('pgn-board')) {
         var built = fenFromBoard(node);
         var label = node.getAttribute('aria-label') || '';
@@ -205,7 +206,7 @@
       }
       if (tag === 'P' || tag === 'LI') {
         var pt = textOf(node);
-        if (pt && !/^(العودة|Back to|←)/.test(pt)) {
+        if (pt && !/^(العودة|Back to|←)/.test(pt) && !/المحتوى أصلي مكتوب لهذا الموقع|All rights reserved|Original content written for this site/.test(pt)) {
         var prev = lines.length ? lines[lines.length - 1] : '';
         var prevCap = prev.indexOf('[[diagram:') === 0 ? prev.replace(/^\[\[diagram:[^|]*\|/, '').replace(/\]\]$/, '') : '';
         if (pt !== prevCap) lines.push((tag === 'LI' ? '- ' : '') + pt);
@@ -499,21 +500,21 @@
     var toc = chapters.map(function (c, i) {
       return '<li><a href="#bs-ch-' + i + '"><span>' + esc(c.title) + '</span><span class="bs-page-fallback" data-page-for="bs-ch-' + i + '"></span></a></li>';
     }).join('');
-    var html = '<div class="bs-print' + (supportsTargetCounter() ? '' : ' no-target-counter') + '" dir="' + dir + '" lang="' + lang + '" style="--bs-diagram:' + esc($('bsDiagram').value) + 'mm">';
-    if (!approvedAll) html += '<div class="bs-watermark">' + (lang === 'en' ? 'DRAFT' : 'مسودة') + '</div>';
+    var draftMark = approvedAll ? '' : '<div class="bs-watermark">' + (lang === 'en' ? 'DRAFT' : 'مسودة') + '</div>';
+    var html = '<div class="bs-print' + (supportsTargetCounter() ? ' supports-target' : ' no-target-counter') + '" dir="' + dir + '" lang="' + lang + '" style="--bs-diagram:' + esc($('bsDiagram').value) + 'mm">';
     html += '<section class="bs-print-cover"><div>' + (lang === 'en' ? 'Shatranj Encyclopedia' : 'موسوعة الشطرنج') + '</div><h1>' + esc(title) + '</h1><p>' + esc($('bsSubtitle').value) + '</p><p>' + esc($('bsDescription').value) + '</p><p>' + esc($('bsAuthor').value) + '<br>' + esc($('bsEdition').value) + '</p></section>';
-    if ($('bsDedication').value.trim()) html += '<section class="bs-print-front"><h2>' + (lang === 'en' ? 'Dedication' : 'الإهداء') + '</h2>' + formatBody($('bsDedication').value) + '</section>';
-    if ($('bsIntroduction').value.trim()) html += '<section class="bs-print-front"><h2>' + (lang === 'en' ? 'Introduction' : 'المقدمة') + '</h2>' + formatBody($('bsIntroduction').value) + '</section>';
-    html += '<section class="bs-print-toc"><h2>' + (lang === 'en' ? 'Contents' : 'فهرس المحتويات') + '</h2><ol class="bs-toc">' + toc + '</ol></section>';
+    if ($('bsDedication').value.trim()) html += '<section class="bs-print-front">' + draftMark + '<h2>' + (lang === 'en' ? 'Dedication' : 'الإهداء') + '</h2>' + formatBody($('bsDedication').value) + '</section>';
+    if ($('bsIntroduction').value.trim()) html += '<section class="bs-print-front">' + draftMark + '<h2>' + (lang === 'en' ? 'Introduction' : 'المقدمة') + '</h2>' + formatBody($('bsIntroduction').value) + '</section>';
+    html += '<section class="bs-print-toc">' + draftMark + '<h2>' + (lang === 'en' ? 'Contents' : 'فهرس المحتويات') + '</h2><ol class="bs-toc">' + toc + '</ol></section>';
     chapters.forEach(function (c, i) {
-      html += '<section class="bs-print-chapter" id="bs-ch-' + i + '">';
-      if ($('bsHeader').value === 'yes') html += '<div class="bs-runhead">' + esc(title) + '</div>';
-      html += '<h2>' + (i + 1) + '. ' + esc(c.title) + '</h2>' + formatBody(c.body) + '<div class="bs-pagefoot" data-chapter-page="' + i + '"></div></section>';
+      html += '<section class="bs-print-chapter" id="bs-ch-' + i + '">' + draftMark;
+      if ($('bsHeader').value === 'yes') html += '<div class="bs-runhead">' + esc(title) + (approvedAll ? '' : (lang === 'en' ? ' · DRAFT' : ' · مسودة')) + '</div>';
+      html += '<h2>' + (i + 1) + '. ' + esc(c.title) + '</h2>' + formatBody(c.body) + '</section>';
     });
-    if ($('bsConclusion').value.trim()) html += '<section class="bs-print-front"><h2>' + (lang === 'en' ? 'Conclusion' : 'الخاتمة') + '</h2>' + formatBody($('bsConclusion').value) + '</section>';
+    if ($('bsConclusion').value.trim()) html += '<section class="bs-print-front">' + draftMark + '<h2>' + (lang === 'en' ? 'Conclusion' : 'الخاتمة') + '</h2>' + formatBody($('bsConclusion').value) + '</section>';
     var refs = normalizeDraft($('bsReferences').value).split('\n').map(function (x) { return x.trim(); }).filter(Boolean);
     if (refs.length) {
-      html += '<section class="bs-print-refs"><h2>' + (lang === 'en' ? 'References' : 'المراجع') + '</h2><ol>' + refs.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ol></section>';
+      html += '<section class="bs-print-refs">' + draftMark + '<h2>' + (lang === 'en' ? 'References' : 'المراجع') + '</h2><ol>' + refs.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ol></section>';
     }
     html += '</div>';
     root.innerHTML = html;
@@ -529,36 +530,107 @@
     style.textContent = '@page{size:' + pageSizeCss() + ';margin:' + m + 'mm;@bottom-center{content:counter(page);font-size:9pt;color:#444}}@media print{html[data-jqt] body:not(#_nx),html[data-jqt="digital"] body:not(#_nx),html[data-jqt][data-theme] body,html body,#bs-print-root,.bs-print{background:#fff!important;background-image:none!important;background-color:#fff!important;color:#111!important}#bs-print-root p,#bs-print-root li,#bs-print-root h1,#bs-print-root h2,#bs-print-root h3,#bs-print-root a,#bs-print-root figcaption{color:#111!important}#bs-print-root .light{background:#f3ead7!important;color:#1a1a1a!important}#bs-print-root .dark{background:#b7a48a!important;color:#1a1a1a!important}}';
     return root;
   }
+  function pageBox() {
+    var size = $('bsSize').value;
+    var margin = marginMm();
+    var width = size === 'a5' ? 148 : size === '6x9' ? 152.4 : 210;
+    var height = size === 'a5' ? 210 : size === '6x9' ? 228.6 : 297;
+    return { width: width - margin * 2, height: height - margin * 2 };
+  }
+  function mmToPx(mm) {
+    var probe = document.createElement('div');
+    probe.className = 'bs-measure-probe';
+    probe.style.cssText = 'position:absolute;left:-9999px;top:0;height:' + mm + 'mm;width:1mm;display:block;';
+    document.body.appendChild(probe);
+    var px = probe.getBoundingClientRect().height;
+    probe.remove();
+    return px;
+  }
+  function blockHeight(el) {
+    var style = window.getComputedStyle(el);
+    var rect = el.getBoundingClientRect();
+    return rect.height + (parseFloat(style.marginTop) || 0) + (parseFloat(style.marginBottom) || 0);
+  }
+  function unbreakable(el) {
+    return el.classList.contains('bs-diagram') || /^H[1-6]$/.test(el.tagName);
+  }
+  function measurePrintPages() {
+    var root = $('bs-print-root');
+    var box = pageBox();
+    var pageH = mmToPx(box.height) * 1.02;
+    var page = 1;
+    var y = 0;
+    var starts = {};
+    function breakPage() {
+      if (y > 0) { page += 1; y = 0; }
+    }
+    function place(height, keepTogether) {
+      if (height <= 0) return page;
+      if (keepTogether && y > 0 && y + height > pageH) breakPage();
+      var start = page;
+      var left = height;
+      var guard = 0;
+      while (left > 0.5 && guard < 400) {
+        guard += 1;
+        var room = pageH - y;
+        if (!(pageH > 1)) return page;
+        if (room < 1) { breakPage(); room = pageH; }
+        if (left <= room) { y += left; left = 0; }
+        else { left -= room; page += 1; y = 0; }
+      }
+      return start;
+    }
+    var sections = root.querySelectorAll('.bs-print-cover, .bs-print-front, .bs-print-toc, .bs-print-chapter, .bs-print-refs');
+    sections.forEach(function (section, index) {
+      if (index > 0) breakPage();
+      if (section.classList.contains('bs-print-chapter')) starts[section.id] = page;
+      var kids = section.children;
+      if (!kids.length) {
+        place(section.getBoundingClientRect().height, false);
+        return;
+      }
+      var prevBottom = 0;
+      for (var i = 0; i < kids.length; i++) {
+        if (kids[i].classList.contains('bs-watermark')) continue;
+        var top = kids[i].offsetTop;
+        var gap = Math.max(0, top - prevBottom);
+        if (gap) place(gap, false);
+        place(kids[i].offsetHeight, unbreakable(kids[i]));
+        prevBottom = top + kids[i].offsetHeight;
+      }
+    });
+    return starts;
+  }
   function fillFallbackPages() {
     var root = $('bs-print-root');
     var print = root.querySelector('.bs-print');
     if (!print) return;
+    document.body.classList.add('bs-measuring');
     root.style.display = 'block';
     root.style.position = 'absolute';
     root.style.left = '-12000px';
-    root.style.width = $('bsSize').value === 'a5' ? '148mm' : $('bsSize').value === '6x9' ? '6in' : '210mm';
-    var pageH = $('bsSize').value === 'a5' ? 620 : $('bsSize').value === '6x9' ? 680 : (bookLang() === 'ar' ? 860 : 900);
-    var page = 1;
-    var blocks = root.querySelectorAll('.bs-print-cover, .bs-print-front, .bs-print-toc, .bs-print-chapter, .bs-print-refs');
-    blocks.forEach(function (el) {
-      var start = page;
-      var used = Math.max(1, Math.ceil(el.getBoundingClientRect().height / pageH));
-      if (el.classList.contains('bs-print-chapter')) {
-        var idx = el.id.replace('bs-ch-', '');
-        var slot = root.querySelector('[data-page-for="bs-ch-' + idx + '"]');
-        if (slot) slot.textContent = String(start);
-        var foot = el.querySelector('[data-chapter-page]');
-        if (foot) foot.textContent = (bookLang() === 'en' ? 'Page ' : 'صفحة ') + start;
-      }
-      page += used;
-    });
+    root.style.width = pageBox().width + 'mm';
+    var previous = '';
+    for (var pass = 0; pass < 6; pass++) {
+      var starts = measurePrintPages();
+      var signature = '';
+      chapters.forEach(function (c, i) {
+        var slot = root.querySelector('[data-page-for="bs-ch-' + i + '"]');
+        var n = starts['bs-ch-' + i] || '';
+        if (slot) slot.textContent = String(n);
+        signature += n + ',';
+      });
+      if (signature === previous) break;
+      previous = signature;
+    }
     root.style.display = '';
     root.style.position = '';
     root.style.left = '';
     root.style.width = '';
+    document.body.classList.remove('bs-measuring');
     if (!supportsTargetCounter()) {
       print.classList.add('no-target-counter');
-      status(T('هذا المتصفح لا يعرض أرقام الصفحات عبر target-counter، لذلك كُتبت أرقام تقديرية في الفهرس. للطباعة الدقيقة استخدم متصفحًا أحدث أو راجع الأرقام بعد المعاينة.', 'This browser does not show page numbers through target-counter, so estimated numbers were written into the contents. Use a newer browser for exact print numbers, or check them in preview.'));
+      status(T('أرقام الفهرس قيست بعد تخطيط الطباعة. في Chrome 109 راجع الأرقام في المعاينة إذا اختلفت صفحة واحدة.', 'Contents page numbers were measured after print layout. In Chrome 109, check the preview if a number differs by one page.'));
     }
   }
   function printBook() {

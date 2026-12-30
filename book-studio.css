@@ -40,9 +40,10 @@
 .bs-print h2{font-size:18pt;border-bottom:1px solid #999;padding-bottom:3mm}
 .bs-print p,.bs-print li{line-height:1.7;font-size:12pt}
 .bs-toc a{color:#111!important;-webkit-text-fill-color:#111!important;text-decoration:none;display:flex;justify-content:space-between;gap:8mm;border-bottom:1px dotted #999;padding:2mm 0}
-.bs-toc a::after{content:target-counter(attr(href), page);font-variant-numeric:tabular-nums}
+.bs-toc a::after{content:none}
 .bs-toc .bs-page-fallback{display:inline;font-variant-numeric:tabular-nums;min-width:2ch}
-.bs-print .bs-toc a::after{content:none}
+.bs-print.supports-target .bs-toc a::after{content:none}
+.bs-print .bs-page-fallback{display:inline}
 .bs-diagram{margin:8mm auto;break-inside:avoid;page-break-inside:avoid;width:var(--bs-diagram,92mm)}
 .bs-board{display:grid;grid-template-columns:7mm repeat(8,1fr);grid-template-rows:repeat(8,1fr) 7mm;border:2px solid #222;direction:ltr}
 .bs-board .sq{aspect-ratio:1;display:grid;place-items:center;font-size:18pt;line-height:1}
@@ -51,6 +52,11 @@
 .bs-board .coord{display:grid;place-items:center;font:700 8pt sans-serif;color:#222;background:#fff}
 .bs-caption{margin:2mm 0 0;font-size:10pt;text-align:center}
 .bs-side{display:block;font-weight:700}
-.bs-watermark{position:fixed;inset:30% 10%;font-size:64pt;color:rgba(120,40,40,.18);transform:rotate(-24deg);text-align:center;pointer-events:none;z-index:5}
+.bs-print-front,.bs-print-toc,.bs-print-chapter,.bs-print-refs{position:relative}
+.bs-watermark{position:absolute;inset:38% 8% auto;font-size:54pt;color:rgba(120,40,40,.12);transform:rotate(-24deg);text-align:center;pointer-events:none;z-index:0}
+.bs-print-cover{background:#fff}
 .bs-runhead{font-size:9pt;color:#444;border-bottom:1px solid #ccc;margin-bottom:4mm}
-.bs-pagefoot{margin-top:6mm;text-align:center;font-size:9pt;color:#444}
+.bs-print-chapter > :last-child,.bs-print-front > :last-child,.bs-print-refs > :last-child{margin-bottom:0}
+.bs-print h2,.bs-print h3{break-after:avoid;page-break-after:avoid}
+body.bs-measuring > *:not(#bs-print-root):not(.bs-measure-probe){display:none!important}
+body.bs-measuring #bs-print-root{display:block!important;background:#fff;color:#111}
