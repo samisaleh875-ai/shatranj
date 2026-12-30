@@ -1257,6 +1257,49 @@ html[data-hc="1"] #bkCount{color:#fff}
 /* الموسوعة: شريط المجلد والدرس + التنقل بين الدروس */
 .lesson-crumb{margin:0 0 6px;font-size:.95rem;color:var(--gold);letter-spacing:.2px}
 .enc-vol-n{font-size:.85rem;font-weight:400;color:var(--muted,#9fb0b8);margin-inline-start:8px}
+/* Day mode: encyclopedia panels keep a dark fill in page CSS, while headings are forced to dark ink. */
+html[data-theme="light"] .enc-vol,
+html[data-theme="light"] .enc-note,
+html[data-theme="light"] .enc-q,
+html[data-theme="light"] .enc-moves{background:#fffaf3;border-color:#d5cbb8;color:#102033}
+html[data-theme="light"] .enc-vol h2,
+html[data-theme="light"] .enc-vol p,
+html[data-theme="light"] .enc-vol ol,
+html[data-theme="light"] .enc-vol li,
+html[data-theme="light"] .enc-note,
+html[data-theme="light"] .enc-q,
+html[data-theme="light"] .enc-q p,
+html[data-theme="light"] .enc-moves{color:#102033}
+html[data-theme="light"] .enc-vol .soon{color:#3d5166}
+html[data-theme="light"] .enc-q summary{color:#8a5a12}
+html[data-theme="light"] .enc-vol a,
+html[data-theme="light"] .enc-vol ol a,
+html[data-theme="light"] .enc-note a,
+html[data-theme="light"] .enc-q a{color:#0b5f74;border-bottom-color:#0b5f74}
+html[data-theme="light"] .enc-pgn .pgn-bar button{background:#fffaf3;border-color:#8a5a12;color:#102033}
+html[data-theme="light"] .ms-card,
+html[data-theme="light"] .ms-list li,
+html[data-theme="light"] .ms-note,
+html[data-theme="light"] .ms-lock,
+html[data-theme="light"] .ms-task,
+html[data-theme="light"] .ms-badge,
+html[data-theme="light"] .ms-adv .ms-kpi div{background:#fffaf3;border-color:#d5cbb8;color:#102033}
+html[data-theme="light"] .ms-card b,
+html[data-theme="light"] .ms-adv .ms-kpi b,
+html[data-theme="light"] .ms-task a{color:#8a5a12}
+html[data-theme="light"] .ms-badge{color:#3d5166}
+html[data-theme="light"] .ms-badge.on{background:#fff6df;border-color:#8a5a12;color:#6a4500}
+html[data-theme="light"] .vchip{background:#fffaf3;border-color:#d5cbb8;color:#102033}
+html[data-theme="light"] .vchip.on{background:#0b6f86;border-color:#0b6f86;color:#fff}
+html[data-theme="light"] .vc{background:#fffaf3;border-color:#d5cbb8;color:#102033}
+html[data-theme="light"] .vc-title,
+html[data-theme="light"] .vc-note{color:#102033}
+html[data-theme="light"] .vc-lang,
+html[data-theme="light"] .vc-ch{color:#3d5166}
+html[data-theme="light"] .vc-tag{background:#e5f4ef;color:#0b5a45}
+html[data-theme="light"] .vc-ch a{color:#0b5f74}
+html[data-theme="light"] .vc-thumb,
+html[data-theme="light"] .vc-play{color:#fff!important}
 .lesson-nav{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:stretch;margin:34px 0 6px;padding-top:18px;border-top:1px solid var(--line)}
 .lesson-nav a{flex:1 1 220px;display:flex;gap:8px;align-items:center;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--panel);color:inherit;text-decoration:none;line-height:1.5}
 .lesson-nav a:hover{border-color:var(--gold);color:var(--gold)}
