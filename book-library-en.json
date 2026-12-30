@@ -1,0 +1,680 @@
+{
+  "language": "en",
+  "items": [
+    {
+      "path": "en/encyclopedia/bishop-pair.html",
+      "title": "The bishop pair: two together",
+      "group": "Encyclopedia"
+    },
+    {
+      "path": "en/encyclopedia/board-and-pieces.html",
+      "title": "The board and the pieces",
+      "group": "Encyclopedia"
+    },
+    {
+      "path": "en/encyclopedia/centre-middlegame.html",
+      "title": "The centre in the middlegame: pressure and demolition",
+      "group": "Encyclopedia"
+    },
+    {
+      "path": "en/encyclopedia/check-mate-castling.html",
+      "title": "Check, mate, castling and promotion",
+      "group": "Encyclopedia"
+    },
+    {
+      "path": "en/encyclopedia/clock-management.html",
+      "title": "Time management and the clock",
+      "group": "Encyclopedia"
+    },
+    {
+      "path": "en/encyclopedia/closed-openings.html",
+      "title": "Closed positions: the Queen's Gambit and the Indian defences",
+      "group": "Encyclopedia"
+    },
+    {
+      "path": "en/encyclopedia/convert-extra-pawn.html",
+      "title": "Turning an extra pawn into a win",
+      "group": "Encyclopedia"
+    },
+    {
+      "path": "en/encyclopedia/draw-or-win.html",
+      "title": "Draw or win? The decision in the endgame",
+      "group": "Encyclopedia"
+    },
+    {
+      "path": "en/encyclopedia/draws-and-rules.html",
+      "title": "Draws and the rules of play",
+      "group": "Encyclopedia"
+    },
+    {
+      "path": "en/encyclopedia/endgame-plans.html",
+      "title": "Practical endgame plans",
+      "group": "Encyclopedia"
+    },
+    {
+      "path": "en/encyclopedia/full-game.html",
+      "title": "A complete game, from the first move to the last",
+      "group": "Encyclopedia"
+    },
+    {
+      "path": "en/encyclopedia/game-preparation.html",
+      "title": "Preparing for your games",
+      "group": "Encyclopedia"
+    },
+    {
+      "path": "en/encyclopedia/good-knight-bad-bishop.html",
+      "title": "The good knight and the bad bishop",
+      "group": "Encyclopedia"
+    },
+    {
+      "path": "en/encyclopedia/initiative.html",
+      "title": "The initiative: whoever asks the questions wins",
+      "group": "Encyclopedia"
+    },
+    {
+      "path": "en/encyclopedia/king-attack.html",
+      "title": "Attacking the king and defending him",
+      "group": "Encyclopedia"
+    },
+    {
+      "path": "en/encyclopedia/king-pawn.html",
+      "title": "King and pawn against king",
+      "group": "Encyclopedia"
+    },
+    {
+      "path": "en/encyclopedia/kings-gambit.html",
+      "title": "The King's Gambit: a pawn for time",
+      "group": "Encyclopedia"
+    },
+    {
+      "path": "en/encyclopedia/live-tv.html",
+      "title": "Championship live: the 2026 World Championship match",
+      "group": "Encyclopedia"
+    },
+    {
+      "path": "en/encyclopedia/live.html",
+      "title": "Play online",
+      "group": "Encyclopedia"
+    },
+    {
+      "path": "en/encyclopedia/minor-endings.html",
+      "title": "Knight and bishop endings",
+      "group": "Encyclopedia"
+    },
+    {
+      "path": "en/encyclopedia/morphy.html",
+      "title": "Paul Morphy",
+      "group": "Encyclopedia"
+    },
+    {
+      "path": "en/encyclopedia/notation.html",
+      "title": "Notation and reading games",
+      "group": "Encyclopedia"
+    },
+    {
+      "path": "en/encyclopedia/open-files.html",
+      "title": "Open files and strong squares",
+      "group": "Encyclopedia"
+    },
+    {
+      "path": "en/encyclopedia/open-games.html",
+      "title": "The open games: the Italian and the Spanish",
+      "group": "Encyclopedia"
+    },
+    {
+      "path": "en/encyclopedia/opening-mistakes.html",
+      "title": "The common opening mistakes",
+      "group": "Encyclopedia"
+    },
+    {
+      "path": "en/encyclopedia/opening-principles.html",
+      "title": "Opening principles: the centre, development and king safety",
+      "group": "Encyclopedia"
+    },
+    {
+      "path": "en/encyclopedia/outpost.html",
+      "title": "The outpost: a knight inside the enemy camp",
+      "group": "Encyclopedia"
+    },
+    {
+      "path": "en/encyclopedia/passed-pawn.html",
+      "title": "The passed pawn and the rule of the square",
+      "group": "Encyclopedia"
+    },
+    {
+      "path": "en/encyclopedia/pawns.html",
+      "title": "Pawns and structure: weakness and strength",
+      "group": "Encyclopedia"
+    },
+    {
+      "path": "en/encyclopedia/piece-values.html",
+      "title": "Piece values and exchanges",
+      "group": "Encyclopedia"
+    },
+    {
+      "path": "en/encyclopedia/pre-morphy.html",
+      "title": "The Pre-Morphy Era",
+      "group": "Encyclopedia"
+    },
+    {
+      "path": "en/encyclopedia/queen-endgames.html",
+      "title": "The queen endgame: how to win with a queen against less material",
+      "group": "Encyclopedia"
+    },
+    {
+      "path": "en/encyclopedia/queen-vs-pawn.html",
+      "title": "Queen against a pawn on the seventh rank",
+      "group": "Encyclopedia"
+    },
+    {
+      "path": "en/encyclopedia/repertoire.html",
+      "title": "How to build your own opening repertoire",
+      "group": "Encyclopedia"
+    },
+    {
+      "path": "en/encyclopedia/romantic-era.html",
+      "title": "The Romantic era: the Immortal and the Evergreen",
+      "group": "Encyclopedia"
+    },
+    {
+      "path": "en/encyclopedia/rook-endgames.html",
+      "title": "Rook endgames: bringing the king and cutting off",
+      "group": "Encyclopedia"
+    },
+    {
+      "path": "en/encyclopedia/rook-pawn.html",
+      "title": "Rook and pawn: the key square",
+      "group": "Encyclopedia"
+    },
+    {
+      "path": "en/encyclopedia/sacrifices.html",
+      "title": "Sacrifices and calculating moves",
+      "group": "Encyclopedia"
+    },
+    {
+      "path": "en/encyclopedia/self-analysis.html",
+      "title": "Analysing your own games",
+      "group": "Encyclopedia"
+    },
+    {
+      "path": "en/encyclopedia/semi-open.html",
+      "title": "The Sicilian and the semi-open defences",
+      "group": "Encyclopedia"
+    },
+    {
+      "path": "en/encyclopedia/space-advantage.html",
+      "title": "Space advantage: when it helps and when it hurts",
+      "group": "Encyclopedia"
+    },
+    {
+      "path": "en/encyclopedia/tactics-fork-pin.html",
+      "title": "Forks, pins and discovered attacks",
+      "group": "Encyclopedia"
+    },
+    {
+      "path": "en/encyclopedia/thinking-checklist.html",
+      "title": "How to think about a move: the checklist",
+      "group": "Encyclopedia"
+    },
+    {
+      "path": "en/encyclopedia/trading-pieces.html",
+      "title": "Trading pieces: when to swap and when to keep",
+      "group": "Encyclopedia"
+    },
+    {
+      "path": "en/encyclopedia/training-plan.html",
+      "title": "A realistic weekly training plan",
+      "group": "Encyclopedia"
+    },
+    {
+      "path": "en/encyclopedia/traps.html",
+      "title": "The famous traps and how to avoid them",
+      "group": "Encyclopedia"
+    },
+    {
+      "path": "en/encyclopedia/twentieth-century.html",
+      "title": "The age of calculation: Breslau 1912 and New York 1956",
+      "group": "Encyclopedia"
+    },
+    {
+      "path": "en/encyclopedia/world-championship-2026.html",
+      "title": "World Championship Match 2026: results",
+      "group": "Encyclopedia"
+    },
+    {
+      "path": "en/encyclopedia/world-championship.html",
+      "title": "A history of the world chess championship",
+      "group": "Encyclopedia"
+    },
+    {
+      "path": "en/openings/alekhine.html",
+      "title": "Alekhine Defence Alekhine's Defence",
+      "group": "Openings"
+    },
+    {
+      "path": "en/openings/benoni.html",
+      "title": "Benoni Defence Benoni Defence",
+      "group": "Openings"
+    },
+    {
+      "path": "en/openings/carokann.html",
+      "title": "Caro-Kann Defence",
+      "group": "Openings"
+    },
+    {
+      "path": "en/openings/catalan.html",
+      "title": "Catalan Opening Catalan Opening",
+      "group": "Openings"
+    },
+    {
+      "path": "en/openings/dutch.html",
+      "title": "Dutch Defence Dutch Defence",
+      "group": "Openings"
+    },
+    {
+      "path": "en/openings/english.html",
+      "title": "English Opening",
+      "group": "Openings"
+    },
+    {
+      "path": "en/openings/french.html",
+      "title": "French Defence",
+      "group": "Openings"
+    },
+    {
+      "path": "en/openings/gruenfeld.html",
+      "title": "Grünfeld Defence Grünfeld Defence",
+      "group": "Openings"
+    },
+    {
+      "path": "en/openings/italian.html",
+      "title": "Italian Game",
+      "group": "Openings"
+    },
+    {
+      "path": "en/openings/kgambit.html",
+      "title": "King's Gambit",
+      "group": "Openings"
+    },
+    {
+      "path": "en/openings/kid.html",
+      "title": "King's Indian Defence",
+      "group": "Openings"
+    },
+    {
+      "path": "en/openings/london.html",
+      "title": "London System London System",
+      "group": "Openings"
+    },
+    {
+      "path": "en/openings/modern.html",
+      "title": "Modern Defence Modern Defence",
+      "group": "Openings"
+    },
+    {
+      "path": "en/openings/nimzo.html",
+      "title": "Nimzo-Indian Defence",
+      "group": "Openings"
+    },
+    {
+      "path": "en/openings/petroff.html",
+      "title": "Petrov Defence Petrov Defence",
+      "group": "Openings"
+    },
+    {
+      "path": "en/openings/pirc.html",
+      "title": "Pirc Defence Pirc Defence",
+      "group": "Openings"
+    },
+    {
+      "path": "en/openings/qgambit.html",
+      "title": "Queen's Gambit",
+      "group": "Openings"
+    },
+    {
+      "path": "en/openings/qindian.html",
+      "title": "Queen's Indian Defence Queen's Indian Defence",
+      "group": "Openings"
+    },
+    {
+      "path": "en/openings/scandinavian.html",
+      "title": "Scandinavian Defence Scandinavian Defence",
+      "group": "Openings"
+    },
+    {
+      "path": "en/openings/scotch.html",
+      "title": "Scotch Game Scotch Game",
+      "group": "Openings"
+    },
+    {
+      "path": "en/openings/sicilian.html",
+      "title": "Sicilian Defence",
+      "group": "Openings"
+    },
+    {
+      "path": "en/openings/slav.html",
+      "title": "Slav Defence Slav Defence",
+      "group": "Openings"
+    },
+    {
+      "path": "en/openings/spanish.html",
+      "title": "Ruy Lopez",
+      "group": "Openings"
+    },
+    {
+      "path": "en/openings/trompowsky.html",
+      "title": "Trompowsky Attack Trompowsky Attack",
+      "group": "Openings"
+    },
+    {
+      "path": "en/openings/vienna.html",
+      "title": "Vienna Game Vienna Game",
+      "group": "Openings"
+    },
+    {
+      "path": "en/history.html",
+      "title": "History of chess",
+      "group": "History"
+    },
+    {
+      "path": "en/history/c19.html",
+      "title": "Chess in the 19th century: tournaments and the first world champion",
+      "group": "History"
+    },
+    {
+      "path": "en/history/europe.html",
+      "title": "Chess in Europe: the birth of the modern rules",
+      "group": "History"
+    },
+    {
+      "path": "en/history/india.html",
+      "title": "The beginning of chess in India: the game of chaturanga",
+      "group": "History"
+    },
+    {
+      "path": "en/history/islamic.html",
+      "title": "Chess in the Islamic world: Baghdad and al-Andalus",
+      "group": "History"
+    },
+    {
+      "path": "en/history/modern.html",
+      "title": "Like the Pirc without ...Nf6: Black plays ...g6 and ...Bg7 first and waits to see what White wants to do.",
+      "group": "History"
+    },
+    {
+      "path": "en/history/persia.html",
+      "title": "Chess in Persia: from chaturanga to shatranj",
+      "group": "History"
+    },
+    {
+      "path": "en/rules.html",
+      "title": "Rules for beginners",
+      "group": "Rules"
+    },
+    {
+      "path": "en/laws.html",
+      "title": "Laws of Chess: a clear playing reference",
+      "group": "Rules"
+    },
+    {
+      "path": "en/rules/bishop.html",
+      "title": "Bishop moves in chess: a simple guide for beginners",
+      "group": "Rules"
+    },
+    {
+      "path": "en/rules/castling.html",
+      "title": "Castling in chess: a simple guide for beginners",
+      "group": "Rules"
+    },
+    {
+      "path": "en/rules/check.html",
+      "title": "Check in chess: a simple guide for beginners",
+      "group": "Rules"
+    },
+    {
+      "path": "en/rules/checkmate.html",
+      "title": "Checkmate and back-rank mate: a simple guide for beginners",
+      "group": "Rules"
+    },
+    {
+      "path": "en/rules/king.html",
+      "title": "King moves in chess: a simple guide for beginners",
+      "group": "Rules"
+    },
+    {
+      "path": "en/rules/knight.html",
+      "title": "Knight moves in chess: a simple guide for beginners",
+      "group": "Rules"
+    },
+    {
+      "path": "en/rules/pawn.html",
+      "title": "Pawn moves in chess: a simple guide for beginners",
+      "group": "Rules"
+    },
+    {
+      "path": "en/rules/promotion.html",
+      "title": "Promotion in chess: a simple guide for beginners",
+      "group": "Rules"
+    },
+    {
+      "path": "en/rules/queen.html",
+      "title": "Queen moves in chess: a simple guide for beginners",
+      "group": "Rules"
+    },
+    {
+      "path": "en/rules/rook.html",
+      "title": "Rook moves in chess: a simple guide for beginners",
+      "group": "Rules"
+    },
+    {
+      "path": "en/champions.html",
+      "title": "World chess champions",
+      "group": "Champions"
+    },
+    {
+      "path": "en/champions/alekhine.html",
+      "title": "Alexander Alekhine — world champion 1927 - 1935 and 1937 - 1946",
+      "group": "Champions"
+    },
+    {
+      "path": "en/champions/anand.html",
+      "title": "Viswanathan Anand — world champion 2007 - 2013",
+      "group": "Champions"
+    },
+    {
+      "path": "en/champions/botvinnik.html",
+      "title": "Mikhail Botvinnik — world champion 1948 - 1957, 1958 - 1960 and 1961 - 1963",
+      "group": "Champions"
+    },
+    {
+      "path": "en/champions/capablanca.html",
+      "title": "José Raúl Capablanca — world champion 1921 - 1927",
+      "group": "Champions"
+    },
+    {
+      "path": "en/champions/carlsen.html",
+      "title": "Magnus Carlsen — world champion 2013 - 2023",
+      "group": "Champions"
+    },
+    {
+      "path": "en/champions/ding.html",
+      "title": "Ding Liren — world champion 2023 - 2024",
+      "group": "Champions"
+    },
+    {
+      "path": "en/champions/euwe.html",
+      "title": "Max Euwe — world champion 1935 - 1937",
+      "group": "Champions"
+    },
+    {
+      "path": "en/champions/fide-90s.html",
+      "title": "FIDE champions during the split title (1999 - 2006)",
+      "group": "Champions"
+    },
+    {
+      "path": "en/champions/fischer.html",
+      "title": "Bobby Fischer — world champion 1972 - 1975",
+      "group": "Champions"
+    },
+    {
+      "path": "en/champions/gukesh.html",
+      "title": "Gukesh Dommaraju — world champion 2024 - 2026",
+      "group": "Champions"
+    },
+    {
+      "path": "en/champions/karpov.html",
+      "title": "Anatoly Karpov — world champion 1975 - 1985",
+      "group": "Champions"
+    },
+    {
+      "path": "en/champions/kasparov.html",
+      "title": "Garry Kasparov — world champion 1985 - 1993",
+      "group": "Champions"
+    },
+    {
+      "path": "en/champions/kramnik.html",
+      "title": "Vladimir Kramnik — world champion 2000 - 2007",
+      "group": "Champions"
+    },
+    {
+      "path": "en/champions/lasker.html",
+      "title": "Emanuel Lasker — world champion 1894 - 1921",
+      "group": "Champions"
+    },
+    {
+      "path": "en/champions/matches.html",
+      "title": "World chess championship matches through history",
+      "group": "Champions"
+    },
+    {
+      "path": "en/champions/petrosian.html",
+      "title": "Tigran Petrosian — world champion 1963 - 1969",
+      "group": "Champions"
+    },
+    {
+      "path": "en/champions/sindarov.html",
+      "title": "Javokhir Sindarov — world champion from 2026",
+      "group": "Champions"
+    },
+    {
+      "path": "en/champions/smyslov.html",
+      "title": "Vasily Smyslov — world champion 1957 - 1958",
+      "group": "Champions"
+    },
+    {
+      "path": "en/champions/spassky.html",
+      "title": "Boris Spassky — world champion 1969 - 1972",
+      "group": "Champions"
+    },
+    {
+      "path": "en/champions/steinitz.html",
+      "title": "Wilhelm Steinitz — world champion 1886 - 1894",
+      "group": "Champions"
+    },
+    {
+      "path": "en/champions/tal.html",
+      "title": "Mikhail Tal — world champion 1960 - 1961",
+      "group": "Champions"
+    },
+    {
+      "path": "en/champions/games/alekhine.html",
+      "title": "Alexander Alekhine's most famous games",
+      "group": "Champion games"
+    },
+    {
+      "path": "en/champions/games/anand.html",
+      "title": "Viswanathan Anand's most famous games",
+      "group": "Champion games"
+    },
+    {
+      "path": "en/champions/games/botvinnik.html",
+      "title": "Mikhail Botvinnik's most famous games",
+      "group": "Champion games"
+    },
+    {
+      "path": "en/champions/games/capablanca.html",
+      "title": "José Raúl Capablanca's most famous games",
+      "group": "Champion games"
+    },
+    {
+      "path": "en/champions/games/carlsen.html",
+      "title": "Magnus Carlsen's most famous games",
+      "group": "Champion games"
+    },
+    {
+      "path": "en/champions/games/ding.html",
+      "title": "Ding Liren's most famous games",
+      "group": "Champion games"
+    },
+    {
+      "path": "en/champions/games/euwe.html",
+      "title": "Max Euwe's most famous games",
+      "group": "Champion games"
+    },
+    {
+      "path": "en/champions/games/fischer.html",
+      "title": "Bobby Fischer's most famous games",
+      "group": "Champion games"
+    },
+    {
+      "path": "en/champions/games/gukesh.html",
+      "title": "Gukesh Dommaraju's most famous games",
+      "group": "Champion games"
+    },
+    {
+      "path": "en/champions/games/karpov.html",
+      "title": "Anatoly Karpov's most famous games",
+      "group": "Champion games"
+    },
+    {
+      "path": "en/champions/games/kasparov.html",
+      "title": "Garry Kasparov's most famous games",
+      "group": "Champion games"
+    },
+    {
+      "path": "en/champions/games/kramnik.html",
+      "title": "Vladimir Kramnik's most famous games",
+      "group": "Champion games"
+    },
+    {
+      "path": "en/champions/games/lasker.html",
+      "title": "Emanuel Lasker's most famous games",
+      "group": "Champion games"
+    },
+    {
+      "path": "en/champions/games/petrosian.html",
+      "title": "Tigran Petrosian's most famous games",
+      "group": "Champion games"
+    },
+    {
+      "path": "en/champions/games/smyslov.html",
+      "title": "Vasily Smyslov's most famous games",
+      "group": "Champion games"
+    },
+    {
+      "path": "en/champions/games/spassky.html",
+      "title": "Boris Spassky's most famous games",
+      "group": "Champion games"
+    },
+    {
+      "path": "en/champions/games/steinitz.html",
+      "title": "Wilhelm Steinitz's most famous games",
+      "group": "Champion games"
+    },
+    {
+      "path": "en/champions/games/tal.html",
+      "title": "Mikhail Tal's most famous games",
+      "group": "Champion games"
+    },
+    {
+      "path": "en/museum.html",
+      "title": "Museum of immortal moves",
+      "group": "Museum"
+    },
+    {
+      "path": "en/legends.html",
+      "title": "Legendary games",
+      "group": "Legends"
+    }
+  ]
+}

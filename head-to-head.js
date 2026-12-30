@@ -90,7 +90,7 @@
       return sort === 'new' ? (y.date.localeCompare(x.date) || (y.created || 0) - (x.created || 0)) : (x.date.localeCompare(y.date) || (x.created || 0) - (y.created || 0));
     });
     $('hhRows').innerHTML = list.map(function (m) {
-      return '<tr><td><strong>' + esc(m.white) + ' <span class="lab-vs">vs</span> ' + esc(m.black) + '</strong><small>' + esc(m.note || T('مواجهة ودية', 'Friendly game')) + '</small></td><td><span class="lab-when">' + esc(timeLabel(m.time)) + '<span class="lab-when-sep" aria-hidden="true"> · </span><small>' + esc(fmtDate(m.date)) + '</small></span></td><td>' + esc(resultLabel(m.result)) + '</td><td><div class="lab-row"><button type="button" class="lab-btn" data-edit="' + esc(m.id) + '">' + esc(T('النتيجة', 'Result')) + '</button><button type="button" class="lab-btn danger" data-delete="' + esc(m.id) + '">' + esc(T('حذف', 'Delete')) + '</button></div></td></tr>';
+      return '<tr><td><strong>' + esc(m.white) + ' <span class="lab-vs">vs</span> ' + esc(m.black) + '</strong><small class="lab-note-line">' + esc(m.note || T('مواجهة ودية', 'Friendly game')) + '</small></td><td><span class="lab-when">' + esc(timeLabel(m.time)) + '<span class="lab-when-sep" aria-hidden="true"> · </span><small>' + esc(fmtDate(m.date)) + '</small></span></td><td>' + esc(resultLabel(m.result)) + '</td><td><div class="lab-row"><button type="button" class="lab-btn" data-edit="' + esc(m.id) + '">' + esc(T('النتيجة', 'Result')) + '</button><button type="button" class="lab-btn danger" data-delete="' + esc(m.id) + '">' + esc(T('حذف', 'Delete')) + '</button></div></td></tr>';
     }).join('');
     $('hhEmpty').hidden = !!list.length;
     $('hhCount').textContent = fmt(list.length) + T(' مواجهة معروضة', ' games shown');

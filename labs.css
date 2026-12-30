@@ -36,6 +36,8 @@
 .lab-table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px}
 .lab-table{width:100%;border-collapse:collapse;min-width:560px}
 .lab-table th,.lab-table td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:start;color:var(--ink);vertical-align:top}
+.lab-table td strong,.lab-table td small{display:block}
+.lab-table td small{margin-top:4px}
 .lab-table th{background:var(--panel2,var(--panel))}
 .lab-board{max-width:360px;margin:10px 0}
 .lab-fen{direction:ltr;unicode-bidi:isolate;text-align:left}

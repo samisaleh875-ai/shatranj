@@ -1,0 +1,680 @@
+{
+  "language": "ar",
+  "items": [
+    {
+      "path": "encyclopedia/bishop-pair.html",
+      "title": "زوج الفيلين: قوتهما المشتركة",
+      "group": "الموسوعة"
+    },
+    {
+      "path": "encyclopedia/board-and-pieces.html",
+      "title": "الرقعة والقطع",
+      "group": "الموسوعة"
+    },
+    {
+      "path": "encyclopedia/centre-middlegame.html",
+      "title": "المركز في وسط المباراة: الضغط والتفكيك",
+      "group": "الموسوعة"
+    },
+    {
+      "path": "encyclopedia/check-mate-castling.html",
+      "title": "الكش والمات والتبييت والترقية",
+      "group": "الموسوعة"
+    },
+    {
+      "path": "encyclopedia/clock-management.html",
+      "title": "إدارة الوقت والساعة",
+      "group": "الموسوعة"
+    },
+    {
+      "path": "encyclopedia/closed-openings.html",
+      "title": "المواقف المغلقة، الوزير والهندية",
+      "group": "الموسوعة"
+    },
+    {
+      "path": "encyclopedia/convert-extra-pawn.html",
+      "title": "تحويل بيدق زيادة لفوز",
+      "group": "الموسوعة"
+    },
+    {
+      "path": "encyclopedia/draw-or-win.html",
+      "title": "تعادل ولا فوز؟ القرار في النهاية",
+      "group": "الموسوعة"
+    },
+    {
+      "path": "encyclopedia/draws-and-rules.html",
+      "title": "التعادل وقواعد المباراة",
+      "group": "الموسوعة"
+    },
+    {
+      "path": "encyclopedia/endgame-plans.html",
+      "title": "خطط النهايات العملية",
+      "group": "الموسوعة"
+    },
+    {
+      "path": "encyclopedia/full-game.html",
+      "title": "مباراة كاملة من النقلة الأولى إلى الأخيرة",
+      "group": "الموسوعة"
+    },
+    {
+      "path": "encyclopedia/game-preparation.html",
+      "title": "التحضير للمباريات",
+      "group": "الموسوعة"
+    },
+    {
+      "path": "encyclopedia/good-knight-bad-bishop.html",
+      "title": "الحصان الجيد والفيل السيئ",
+      "group": "الموسوعة"
+    },
+    {
+      "path": "encyclopedia/initiative.html",
+      "title": "المبادرة: اللي بيقول النقلة هو اللي بيكسب",
+      "group": "الموسوعة"
+    },
+    {
+      "path": "encyclopedia/king-attack.html",
+      "title": "الهجوم على الملك والدفاع عنه",
+      "group": "الموسوعة"
+    },
+    {
+      "path": "encyclopedia/king-pawn.html",
+      "title": "الملك والبيدق ضد الملك",
+      "group": "الموسوعة"
+    },
+    {
+      "path": "encyclopedia/kings-gambit.html",
+      "title": "الغامبيت الملكي: بيدق مقابل الزمن",
+      "group": "الموسوعة"
+    },
+    {
+      "path": "encyclopedia/live-tv.html",
+      "title": "البطولة مباشر: بث مباراة العالم 2026",
+      "group": "الموسوعة"
+    },
+    {
+      "path": "encyclopedia/live.html",
+      "title": "اللعب أونلاين",
+      "group": "الموسوعة"
+    },
+    {
+      "path": "encyclopedia/minor-endings.html",
+      "title": "نهايات الحصان والفيل",
+      "group": "الموسوعة"
+    },
+    {
+      "path": "encyclopedia/morphy.html",
+      "title": "بول مورفي",
+      "group": "الموسوعة"
+    },
+    {
+      "path": "encyclopedia/notation.html",
+      "title": "تسجيل النقلات وقراءة المباريات",
+      "group": "الموسوعة"
+    },
+    {
+      "path": "encyclopedia/open-files.html",
+      "title": "العمود المفتوح والمربعات القوية",
+      "group": "الموسوعة"
+    },
+    {
+      "path": "encyclopedia/open-games.html",
+      "title": "الافتتاحيات المفتوحة، الإيطالية والإسبانية",
+      "group": "الموسوعة"
+    },
+    {
+      "path": "encyclopedia/opening-mistakes.html",
+      "title": "أخطاء الافتتاح الشائعة",
+      "group": "الموسوعة"
+    },
+    {
+      "path": "encyclopedia/opening-principles.html",
+      "title": "مبادئ الافتتاح، المركز والتطوير وأمان الملك",
+      "group": "الموسوعة"
+    },
+    {
+      "path": "encyclopedia/outpost.html",
+      "title": "المربع الأمامي — الحصان في معسكر الخصم",
+      "group": "الموسوعة"
+    },
+    {
+      "path": "encyclopedia/passed-pawn.html",
+      "title": "البيدق الحر وقاعدة المربع",
+      "group": "الموسوعة"
+    },
+    {
+      "path": "encyclopedia/pawns.html",
+      "title": "البيادق والبنية — الضعف والقوة",
+      "group": "الموسوعة"
+    },
+    {
+      "path": "encyclopedia/piece-values.html",
+      "title": "قيمة القطع والتبادل",
+      "group": "الموسوعة"
+    },
+    {
+      "path": "encyclopedia/pre-morphy.html",
+      "title": "فترة ما قبل مورفي",
+      "group": "الموسوعة"
+    },
+    {
+      "path": "encyclopedia/queen-endgames.html",
+      "title": "نهاية الوزير: إزاي تكسب بوزير ضد قطعة أقل",
+      "group": "الموسوعة"
+    },
+    {
+      "path": "encyclopedia/queen-vs-pawn.html",
+      "title": "الوزير ضد بيدق على الصف السابع",
+      "group": "الموسوعة"
+    },
+    {
+      "path": "encyclopedia/repertoire.html",
+      "title": "كيف تبني مجموعة افتتاحيات خاصة بك",
+      "group": "الموسوعة"
+    },
+    {
+      "path": "encyclopedia/romantic-era.html",
+      "title": "العصر الرومانسي: المباراة الخالدة والخضراء",
+      "group": "الموسوعة"
+    },
+    {
+      "path": "encyclopedia/rook-endgames.html",
+      "title": "نهاية الرخين: تقريب الملك وقطع الطريق",
+      "group": "الموسوعة"
+    },
+    {
+      "path": "encyclopedia/rook-pawn.html",
+      "title": "الرخ والبيدق: المربع الحاسم",
+      "group": "الموسوعة"
+    },
+    {
+      "path": "encyclopedia/sacrifices.html",
+      "title": "التضحيات وحساب النقلات",
+      "group": "الموسوعة"
+    },
+    {
+      "path": "encyclopedia/self-analysis.html",
+      "title": "تحليل مبارياتك بنفسك",
+      "group": "الموسوعة"
+    },
+    {
+      "path": "encyclopedia/semi-open.html",
+      "title": "الصقلية والدفاعات نصف المفتوحة",
+      "group": "الموسوعة"
+    },
+    {
+      "path": "encyclopedia/space-advantage.html",
+      "title": "التفوق في المساحة: إمتى يفيد وإمتى يضر",
+      "group": "الموسوعة"
+    },
+    {
+      "path": "encyclopedia/tactics-fork-pin.html",
+      "title": "الشوكة والتثبيت والكشف",
+      "group": "الموسوعة"
+    },
+    {
+      "path": "encyclopedia/thinking-checklist.html",
+      "title": "إزاي تفكر في نقلة — قائمة الفحص",
+      "group": "الموسوعة"
+    },
+    {
+      "path": "encyclopedia/trading-pieces.html",
+      "title": "التبادل — إمتى تبدّل وإمتى ترفض",
+      "group": "الموسوعة"
+    },
+    {
+      "path": "encyclopedia/training-plan.html",
+      "title": "خطة تدريب أسبوعية واقعية",
+      "group": "الموسوعة"
+    },
+    {
+      "path": "encyclopedia/traps.html",
+      "title": "الأفخاخ المشهورة وكيف تتجنبها",
+      "group": "الموسوعة"
+    },
+    {
+      "path": "encyclopedia/twentieth-century.html",
+      "title": "عصر الحساب: بريسلاو 1912 ونيويورك 1956",
+      "group": "الموسوعة"
+    },
+    {
+      "path": "encyclopedia/world-championship-2026.html",
+      "title": "نتائج مباراة العالم 2026",
+      "group": "الموسوعة"
+    },
+    {
+      "path": "encyclopedia/world-championship.html",
+      "title": "تاريخ بطولة العالم في الشطرنج",
+      "group": "الموسوعة"
+    },
+    {
+      "path": "openings/alekhine.html",
+      "title": "الأليخين Alekhine's Defence",
+      "group": "الافتتاحيات"
+    },
+    {
+      "path": "openings/benoni.html",
+      "title": "البنوني Benoni Defence",
+      "group": "الافتتاحيات"
+    },
+    {
+      "path": "openings/carokann.html",
+      "title": "الكارو-كان Caro-Kann Defence",
+      "group": "الافتتاحيات"
+    },
+    {
+      "path": "openings/catalan.html",
+      "title": "الكاتالونية Catalan Opening",
+      "group": "الافتتاحيات"
+    },
+    {
+      "path": "openings/dutch.html",
+      "title": "الهولندية Dutch Defence",
+      "group": "الافتتاحيات"
+    },
+    {
+      "path": "openings/english.html",
+      "title": "الإنجليزية English Opening",
+      "group": "الافتتاحيات"
+    },
+    {
+      "path": "openings/french.html",
+      "title": "الفرنسية French Defence",
+      "group": "الافتتاحيات"
+    },
+    {
+      "path": "openings/gruenfeld.html",
+      "title": "الجرونفيلد Grünfeld Defence",
+      "group": "الافتتاحيات"
+    },
+    {
+      "path": "openings/italian.html",
+      "title": "الإيطالية Italian Game",
+      "group": "الافتتاحيات"
+    },
+    {
+      "path": "openings/kgambit.html",
+      "title": "جامبيت الملك King's Gambit",
+      "group": "الافتتاحيات"
+    },
+    {
+      "path": "openings/kid.html",
+      "title": "الهندية الملكية King's Indian Defence",
+      "group": "الافتتاحيات"
+    },
+    {
+      "path": "openings/london.html",
+      "title": "اللندنية London System",
+      "group": "الافتتاحيات"
+    },
+    {
+      "path": "openings/modern.html",
+      "title": "الدفاع الحديث Modern Defence",
+      "group": "الافتتاحيات"
+    },
+    {
+      "path": "openings/nimzo.html",
+      "title": "النمر الهندي Nimzo-Indian Defence",
+      "group": "الافتتاحيات"
+    },
+    {
+      "path": "openings/petroff.html",
+      "title": "البتروف Petrov Defence",
+      "group": "الافتتاحيات"
+    },
+    {
+      "path": "openings/pirc.html",
+      "title": "بيرك Pirc Defence",
+      "group": "الافتتاحيات"
+    },
+    {
+      "path": "openings/qgambit.html",
+      "title": "جامبيت الوزير Queen's Gambit",
+      "group": "الافتتاحيات"
+    },
+    {
+      "path": "openings/qindian.html",
+      "title": "الهندية الوزيرية Queen's Indian Defence",
+      "group": "الافتتاحيات"
+    },
+    {
+      "path": "openings/scandinavian.html",
+      "title": "الاسكندنافية Scandinavian Defence",
+      "group": "الافتتاحيات"
+    },
+    {
+      "path": "openings/scotch.html",
+      "title": "الاسكتلندية Scotch Game",
+      "group": "الافتتاحيات"
+    },
+    {
+      "path": "openings/sicilian.html",
+      "title": "الصقلية Sicilian Defence",
+      "group": "الافتتاحيات"
+    },
+    {
+      "path": "openings/slav.html",
+      "title": "السلافية Slav Defence",
+      "group": "الافتتاحيات"
+    },
+    {
+      "path": "openings/spanish.html",
+      "title": "الإسبانية Ruy Lopez",
+      "group": "الافتتاحيات"
+    },
+    {
+      "path": "openings/trompowsky.html",
+      "title": "الترومبوفسكي Trompowsky Attack",
+      "group": "الافتتاحيات"
+    },
+    {
+      "path": "openings/vienna.html",
+      "title": "الفيينية Vienna Game",
+      "group": "الافتتاحيات"
+    },
+    {
+      "path": "history.html",
+      "title": "تاريخ الشطرنج",
+      "group": "التاريخ"
+    },
+    {
+      "path": "history/c19.html",
+      "title": "الشطرنج في القرن التاسع عشر — البطولات وأول بطل عالم",
+      "group": "التاريخ"
+    },
+    {
+      "path": "history/europe.html",
+      "title": "الشطرنج في أوروبا — ميلاد القواعد الحديثة",
+      "group": "التاريخ"
+    },
+    {
+      "path": "history/india.html",
+      "title": "بداية الشطرنج في الهند — لعبة شاتورانجا",
+      "group": "التاريخ"
+    },
+    {
+      "path": "history/islamic.html",
+      "title": "الشطرنج في العالم الإسلامي — بغداد والأندلس",
+      "group": "التاريخ"
+    },
+    {
+      "path": "history/modern.html",
+      "title": "الشطرنج الحديث — من فيشر للمحركات واللعب أونلاين",
+      "group": "التاريخ"
+    },
+    {
+      "path": "history/persia.html",
+      "title": "الشطرنج في فارس — من شاتورانجا لشاترنج",
+      "group": "التاريخ"
+    },
+    {
+      "path": "rules.html",
+      "title": "قواعد اللعب للمبتدئين",
+      "group": "القواعد"
+    },
+    {
+      "path": "laws.html",
+      "title": "قوانين الشطرنج: دليل عملي واضح",
+      "group": "القواعد"
+    },
+    {
+      "path": "rules/bishop.html",
+      "title": "حركة الفيل في الشطرنج — شرح مبسط للمبتدئين",
+      "group": "القواعد"
+    },
+    {
+      "path": "rules/castling.html",
+      "title": "التبييت في الشطرنج — شرح مبسط للمبتدئين",
+      "group": "القواعد"
+    },
+    {
+      "path": "rules/check.html",
+      "title": "الكش في الشطرنج — شرح مبسط للمبتدئين",
+      "group": "القواعد"
+    },
+    {
+      "path": "rules/checkmate.html",
+      "title": "كش مات ومات الصف الأخير — شرح مبسط للمبتدئين",
+      "group": "القواعد"
+    },
+    {
+      "path": "rules/king.html",
+      "title": "حركة الملك في الشطرنج — شرح مبسط للمبتدئين",
+      "group": "القواعد"
+    },
+    {
+      "path": "rules/knight.html",
+      "title": "حركة الحصان في الشطرنج — شرح مبسط للمبتدئين",
+      "group": "القواعد"
+    },
+    {
+      "path": "rules/pawn.html",
+      "title": "حركة البيدق في الشطرنج — شرح مبسط للمبتدئين",
+      "group": "القواعد"
+    },
+    {
+      "path": "rules/promotion.html",
+      "title": "الترقية في الشطرنج — شرح مبسط للمبتدئين",
+      "group": "القواعد"
+    },
+    {
+      "path": "rules/queen.html",
+      "title": "حركة الوزير في الشطرنج — شرح مبسط للمبتدئين",
+      "group": "القواعد"
+    },
+    {
+      "path": "rules/rook.html",
+      "title": "حركة الرخ في الشطرنج — شرح مبسط للمبتدئين",
+      "group": "القواعد"
+    },
+    {
+      "path": "champions.html",
+      "title": "أبطال العالم في الشطرنج",
+      "group": "الأبطال"
+    },
+    {
+      "path": "champions/alekhine.html",
+      "title": "ألكسندر أليخين — بطل العالم 1927 - 1935 و1937 - 1946",
+      "group": "الأبطال"
+    },
+    {
+      "path": "champions/anand.html",
+      "title": "فيشفاناثان أناند — بطل العالم 2007 - 2013",
+      "group": "الأبطال"
+    },
+    {
+      "path": "champions/botvinnik.html",
+      "title": "ميخائيل بوتفنيك — أول بطل عالم في عهد فيديه",
+      "group": "الأبطال"
+    },
+    {
+      "path": "champions/capablanca.html",
+      "title": "كابابلانكا — بطل العالم من 1921 لـ1927",
+      "group": "الأبطال"
+    },
+    {
+      "path": "champions/carlsen.html",
+      "title": "ماجنوس كارلسن — بطل العالم 2013 - 2023",
+      "group": "الأبطال"
+    },
+    {
+      "path": "champions/ding.html",
+      "title": "دينج ليرين — بطل العالم 2023 - 2024",
+      "group": "الأبطال"
+    },
+    {
+      "path": "champions/euwe.html",
+      "title": "ماكس أويفي — بطل العالم 1935 - 1937",
+      "group": "الأبطال"
+    },
+    {
+      "path": "champions/fide-90s.html",
+      "title": "أبطال فيديه في زمن انقسام اللقب (1999 - 2006)",
+      "group": "الأبطال"
+    },
+    {
+      "path": "champions/fischer.html",
+      "title": "بوبي فيشر — بطل العالم 1972 - 1975",
+      "group": "الأبطال"
+    },
+    {
+      "path": "champions/gukesh.html",
+      "title": "جوكيش دوماراجو — بطل العالم 2024 - 2026",
+      "group": "الأبطال"
+    },
+    {
+      "path": "champions/karpov.html",
+      "title": "أناتولي كاربوف — بطل العالم 1975 - 1985",
+      "group": "الأبطال"
+    },
+    {
+      "path": "champions/kasparov.html",
+      "title": "جاري كاسباروف — بطل العالم 1985 - 1993",
+      "group": "الأبطال"
+    },
+    {
+      "path": "champions/kramnik.html",
+      "title": "فلاديمير كرامنيك — بطل العالم 2000 - 2007",
+      "group": "الأبطال"
+    },
+    {
+      "path": "champions/lasker.html",
+      "title": "إيمانويل لاسكر — أطول فترة في لقب العالم",
+      "group": "الأبطال"
+    },
+    {
+      "path": "champions/matches.html",
+      "title": "مباريات بطولة العالم في الشطرنج عبر التاريخ",
+      "group": "الأبطال"
+    },
+    {
+      "path": "champions/petrosian.html",
+      "title": "تيجران بيتروسيان — بطل العالم 1963 - 1969",
+      "group": "الأبطال"
+    },
+    {
+      "path": "champions/sindarov.html",
+      "title": "جافوخير سينداروف — بطل العالم من 2026",
+      "group": "الأبطال"
+    },
+    {
+      "path": "champions/smyslov.html",
+      "title": "فاسيلي سميسلوف — بطل العالم 1957 - 1958",
+      "group": "الأبطال"
+    },
+    {
+      "path": "champions/spassky.html",
+      "title": "بوريس سباسكي — بطل العالم 1969 - 1972",
+      "group": "الأبطال"
+    },
+    {
+      "path": "champions/steinitz.html",
+      "title": "فيلهلم شتاينيتز — أول بطل عالم في الشطرنج",
+      "group": "الأبطال"
+    },
+    {
+      "path": "champions/tal.html",
+      "title": "ميخائيل تال — بطل العالم 1960 - 1961",
+      "group": "الأبطال"
+    },
+    {
+      "path": "champions/games/alekhine.html",
+      "title": "أشهر أدوار ألكسندر أليخين",
+      "group": "مباريات الأبطال"
+    },
+    {
+      "path": "champions/games/anand.html",
+      "title": "أشهر أدوار فيشفاناثان أناند",
+      "group": "مباريات الأبطال"
+    },
+    {
+      "path": "champions/games/botvinnik.html",
+      "title": "أشهر أدوار ميخائيل بوتفنيك",
+      "group": "مباريات الأبطال"
+    },
+    {
+      "path": "champions/games/capablanca.html",
+      "title": "أشهر أدوار خوسيه راؤول كابابلانكا",
+      "group": "مباريات الأبطال"
+    },
+    {
+      "path": "champions/games/carlsen.html",
+      "title": "أشهر أدوار ماجنوس كارلسن",
+      "group": "مباريات الأبطال"
+    },
+    {
+      "path": "champions/games/ding.html",
+      "title": "أشهر أدوار دينج ليرين",
+      "group": "مباريات الأبطال"
+    },
+    {
+      "path": "champions/games/euwe.html",
+      "title": "أشهر أدوار ماكس أويفي",
+      "group": "مباريات الأبطال"
+    },
+    {
+      "path": "champions/games/fischer.html",
+      "title": "أشهر أدوار بوبي فيشر",
+      "group": "مباريات الأبطال"
+    },
+    {
+      "path": "champions/games/gukesh.html",
+      "title": "أشهر أدوار جوكيش دوماراجو",
+      "group": "مباريات الأبطال"
+    },
+    {
+      "path": "champions/games/karpov.html",
+      "title": "أشهر أدوار أناتولي كاربوف",
+      "group": "مباريات الأبطال"
+    },
+    {
+      "path": "champions/games/kasparov.html",
+      "title": "أشهر أدوار جاري كاسباروف",
+      "group": "مباريات الأبطال"
+    },
+    {
+      "path": "champions/games/kramnik.html",
+      "title": "أشهر أدوار فلاديمير كرامنيك",
+      "group": "مباريات الأبطال"
+    },
+    {
+      "path": "champions/games/lasker.html",
+      "title": "أشهر أدوار إيمانويل لاسكر",
+      "group": "مباريات الأبطال"
+    },
+    {
+      "path": "champions/games/petrosian.html",
+      "title": "أشهر أدوار تيجران بيتروسيان",
+      "group": "مباريات الأبطال"
+    },
+    {
+      "path": "champions/games/smyslov.html",
+      "title": "أشهر أدوار فاسيلي سميسلوف",
+      "group": "مباريات الأبطال"
+    },
+    {
+      "path": "champions/games/spassky.html",
+      "title": "أشهر أدوار بوريس سباسكي",
+      "group": "مباريات الأبطال"
+    },
+    {
+      "path": "champions/games/steinitz.html",
+      "title": "أشهر أدوار فيلهلم شتاينيتز",
+      "group": "مباريات الأبطال"
+    },
+    {
+      "path": "champions/games/tal.html",
+      "title": "أشهر أدوار ميخائيل تال",
+      "group": "مباريات الأبطال"
+    },
+    {
+      "path": "museum.html",
+      "title": "متحف الحركات الخالدة",
+      "group": "المتحف"
+    },
+    {
+      "path": "legends.html",
+      "title": "الأدوار الأسطورية",
+      "group": "المباريات الخالدة"
+    }
+  ]
+}
