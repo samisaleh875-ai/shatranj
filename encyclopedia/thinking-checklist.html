@@ -1,10 +1,10 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
-<head><script>try{var s=localStorage.getItem("sami.a11y.v2"),p=null;if(s){try{p=(JSON.parse(s)||{}).palette}catch(e){}}if(!p)p=localStorage.getItem("jq_theme");if(p&&/^(bronze|sky|gold|emerald)$/.test(p))document.documentElement.setAttribute("data-jqt",p);}catch(e){}</script>
+<head><meta name="build" content="source"><script>try{var s=localStorage.getItem("sami.a11y.v2"),p=null;if(s){try{p=(JSON.parse(s)||{}).palette}catch(e){}}if(!p)p=localStorage.getItem("jq_theme");if(p&&/^(bronze|sky|gold|emerald)$/.test(p))document.documentElement.setAttribute("data-jqt",p);}catch(e){}</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>إزاي تفكر في نقلة قبل ما تلعبها؟ | موسوعة الشطرنج</title>
-<meta name="description" content="قائمة فحص عملية قبل كل نقلة: إيه اللي الخصم بيهدد، إيه أحسن نقلة له، وإيه اللي هيفضل على الرقعة بعد التبادل.">
+<title>كيف يفكر اللاعب قبل أن يلعب النقلة؟ | موسوعة الشطرنج</title>
+<meta name="description" content="فصل في منهج التفكير قبل النقلة: الكش، وتهديد الخصم، والقطع بلا حماية، والمرشحون، مع أمثلة وتمارين ومفتاح أجوبة.">
 <!-- preview build: remove the next line when the site goes public -->
 <meta name="robots" content="index,follow">
 <meta name="theme-color" content="#0a171d">
@@ -22,15 +22,15 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="موسوعة الشطرنج">
 <meta property="og:locale" content="ar_AR">
-<meta property="og:title" content="الدرس 6: كيف تفكر في النقلة؟ قائمة مراجعة عملية | موسوعة الشطرنج">
-<meta property="og:description" content="قائمة فحص من خمس خطوات قبل كل نقلة: تهديدات الخصم، القطع غير المحمية، النقلات المرشحة، وتقييم النتيجة. مع موقف مشروح وتمارين.">
+<meta property="og:title" content="الدرس 6: منهج التفكير قبل النقلة | موسوعة الشطرنج">
+<meta property="og:description" content="فصل في منهج التفكير قبل النقلة: الكش، وتهديد الخصم، والقطع بلا حماية، والمرشحون، مع أمثلة وتمارين ومفتاح أجوبة.">
 <meta property="og:url" content="https://mawso3at-alshatranj.pages.dev/encyclopedia/thinking-checklist">
 <meta property="og:image" content="https://samisaleh875-ai.github.io/shatranj/og/shatranj.jpg">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="موسوعة الشطرنج: دروس وألغاز ولعب شطرنج">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="الدرس 6: إزاي تفكر في نقلة — قائمة الفحص | موسوعة الشطرنج">
-<meta name="twitter:description" content="قائمة فحص من خمس خطوات قبل كل نقلة: تهديدات الخصم، القطع غير المحمية، النقلات المرشحة، وتقييم النتيجة. مع موقف مشروح وتمارين.">
+<meta name="twitter:title" content="الدرس 6: منهج التفكير قبل النقلة | موسوعة الشطرنج">
+<meta name="twitter:description" content="فصل في منهج التفكير قبل النقلة: الكش، وتهديد الخصم، والقطع بلا حماية، والمرشحون، مع أمثلة وتمارين ومفتاح أجوبة.">
 <meta name="twitter:image" content="https://samisaleh875-ai.github.io/shatranj/og/shatranj.jpg">
 <!--/seo-->
 <link rel="stylesheet" href="/navgroups.css?v=20261230e">
@@ -130,6 +130,30 @@ html[data-theme="light"] .enc-pgn .pgn-pl{color:#4b4636}
 html[data-theme="light"] .enc-cap{color:#4b4636}
 html[data-theme="light"] .enc-by{color:#4b4636}
 html[data-theme="light"] .enc-list{color:#22303a}
+
+.enc-wrap .board-wrap{max-width:360px;margin:16px auto 8px}
+.enc-wrap .board{max-width:360px;width:100%}
+.enc-fig{margin:8px 0 18px}
+.enc-goals,.enc-sum,.enc-key,.enc-ex{background:#101f26;border:1px solid #23414a;border-radius:12px;padding:14px 16px;margin:16px 0}
+.enc-goals h2,.enc-sum h2,.enc-key h2{margin-top:0}
+.enc-goals ol,.enc-sum ul,.enc-ex ol{margin:0;padding-inline-start:22px;font-size:1.14rem;line-height:2;color:#e7e1d4}
+.enc-ex{margin:12px 0}
+.enc-ex h3{margin:0 0 8px;font-size:1.12rem;color:#f0c96a}
+.enc-key details{background:#12232b;border:1px solid #23414a;border-radius:10px;padding:12px 14px;margin:10px 0}
+.enc-key summary{cursor:pointer;font-weight:700;color:#f0c96a;font-size:1.08rem}
+.enc-key details p,.enc-key details li{color:#e7e1d4;line-height:1.95;font-size:1.08rem}
+.enc-turn{display:inline-block;margin-inline-start:6px;font-weight:700;color:#f0c96a}
+.enc-note p{margin:0}
+html[data-theme="light"] .enc-goals,html[data-theme="light"] .enc-sum,html[data-theme="light"] .enc-key,html[data-theme="light"] .enc-ex{background:#fff;border-color:#cfd8dc}
+html[data-theme="light"] .enc-goals ol,html[data-theme="light"] .enc-sum ul,html[data-theme="light"] .enc-ex ol,html[data-theme="light"] .enc-key details p,html[data-theme="light"] .enc-key details li{color:#22303a}
+html[data-theme="light"] .enc-key details{background:#f7f4ea;border-color:#cfd8dc}
+html[data-theme="light"] .enc-key summary,html[data-theme="light"] .enc-ex h3,html[data-theme="light"] .enc-turn{color:#8a5a00}
+html[data-theme="light"] .enc-note{background:#fff;color:#22303a}
+html[data-theme="light"] .enc-q{background:#fff;border-color:#cfd8dc}
+html[data-theme="light"] .enc-q p{color:#22303a}
+html[data-theme="light"] .enc-side a{color:#22303a}
+html[data-theme="light"] .enc-side a.on,html[data-theme="light"] .enc-side a:hover{color:#12232b}
+@media(max-width:420px){.enc-wrap .board-wrap,.enc-wrap .board{max-width:100%}}
 </style>
 
 <script>(function(){try{var l=localStorage.getItem('sc_lang');var p=location.pathname;
@@ -137,8 +161,8 @@ var onEn=(p==='/en'||p.indexOf('/en/')===0);
 if(l==='en'&&!onEn&&p.indexOf('/encyclopedia')===0){location.replace('/en'+p);return;}
 if(l&&l!=='en'&&onEn&&p.indexOf('/en/encyclopedia')===0){location.replace(p.replace(/^\/en/,'')+'?lang='+l);}
 }catch(e){}})();</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "الدرس 6: إزاي تفكر في نقلة — قائمة الفحص", "description": "قائمة فحص من خمس خطوات قبل كل نقلة: تهديدات الخصم، القطع غير المحمية، النقلات المرشحة، وتقييم النتيجة. مع موقف مشروح وتمارين.", "inLanguage": "ar", "url": "https://mawso3at-alshatranj.pages.dev/encyclopedia/board-and-pieces", "author": {"@type": "Organization", "name": "موسوعة الشطرنج"}, "publisher": {"@type": "Organization", "name": "موسوعة الشطرنج", "url": "https://mawso3at-alshatranj.pages.dev/"}, "isPartOf": {"@type": "WebSite", "name": "موسوعة الشطرنج", "url": "https://mawso3at-alshatranj.pages.dev/"}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://mawso3at-alshatranj.pages.dev/encyclopedia/board-and-pieces"}}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "الرئيسية", "item": "https://mawso3at-alshatranj.pages.dev/"}, {"@type": "ListItem", "position": 2, "name": "موسوعة الشطرنج", "item": "https://mawso3at-alshatranj.pages.dev/encyclopedia/"}, {"@type": "ListItem", "position": 3, "name": "الدرس 6: إزاي تفكر في نقلة — قائمة الفحص", "item": "https://mawso3at-alshatranj.pages.dev/encyclopedia/board-and-pieces"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "الدرس 6: منهج التفكير قبل النقلة", "description": "فصل في منهج التفكير قبل النقلة: الكش، وتهديد الخصم، والقطع بلا حماية، والمرشحون، مع أمثلة وتمارين ومفتاح أجوبة.", "inLanguage": "ar", "url": "https://mawso3at-alshatranj.pages.dev/encyclopedia/thinking-checklist", "author": {"@type": "Organization", "name": "موسوعة الشطرنج"}, "publisher": {"@type": "Organization", "name": "موسوعة الشطرنج", "url": "https://mawso3at-alshatranj.pages.dev/"}, "isPartOf": {"@type": "WebSite", "name": "موسوعة الشطرنج", "url": "https://mawso3at-alshatranj.pages.dev/"}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://mawso3at-alshatranj.pages.dev/encyclopedia/thinking-checklist"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "الرئيسية", "item": "https://mawso3at-alshatranj.pages.dev/"}, {"@type": "ListItem", "position": 2, "name": "موسوعة الشطرنج", "item": "https://mawso3at-alshatranj.pages.dev/encyclopedia/"}, {"@type": "ListItem", "position": 3, "name": "الدرس 6: منهج التفكير قبل النقلة", "item": "https://mawso3at-alshatranj.pages.dev/encyclopedia/thinking-checklist"}]}</script>
 <script>try{var _k='sami.a11y.v1';if(!localStorage.getItem(_k)){var f=parseInt(localStorage.getItem('sc_fs')||'0',10)||0;var c=localStorage.getItem('sc_hc')==='1';if(f||c){localStorage.setItem(_k,JSON.stringify({index:Math.min(6,f+1),contrast:c}));}}var _t=localStorage.getItem('sc_theme');if((_t==='light'||_t==='dark')&&!localStorage.getItem('sh_theme')){localStorage.setItem('sh_theme',JSON.stringify(_t));}}catch(e){}</script><script src="/colors-bridge.js?v=20261230e"></script><script defer src="/sami-a11y.js?v=3.0" data-mount="accessibility-slot" data-side="start"></script>
 <link rel="alternate" hreflang="ar" href="https://mawso3at-alshatranj.pages.dev/encyclopedia/thinking-checklist"><link rel="alternate" hreflang="en" href="https://mawso3at-alshatranj.pages.dev/en/encyclopedia/thinking-checklist"><link rel="alternate" hreflang="x-default" href="https://mawso3at-alshatranj.pages.dev/encyclopedia/thinking-checklist">
 <link rel="stylesheet" href="/sami-color-icon.css?v=3">
@@ -235,262 +259,195 @@ if(l&&l!=='en'&&onEn&&p.indexOf('/en/encyclopedia')===0){location.replace(p.repl
 <div class="enc-wrap">
 <p class="enc-back"><a href="/encyclopedia/"><svg class="arw" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M4 12h15M13 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>الموسوعة</span></a></p>
 <p class="lesson-crumb">المجلد الأول: الأساسيات · الدرس 6 من 46</p>
-<h1 class="enc-h1">إزاي تفكر في نقلة — قائمة الفحص</h1>
-<p class="enc-lead">كثير من النقلات التي تؤدي إلى خسارة المباراة لا تنتج عن الجهل بقواعد الشطرنج، بل عن سوء ترتيب التفكير. فقد يرى اللاعب نقلة جذابة وينفذها فورًا، دون أن يسأل: «كيف سيرد الخصم؟». يقدم هذا الدرس قائمة مراجعة من خمس خطوات، يُستحسن تطبيقها قبل كل نقلة حتى تصبح عادة ثابتة.</p>
+<h1 class="enc-h1">منهج التفكير قبل النقلة</h1>
+<p class="enc-lead">النقلة الجيدة تبدأ قبل أن تتحرك اليد. هذا الفصل يعرض قائمة فحص قصيرة: ماذا فعل الخصم، وهل الملك آمن، وهل توجد قطعة بلا حماية، ثم أي النقلات تستحق الحساب. القائمة عادة، وليست قانونًا يغني عن النظر.</p>
+
 <div class="enc-sec">
-<h2>1. ليه قائمة أصلًا</h2>
-<p class="enc-p">لا يعتمد اللاعبون المحترفون على ترتيب تفكير منهجي فحسب، بل يلتزمون به في كل نقلة. أما المبتدئ فقد ينتقل عشوائيًا بين الهجوم وسلامة الملك والبيدق البعيد، فيغفل عن عامل حاسم في اللحظة الحرجة.</p>
-<p class="enc-p">تعمل هذه القائمة مثل قائمة الفحص التي يستخدمها الطيار قبل الإقلاع: الخطوات نفسها، بالترتيب نفسه، قبل كل مرة. وقد يبدو هذا الإجراء روتينيًا، لكنه يساعد على تجنب الأخطاء البسيطة المكلفة.</p>
+<h2>مقدمة</h2>
+<p class="enc-p">المبتدئ يرى مربعًا فارغًا فيحرك إليه قطعة. اللاعب الذي يتقدم يسأل أولًا: ماذا يريد الخصم بهذه النقلة الأخيرة؟ السؤال يقلب النظر من الرغبة الخاصة إلى الموقف المشترك.</p>
+<p class="enc-p">قائمة الفحص لا تصنع بطلًا في يوم. هي تمنع الأخطاء التي تتكرر: ترك قطعة، أو إغفال كش، أو لعب نقلة هادئة والملك مهدد. بعد أن تصير القائمة عادة، يبقى الحساب الأعمق للمواقف التي تستحقه.</p>
+<p class="enc-p">الترتيب مهم. إذا كان الملك في كش، فلا معنى لخطة هجوم قبل رد الكش. وإذا كانت قطعة ثمينة بلا حماية، فحمايتها أو إنقاذها تسبق تحسين قطعة بعيدة. الأولوية للمسألة الأشد.</p>
+<p class="enc-p">هذا الفصل يطبّق القائمة على مواضع قصيرة يمكن مراجعتها على الرقعة. كل موضع قانوني، وكل نقلة مذكورة في المفتاح نقلة يمكن تنفيذها.</p>
 </div>
+
+<div class="enc-sec enc-goals">
+<h2>أهداف التعلم</h2>
+<ol>
+<li>تطبيق ترتيب ثابت قبل النقلة: الكش، ثم تهديد الخصم، ثم القطع بلا حماية، ثم المرشحون.</li>
+<li>قراءة نقلة الخصم الأخيرة وبيان ما غيّرته.</li>
+<li>اكتشاف قطعة مهددة بلا حماية قبل لعب نقلة هادئة.</li>
+<li>اختيار نقلة تحقق الكش مات حين تكون متاحة، وذكر كل النقلات الصحيحة إن تعددت.</li>
+<li>التفريق بين نقلة قانونية ونقلة نافعة.</li>
+<li>حل تمارين على مواضع مرسومة، ثم مراجعة المفتاح.</li>
+</ol>
+</div>
+
 <div class="enc-sec">
-<h2>2. القائمة: خمس خطوات قبل كل نقلة</h2>
-<p class="enc-p">نفّذ الخطوات الآتية بالترتيب. وتكتسب الخطوتان الأولى والثانية أهمية خاصة؛ إذ تنشأ أخطاء كثيرة عن تجاوزهِما:</p>
-<ul class="enc-list"><li><b>1. ما الهدف من نقلة الخصم الأخيرة؟</b> لكل نقلة غاية محتملة؛ وإذا لم تتضح لك، فابحث عنها قبل التفكير في خطتك.</li><li><b>2. هل يواجه ملكك كشًا، أو تتعرض إحدى قطعك للأخذ، أو يوجد تهديد مباشر؟</b> افحص هذه الاحتمالات بالترتيب: الكش، ثم الأخذ، ثم التهديد، وعالج الخطر قبل تنفيذ خطتك.</li><li><b>3. ما القطع غير المحمية لديك؟</b> قد تصبح كل قطعة غير محمية هدفًا تكتيكيًا، ويزداد الخطر إذا كانت القطعة ثمينة.</li><li><b>4. ما أفضل ثلاث نقلات مرشحة؟</b> لا تكتفِ بالخيار الأول؛ ابحث عن بدائل وقارن بينها حتى لا تنفذ أول فكرة تخطر ببالك.</li><li><b>5. كيف يمكن أن يرد الخصم إذا نفذت هذه النقلة؟</b> هذه خطوة حاسمة؛ وإذا لم تستطع تقدير الردود المحتملة، فأعد تقييم اختيارك.</li></ul>
-<div class="enc-note"><p>إذا ضاق الوقت على الساعة، فأعطِ الأولوية للخطوتين الثانية والخامسة؛ فهما تساعدان على تجنب الأخطاء التكتيكية الجسيمة.</p></div>
+<h2>الخطوة الأولى: هل أنا في كش؟</h2>
+<p class="enc-p">إذا كان الملك في كش، فالرد القانوني يكون بإحدى ثلاث طرق: تحريك الملك، أو حجب الطريق، أو أخذ القطعة التي تعطي الكش. أي نقلة أخرى غير قانونية، ولو بدت قوية.</p>
+<p class="enc-p">في الرسم يقف الملك الأبيض على <bdi class="mv" dir="ltr">e1</bdi> في كش من الرخ الأسود على <bdi class="mv" dir="ltr">e2</bdi>. النقلات القانونية هنا ثلاث فقط: <bdi class="mv" dir="ltr">Kd1</bdi> و<bdi class="mv" dir="ltr">Kf1</bdi> و<bdi class="mv" dir="ltr">Kxe2</bdi>. لا توجد قطعة بيضاء تحجب العمود، ولا قطعة تأخذ الرخ غير الملك.</p>
+<div class="board-wrap"><div class="board" role="img" dir="ltr" data-no-ar-num data-fen="4k3/8/8/8/8/8/4r3/4K3 w - - 0 1" data-verify="fen" data-claim-status="check" aria-label="الملك الأبيض في كش. الدور على الأبيض."></div></div>
+<p class="enc-cap">الملك في كش. القائمة تبدأ من هنا. <span class="enc-turn">الدور على الأبيض.</span></p>
+<p class="enc-p">أخذ الرخ بالملك جائز لأن الرخ غير محمي. لو كان الرخ محميًا لامتنع <bdi class="mv" dir="ltr">Kxe2</bdi>، وبقي الهروب إلى مربع لا يهدده الخصم. الفحص يرى الحماية قبل أن يمد الملك يده.</p>
 </div>
+
 <div class="enc-sec">
-<h2>3. تطبيق القائمة على موقف</h2>
-<p class="enc-p">شوف الموقف ده من الافتتاح الإيطالي، والدور على الأسود. هنمشي على القائمة خطوة خطوة:</p>
-<div class="enc-board" role="img" aria-label="النقلة للأسود بعد التسلسل: 1.e4 e5 2.Nf3 Nc6 3.Bc4.">
-<div class="enc-lbl">8</div>
-<div class="enc-sq l"><span class="bp">♜</span></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"><span class="bp">♝</span></div>
-<div class="enc-sq d"><span class="bp">♛</span></div>
-<div class="enc-sq l"><span class="bp">♚</span></div>
-<div class="enc-sq d"><span class="bp">♝</span></div>
-<div class="enc-sq l"><span class="bp">♞</span></div>
-<div class="enc-sq d"><span class="bp">♜</span></div>
-<div class="enc-lbl">7</div>
-<div class="enc-sq d"><span class="bp">♟</span></div>
-<div class="enc-sq l"><span class="bp">♟</span></div>
-<div class="enc-sq d"><span class="bp">♟</span></div>
-<div class="enc-sq l"><span class="bp">♟</span></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"><span class="bp">♟</span></div>
-<div class="enc-sq d"><span class="bp">♟</span></div>
-<div class="enc-sq l"><span class="bp">♟</span></div>
-<div class="enc-lbl">6</div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"><span class="bp">♞</span></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-lbl">5</div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"><span class="bp">♟</span></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-lbl">4</div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"><span class="wp">♗</span></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"><span class="wp">♙</span></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-lbl">3</div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"><span class="wp">♘</span></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-lbl">2</div>
-<div class="enc-sq l"><span class="wp">♙</span></div>
-<div class="enc-sq d"><span class="wp">♙</span></div>
-<div class="enc-sq l"><span class="wp">♙</span></div>
-<div class="enc-sq d"><span class="wp">♙</span></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"><span class="wp">♙</span></div>
-<div class="enc-sq l"><span class="wp">♙</span></div>
-<div class="enc-sq d"><span class="wp">♙</span></div>
-<div class="enc-lbl">1</div>
-<div class="enc-sq d"><span class="wp">♖</span></div>
-<div class="enc-sq l"><span class="wp">♘</span></div>
-<div class="enc-sq d"><span class="wp">♗</span></div>
-<div class="enc-sq l"><span class="wp">♕</span></div>
-<div class="enc-sq d"><span class="wp">♔</span></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"><span class="wp">♖</span></div>
-<div class="enc-lbl"></div>
-<div class="enc-file">a</div>
-<div class="enc-file">b</div>
-<div class="enc-file">c</div>
-<div class="enc-file">d</div>
-<div class="enc-file">e</div>
-<div class="enc-file">f</div>
-<div class="enc-file">g</div>
-<div class="enc-file">h</div>
+<h2>الخطوة الثانية: ماذا فعل الخصم؟</h2>
+<p class="enc-p">بعد التأكد من أن الملك ليس في كش، ينظر اللاعب إلى نقلة الخصم الأخيرة. هل وضعت قطعة على مربع جديد؟ هل فتحت تهديدًا؟ هل تركت قطعة بلا حماية؟</p>
+<p class="enc-p">نقلة الخصم قد تكون هادئة، وقد تكون إنذارًا. البيدق الذي يتقدم قد يهاجم قطعة. والحصان الذي يقفز قد يهدد الملك والوزير معًا. من لا ينظر إلى النقلة الأخيرة يلعب وكأن الرقعة لم تتغير.</p>
+<p class="enc-p">السؤال العملي: هل أستطيع أن أتجاهل هذه النقلة؟ إذا كان الجواب لا، فالمرشح الأول هو الرد على ما صنعته. وإذا كان الجواب نعم، ينتقل الفحص إلى القطع والحماية.</p>
+<p class="enc-p">هذا النظر لا يعني الخوف من كل تهديد. بعض التهديدات وهمية لأن القطعة المهددة محمية، أو لأن الأخذ يرد عليه أخذ. الفحص يميز التهديد الحقيقي من التهديد الذي يسقط بعد الرد.</p>
 </div>
-<p class="enc-cap">الدور على الأسود بعد 1.e4 e5 2.Nf3 Nc6 3.Bc4.</p>
-<p class="enc-p"><b>1. آخر نقلة:</b> الأبيض لعب Bc4. الفيل بيستهدف f7، وهو أضعف مربع في معسكر الأسود في البداية، لأن الملك هو اللي بيحميه وبس.</p>
-<p class="enc-p"><b>2. تهديد؟</b> مفيش كش، لكن فيه تهديد مباشر: الفيل + الحصان على f3 بيستهدفوا f7. الأسود لازم ياخد باله.</p>
-<p class="enc-p"><b>3. القطع غير المحمية:</b> بيدق e5 محمي بالحصان الموجود على c6، ولا يظهر في هذا الوضع أخذ مجاني مباشر.</p>
-<p class="enc-p"><b>4. النقلات المرشحة:</b> 3...Bc5 لتطوير الفيل ومنافسة السيطرة على المركز، أو 3...Nf6 لتطوير الحصان ومهاجمة e4، أو 3...Be7 لتطوير هادئ.</p>
-<p class="enc-p"><b>5. رد الخصم:</b> لو 3...Nf6، الأبيض بيلعب Ng5 وبيضغط على f7 بقوتين. عشان كده 3...Bc5 أقوى: بيطوّر وبيستهدف f2 وبيقلل سيطرة الأبيض.</p>
-</div>
+
 <div class="enc-sec">
-<h2>4. الأخطاء اللي القائمة بتمنعها</h2>
-<p class="enc-p">كل خطوة في القائمة بتمنع نوع خطأ معروف. لو عرفت نوع الخطأ، هتعرف ليه الخطوة موجودة:</p>
-<ul class="enc-list"><li>الخطوة 1 بتمنع إنك تلعب نقلة من غير ما تعرف إن الخصم بيهدد حاجة.</li><li>الخطوة 2 بتمنع إنك تسيب كش من غير رد أو تسيب قطعة تتاخد.</li><li>الخطوة 3 بتمنع فقدان قطع مجانًا، وهي أكتر سبب لخسارة المبتدئين.</li><li>الخطوة 4 بتمنع «نقلة أول حاجة في الدماغ»، وهي سبب نص الأخطاء التانية.</li><li>الخطوة 5 بتمنع التسرع، وبتخليك تشوف رد الخصم قبل ما تلعب.</li></ul>
+<h2>الخطوة الثالثة: القطع بلا حماية</h2>
+<p class="enc-p">القطعة بلا حماية هدف سهل. قبل تحسين الموقع، يمسح اللاعب قطعه وقطع الخصم. قطعة الخصم غير المحمية قد تكون مكسبًا. وقطعة اللاعب غير المحمية قد تكون خسارة إن تُركت.</p>
+<p class="enc-p">في الرسم يهدد الحصان الأبيض الوزير الأسود على <bdi class="mv" dir="ltr">d5</bdi>، والوزير غير محمي. النقلة <bdi class="mv" dir="ltr">Nxd5</bdi> تأخذ الوزير. لعب <bdi class="mv" dir="ltr">e4</bdi> مثلًا نقلة قانونية، لكنها تترك الوزير قائمًا، وقد يهرب في النقلة التالية.</p>
+<div class="board-wrap"><div class="board" role="img" dir="ltr" data-no-ar-num data-fen="4k3/8/8/3q4/8/2N5/4P3/4K3 w - - 0 1" data-verify="fen" data-claim-san="Nxd5" data-claim-status="play" aria-label="وزير أسود مهدد وغير محمي. الدور على الأبيض."></div></div>
+<p class="enc-cap">الوزير مهدد وغير محمي. أخذُه يسبق النقلات الهادئة. <span class="enc-turn">الدور على الأبيض.</span></p>
+<p class="enc-p">وفي الرسم التالي يهدد البيدق الأبيض الحصان الأسود على <bdi class="mv" dir="ltr">d5</bdi>. الحصان غير محمي، والنقلة <bdi class="mv" dir="ltr">exd5</bdi> تأخذه. البيدق أرخص من الحصان، فالمكسب واضح بعد التأكد من أن الأخذ قانوني.</p>
+<div class="board-wrap"><div class="board" role="img" dir="ltr" data-no-ar-num data-fen="4k3/8/8/3n4/4P3/8/8/4K3 w - - 0 1" data-verify="fen" data-claim-san="exd5" data-claim-status="play" aria-label="حصان أسود مهدد ببيدق. الدور على الأبيض."></div></div>
+<p class="enc-cap">الحصان غير محمي، والبيدق يهاجمه. <span class="enc-turn">الدور على الأبيض.</span></p>
+<p class="enc-p">المسح يشمل الطرفين. اللاعب الذي يرى قطعة الخصم المكشوفة ولا يرى قطعته المكشوفة قد يربح قطعة ثم يخسر قطعة. القائمة تنظر إلى الرقعة كلها.</p>
 </div>
+
 <div class="enc-sec">
-<h2>5. مثال تاني: القائمة وقت الهجوم</h2>
-<p class="enc-p">القائمة مش للدفاع بس. لو انت اللي بتهاجم، لازم تمر عليها برضه، لأن أغلب الهجمات الفاشلة بتبدأ من نقلة هجومية من غير حساب رد الخصم.</p>
-<p class="enc-p">بص على الموقف ده: الأبيض مطوّر أكتر، وعنده فرصة يهاجم على الجناح الملكي. قبل أي نقلة هجومية، اسأل: كام قطعة عندي في الهجوم؟ وكام قطعة عند الخصم في الدفاع؟ ولو النقلة فشلت، إيه اللي هيحصل لملكي؟</p>
-<p class="enc-p">قاعدة عملية: الهجوم محتاج تفوق عددي في المنطقة. قطعتين بتهاجم ملك محمي بثلاث قطع مش هتوصل لحاجة، والنتيجة إنك بتضعّف موقفك من غير مقابل.</p>
-<div class="enc-board" role="img" aria-label="الأبيض مطوّر أكتر. قبل أي نقلة هجومية، عدّ القطع في المنطقة.">
-<div class="enc-lbl">8</div>
-<div class="enc-sq l"><span class="bp">♜</span></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"><span class="bp">♝</span></div>
-<div class="enc-sq d"><span class="bp">♛</span></div>
-<div class="enc-sq l"><span class="bp">♚</span></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"><span class="bp">♜</span></div>
-<div class="enc-lbl">7</div>
-<div class="enc-sq d"><span class="bp">♟</span></div>
-<div class="enc-sq l"><span class="bp">♟</span></div>
-<div class="enc-sq d"><span class="bp">♟</span></div>
-<div class="enc-sq l"><span class="bp">♟</span></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"><span class="bp">♟</span></div>
-<div class="enc-sq d"><span class="bp">♟</span></div>
-<div class="enc-sq l"><span class="bp">♟</span></div>
-<div class="enc-lbl">6</div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"><span class="bp">♞</span></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"><span class="bp">♞</span></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-lbl">5</div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"><span class="bp">♝</span></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"><span class="bp">♟</span></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-lbl">4</div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"><span class="wp">♗</span></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"><span class="wp">♙</span></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-lbl">3</div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"><span class="wp">♘</span></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-lbl">2</div>
-<div class="enc-sq l"><span class="wp">♙</span></div>
-<div class="enc-sq d"><span class="wp">♙</span></div>
-<div class="enc-sq l"><span class="wp">♙</span></div>
-<div class="enc-sq d"><span class="wp">♙</span></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"><span class="wp">♙</span></div>
-<div class="enc-sq l"><span class="wp">♙</span></div>
-<div class="enc-sq d"><span class="wp">♙</span></div>
-<div class="enc-lbl">1</div>
-<div class="enc-sq d"><span class="wp">♖</span></div>
-<div class="enc-sq l"><span class="wp">♘</span></div>
-<div class="enc-sq d"><span class="wp">♗</span></div>
-<div class="enc-sq l"><span class="wp">♕</span></div>
-<div class="enc-sq d"><span class="wp">♔</span></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"><span class="wp">♖</span></div>
-<div class="enc-lbl"></div>
-<div class="enc-file">a</div>
-<div class="enc-file">b</div>
-<div class="enc-file">c</div>
-<div class="enc-file">d</div>
-<div class="enc-file">e</div>
-<div class="enc-file">f</div>
-<div class="enc-file">g</div>
-<div class="enc-file">h</div>
+<h2>الخطوة الرابعة: المرشحون والحساب القصير</h2>
+<p class="enc-p">بعد المسائل العاجلة، يختار اللاعب نقلتين أو ثلاثًا تستحق النظر. المرشح قد يكون كشًا، أو أخذًا، أو تهديدًا، أو تحسينًا لقطعة. لا يلزم حساب كل النقلات القانونية في كل مرة. الوضع الابتدائي وحده فيه عشرون نقلة، وحسابها كلها في كل دور يبدد الوقت.</p>
+<p class="enc-p">لكل مرشح يسأل اللاعب: ماذا يرد الخصم؟ الحساب القصير نقلة ونقلة مضادة يكفي في مواضع كثيرة للمبتدئ. إذا ظهر رد يربح قطعة، سقط المرشح. وإذا بقي الموقف سليمًا، قورن المرشح بغيره.</p>
+<p class="enc-p">الكش مات إن وُجد يسبق التحسين. في الرسم التالي الرخ على <bdi class="mv" dir="ltr">e1</bdi> يستطيع <bdi class="mv" dir="ltr">Re8#</bdi>. الملك الأسود محصور ببيادقه، ولا يملك ردًا. البحث عن نقلة هادئة هنا يترك الفوز قائمًا على الرقعة.</p>
+<div class="board-wrap"><div class="board" role="img" dir="ltr" data-no-ar-num data-fen="6k1/5ppp/8/8/8/8/5PPP/4R1K1 w - - 0 1" data-verify="fen" data-claim-san="Re8#" data-claim-status="mate" aria-label="مات بالرخ على الصف الثامن. الدور على الأبيض."></div></div>
+<p class="enc-cap">النقلة <bdi class="mv" dir="ltr">Re8#</bdi> كش مات. <span class="enc-turn">الدور على الأبيض.</span></p>
+<p class="enc-p">إذا تعددت نقلات المات، فكلها صحيحة. اللاعب يذكرها كلها عند السؤال، ولا يظن أن أول نقلة رآها هي الوحيدة. هذا مهم في التمرين وفي المباراة: المطلوب مات، وأي نقلة تحققه تنهي اللعب.</p>
 </div>
-<p class="enc-cap">الأبيض مطوّر أكتر. قبل أي نقلة هجومية، عدّ القطع في المنطقة.</p>
-</div>
+
 <div class="enc-sec">
-<h2>6. القائمة في النهاية: أسئلة مختلفة</h2>
-<p class="enc-p">في النهاية، القائمة بتتغير: مفيش هجوم على الملك ولا تطوير. الأسئلة بتبقى: مين ملكه أقرب للبيادق؟ مين عنده بيدق مار؟ هل فيه تقابل (opposition)؟ وإيه أسرع طريق للترقية أو للمات؟</p>
-<p class="enc-p">وأخطر سؤال في النهاية: هل النقلة دي بتعمل بات؟ قبل أي نقلة وانت متقدم، اتأكد إن ملك الخصم في كش أو عنده نقلة قانونية. البات بيضيّع مكسب محقق أكتر من أي خطأ تاني.</p>
-<p class="enc-p">ولو انت مدافع، السؤال المعاكس: هل أقدر أوصل لموقف بات؟ ساعات البات هو الطريق الوحيد للتعادل، والوصول ليه بيحتاج تفكير قبل ما الموقف يضيق.</p>
-<p class="enc-p">وفي النهاية، الوقت على الساعة بيلعب دور: النهايات محتاجة حساب دقيق، ولو وقتك قليل، بسّط وابعد عن التعقيد لحد ما تلاقي فرصة واضحة.</p>
+<h2>عادة هادئة قبل التنفيذ</h2>
+<p class="enc-p">قبل أن يرفع اللاعب يده عن القطعة، يعيد السؤال الأخير: هل ملكي آمن بعد هذه النقلة؟ هل تركت قطعة بلا حماية؟ هل للخصم كش أو أخذ رابح؟</p>
+<p class="enc-p">هذا السؤال الأخير قصير، وأثره كبير. كثير من الأخطاء يقع بعد اختيار نقلة جيدة في ظاهرها، ثم يتبين أن القطعة التي تحركت كانت تحمي قطعة أخرى. الحركة كشفت الحماية، فسقطت القطعة المكشوفة.</p>
+<p class="enc-p">القائمة لا تلغي الخطة. هي تمنع الخطة من أن تُبنى على موقف مكسور. بعد أن يطمئن اللاعب إلى السلامة، يختار النقلة التي توافق فكرته: تطوير، أو سيطرة على الوسط، أو ضغط على نقطة ضعيفة.</p>
+<p class="enc-p">في المباريات ذات الوقت المحدود تختصر القائمة، لكنها لا تُحذف. حتى في الوقت الضيق يبقى سؤال الكش والحماية. السرعة التي تترك الوزير بلا حماية ليست سرعة نافعة.</p>
+<p class="enc-p">التدريب يكون على مواضع قصيرة أولًا. يضع اللاعب الموقف، ويمر بالقائمة بصوت خافت، ثم يلعب. بعد أيام تصير الخطوات داخلية، ويبقى أثرها في قلة القطع المتروكة.</p>
 </div>
+
 <div class="enc-sec">
-<h2>7. التمرين اليومي: عشر ثواني قبل كل نقلة</h2>
-<p class="enc-p">لن تحقق القائمة فائدتها ما لم تتدرّب على استخدامها. جرّب خلال مبارياتك هذا الأسبوع أن تتوقف عشر ثوانٍ قبل كل نقلة، وأن تطرح ثلاثة أسئلة: هل يوجد كش؟ هل توجد قطعة مهددة؟ وهل تترك نقلتي قطعة أو مربعًا بلا حماية؟</p>
-<p class="enc-p">بعد أسبوع، هتلاقي نفسك بتسأل الأسئلة دي تلقائي، ومش هتحتاج عشر ثواني. الهدف مش تحفظ القايمة، الهدف تخليها عادة.</p>
+<h2>أخطاء شائعة</h2>
+<ul class="enc-list">
+<li>لعب نقلة هجوم والملك في كش. النقلة غير قانونية أصلًا.</li>
+<li>تجاهل نقلة الخصم الأخيرة، ثم اكتشاف التهديد بعد فوات الرد.</li>
+<li>أخذ قطعة محمية بقطعة أغلى، دون حساب الرد.</li>
+<li>تحسين قطعة بعيدة وترك الوزير أو الرخ بلا حماية.</li>
+<li>التوقف عند أول نقلة مات، وإغفال نقلات مات أخرى في التمرين الذي يطلبها كلها.</li>
+<li>حساب كل النقلات القانونية حسابًا طويلًا، وإهمال المسائل العاجلة.</li>
+<li>رفع اليد عن القطعة قبل السؤال الأخير عن سلامة الملك والحماية.</li>
+</ul>
 </div>
+
+<div class="enc-sec enc-sum">
+<h2>خلاصة الفصل</h2>
+<ul>
+<li>إذا كان الملك في كش، فالفحص يبدأ برد الكش وحده.</li>
+<li>نقلة الخصم الأخيرة تُقرأ قبل اختيار الرد.</li>
+<li>القطعة بلا حماية تُنقذ إن كانت للاعب، وتُؤخذ إن كانت للخصم وكان الأخذ رابحًا.</li>
+<li>المرشحون قلة، ولكل مرشح رد يُنظر فيه.</li>
+<li>الكش مات يسبق التحسين، وكل نقلات المات صحيحة إذا تعددت.</li>
+<li>قبل التنفيذ: الملك آمن، والقطع محمية، ولا رد رابح للخصم.</li>
+</ul>
+</div>
+
 <div class="enc-sec">
-<h2>8. خلاصة القائمة</h2>
-<p class="enc-p">قبل كل نقلة: كش؟ أخذ؟ تهديد؟ حماية؟ مكان أحسن؟ وفي النهاية: بات؟ وكل مرة، اسأل عن نية الخصم قبل ما تلعب. القائمة قصيرة بالتصميم، عشان تستخدمها فعلاً في كل دور من غير ما تستهلك وقتك على الساعة.</p>
+<h2>تمارين</h2>
+<p class="enc-p">مر بالقائمة قبل الإجابة. في تمرين المات اذكر كل النقلات الصحيحة.</p>
+
+<div class="enc-ex" data-exercise="1">
+<h3>التمرين 1</h3>
+<p class="enc-p">الملك في كش. اذكر النقلات القانونية الثلاث في هذا الموقف.</p>
+<div class="board-wrap"><div class="board" role="img" dir="ltr" data-no-ar-num data-fen="4k3/8/8/8/8/8/4r3/4K3 w - - 0 1" data-verify="fen" data-claim-status="check" aria-label="كش على الملك. الدور على الأبيض."></div></div>
+<p class="enc-cap"><span class="enc-turn">الدور على الأبيض.</span></p>
 </div>
-<div class="enc-sec">
-<h2>9. ليه القائمة بتفرق في المباريات الطويلة</h2>
-<p class="enc-p">في المباريات الطويلة، التركيز بيقل بعد ساعة ونص. القائمة بتشتغل كشبكة أمان: بدل ما تعتمد على تركيزك، تعتمد على خطوات ثابتة بتعملها كل دور. وده اللي بيفرق بين لاعب بيكسب في النهاية ولاعب بيضيع مكسب في الدقيقة الأخيرة.</p>
+
+<div class="enc-ex" data-exercise="2">
+<h3>التمرين 2</h3>
+<p class="enc-p">لماذا تسبق <bdi class="mv" dir="ltr">Nxd5</bdi> نقلة هادئة مثل <bdi class="mv" dir="ltr">e4</bdi> في هذا الموقف؟</p>
+<div class="board-wrap"><div class="board" role="img" dir="ltr" data-no-ar-num data-fen="4k3/8/8/3q4/8/2N5/4P3/4K3 w - - 0 1" data-verify="fen" data-claim-san="Nxd5" data-claim-status="play" aria-label="وزير غير محمي. الدور على الأبيض."></div></div>
+<p class="enc-cap"><span class="enc-turn">الدور على الأبيض.</span></p>
 </div>
-<div class="enc-sec"><h2>أخطاء المبتدئين الشائعة</h2>
-<p class="enc-p"><b>1. اللعب على أول نقلة تبان حلوة.</b> النقلة الجذابة مش دايمًا أحسن نقلة. قبل ما تلعبها، دوّر على بديلين تانيين. لو البدائل أسوأ، العب اللي في دماغك بثقة.</p>
-<p class="enc-p"><b>2. نسيان تهديد الخصم في الافتتاح.</b> في الافتتاح، كل نقلة تقريبًا بتهدد حاجة. اللي بيطوّر من غير ما يبص على تهديدات الخصم بيلاقي نفسه بيخسر بيدق أو قطعة في أول عشر نقلات.</p>
-<p class="enc-p"><b>3. التفكير في الهجوم بس.</b> لما تشوف هجوم، بتبدأ تحسب نقلات الهجوم وتنسى إن الخصم عنده هجوم هو كمان. القاعدة: قبل ما تهاجم، اتأكد إن ملكك مش أضعف من ملكه.</p>
+
+<div class="enc-ex" data-exercise="3">
+<h3>التمرين 3</h3>
+<p class="enc-p">ما النقلة التي يأخذ بها البيدق الحصان غير المحمي؟</p>
+<div class="board-wrap"><div class="board" role="img" dir="ltr" data-no-ar-num data-fen="4k3/8/8/3n4/4P3/8/8/4K3 w - - 0 1" data-verify="fen" data-claim-san="exd5" data-claim-status="play" aria-label="حصان غير محمي. الدور على الأبيض."></div></div>
+<p class="enc-cap"><span class="enc-turn">الدور على الأبيض.</span></p>
 </div>
-<div class="enc-sec"><h2>تمارين</h2>
-<div class="enc-q"><p><b>تمرين 1.</b> إيه أول سؤال لازم تسأله قبل أي نقلة؟</p>
-<details><summary>الجواب</summary><p>ما آخر نقلة لعبها الخصم، وما هدفها؟ من دون فهم غاية نقلة الخصم، يصعب تحديد ما إذا كانت خطته ناجحة.</p></details></div>
-<div class="enc-q"><p><b>تمرين 2.</b> الخصم لعب نقلة بتفتح ملف ناحية ملكك. إيه أول حاجة تفحصها؟</p>
-<details><summary>الجواب</summary><p>هل فيه كش أو تهديد على الملك على الملف ده. بعد كده: هل عندي قطعة تقدر تسد الملف أو تحمي المربعات المفتوحة.</p></details></div>
-<div class="enc-q"><p><b>تمرين 3.</b> ليه لازم تلاقي تلات نقلات مرشحة مش واحدة؟</p>
-<details><summary>الجواب</summary><p>لأن أول نقلة بتفكر فيها غالبًا بتكون نقلة «طبيعية» مش بالضرورة الأحسن. المقارنة بين تلات بدائل بتخليك تلاقي النقلة الأقوى وتشوف ردود الخصم على كل واحدة.</p></details></div>
-<div class="enc-q"><p><b>تمرين 4.</b> إيه اللي تعمله لو الوقت على الساعة قرب يخلص؟</p>
-<details><summary>الجواب</summary><p>اختصر القائمة على أهم خطوتين: هل فيه كش/أخذ/تهديد ضدي، وإيه رد الخصم على نقلتي. الباقي ممكن يتأجل، لكن الاتنين دول بيمنعوا الخسارة الفورية.</p></details></div>
-<div class="enc-q"><p><b>تمرين 5.</b> الخصم ساب قطعة مش محمية. إيه أول حاجة تعملها؟</p>
-<details><summary>الجواب</summary><p>احسب الأخذ قبل ما تاخد. ممكن تكون القطعة فخ: لو خدتها، الخصم ياخد قطعة أكبر أو يعمل كش بشوكة. الأخذ لازم يتحسب زي أي نقلة تانية.</p></details></div>
-<div class="enc-q"><p><b>تمرين 6.</b> عندك قطعتين بتهاجم ملك محمي بثلاث قطع. تعمل الهجوم؟</p>
-<details><summary>الجواب</summary><p>لأ. الهجوم محتاج تفوق عددي أو ضعف واضح في دفاع الخصم. لو هجمت بقطعتين على ثلاث، هتخسر القطعتين من غير نتيجة.</p></details></div>
-<div class="enc-q"><p><b>تمرين 7.</b> إيه آخر خطوة في القائمة، وليه هي الأهم؟</p>
-<details><summary>الجواب</summary><p>«كيف سيرد الخصم إذا نفذت هذه النقلة؟». وهي الأهم لأنها تجبرك على تقييم الموقف من منظور الخصم قبل اتخاذ القرار.</p></details></div>
-<div class="enc-q"><p><b>تمرين 8.</b> إيه أهم سؤال في قائمة الفحص وانت بتلعب نهاية وانت متقدم؟</p>
-<details><summary>الجواب</summary><p>هل النقلة دي بتعمل بات؟ لازم تتأكد إن ملك الخصم في كش أو عنده نقلة قانونية قبل كل نقلة، وإلا التعادل بيضيع المكسب.</p></details></div>
-<div class="enc-q"><p><b>تمرين 9.</b> ليه القائمة بتفيد أكتر من حساب نقلات كتير؟</p>
-<details><summary>الجواب</summary><p>لأن أغلب خسائر المبتدئين مش من نقلة عبقرية للخصم، لكن من قطعة معلقة أو كش منسي. القائمة بتقفل الأخطاء دي الأول، وبعدها الحساب العميق بيبقى مفيد.</p></details></div>
+
+<div class="enc-ex" data-exercise="4">
+<h3>التمرين 4</h3>
+<p class="enc-p">هل توجد نقلة كش مات في نقلة واحدة؟ إن وُجدت فاكتبها.</p>
+<div class="board-wrap"><div class="board" role="img" dir="ltr" data-no-ar-num data-fen="6k1/5ppp/8/8/8/8/5PPP/4R1K1 w - - 0 1" data-verify="fen" data-claim-san="Re8#" data-claim-status="mate" aria-label="مات محتمل. الدور على الأبيض."></div></div>
+<p class="enc-cap"><span class="enc-turn">الدور على الأبيض.</span></p>
 </div>
+
+<div class="enc-ex" data-exercise="5">
+<h3>التمرين 5</h3>
+<p class="enc-p">اكتب كل نقلات الكش مات في نقلة واحدة.</p>
+<div class="board-wrap"><div class="board" role="img" dir="ltr" data-no-ar-num data-fen="7k/8/6QK/8/8/8/8/8 w - - 0 1" data-verify="fen" data-claim-san="Qg7#" data-claim-status="mate" aria-label="مات بالوزير. الدور على الأبيض."></div></div>
+<p class="enc-cap"><span class="enc-turn">الدور على الأبيض.</span></p>
+</div>
+
+<div class="enc-ex" data-exercise="6">
+<h3>التمرين 6</h3>
+<p class="enc-p">ما السؤال الذي يُطرح قبل رفع اليد عن القطعة، حتى لو بدت النقلة جيدة؟</p>
+</div>
+
+<div class="enc-ex" data-exercise="7">
+<h3>التمرين 7</h3>
+<p class="enc-p">لماذا لا يلزم حساب النقلات العشرين كلها في الوضع الابتدائي قبل كل اختيار؟</p>
+</div>
+</div>
+
+<div class="enc-sec enc-key">
+<h2>مفتاح الأجوبة</h2>
+<p class="enc-p">النقلات المذكورة قانونية. وفي تمرين المات المتعدد كل النقلات المدرجة صحيحة.</p>
+<details data-answer="1" data-check-fen="4k3/8/8/8/8/8/4r3/4K3 w - - 0 1" data-san="Kxe2" data-claim-status="play">
+<summary>جواب التمرين 1</summary>
+<p>النقلات: <bdi class="mv" dir="ltr">Kd1</bdi> و<bdi class="mv" dir="ltr">Kf1</bdi> و<bdi class="mv" dir="ltr">Kxe2</bdi>. الرخ غير محمي، لذلك يجوز للملك أخذه.</p>
+</details>
+<details data-answer="2" data-check-fen="4k3/8/8/3q4/8/2N5/4P3/4K3 w - - 0 1" data-san="Nxd5" data-claim-status="play">
+<summary>جواب التمرين 2</summary>
+<p>لأن الوزير مهدد وغير محمي. <bdi class="mv" dir="ltr">Nxd5</bdi> تأخذه الآن. النقلة الهادئة تتركه، وقد يهرب أو يحتمي في النقلة التالية.</p>
+</details>
+<details data-answer="3" data-check-fen="4k3/8/8/3n4/4P3/8/8/4K3 w - - 0 1" data-san="exd5" data-claim-status="play">
+<summary>جواب التمرين 3</summary>
+<p>النقلة <bdi class="mv" dir="ltr">exd5</bdi>. الحصان غير محمي، والبيدق يأخذه.</p>
+</details>
+<details data-answer="4" data-check-fen="6k1/5ppp/8/8/8/8/5PPP/4R1K1 w - - 0 1" data-san="Re8#" data-claim-status="mate">
+<summary>جواب التمرين 4</summary>
+<p>نعم. النقلة <bdi class="mv" dir="ltr">Re8#</bdi> كش مات. الملك محصور ببيادقه، ولا يوجد رد قانوني.</p>
+</details>
+<details data-answer="5" data-check-fen="7k/8/6QK/8/8/8/8/8 w - - 0 1" data-san="Qg7#" data-claim-status="mate">
+<summary>جواب التمرين 5</summary>
+<p>النقلات الثلاث: <bdi class="mv" dir="ltr">Qe8#</bdi> و<bdi class="mv" dir="ltr">Qg7#</bdi> و<bdi class="mv" dir="ltr">Qh7#</bdi>. كلها كش مات، وكلها إجابات صحيحة.</p>
+</details>
+<details data-answer="6">
+<summary>جواب التمرين 6</summary>
+<p>هل يبقى الملك آمنًا بعد النقلة؟ وهل صارت قطعة بلا حماية؟ وهل للخصم كش أو أخذ رابح؟</p>
+</details>
+<details data-answer="7" data-check-fen="rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1" data-claim-status="play">
+<summary>جواب التمرين 7</summary>
+<p>لأن الحساب الكامل لكل النقلات يبدد الوقت. يكفي اختيار مرشحين قلائل بعد فحص الكش والتهديد والحماية. الوضع الابتدائي فيه عشرون نقلة قانونية، وليس المطلوب تعدادها في كل دور.</p>
+</details>
+</div>
+
 <div class="enc-sec enc-rel"><h2>مواضيع قريبة</h2><ul style="list-style:none;padding:0;margin:0;display:grid;gap:10px">
 <li style="margin:0"><a href="/encyclopedia/piece-values" style="color:inherit;text-decoration:none;border-bottom:1px solid rgba(224,181,82,.35)">الدرس 5: قيمة القطع والتبادل</a></li>
-<li style="margin:0"><a href="/encyclopedia/trading-pieces" style="color:inherit;text-decoration:none;border-bottom:1px solid rgba(224,181,82,.35)">الدرس 7: التبادل — إمتى تبدّل وإمتى ترفض</a></li>
+<li style="margin:0"><a href="/encyclopedia/trading-pieces" style="color:inherit;text-decoration:none;border-bottom:1px solid rgba(224,181,82,.35)">الدرس 7: مبادئ التبادل</a></li>
 <li style="margin:0"><a href="/encyclopedia/board-and-pieces" style="color:inherit;text-decoration:none;border-bottom:1px solid rgba(224,181,82,.35)">الدرس 1: الرقعة والقطع</a></li>
 <li style="margin:0"><a href="/encyclopedia/notation" style="color:inherit;text-decoration:none;border-bottom:1px solid rgba(224,181,82,.35)">الدرس 4: تسجيل النقلات وقراءة المباريات</a></li>
 </ul></div>
 <nav class="lesson-nav" aria-label="التنقل بين الدروس">
 <a class="ln-prev" href="/encyclopedia/piece-values"><span class="ln-dir" aria-hidden="true">→</span> <span class="ln-lbl">الدرس 5</span> <span class="ln-title">قيمة القطع والتبادل</span></a>
 <a class="ln-up" href="/encyclopedia/#vol-1">كل دروس الأساسيات</a>
-<a class="ln-next" href="/encyclopedia/trading-pieces"><span class="ln-lbl">الدرس 7</span> <span class="ln-title">التبادل: إمتى تبدّل وإمتى ترفض</span> <span class="ln-dir" aria-hidden="true">←</span></a>
+<a class="ln-next" href="/encyclopedia/trading-pieces"><span class="ln-lbl">الدرس 7</span> <span class="ln-title">مبادئ التبادل</span> <span class="ln-dir" aria-hidden="true">←</span></a>
 </nav>
 <p class="enc-by">موسوعة الشطرنج. المحتوى أصلي مكتوب لهذا الموقع، وجميع حقوقه محفوظة.</p>
 </div>
@@ -573,7 +530,7 @@ upd();});
 <script src="/update.js?v=298" defer></script>
 
 <script>(function(){
-var ORDER=[["board-and-pieces","الرقعة والقطع"],["check-mate-castling","الكش والمات والتبييت"],["draws-and-rules","التعادل وقواعد المباراة"],["notation","تسجيل النقلات"],["piece-values","قيمة القطع"],["thinking-checklist","إزاي تفكر في نقلة"],["trading-pieces","التبادل"],["full-game","مباراة كاملة"],["world-championship","تاريخ بطولة العالم"],["opening-principles","مبادئ الافتتاح"],["open-games","الافتتاحيات المفتوحة"],["semi-open","الصقلية ونصف المفتوحة"],["closed-openings","المواقف المغلقة"],["traps","الأفخاخ المشهورة"],["opening-mistakes","أخطاء الافتتاح"],["repertoire","بناء مجموعة افتتاحيات"],["tactics-fork-pin","الشوكة والتثبيت"],["sacrifices","التضحيات"],["pawns","البيادق والبنية"],["open-files","العمود المفتوح"],["bishop-pair","زوج الأسقفة"],["king-attack","الهجوم على الملك"],["outpost","المربع الأمامي"]];
+var ORDER=[["board-and-pieces","الرقعة والقطع"],["check-mate-castling","الكش والمات والتبييت"],["draws-and-rules","التعادل وقواعد المباراة"],["notation","تسجيل النقلات"],["piece-values","قيمة القطع"],["thinking-checklist","منهج التفكير قبل النقلة"],["trading-pieces","التبادل"],["full-game","مباراة كاملة"],["world-championship","تاريخ بطولة العالم"],["opening-principles","مبادئ الافتتاح"],["open-games","الافتتاحيات المفتوحة"],["semi-open","الصقلية ونصف المفتوحة"],["closed-openings","المواقف المغلقة"],["traps","الأفخاخ المشهورة"],["opening-mistakes","أخطاء الافتتاح"],["repertoire","بناء مجموعة افتتاحيات"],["tactics-fork-pin","الشوكة والتثبيت"],["sacrifices","التضحيات"],["pawns","البيادق والبنية"],["open-files","العمود المفتوح"],["bishop-pair","زوج الأسقفة"],["king-attack","الهجوم على الملك"],["outpost","المربع الأمامي"]];
 var wrap=document.querySelector('.enc-wrap'); if(!wrap) return;
 var slug=(location.pathname.split('/').pop()||'').replace('.html','');
 // فهرس جانبي
@@ -605,5 +562,6 @@ wrap.appendChild(ask);
 })();</script>
   <script src="/sami-colors.js?v=94" data-site="shatranj" data-name="موسوعة الشطرنج" data-icon="/brand/shatranj-v1/header.webp" defer></script>
 <script src="/sami-color-icon.js?v=4" defer></script>
+<script src="/fresh-check.js" defer></script>
 </body>
 </html>

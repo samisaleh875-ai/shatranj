@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * Verify FENs, claimed moves, worked lines, word counts, and lesson structure
- * for encyclopedia volume 1 lessons 1-3.
+ * for encyclopedia volume 1 lessons 1-9.
  */
 import fs from 'node:fs';
 import path from 'node:path';
@@ -15,8 +15,15 @@ const C = loadEngine(path.join(ROOT, 'engine.js'));
 const LESSONS = [
   'encyclopedia/board-and-pieces.html',
   'encyclopedia/check-mate-castling.html',
-  'encyclopedia/draws-and-rules.html'
+  'encyclopedia/draws-and-rules.html',
+  'encyclopedia/notation.html',
+  'encyclopedia/piece-values.html',
+  'encyclopedia/thinking-checklist.html',
+  'encyclopedia/trading-pieces.html',
+  'encyclopedia/full-game.html',
+  'encyclopedia/world-championship.html'
 ];
+const EXPANDED = new Set(LESSONS.slice(3));
 
 const findings = [];
 function fail(file, msg) { findings.push({ file, msg }); }
@@ -95,10 +102,13 @@ for (const rel of LESSONS) {
   if (html.includes('color-mix(')) fail(rel, 'bare or present color-mix');
   if (!html.includes('data-fen=')) fail(rel, 'no data-fen diagrams');
   if (!html.includes('<details')) fail(rel, 'missing collapsible answer key');
+  if (!html.includes('مقدمة')) fail(rel, 'missing introduction');
   if (!html.includes('أهداف التعلم')) fail(rel, 'missing learning goals');
   if (!html.includes('أخطاء شائعة')) fail(rel, 'missing common mistakes');
   if (!html.includes('خلاصة الفصل')) fail(rel, 'missing summary');
+  if (!html.includes('تمارين')) fail(rel, 'missing exercises heading');
   if (!html.includes('مفتاح الأجوبة')) fail(rel, 'missing answer key heading');
+  if (textIncludesFilesWord(html)) fail(rel, 'used ملفات for files; use الأعمدة');
 
   const text = visibleLessonText(html);
   lesson.words = wordCount(text);
@@ -106,7 +116,7 @@ for (const rel of LESSONS) {
     fail(rel, 'word count ' + lesson.words + ' outside 1200-1800');
   }
 
-  const dialect = ['مفيش', 'إيه', 'دلوقتي', 'عايز', 'كده', 'إزاي', 'جوه', 'اللي'];
+  const dialect = ['مفيش', 'إيه', 'دلوقتي', 'عايز', 'كده', 'إزاي', 'جوه', 'اللي', 'من غير'];
   for (const w of dialect) {
     if (text.includes(w)) fail(rel, 'colloquial token: ' + w);
   }
@@ -145,7 +155,8 @@ for (const rel of LESSONS) {
   }
 
   lesson.exercises = (html.match(/data-exercise="/g) || []).length;
-  if (lesson.exercises < 5 || lesson.exercises > 8) fail(rel, 'exercise count ' + lesson.exercises);
+  const minEx = EXPANDED.has(rel) ? 6 : 5;
+  if (lesson.exercises < minEx || lesson.exercises > 8) fail(rel, 'exercise count ' + lesson.exercises);
   lesson.answers = (html.match(/data-answer="/g) || []).length;
   if (lesson.answers !== lesson.exercises) fail(rel, 'answer count ' + lesson.answers + ' != exercises ' + lesson.exercises);
 
@@ -158,10 +169,14 @@ for (const rel of LESSONS) {
     if (fen) checkClaim(rel, fen, san, status, 'answer ' + m[1]);
   }
 
-  if (lesson.diagrams < 3) fail(rel, 'need at least 3 board diagrams, found ' + lesson.diagrams);
+  if (EXPANDED.has(rel)) {
+    if (lesson.diagrams < 4 || lesson.diagrams > 12) fail(rel, 'diagram count ' + lesson.diagrams + ' outside 4-12');
+  } else if (lesson.diagrams < 3) {
+    fail(rel, 'need at least 3 board diagrams, found ' + lesson.diagrams);
+  }
 
   const mateExercises = [];
-  const exercises = [...html.matchAll(/<div class="enc-ex" data-exercise="(\d+)">([\s\S]*?)<\/div>\s*<\/div>/g)];
+  const exercises = [...html.matchAll(/<div class="enc-ex" data-exercise="(\d+)">([\s\S]*?)(?=<div class="enc-ex"|<div class="enc-sec enc-key">)/g)];
   for (const ex of exercises) {
     const id = ex[1];
     const block = ex[2];
@@ -180,8 +195,8 @@ for (const rel of LESSONS) {
     const missing = mates.filter(san => !answerText.includes(san));
     const item = { exercise: Number(id), fen, mates, missingFromAnswer: missing };
     mateExercises.push(item);
-    if (mates.length > 1 && missing.length) {
-      fail(rel, 'exercise ' + id + ' has multiple mate-in-1 solutions [' + mates.join(', ') + '] but the answer omits [' + missing.join(', ') + ']');
+    if (mates.length && missing.length) {
+      fail(rel, 'exercise ' + id + ' mate-in-1 solutions [' + mates.join(', ') + '] but the answer omits [' + missing.join(', ') + ']');
     }
     if (mates.length > 1 && !missing.length) {
       item.note = 'multiple mate-in-1 solutions, all listed in the answer';
@@ -196,6 +211,13 @@ function dests(fen, sq) {
   return C.legalMoves(pos).filter(m => C.sqName(m.from) === sq).map(m => C.sqName(m.to)).sort();
 }
 function same(a, b) { return a.length === b.length && a.every((x, i) => x === b[i]); }
+
+function textIncludesFilesWord(html) {
+  const start = html.indexOf('<h1 class="enc-h1">');
+  const end = html.indexOf('<div class="enc-sec enc-rel">');
+  const slice = html.slice(start, end > 0 ? end : undefined).replace(/<[^>]+>/g, ' ');
+  return slice.includes('ملفات');
+}
 
 const extra = [];
 function expectDests(label, fen, sq, want) {

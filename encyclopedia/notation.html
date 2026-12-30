@@ -1,10 +1,10 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
-<head><script>try{var s=localStorage.getItem("sami.a11y.v2"),p=null;if(s){try{p=(JSON.parse(s)||{}).palette}catch(e){}}if(!p)p=localStorage.getItem("jq_theme");if(p&&/^(bronze|sky|gold|emerald)$/.test(p))document.documentElement.setAttribute("data-jqt",p);}catch(e){}</script>
+<head><meta name="build" content="source"><script>try{var s=localStorage.getItem("sami.a11y.v2"),p=null;if(s){try{p=(JSON.parse(s)||{}).palette}catch(e){}}if(!p)p=localStorage.getItem("jq_theme");if(p&&/^(bronze|sky|gold|emerald)$/.test(p))document.documentElement.setAttribute("data-jqt",p);}catch(e){}</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>إزاي تقرا وتسجّل نقلات الشطرنج؟ | موسوعة الشطرنج</title>
-<meta name="description" content="شرح التدوين الجبري: الحروف العربية والإنجليزية للقطع، إشارات الكش والمات والتبييت، وإزاي تقرا مباراة كاملة مسجّلة.">
+<title>كيف تُسجَّل نقلات الشطرنج وتُقرأ المباريات؟ | موسوعة الشطرنج</title>
+<meta name="description" content="فصل في التدوين الجبري: رموز القطع، والأخذ والكش والمات، والتبييت والترقية، وإزالة الالتباس، مع أمثلة وتمارين ومفتاح أجوبة.">
 <!-- preview build: remove the next line when the site goes public -->
 <meta name="robots" content="index,follow">
 <meta name="theme-color" content="#0a171d">
@@ -23,14 +23,14 @@
 <meta property="og:site_name" content="موسوعة الشطرنج">
 <meta property="og:locale" content="ar_AR">
 <meta property="og:title" content="الدرس 4: تسجيل النقلات وقراءة المباريات | موسوعة الشطرنج">
-<meta property="og:description" content="شرح كامل للتدوين الجبري: رموز القطع، الأخذ والكش والمات، التبييت والترقية، حالات الالتباس، ورموز التعليق، مع مباراة مشروحة وخمسة تمارين.">
+<meta property="og:description" content="فصل في التدوين الجبري: رموز القطع، والأخذ والكش والمات، والتبييت والترقية، وإزالة الالتباس، مع أمثلة وتمارين ومفتاح أجوبة.">
 <meta property="og:url" content="https://mawso3at-alshatranj.pages.dev/encyclopedia/notation">
 <meta property="og:image" content="https://samisaleh875-ai.github.io/shatranj/og/shatranj.jpg">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="موسوعة الشطرنج: دروس وألغاز ولعب شطرنج">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="الدرس 4: تسجيل النقلات وقراءة المباريات | موسوعة الشطرنج">
-<meta name="twitter:description" content="شرح كامل للتدوين الجبري: رموز القطع، الأخذ والكش والمات، التبييت والترقية، حالات الالتباس، ورموز التعليق، مع مباراة مشروحة وخمسة تمارين.">
+<meta name="twitter:description" content="فصل في التدوين الجبري: رموز القطع، والأخذ والكش والمات، والتبييت والترقية، وإزالة الالتباس، مع أمثلة وتمارين ومفتاح أجوبة.">
 <meta name="twitter:image" content="https://samisaleh875-ai.github.io/shatranj/og/shatranj.jpg">
 <!--/seo-->
 <link rel="stylesheet" href="/navgroups.css?v=20261230e">
@@ -130,6 +130,30 @@ html[data-theme="light"] .enc-pgn .pgn-pl{color:#4b4636}
 html[data-theme="light"] .enc-cap{color:#4b4636}
 html[data-theme="light"] .enc-by{color:#4b4636}
 html[data-theme="light"] .enc-list{color:#22303a}
+
+.enc-wrap .board-wrap{max-width:360px;margin:16px auto 8px}
+.enc-wrap .board{max-width:360px;width:100%}
+.enc-fig{margin:8px 0 18px}
+.enc-goals,.enc-sum,.enc-key,.enc-ex{background:#101f26;border:1px solid #23414a;border-radius:12px;padding:14px 16px;margin:16px 0}
+.enc-goals h2,.enc-sum h2,.enc-key h2{margin-top:0}
+.enc-goals ol,.enc-sum ul,.enc-ex ol{margin:0;padding-inline-start:22px;font-size:1.14rem;line-height:2;color:#e7e1d4}
+.enc-ex{margin:12px 0}
+.enc-ex h3{margin:0 0 8px;font-size:1.12rem;color:#f0c96a}
+.enc-key details{background:#12232b;border:1px solid #23414a;border-radius:10px;padding:12px 14px;margin:10px 0}
+.enc-key summary{cursor:pointer;font-weight:700;color:#f0c96a;font-size:1.08rem}
+.enc-key details p,.enc-key details li{color:#e7e1d4;line-height:1.95;font-size:1.08rem}
+.enc-turn{display:inline-block;margin-inline-start:6px;font-weight:700;color:#f0c96a}
+.enc-note p{margin:0}
+html[data-theme="light"] .enc-goals,html[data-theme="light"] .enc-sum,html[data-theme="light"] .enc-key,html[data-theme="light"] .enc-ex{background:#fff;border-color:#cfd8dc}
+html[data-theme="light"] .enc-goals ol,html[data-theme="light"] .enc-sum ul,html[data-theme="light"] .enc-ex ol,html[data-theme="light"] .enc-key details p,html[data-theme="light"] .enc-key details li{color:#22303a}
+html[data-theme="light"] .enc-key details{background:#f7f4ea;border-color:#cfd8dc}
+html[data-theme="light"] .enc-key summary,html[data-theme="light"] .enc-ex h3,html[data-theme="light"] .enc-turn{color:#8a5a00}
+html[data-theme="light"] .enc-note{background:#fff;color:#22303a}
+html[data-theme="light"] .enc-q{background:#fff;border-color:#cfd8dc}
+html[data-theme="light"] .enc-q p{color:#22303a}
+html[data-theme="light"] .enc-side a{color:#22303a}
+html[data-theme="light"] .enc-side a.on,html[data-theme="light"] .enc-side a:hover{color:#12232b}
+@media(max-width:420px){.enc-wrap .board-wrap,.enc-wrap .board{max-width:100%}}
 </style>
 
 <script>(function(){try{var l=localStorage.getItem('sc_lang');var p=location.pathname;
@@ -137,8 +161,8 @@ var onEn=(p==='/en'||p.indexOf('/en/')===0);
 if(l==='en'&&!onEn&&p.indexOf('/encyclopedia')===0){location.replace('/en'+p);return;}
 if(l&&l!=='en'&&onEn&&p.indexOf('/en/encyclopedia')===0){location.replace(p.replace(/^\/en/,'')+'?lang='+l);}
 }catch(e){}})();</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "الدرس 4: تسجيل النقلات وقراءة المباريات", "description": "شرح كامل للتدوين الجبري: رموز القطع، الأخذ والكش والمات، التبييت والترقية، حالات الالتباس، ورموز التعليق، مع مباراة مشروحة وخمسة تمارين.", "inLanguage": "ar", "url": "https://mawso3at-alshatranj.pages.dev/encyclopedia/board-and-pieces", "author": {"@type": "Organization", "name": "موسوعة الشطرنج"}, "publisher": {"@type": "Organization", "name": "موسوعة الشطرنج", "url": "https://mawso3at-alshatranj.pages.dev/"}, "isPartOf": {"@type": "WebSite", "name": "موسوعة الشطرنج", "url": "https://mawso3at-alshatranj.pages.dev/"}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://mawso3at-alshatranj.pages.dev/encyclopedia/board-and-pieces"}}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "الرئيسية", "item": "https://mawso3at-alshatranj.pages.dev/"}, {"@type": "ListItem", "position": 2, "name": "موسوعة الشطرنج", "item": "https://mawso3at-alshatranj.pages.dev/encyclopedia/"}, {"@type": "ListItem", "position": 3, "name": "الدرس 4: تسجيل النقلات وقراءة المباريات", "item": "https://mawso3at-alshatranj.pages.dev/encyclopedia/board-and-pieces"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "الدرس 4: تسجيل النقلات وقراءة المباريات", "description": "فصل في التدوين الجبري: رموز القطع، والأخذ والكش والمات، والتبييت والترقية، وإزالة الالتباس، مع أمثلة وتمارين ومفتاح أجوبة.", "inLanguage": "ar", "url": "https://mawso3at-alshatranj.pages.dev/encyclopedia/notation", "author": {"@type": "Organization", "name": "موسوعة الشطرنج"}, "publisher": {"@type": "Organization", "name": "موسوعة الشطرنج", "url": "https://mawso3at-alshatranj.pages.dev/"}, "isPartOf": {"@type": "WebSite", "name": "موسوعة الشطرنج", "url": "https://mawso3at-alshatranj.pages.dev/"}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://mawso3at-alshatranj.pages.dev/encyclopedia/notation"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "الرئيسية", "item": "https://mawso3at-alshatranj.pages.dev/"}, {"@type": "ListItem", "position": 2, "name": "موسوعة الشطرنج", "item": "https://mawso3at-alshatranj.pages.dev/encyclopedia/"}, {"@type": "ListItem", "position": 3, "name": "الدرس 4: تسجيل النقلات وقراءة المباريات", "item": "https://mawso3at-alshatranj.pages.dev/encyclopedia/notation"}]}</script>
 <script>try{var _k='sami.a11y.v1';if(!localStorage.getItem(_k)){var f=parseInt(localStorage.getItem('sc_fs')||'0',10)||0;var c=localStorage.getItem('sc_hc')==='1';if(f||c){localStorage.setItem(_k,JSON.stringify({index:Math.min(6,f+1),contrast:c}));}}var _t=localStorage.getItem('sc_theme');if((_t==='light'||_t==='dark')&&!localStorage.getItem('sh_theme')){localStorage.setItem('sh_theme',JSON.stringify(_t));}}catch(e){}</script><script src="/colors-bridge.js?v=20261230e"></script><script defer src="/sami-a11y.js?v=3.0" data-mount="accessibility-slot" data-side="start"></script>
 <link rel="alternate" hreflang="ar" href="https://mawso3at-alshatranj.pages.dev/encyclopedia/notation"><link rel="alternate" hreflang="en" href="https://mawso3at-alshatranj.pages.dev/en/encyclopedia/notation"><link rel="alternate" hreflang="x-default" href="https://mawso3at-alshatranj.pages.dev/encyclopedia/notation">
 <link rel="stylesheet" href="/sami-color-icon.css?v=3">
@@ -236,172 +260,192 @@ if(l&&l!=='en'&&onEn&&p.indexOf('/en/encyclopedia')===0){location.replace(p.repl
 <p class="enc-back"><a href="/encyclopedia/"><svg class="arw" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M4 12h15M13 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>الموسوعة</span></a></p>
 <p class="lesson-crumb">المجلد الأول: الأساسيات · الدرس 4 من 46</p>
 <h1 class="enc-h1">تسجيل النقلات وقراءة المباريات</h1>
-<p class="enc-lead">تُسجَّل مباريات الشطرنج وفق نظام موحّد يُعرف بالتدوين الجبري. وإتقان قراءته يتيح لك متابعة كتب الشطرنج والدروس المكتوبة وتسجيل مبارياتك وتحليلها. يشرح هذا الدرس أسس التدوين من البداية، وصولًا إلى قراءة مباراة كاملة وفهم نقلاتها.</p>
+<p class="enc-lead">بعد معرفة الرقعة والقواعد، يحتاج اللاعب إلى لغة يكتب بها المباراة ويقرؤها. هذه اللغة هي التدوين الجبري. بها تُحفظ المباريات، وبها تُقرأ الكتب، وبها يراجع اللاعب نقلاته بعد انتهاء اللعب.</p>
+
 <div class="enc-sec">
-<h2>1. بنية النقلة: قطعة + مربع</h2>
-<p class="enc-p">تتألف كل نقلة مسجلة من رقمها، ثم نقلة الأبيض، ثم نقلة الأسود. فالمثال <b>1.e4 e5</b> يعني أن الأبيض حرّك بيدقه إلى e4، ثم رد الأسود بتحريك بيدقه إلى e5.</p>
-<p class="enc-p">تُكتب نقلة القطعة برمزها متبوعًا بالمربع الذي وصلت إليه؛ فمثلًا تعني <b>Nf3</b> انتقال الحصان إلى f3. ولا يُذكر عادةً مربع الانطلاق، لأن نوع القطعة ومربع الوصول يكفيان لتحديد النقلة.</p>
-<p class="enc-p">البيدق هو القطعة الوحيدة التي لا يُستخدم لها رمز؛ فتعني <b>e4</b> انتقال بيدق إلى المربع e4. وإذا أمكن لأكثر من بيدق الوصول إلى المربع نفسه، يُضاف حرف العمود لتحديد البيدق الذي تحرك.</p>
-<ul class="enc-list"><li>الملك = K، الوزير = Q، الرخ = R، الفيل = B، الحصان = N (لأن K محجوز للملك).</li><li>البيدق = بدون رمز.</li><li>الملفات من a إلى h، والصفوف من 1 إلى 8.</li></ul>
+<h2>مقدمة</h2>
+<p class="enc-p">المباراة سلسلة من النقلات. إذا لم تُسجَّل، ضاع ترتيبها، وصعب على اللاعب أن يعرف أين أخطأ. التدوين يجعل كل نقلة جملة قصيرة: قطعة، أو بيدق، ثم المربع الذي وصلت إليه، ثم علامة إن لزم الأمر.</p>
+<p class="enc-p">يعتمد هذا الفصل على أسماء المربعات التي عرفها القارئ في الفصل الأول. الحرف اللاتيني للعمود، والرقم للصف. ويُكتب اسم المربع والنقلة بالحروف اللاتينية واتجاهها من اليسار إلى اليمين، حتى داخل النص العربي.</p>
+<p class="enc-p">النظام المعتمد في التسجيل الرسمي هو التدوين الجبري. تستخدم هذه الموسوعة الحروف اللاتينية للقطع، وهي الحروف المستعملة في معظم السجلات الدولية. وقد تستعمل بعض الكتب العربية حروفًا عربية للقطع، لكن أسماء المربعات تبقى واحدة.</p>
+<p class="enc-p">الغاية هنا عملية: أن يكتب القارئ نقلة صحيحة، وأن يقرأ سطرًا مسجلًا، وأن يعيد الموقف على الرقعة دون أن يخلط بين القطعة والمربع.</p>
 </div>
+
+<div class="enc-sec enc-goals">
+<h2>أهداف التعلم</h2>
+<ol>
+<li>كتابة نقلة البيدق ونقلة القطعة بالتدوين الجبري.</li>
+<li>تمييز رموز القطع: <bdi class="mv" dir="ltr">K Q R B N</bdi>، ومعرفة أن البيدق لا يحمل حرفًا.</li>
+<li>تسجيل الأخذ والكش والكش مات والتبييت والترقية.</li>
+<li>إزالة الالتباس حين تستطيع قطعتان من النوع نفسه الوصول إلى المربع ذاته.</li>
+<li>قراءة سطر قصير وإعادة مواقفه على الرقعة.</li>
+<li>حل تمارين تسجيل وقراءة، ثم مراجعة المفتاح بعد المحاولة.</li>
+</ol>
+</div>
+
 <div class="enc-sec">
-<h2>2. الرموز اللي بتغيّر معنى النقلة</h2>
-<p class="enc-p">تُضاف إلى النقلة رموز مختصرة توضّح طبيعتها. وإغفال هذه الرموز قد يؤدي إلى قراءة المباراة على نحو غير صحيح:</p>
-<ul class="enc-list"><li><b>x</b> = أخذ. <b>Nxe5</b> معناها الحصان أخذ قطعة على e5.</li><li><b>+</b> = كش. <b>Bb5+</b> معناها الفيل راح b5 وأدى كش.</li><li><b>#</b> = كش مات. <b>Qh5#</b> معناها الوزير عمل مات على h5.</li><li><b>O-O</b> = التبييت الصغير، <b>O-O-O</b> = التبييت الكبير.</li><li><b>=Q</b> = ترقية البيدق لوزير. وممكن =R أو =B أو =N.</li><li><b>e.p.</b> = أخذ بالتجاوز (en passant)، وبيتكتب في بعض الكتب فقط.</li></ul>
-<div class="enc-note"><p>علامة الكش (+) جزء من التدوين، وتوضح أن النقلة تهدد الملك مباشرة. أما إذا أدت النقلة إلى كش مات، فيُستخدم الرمز (#) بدلًا من (+).</p></div>
+<h2>من أين تبدأ الكتابة</h2>
+<p class="enc-p">تبدأ المباراة من الوضع الابتدائي، والدور على الأبيض. تُرقَّم النقلات: رقم، ثم نقلة الأبيض، ثم نقلة الأسود. المثال <bdi class="mv" dir="ltr">1.e4 e5</bdi> يعني أن الأبيض نقل بيدقًا إلى <bdi class="mv" dir="ltr">e4</bdi>، ثم نقل الأسود بيدقًا إلى <bdi class="mv" dir="ltr">e5</bdi>.</p>
+<p class="enc-p">إذا ذُكرت نقلة الأسود وحدها كُتب الرقم ثم ثلاث نقاط، مثل <bdi class="mv" dir="ltr">1...e5</bdi>. وهذا يبيّن أن النقلة للأسود، وأن نقلة الأبيض سبقتها.</p>
+<div class="board-wrap"><div class="board" role="img" dir="ltr" data-no-ar-num data-fen="rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1" data-verify="fen" data-claim-status="play" aria-label="الوضع الابتدائي. الدور على الأبيض."></div></div>
+<p class="enc-cap">الوضع الابتدائي قبل أي تسجيل. <span class="enc-turn">الدور على الأبيض.</span></p>
+<p class="enc-p">في الوضع الابتدائي يملك كل طرف عشرين نقلة قانونية. التسجيل لا يغيّر القواعد. هو وصف لما حدث على الرقعة، ولذلك يجب أن تطابق النقلة المكتوبة نقلة قانونية في الموقف الذي سبقها.</p>
 </div>
+
 <div class="enc-sec">
-<h2>3. حالات الالتباس: لما قطعتين يقدروا يروحوا نفس المربع</h2>
-<p class="enc-p">إذا أمكن لحصانين الوصول إلى المربع نفسه، فيجب تحديد الحصان الذي تحرك بذكر عموده أو صفه، بحسب الحالة.</p>
-<p class="enc-p"><b>Nbd2</b> معناها الحصان اللي على ملف b راح d2. و<b>Nfd2</b> معناها الحصان اللي على ملف f. ولو الاتنين على نفس الملف، بنكتب الصف: <b>N1d2</b>. ولو محتاج توضيح أكتر، بنكتب الاتنين مع بعض.</p>
-<p class="enc-p">وفي حالة نادرة، ممكن تلاقي رقم النقلة معاه «...» زي <b>3...a6</b>. النقط دي معناها إن النقلة دي للأسود بس، وبتتكتب في المقالات عشان توضح مين اللي لعب.</p>
+<h2>البيدق والقطعة</h2>
+<p class="enc-p">البيدق لا يُكتب له حرف. نقلة <bdi class="mv" dir="ltr">e4</bdi> تعني أن بيدقًا وصل إلى <bdi class="mv" dir="ltr">e4</bdi>. أما القطعة فيسبق اسم مربعها حرفها: الملك <bdi class="mv" dir="ltr">K</bdi>، والوزير <bdi class="mv" dir="ltr">Q</bdi>، والرخ <bdi class="mv" dir="ltr">R</bdi>، والفيل <bdi class="mv" dir="ltr">B</bdi>، والحصان <bdi class="mv" dir="ltr">N</bdi>. الحرف <bdi class="mv" dir="ltr">N</bdi> للحصان حتى لا يلتبس بحرف الملك.</p>
+<p class="enc-p">النقلة <bdi class="mv" dir="ltr">Nf3</bdi> تعني أن الحصان وصل إلى <bdi class="mv" dir="ltr">f3</bdi>. ولا يُذكر مربع الانطلاق إذا كانت القطعة والمربع كافيين لتحديد النقلة. هذا هو الأصل في التدوين المختصر.</p>
+<p class="enc-p">بعد <bdi class="mv" dir="ltr">1.e4 e5 2.Nf3 Nc6</bdi> يصبح الموقف كما في الرسم. الحصان الأبيض على <bdi class="mv" dir="ltr">f3</bdi>، والحصان الأسود على <bdi class="mv" dir="ltr">c6</bdi>، والبيدقان في الوسط.</p>
+<div class="board-wrap"><div class="board" role="img" dir="ltr" data-no-ar-num data-fen="r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3" data-verify="fen" data-claim-status="play" aria-label="بعد 1.e4 e5 2.Nf3 Nc6. الدور على الأبيض."></div></div>
+<p class="enc-cap">الموقف بعد <bdi class="mv" dir="ltr">1.e4 e5 2.Nf3 Nc6</bdi>. <span class="enc-turn">الدور على الأبيض.</span></p>
+<p class="enc-p">عند القراءة، يضع القارئ كل نقلة على الرقعة قبل أن ينتقل إلى التالية. قراءة السطر كله دفعة واحدة توقع في الخطأ، لأن كل نقلة تغيّر ما يجوز بعدها.</p>
 </div>
+
 <div class="enc-sec">
-<h2>4. رموز التعليق: مش جزء من النقلة، لكنها مهمة</h2>
-<p class="enc-p">في الكتب والمقالات، بتلاقي رموز جنب النقلة بتقيّمها. الرموز دي مش جزء من المباراة، لكنها بتوريك رأي الكاتب:</p>
-<ul class="enc-list"><li><b>!</b> نقلة قوية.</li><li><b>?</b> نقلة خطأ.</li><li><b>!!</b> نقلة ممتازة جدًا.</li><li><b>??</b> خطأ فادح (غالبًا بيخسر المباراة).</li><li><b>!?</b> نقلة مثيرة للاهتمام، مش متأكد منها.</li><li><b>?!</b> نقلة مشكوك فيها.</li></ul>
-<div class="enc-note"><p>لو لقيت «??» في كتاب، يبقى الكاتب بيقول إن اللاعب عمل غلطة كبيرة. متخدش الرمز على إنه حكم نهائي: أحيانًا النقلة بتتقيّم غلط في الكتب القديمة.</p></div>
+<h2>الأخذ والكش والمات</h2>
+<p class="enc-p">علامة الأخذ هي <bdi class="mv" dir="ltr">x</bdi>. النقلة <bdi class="mv" dir="ltr">exd5</bdi> تعني أن بيدق العمود <bdi class="mv" dir="ltr">e</bdi> أخذ قطعة على <bdi class="mv" dir="ltr">d5</bdi>. وفي أخذ البيدق يُذكر عمود الانطلاق، لأن البيدق لا يحمل حرف قطعة.</p>
+<p class="enc-p">أخذ القطعة يُكتب بحرفها ثم العلامة ثم مربع الوصول، مثل <bdi class="mv" dir="ltr">Nxd5</bdi> أو <bdi class="mv" dir="ltr">Qxf7</bdi>. المربع المذكور هو مربع القطعة المأخوذة، لا مربع الانطلاق.</p>
+<p class="enc-p">الكش يُعلَّم بعلامة <bdi class="mv" dir="ltr">+</bdi> بعد النقلة. والكش مات يُعلَّم بعلامة <bdi class="mv" dir="ltr">#</bdi>. المثال الموثق <bdi class="mv" dir="ltr">Qxf7#</bdi> أخذ مع كش مات. العلامة تصف نتيجة النقلة، ولا تغني عن التحقق من أن الملك لا يملك ردًا قانونيًا.</p>
+<div class="board-wrap"><div class="board" role="img" dir="ltr" data-no-ar-num data-fen="r1bqkb1r/pppp1ppp/2n2n2/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR w KQkq - 4 4" data-verify="fen" data-claim-san="Qxf7#" data-claim-status="mate" aria-label="قبل Qxf7#. الدور على الأبيض."></div></div>
+<p class="enc-cap">الأبيض يلعب <bdi class="mv" dir="ltr">Qxf7#</bdi>. الوزير يأخذ البيدق ويعطي كش مات. <span class="enc-turn">الدور على الأبيض.</span></p>
+<p class="enc-p">إذا كُتب كش ولم يكن الملك مهددًا، فالتسجيل غير صحيح. وإذا كُتب مات وبقي للملك أو لقطعة أخرى رد قانوني، فالتسجيل غير صحيح أيضًا. العلامة نتيجة، وليست زينة.</p>
 </div>
+
 <div class="enc-sec">
-<h2>5. مباراة مشروحة منقولة بالتدوين</h2>
-<p class="enc-p">المباراة دي مباراة تعليمية قصيرة. اقراها بالتدوين الأول، وبعدين حرّكها على الرقعة بالأزرار عشان تتأكد إنك فهمت كل نقلة.</p>
-<div class="enc-pgn" data-fens='["rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1", "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq e3 0 1", "rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq e6 0 1", "rnbqkbnr/pppp1ppp/8/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R b KQkq - 0 1", "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 0 1", "r1bqkbnr/pppp1ppp/2n5/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 0 1", "r1bqk1nr/pppp1ppp/2n5/2b1p3/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 0 1", "r1bqk1nr/pppp1ppp/2n5/2b1p3/2B1P3/2P2N2/PP1P1PPP/RNBQK2R b KQkq - 0 1", "r1bqk2r/pppp1ppp/2n2n2/2b1p3/2B1P3/2P2N2/PP1P1PPP/RNBQK2R w KQkq - 0 1", "r1bqk2r/pppp1ppp/2n2n2/2b1p3/2BPP3/2P2N2/PP3PPP/RNBQK2R b KQkq d3 0 1", "r1bqk2r/pppp1ppp/2n2n2/2b5/2BpP3/2P2N2/PP3PPP/RNBQK2R w KQkq - 0 1", "r1bqk2r/pppp1ppp/2n2n2/2b5/2BPP3/5N2/PP3PPP/RNBQK2R b KQkq - 0 1", "r1bqk2r/pppp1ppp/2n2n2/8/1bBPP3/5N2/PP3PPP/RNBQK2R w KQkq - 0 1", "r1bqk2r/pppp1ppp/2n2n2/8/1bBPP3/2N2N2/PP3PPP/R1BQK2R b KQkq - 0 1", "r1bqk2r/pppp1ppp/2n5/8/1bBPn3/2N2N2/PP3PPP/R1BQK2R w KQkq - 0 1", "r1bqk2r/pppp1ppp/2n5/8/1bBPn3/2N2N2/PP3PPP/R1BQ1RK1 b kq - 0 1", "r1bqk2r/pppp1ppp/2n5/8/2BPn3/2b2N2/PP3PPP/R1BQ1RK1 w kq - 0 1", "r1bqk2r/pppp1ppp/2n5/3P4/2B1n3/2b2N2/PP3PPP/R1BQ1RK1 b kq - 0 1", "r1bqk2r/pppp1ppp/2n2b2/3P4/2B1n3/5N2/PP3PPP/R1BQ1RK1 w kq - 0 1"]' data-sans='["e4", "e5", "Nf3", "Nc6", "Bc4", "Bc5", "c3", "Nf6", "d4", "exd4", "cxd4", "Bb4+", "Nc3", "Nxe4", "O-O", "Bxc3", "d5", "Bf6"]'>
-<div class="pgn-board enc-board"></div>
-<p class="pgn-state"></p>
-<div class="pgn-bar" style="direction:ltr"><button type="button" data-go="start">⏮</button><button type="button" data-go="prev">◀</button><button type="button" data-go="next">▶</button><button type="button" data-go="end">⏭</button></div>
+<h2>التبييت والترقية</h2>
+<p class="enc-p">التبييت الصغير يُكتب <bdi class="mv" dir="ltr">O-O</bdi>، والتبييت الكبير يُكتب <bdi class="mv" dir="ltr">O-O-O</bdi>. الحرف هنا هو حرف <bdi class="mv" dir="ltr">O</bdi> اللاتيني، وليس الرقم صفر. التبييت نقلة واحدة للملك والرخ معًا، ولذلك لا يُكتب بحركتين منفصلتين.</p>
+<div class="board-wrap"><div class="board" role="img" dir="ltr" data-no-ar-num data-fen="r3k2r/8/8/8/8/8/8/R3K2R w KQkq - 0 1" data-verify="fen" data-claim-san="O-O" data-claim-status="play" aria-label="تبييت قانوني في الجهتين. الدور على الأبيض."></div></div>
+<p class="enc-cap">في هذا الموقف يجوز <bdi class="mv" dir="ltr">O-O</bdi> و<bdi class="mv" dir="ltr">O-O-O</bdi>. <span class="enc-turn">الدور على الأبيض.</span></p>
+<p class="enc-p">الترقية تُكتب بمربع الوصول ثم علامة المساواة ثم حرف القطعة الجديدة. من الموقف التالي يستطيع البيدق أن يلعب <bdi class="mv" dir="ltr">a8=Q+</bdi> أو <bdi class="mv" dir="ltr">a8=R</bdi> أو <bdi class="mv" dir="ltr">a8=B+</bdi> أو <bdi class="mv" dir="ltr">a8=N</bdi>. الوزير والفيل يعطيان كشًا هنا، أما الرخ والحصان فلا يعطيان كشًا في هذا الموقف بعينه.</p>
+<div class="board-wrap"><div class="board" role="img" dir="ltr" data-no-ar-num data-fen="8/Pk6/8/8/8/8/8/4K3 w - - 0 1" data-verify="fen" data-claim-san="a8=Q+" data-claim-status="check" aria-label="بيدق على الصف السابع. الدور على الأبيض."></div></div>
+<p class="enc-cap">البيدق على <bdi class="mv" dir="ltr">a7</bdi> جاهز للترقية. <span class="enc-turn">الدور على الأبيض.</span></p>
+<p class="enc-p">لا يجوز ترك البيدق بيدقًا بعد وصوله إلى الصف الأخير. اختيار القطعة جزء من النقلة، ولذلك يظهر حرفها في التسجيل. الترقية إلى وزير هي الأشيع، لكن التسجيل يجب أن يذكر القطعة التي اختارها اللاعب فعلًا.</p>
 </div>
-<p class="enc-cap">مباراة تعليمية في الافتتاح الإيطالي: تطوير، ثم كش، ثم تبييت.</p>
-<p class="enc-p">لاحظ في النقلة <b>10...exd4</b>: حرف x معناه إن البيدق أخذ قطعة. وفي <b>12...Bb4+</b>: الفيل راح b4 وأدى كش، فاتكتبت +.</p>
-<p class="enc-p">وفي <b>14...Nxe4</b>: الحصان أخذ البيدق على e4. وفي <b>15.O-O</b>: الأبيض بيّت التبييت الصغير، والملك راح g1 والرخ راح f1 في نقلة واحدة.</p>
-<p class="enc-p">لو حاولت تلعب المباراة على رقعة من غير ما تشوف النقلات، هتكتشف إن كل نقلة ليها سبب: تطوير قطعة، أو رد على تهديد، أو تأمين الملك. التدوين بيسجّل النتيجة، لكن السبب لازم تفهمه من الموقف.</p>
-</div>
+
 <div class="enc-sec">
-<h2>6. إزاي تكتب انت نقلة: تمرين عملي</h2>
-<p class="enc-p">أفضل طريقة لإتقان التدوين هي تسجيل مباراة بنفسك. ابدأ بوضعية بسيطة، ونفّذ نقلة، ثم اكتبها بصورة صحيحة: رمز القطعة، ومربع الوصول، وعلامة الكش أو الأخذ إن وُجدت.</p>
-<p class="enc-p">مثال: في الموقف اللي تحت، الفيل الأبيض على b5 والحصان الأسود على c6. لو الفيل أخد الحصان، النقلة بتتكتب <b>Bxc6</b>. ولو النقلة دي أدت كش بعد كده، بتزيد +.</p>
-<p class="enc-p">ولاحظ إن الأخذ مش دايمًا كسبان: قبل ما تكتب النقلة، لازم تكون حسبتها. التدوين بيسجّل قرارك، مش بياخده بدالك.</p>
-<div class="enc-board" role="img" aria-label="الفيل على b5 والحصان على c6: لو الفيل أخد الحصان، النقلة Bxc6.">
-<div class="enc-lbl">8</div>
-<div class="enc-sq l"><span class="bp">♜</span></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"><span class="bp">♝</span></div>
-<div class="enc-sq d"><span class="bp">♛</span></div>
-<div class="enc-sq l"><span class="bp">♚</span></div>
-<div class="enc-sq d"><span class="bp">♝</span></div>
-<div class="enc-sq l"><span class="bp">♞</span></div>
-<div class="enc-sq d"><span class="bp">♜</span></div>
-<div class="enc-lbl">7</div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"><span class="bp">♟</span></div>
-<div class="enc-sq d"><span class="bp">♟</span></div>
-<div class="enc-sq l"><span class="bp">♟</span></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"><span class="bp">♟</span></div>
-<div class="enc-sq d"><span class="bp">♟</span></div>
-<div class="enc-sq l"><span class="bp">♟</span></div>
-<div class="enc-lbl">6</div>
-<div class="enc-sq l"><span class="bp">♟</span></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"><span class="bp">♞</span></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-lbl">5</div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"><span class="wp">♗</span></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"><span class="bp">♟</span></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-lbl">4</div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"><span class="wp">♙</span></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-lbl">3</div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"><span class="wp">♘</span></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-lbl">2</div>
-<div class="enc-sq l"><span class="wp">♙</span></div>
-<div class="enc-sq d"><span class="wp">♙</span></div>
-<div class="enc-sq l"><span class="wp">♙</span></div>
-<div class="enc-sq d"><span class="wp">♙</span></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"><span class="wp">♙</span></div>
-<div class="enc-sq l"><span class="wp">♙</span></div>
-<div class="enc-sq d"><span class="wp">♙</span></div>
-<div class="enc-lbl">1</div>
-<div class="enc-sq d"><span class="wp">♖</span></div>
-<div class="enc-sq l"><span class="wp">♘</span></div>
-<div class="enc-sq d"><span class="wp">♗</span></div>
-<div class="enc-sq l"><span class="wp">♕</span></div>
-<div class="enc-sq d"><span class="wp">♔</span></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"><span class="wp">♖</span></div>
-<div class="enc-lbl"></div>
-<div class="enc-file">a</div>
-<div class="enc-file">b</div>
-<div class="enc-file">c</div>
-<div class="enc-file">d</div>
-<div class="enc-file">e</div>
-<div class="enc-file">f</div>
-<div class="enc-file">g</div>
-<div class="enc-file">h</div>
+<h2>حين تلتبس القطعة</h2>
+<p class="enc-p">إذا استطاعت قطعتان من النوع نفسه الوصول إلى المربع ذاته، لم يعد اسم المربع وحده كافيًا. يُضاف حرف عمود الانطلاق، أو رقم صف الانطلاق إذا كان العمود واحدًا.</p>
+<p class="enc-p">في الرسم التالي يقف حصانان أبيضان على <bdi class="mv" dir="ltr">b5</bdi> و<bdi class="mv" dir="ltr">f5</bdi>. كلاهما يستطيع الوصول إلى <bdi class="mv" dir="ltr">d6</bdi>. لذلك تُكتب النقلة <bdi class="mv" dir="ltr">Nbd6+</bdi> أو <bdi class="mv" dir="ltr">Nfd6+</bdi>، ولا تُكتب <bdi class="mv" dir="ltr">Nd6+</bdi> وحدها.</p>
+<div class="board-wrap"><div class="board" role="img" dir="ltr" data-no-ar-num data-fen="4k3/8/8/1N3N2/8/8/8/4K3 w - - 0 1" data-verify="fen" data-claim-san="Nbd6+" data-claim-status="check" aria-label="حصانان يمكنهما بلوغ d6. الدور على الأبيض."></div></div>
+<p class="enc-cap">الحصانان يصلان إلى <bdi class="mv" dir="ltr">d6</bdi>، فيلزم ذكر عمود الانطلاق. <span class="enc-turn">الدور على الأبيض.</span></p>
+<p class="enc-p">الإضافة تكون بالقدر الذي يزيل الالتباس. إذا كفى حرف العمود فلا يُضاف الصف. وإذا كانت قطعة واحدة فقط تستطيع الوصول إلى المربع، بقي التسجيل مختصرًا.</p>
+<p class="enc-p">أخذ التجاوز يُسجَّل كأخذ بيدق عادي، مثل <bdi class="mv" dir="ltr">exd6</bdi>، ويختفي بيدق الخصم من مربعه المجاور. القارئ الذي يرى البيدق يختفي من مربع غير مربع الوصول يعرف أن الأخذ كان تجاوزًا.</p>
 </div>
-<p class="enc-cap">الفيل على b5 والحصان على c6: لو الفيل أخد الحصان، النقلة Bxc6.</p>
-</div>
+
 <div class="enc-sec">
-<h2>7. قراءة مباراة من كتاب: خطوة بخطوة</h2>
-<p class="enc-p">لما تفتح كتاب شطرنج، هتلاقي المباراة مكتوبة في عمودين أو في سطر متصل. الطريقة الصح للقراءة: خد نقلة نقلة، وطبّقها على رقعة حقيقية أو على رقعة الموقع، ومتبصش على النقلة اللي بعدها قبل ما تفهم اللي قبلها.</p>
-<p class="enc-p">ولو لقيت نقلة مش مفهومة، ارجع لنقلة قبلها واسأل: إيه اللي اتغير؟ هل القطعة دي بقت مهددة؟ هل الملف ده اتفتح؟ أغلب النقلات الغريبة ليها سبب بسيط، بس محتاج تشوف الموقف قبلها.</p>
-<p class="enc-p">وخد بالك من رموز التعليق: النقلة اللي جانبها «!» مش بالضرورة أحسن نقلة في الموقف، دي رأي الكاتب. الكتب القديمة بتقيّم نقلات على إنها عبقرية وهي في الحقيقة غلط، والتحليل الحديث بيكتشف ده.</p>
-<p class="enc-p">وأخيرًا: متقراش مباراة كاملة في جلسة واحدة لو لسه مبتدئ. خد عشر نقلات، افهمهم، وبعدها كمّل. الفهم البطيء أنفع من القراءة السريعة.</p>
+<h2>كيف تُقرأ مباراة مسجلة</h2>
+<p class="enc-p">تُقرأ المباراة نقلة نقلة. بعد كل نقلة ينظر القارئ إلى القطعة التي تحركت، وإلى المربع الذي تركته، وإلى ما صارت تهدده. ثم ينظر إلى رد الخصم بالطريقة نفسها.</p>
+<p class="enc-p">السطر القصير <bdi class="mv" dir="ltr">1.e4 d5 2.exd5</bdi> يُقرأ هكذا: الأبيض نقل بيدق الملك خطوتين، والأسود نقل بيدق الوزير خطوتين، ثم أخذ بيدق الأبيض بيدق الأسود ووقف على <bdi class="mv" dir="ltr">d5</bdi>. بعد ذلك يكون الدور على الأسود.</p>
+<p class="enc-p">بعض السجلات تضيف علامات تعليق مثل <bdi class="mv" dir="ltr">!</bdi> للنقلة الجيدة و<bdi class="mv" dir="ltr">?</bdi> للنقلة الضعيفة. هذه العلامات رأي في النقلة، وليست جزءًا من قاعدة الحركة. المبتدئ يقرأ النقلة أولًا، ثم ينظر إلى العلامة إن وُجدت.</p>
+<p class="enc-p">عند تسجيل مباراة اللاعب نفسه، تُكتب النقلة بعد تنفيذها على الرقعة، لا قبلها. الكتابة قبل التنفيذ تعرض السجل لنقلة لم تُلعب. وإذا أخطأ اللاعب في الكتابة، فالحكم على الرقعة، لا على الورقة، ما دامت النقلة قانونية وواضحة.</p>
+<p class="enc-p">الساعة لا تغيّر التدوين. اللاعب يكتب بوضوح، ويستطيع الخصم أن يقرأ السجل. وفي المباريات الرسمية يُطلب التسجيل وفق قواعد المسابقة، ومنها وضوح الكتابة واكتمال النقلات حتى الحد الذي تفرضه اللائحة.</p>
 </div>
+
 <div class="enc-sec">
-<h2>8. تدريب عملي على التدوين</h2>
-<p class="enc-p">خد أي مباراة قصيرة في الموقع، واكتب نقلاتها على ورق من غير ما تبص على التدوين المعروض. بعد ما تخلص، قارن. أغلب الأخطاء هتبقى في الأخذ (x) أو في الكش (+) أو في تمييز القطعة اللي اتحركت.</p>
-<p class="enc-p">وبعدها اعكس التمرين: خد التدوين وطبّق النقلات على رقعة فاضية لحد ما توصل للموقف النهائي. لو الموقف النهائي طابق الصورة، يبقى قراءتك للتدوين سليمة.</p>
+<h2>أخطاء شائعة</h2>
+<ul class="enc-list">
+<li>كتابة حرف للبيدق، أو إغفال حرف القطعة، فتختلط النقلة بنقلة أخرى.</li>
+<li>ذكر مربع الانطلاق دائمًا، مع أن التدوين المختصر يذكر مربع الوصول، ويضيف الانطلاق عند الالتباس فقط.</li>
+<li>كتابة التبييت بالرقم صفر بدل حرف <bdi class="mv" dir="ltr">O</bdi>، أو تسجيله كنقلتين منفصلتين.</li>
+<li>نسيان علامة الكش أو المات، أو وضع علامة المات ونقلة الرد ما تزال ممكنة.</li>
+<li>كتابة <bdi class="mv" dir="ltr">Nd6</bdi> حين يستطيع حصانان بلوغ المربع، فيصبح السجل غامضًا.</li>
+<li>قراءة السطر دون إعادة النقلات على الرقعة، فيضيع موضع القطع بعد بضع نقلات.</li>
+<li>خلط عمود الانطلاق في أخذ البيدق، مثل كتابة <bdi class="mv" dir="ltr">xd5</bdi> دون ذكر العمود الذي جاء منه البيدق.</li>
+</ul>
 </div>
-<div class="enc-sec"><h2>أخطاء المبتدئين الشائعة</h2>
-<p class="enc-p"><b>1. قراءة النقلة دون علامة الكش.</b> «Bb5» و«Bb5+» نقلتان مختلفتان تمامًا. وإذا أغفلت علامة الكش، فقد تظن أن الوضع آمن بينما يتعرض الملك للتهديد.</p>
-<p class="enc-p"><b>2. الخلط بين الحصان N والملك K.</b> الحصان باللاتيني Knight فبيتكتب N، والملك King بيتكتب K. الخطأ ده بيقلب معنى النقلة بالكامل، وخصوصًا في النهايات لما بيكون فيه ملك وحصان على الرقعة.</p>
-<p class="enc-p"><b>3. إهمال رقم النقلة.</b> «Nf3» في أول المباراة غير «Nf3» في النقلة العشرين. من غير الأرقام مش هتعرف ترتيب النقلات، ومش هتقدر ترجع لموقف معين.</p>
+
+<div class="enc-sec enc-sum">
+<h2>خلاصة الفصل</h2>
+<ul>
+<li>التدوين الجبري يصف النقلة بمربع الوصول، ويسبق القطعة حرفها، ولا يحمل البيدق حرفًا.</li>
+<li>الأخذ علامته <bdi class="mv" dir="ltr">x</bdi>، والكش <bdi class="mv" dir="ltr">+</bdi>، والمات <bdi class="mv" dir="ltr">#</bdi>.</li>
+<li>التبييت <bdi class="mv" dir="ltr">O-O</bdi> أو <bdi class="mv" dir="ltr">O-O-O</bdi>، والترقية تذكر القطعة الجديدة بعد علامة المساواة.</li>
+<li>إذا التبست قطعتان أُضيف عمود الانطلاق أو صفه.</li>
+<li>السجل الصحيح يطابق نقلة قانونية، ويُقرأ على الرقعة نقلة بعد نقلة.</li>
+</ul>
 </div>
-<div class="enc-sec"><h2>تمارين</h2>
-<div class="enc-q"><p><b>تمرين 1.</b> إيه معنى النقلة Qxf7#؟</p>
-<details><summary>الجواب</summary><p>الوزير أخذ قطعة على f7، والنقلة دي كش مات. (Q = الوزير، x = أخذ، f7 = المربع، # = مات).</p></details></div>
-<div class="enc-q"><p><b>تمرين 2.</b> إيه الفرق بين O-O و O-O-O؟</p>
-<details><summary>الجواب</summary><p>O-O هي التبييت الصغير: الملك لـ g1 والرخ لـ f1. O-O-O هي التبييت الكبير: الملك لـ c1 والرخ لـ d1.</p></details></div>
-<div class="enc-q"><p><b>تمرين 3.</b> عندك حصان على b1 وحصان على f3، وعايز تحرك واحد منهم لـ d2. إزاي تتكتب النقلة؟</p>
-<details><summary>الجواب</summary><p>Nbd2 لو عايز تحرك حصان b1، أو Nfd2 لو عايز تحرك حصان f3. لازم تحدد الملف عشان تعرف مين فيهم اتحرك.</p></details></div>
-<div class="enc-q"><p><b>تمرين 4.</b> النقلة مكتوبة كده: 12...exd4. مين اللي لعبها، وإيه اللي حصل؟</p>
-<details><summary>الجواب</summary><p>الأسود لعبها (النقط التلاتة معناها نقلة الأسود)، والبيدق اللي على ملف e أخذ قطعة على المربع d4.</p></details></div>
-<div class="enc-q"><p><b>تمرين 5.</b> إيه معنى الرمز ?! جنب نقلة؟</p>
-<details><summary>الجواب</summary><p>نقلة مشكوك فيها: الكاتب شايف إنها مش أحسن حاجة، لكن مش خطأ واضح. عكسها !? اللي معناها نقلة مثيرة للاهتمام.</p></details></div>
-<div class="enc-q"><p><b>تمرين 6.</b> إزاي تتكتب نقلة الفيل من c4 لـ f7 لو النقلة دي أخذت بيدق وعملت كش؟</p>
-<details><summary>الجواب</summary><p>Bxf7+. الحرف B للفيل، وx للأخذ، وf7 للمربع، و+ للكش. لو كانت مات تبقى Bxf7#.</p></details></div>
-<div class="enc-q"><p><b>تمرين 7.</b> النقلة مكتوبة 15.O-O. مين اللي لعبها، وإيه اللي حصل على الرقعة؟</p>
-<details><summary>الجواب</summary><p>الأبيض لعبها (مفيش نقط)، وهي التبييت الصغير: الملك راح g1 والرخ راح f1.</p></details></div>
-<div class="enc-q"><p><b>تمرين 8.</b> إيه أحسن طريقة تقرا بيها مباراة في كتاب وانت مبتدئ؟</p>
-<details><summary>الجواب</summary><p>نقلة نقلة على رقعة حقيقية، مع التوقف بعد كل نقلة لفهم سببها، وعدم الانتقال قبل فهم اللي قبلها. عشر نقلات مفهومة أنفع من مباراة كاملة محفوظة.</p></details></div>
-<div class="enc-q"><p><b>تمرين 9.</b> إيه الفايدة العملية من إتقان التدوين للمبتدئ؟</p>
-<details><summary>الجواب</summary><p>بيخليه يقدر يقرا كتب ومقالات ويطبق النقلات، ويراجع مبارياته ويلاقي غلطه، ويتكلم مع مدرب أو لاعب تاني بنفس اللغة بدون رقعة.</p></details></div>
+
+<div class="enc-sec">
+<h2>تمارين</h2>
+<p class="enc-p">أجب قبل فتح المفتاح. في تمارين اللوحة، تحقق من أن النقلة قانونية في الموقف المرسوم.</p>
+
+<div class="enc-ex" data-exercise="1">
+<h3>التمرين 1</h3>
+<p class="enc-p">اكتب تدوين النقلة التي ينقل فيها الأبيض بيدق الملك خطوتين من الوضع الابتدائي، ثم رد الأسود بنقل بيدق الملك خطوتين.</p>
 </div>
+
+<div class="enc-ex" data-exercise="2">
+<h3>التمرين 2</h3>
+<p class="enc-p">ماذا تعني النقلة <bdi class="mv" dir="ltr">Nf3</bdi>؟ ولماذا لا يُكتب حرف مع نقلة البيدق <bdi class="mv" dir="ltr">e4</bdi>؟</p>
+</div>
+
+<div class="enc-ex" data-exercise="3">
+<h3>التمرين 3</h3>
+<p class="enc-p">في الرسم، اكتب تدوين التبييت الصغير والتبييت الكبير للأبيض.</p>
+<div class="board-wrap"><div class="board" role="img" dir="ltr" data-no-ar-num data-fen="r3k2r/8/8/8/8/8/8/R3K2R w KQkq - 0 1" data-verify="fen" data-claim-san="O-O-O" data-claim-status="play" aria-label="تبييت. الدور على الأبيض."></div></div>
+<p class="enc-cap"><span class="enc-turn">الدور على الأبيض.</span></p>
+</div>
+
+<div class="enc-ex" data-exercise="4">
+<h3>التمرين 4</h3>
+<p class="enc-p">اكتب تدوين ترقية البيدق إلى وزير مع الكش في هذا الموقف.</p>
+<div class="board-wrap"><div class="board" role="img" dir="ltr" data-no-ar-num data-fen="8/Pk6/8/8/8/8/8/4K3 w - - 0 1" data-verify="fen" data-claim-san="a8=Q+" data-claim-status="check" aria-label="ترقية. الدور على الأبيض."></div></div>
+<p class="enc-cap"><span class="enc-turn">الدور على الأبيض.</span></p>
+</div>
+
+<div class="enc-ex" data-exercise="5">
+<h3>التمرين 5</h3>
+<p class="enc-p">لماذا لا تكفي الكتابة <bdi class="mv" dir="ltr">Nd6+</bdi> في هذا الموقف؟ اكتب الصيغتين الصحيحتين.</p>
+<div class="board-wrap"><div class="board" role="img" dir="ltr" data-no-ar-num data-fen="4k3/8/8/1N3N2/8/8/8/4K3 w - - 0 1" data-verify="fen" data-claim-san="Nfd6+" data-claim-status="check" aria-label="التباس الحصانين. الدور على الأبيض."></div></div>
+<p class="enc-cap"><span class="enc-turn">الدور على الأبيض.</span></p>
+</div>
+
+<div class="enc-ex" data-exercise="6">
+<h3>التمرين 6</h3>
+<p class="enc-p">الأبيض يستطيع الكش مات في نقلة واحدة. اكتب كل النقلات التي تحقق ذلك، مع علامة المات.</p>
+<div class="board-wrap"><div class="board" role="img" dir="ltr" data-no-ar-num data-fen="7k/8/6K1/8/8/8/8/R7 w - - 0 1" data-verify="fen" data-claim-san="Ra8#" data-claim-status="mate" aria-label="مات الرخ. الدور على الأبيض."></div></div>
+<p class="enc-cap"><span class="enc-turn">الدور على الأبيض.</span></p>
+</div>
+
+<div class="enc-ex" data-exercise="7">
+<h3>التمرين 7</h3>
+<p class="enc-p">اقرأ السطر <bdi class="mv" dir="ltr">1.e4 d5 2.exd5</bdi>. أين يقف بيدق الأبيض بعد النقلة الثانية؟ وعلى من يكون الدور؟</p>
+</div>
+</div>
+
+<div class="enc-sec enc-key">
+<h2>مفتاح الأجوبة</h2>
+<p class="enc-p">افتح المفتاح بعد المحاولة. النقلات المذكورة قانونية في مواضعها.</p>
+<details data-answer="1" data-check-fen="rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1" data-san="e4" data-claim-status="play">
+<summary>جواب التمرين 1</summary>
+<p>التدوين: <bdi class="mv" dir="ltr">1.e4 e5</bdi>. البيدق لا يحمل حرفًا، والرقم يجمع نقلة الأبيض ونقلة الأسود.</p>
+</details>
+<details data-answer="2">
+<summary>جواب التمرين 2</summary>
+<p><bdi class="mv" dir="ltr">Nf3</bdi> تعني أن الحصان وصل إلى <bdi class="mv" dir="ltr">f3</bdi>. البيدق لا يُكتب له حرف، فتكفي <bdi class="mv" dir="ltr">e4</bdi> للدلالة على وصول بيدق إلى ذلك المربع.</p>
+</details>
+<details data-answer="3" data-check-fen="r3k2r/8/8/8/8/8/8/R3K2R w KQkq - 0 1" data-san="O-O" data-claim-status="play">
+<summary>جواب التمرين 3</summary>
+<p>التبييت الصغير <bdi class="mv" dir="ltr">O-O</bdi>، والتبييت الكبير <bdi class="mv" dir="ltr">O-O-O</bdi>. كلاهما قانوني في هذا الموقف.</p>
+</details>
+<details data-answer="4" data-check-fen="8/Pk6/8/8/8/8/8/4K3 w - - 0 1" data-san="a8=Q+" data-claim-status="check">
+<summary>جواب التمرين 4</summary>
+<p>التدوين <bdi class="mv" dir="ltr">a8=Q+</bdi>. الوزير على <bdi class="mv" dir="ltr">a8</bdi> يهدد الملك على <bdi class="mv" dir="ltr">b7</bdi> على الصف الثامن.</p>
+</details>
+<details data-answer="5" data-check-fen="4k3/8/8/1N3N2/8/8/8/4K3 w - - 0 1" data-san="Nbd6+" data-claim-status="check">
+<summary>جواب التمرين 5</summary>
+<p>لأن الحصانين على <bdi class="mv" dir="ltr">b5</bdi> و<bdi class="mv" dir="ltr">f5</bdi> يصلان إلى <bdi class="mv" dir="ltr">d6</bdi>. الصيغتان: <bdi class="mv" dir="ltr">Nbd6+</bdi> و<bdi class="mv" dir="ltr">Nfd6+</bdi>.</p>
+</details>
+<details data-answer="6" data-check-fen="7k/8/6K1/8/8/8/8/R7 w - - 0 1" data-san="Ra8#" data-claim-status="mate">
+<summary>جواب التمرين 6</summary>
+<p>النقلة الوحيدة التي تعطي كش مات هنا هي <bdi class="mv" dir="ltr">Ra8#</bdi>. الملك الأبيض يغطي مربعات الهروب، والرخ يحصر الملك على الصف الثامن.</p>
+</details>
+<details data-answer="7" data-check-fen="rnbqkbnr/ppp1pppp/8/3P4/8/8/PPPP1PPP/RNBQKBNR b KQkq - 0 2" data-claim-status="play">
+<summary>جواب التمرين 7</summary>
+<p>بعد <bdi class="mv" dir="ltr">2.exd5</bdi> يقف بيدق الأبيض على <bdi class="mv" dir="ltr">d5</bdi>، ويختفي بيدق الأسود. الدور على الأسود.</p>
+</details>
+</div>
+
 <div class="enc-sec enc-rel"><h2>مواضيع قريبة</h2><ul style="list-style:none;padding:0;margin:0;display:grid;gap:10px">
 <li style="margin:0"><a href="/encyclopedia/board-and-pieces" style="color:inherit;text-decoration:none;border-bottom:1px solid rgba(224,181,82,.35)">الدرس 1: الرقعة والقطع</a></li>
 <li style="margin:0"><a href="/encyclopedia/check-mate-castling" style="color:inherit;text-decoration:none;border-bottom:1px solid rgba(224,181,82,.35)">الدرس 2: الكش والمات والتبييت والترقية</a></li>
@@ -494,7 +538,7 @@ upd();});
 <script src="/update.js?v=298" defer></script>
 
 <script>(function(){
-var ORDER=[["board-and-pieces","الرقعة والقطع"],["check-mate-castling","الكش والمات والتبييت"],["draws-and-rules","التعادل وقواعد المباراة"],["notation","تسجيل النقلات"],["piece-values","قيمة القطع"],["thinking-checklist","إزاي تفكر في نقلة"],["trading-pieces","التبادل"],["full-game","مباراة كاملة"],["world-championship","تاريخ بطولة العالم"],["opening-principles","مبادئ الافتتاح"],["open-games","الافتتاحيات المفتوحة"],["semi-open","الصقلية ونصف المفتوحة"],["closed-openings","المواقف المغلقة"],["traps","الأفخاخ المشهورة"],["opening-mistakes","أخطاء الافتتاح"],["repertoire","بناء مجموعة افتتاحيات"],["tactics-fork-pin","الشوكة والتثبيت"],["sacrifices","التضحيات"],["pawns","البيادق والبنية"],["open-files","العمود المفتوح"],["bishop-pair","زوج الأسقفة"],["king-attack","الهجوم على الملك"],["outpost","المربع الأمامي"]];
+var ORDER=[["board-and-pieces","الرقعة والقطع"],["check-mate-castling","الكش والمات والتبييت"],["draws-and-rules","التعادل وقواعد المباراة"],["notation","تسجيل النقلات"],["piece-values","قيمة القطع"],["thinking-checklist","منهج التفكير قبل النقلة"],["trading-pieces","التبادل"],["full-game","مباراة كاملة"],["world-championship","تاريخ بطولة العالم"],["opening-principles","مبادئ الافتتاح"],["open-games","الافتتاحيات المفتوحة"],["semi-open","الصقلية ونصف المفتوحة"],["closed-openings","المواقف المغلقة"],["traps","الأفخاخ المشهورة"],["opening-mistakes","أخطاء الافتتاح"],["repertoire","بناء مجموعة افتتاحيات"],["tactics-fork-pin","الشوكة والتثبيت"],["sacrifices","التضحيات"],["pawns","البيادق والبنية"],["open-files","العمود المفتوح"],["bishop-pair","زوج الأسقفة"],["king-attack","الهجوم على الملك"],["outpost","المربع الأمامي"]];
 var wrap=document.querySelector('.enc-wrap'); if(!wrap) return;
 var slug=(location.pathname.split('/').pop()||'').replace('.html','');
 // فهرس جانبي
@@ -526,5 +570,6 @@ wrap.appendChild(ask);
 })();</script>
   <script src="/sami-colors.js?v=94" data-site="shatranj" data-name="موسوعة الشطرنج" data-icon="/brand/shatranj-v1/header.webp" defer></script>
 <script src="/sami-color-icon.js?v=4" defer></script>
+<script src="/fresh-check.js" defer></script>
 </body>
 </html>

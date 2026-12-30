@@ -1,10 +1,10 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
-<head><script>try{var s=localStorage.getItem("sami.a11y.v2"),p=null;if(s){try{p=(JSON.parse(s)||{}).palette}catch(e){}}if(!p)p=localStorage.getItem("jq_theme");if(p&&/^(bronze|sky|gold|emerald)$/.test(p))document.documentElement.setAttribute("data-jqt",p);}catch(e){}</script>
+<head><meta name="build" content="source"><script>try{var s=localStorage.getItem("sami.a11y.v2"),p=null;if(s){try{p=(JSON.parse(s)||{}).palette}catch(e){}}if(!p)p=localStorage.getItem("jq_theme");if(p&&/^(bronze|sky|gold|emerald)$/.test(p))document.documentElement.setAttribute("data-jqt",p);}catch(e){}</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>قيمة كل قطعة في الشطرنج كام؟ وإمتى تبدّل؟ | موسوعة الشطرنج</title>
-<meta name="description" content="قيم القطع التقليدية (بيدق ١، حصان ٣، فيل ٣، رخ ٥، وزير ٩)، وليه القيمة بتتغير حسب الموقف، وإمتى التبادل يكون في صالحك.">
+<title>ما قيمة القطع في الشطرنج وكيف يُحسب التبادل؟ | موسوعة الشطرنج</title>
+<meta name="description" content="فصل في القيم التعليمية للقطع، والقطعة المحمية وغير المحمية، وحساب التبادل بعد رد الخصم، مع أمثلة وتمارين ومفتاح أجوبة.">
 <!-- preview build: remove the next line when the site goes public -->
 <meta name="robots" content="index,follow">
 <meta name="theme-color" content="#0a171d">
@@ -22,15 +22,15 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="موسوعة الشطرنج">
 <meta property="og:locale" content="ar_AR">
-<meta property="og:title" content="الدرس 5: قيمة القطع والتبادل — حساب بسيط | موسوعة الشطرنج">
-<meta property="og:description" content="قيمة كل قطعة وسببها، ومتى تتغير القيمة حسب الموقف، وطريقة حساب التبادل خطوة بخطوة، مع أمثلة وتمارين حسابية.">
+<meta property="og:title" content="الدرس 5: قيمة القطع والتبادل | موسوعة الشطرنج">
+<meta property="og:description" content="فصل في القيم التعليمية للقطع، والقطعة المحمية وغير المحمية، وحساب التبادل بعد رد الخصم، مع أمثلة وتمارين ومفتاح أجوبة.">
 <meta property="og:url" content="https://mawso3at-alshatranj.pages.dev/encyclopedia/piece-values">
 <meta property="og:image" content="https://samisaleh875-ai.github.io/shatranj/og/shatranj.jpg">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="موسوعة الشطرنج: دروس وألغاز ولعب شطرنج">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="الدرس 5: قيمة القطع والتبادل — حساب بسيط | موسوعة الشطرنج">
-<meta name="twitter:description" content="قيمة كل قطعة وسببها، ومتى تتغير القيمة حسب الموقف، وطريقة حساب التبادل خطوة بخطوة، مع أمثلة وتمارين حسابية.">
+<meta name="twitter:title" content="الدرس 5: قيمة القطع والتبادل | موسوعة الشطرنج">
+<meta name="twitter:description" content="فصل في القيم التعليمية للقطع، والقطعة المحمية وغير المحمية، وحساب التبادل بعد رد الخصم، مع أمثلة وتمارين ومفتاح أجوبة.">
 <meta name="twitter:image" content="https://samisaleh875-ai.github.io/shatranj/og/shatranj.jpg">
 <!--/seo-->
 <link rel="stylesheet" href="/navgroups.css?v=20261230e">
@@ -130,6 +130,30 @@ html[data-theme="light"] .enc-pgn .pgn-pl{color:#4b4636}
 html[data-theme="light"] .enc-cap{color:#4b4636}
 html[data-theme="light"] .enc-by{color:#4b4636}
 html[data-theme="light"] .enc-list{color:#22303a}
+
+.enc-wrap .board-wrap{max-width:360px;margin:16px auto 8px}
+.enc-wrap .board{max-width:360px;width:100%}
+.enc-fig{margin:8px 0 18px}
+.enc-goals,.enc-sum,.enc-key,.enc-ex{background:#101f26;border:1px solid #23414a;border-radius:12px;padding:14px 16px;margin:16px 0}
+.enc-goals h2,.enc-sum h2,.enc-key h2{margin-top:0}
+.enc-goals ol,.enc-sum ul,.enc-ex ol{margin:0;padding-inline-start:22px;font-size:1.14rem;line-height:2;color:#e7e1d4}
+.enc-ex{margin:12px 0}
+.enc-ex h3{margin:0 0 8px;font-size:1.12rem;color:#f0c96a}
+.enc-key details{background:#12232b;border:1px solid #23414a;border-radius:10px;padding:12px 14px;margin:10px 0}
+.enc-key summary{cursor:pointer;font-weight:700;color:#f0c96a;font-size:1.08rem}
+.enc-key details p,.enc-key details li{color:#e7e1d4;line-height:1.95;font-size:1.08rem}
+.enc-turn{display:inline-block;margin-inline-start:6px;font-weight:700;color:#f0c96a}
+.enc-note p{margin:0}
+html[data-theme="light"] .enc-goals,html[data-theme="light"] .enc-sum,html[data-theme="light"] .enc-key,html[data-theme="light"] .enc-ex{background:#fff;border-color:#cfd8dc}
+html[data-theme="light"] .enc-goals ol,html[data-theme="light"] .enc-sum ul,html[data-theme="light"] .enc-ex ol,html[data-theme="light"] .enc-key details p,html[data-theme="light"] .enc-key details li{color:#22303a}
+html[data-theme="light"] .enc-key details{background:#f7f4ea;border-color:#cfd8dc}
+html[data-theme="light"] .enc-key summary,html[data-theme="light"] .enc-ex h3,html[data-theme="light"] .enc-turn{color:#8a5a00}
+html[data-theme="light"] .enc-note{background:#fff;color:#22303a}
+html[data-theme="light"] .enc-q{background:#fff;border-color:#cfd8dc}
+html[data-theme="light"] .enc-q p{color:#22303a}
+html[data-theme="light"] .enc-side a{color:#22303a}
+html[data-theme="light"] .enc-side a.on,html[data-theme="light"] .enc-side a:hover{color:#12232b}
+@media(max-width:420px){.enc-wrap .board-wrap,.enc-wrap .board{max-width:100%}}
 </style>
 
 <script>(function(){try{var l=localStorage.getItem('sc_lang');var p=location.pathname;
@@ -137,8 +161,8 @@ var onEn=(p==='/en'||p.indexOf('/en/')===0);
 if(l==='en'&&!onEn&&p.indexOf('/encyclopedia')===0){location.replace('/en'+p);return;}
 if(l&&l!=='en'&&onEn&&p.indexOf('/en/encyclopedia')===0){location.replace(p.replace(/^\/en/,'')+'?lang='+l);}
 }catch(e){}})();</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "الدرس 5: قيمة القطع والتبادل", "description": "قيمة كل قطعة وسببها، ومتى تتغير القيمة حسب الموقف، وطريقة حساب التبادل خطوة بخطوة، مع أمثلة وتمارين حسابية.", "inLanguage": "ar", "url": "https://mawso3at-alshatranj.pages.dev/encyclopedia/board-and-pieces", "author": {"@type": "Organization", "name": "موسوعة الشطرنج"}, "publisher": {"@type": "Organization", "name": "موسوعة الشطرنج", "url": "https://mawso3at-alshatranj.pages.dev/"}, "isPartOf": {"@type": "WebSite", "name": "موسوعة الشطرنج", "url": "https://mawso3at-alshatranj.pages.dev/"}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://mawso3at-alshatranj.pages.dev/encyclopedia/board-and-pieces"}}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "الرئيسية", "item": "https://mawso3at-alshatranj.pages.dev/"}, {"@type": "ListItem", "position": 2, "name": "موسوعة الشطرنج", "item": "https://mawso3at-alshatranj.pages.dev/encyclopedia/"}, {"@type": "ListItem", "position": 3, "name": "الدرس 5: قيمة القطع والتبادل", "item": "https://mawso3at-alshatranj.pages.dev/encyclopedia/board-and-pieces"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "الدرس 5: قيمة القطع والتبادل", "description": "فصل في القيم التعليمية للقطع، والقطعة المحمية وغير المحمية، وحساب التبادل بعد رد الخصم، مع أمثلة وتمارين ومفتاح أجوبة.", "inLanguage": "ar", "url": "https://mawso3at-alshatranj.pages.dev/encyclopedia/piece-values", "author": {"@type": "Organization", "name": "موسوعة الشطرنج"}, "publisher": {"@type": "Organization", "name": "موسوعة الشطرنج", "url": "https://mawso3at-alshatranj.pages.dev/"}, "isPartOf": {"@type": "WebSite", "name": "موسوعة الشطرنج", "url": "https://mawso3at-alshatranj.pages.dev/"}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://mawso3at-alshatranj.pages.dev/encyclopedia/piece-values"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "الرئيسية", "item": "https://mawso3at-alshatranj.pages.dev/"}, {"@type": "ListItem", "position": 2, "name": "موسوعة الشطرنج", "item": "https://mawso3at-alshatranj.pages.dev/encyclopedia/"}, {"@type": "ListItem", "position": 3, "name": "الدرس 5: قيمة القطع والتبادل", "item": "https://mawso3at-alshatranj.pages.dev/encyclopedia/piece-values"}]}</script>
 <script>try{var _k='sami.a11y.v1';if(!localStorage.getItem(_k)){var f=parseInt(localStorage.getItem('sc_fs')||'0',10)||0;var c=localStorage.getItem('sc_hc')==='1';if(f||c){localStorage.setItem(_k,JSON.stringify({index:Math.min(6,f+1),contrast:c}));}}var _t=localStorage.getItem('sc_theme');if((_t==='light'||_t==='dark')&&!localStorage.getItem('sh_theme')){localStorage.setItem('sh_theme',JSON.stringify(_t));}}catch(e){}</script><script src="/colors-bridge.js?v=20261230e"></script><script defer src="/sami-a11y.js?v=3.0" data-mount="accessibility-slot" data-side="start"></script>
 <link rel="alternate" hreflang="ar" href="https://mawso3at-alshatranj.pages.dev/encyclopedia/piece-values"><link rel="alternate" hreflang="en" href="https://mawso3at-alshatranj.pages.dev/en/encyclopedia/piece-values"><link rel="alternate" hreflang="x-default" href="https://mawso3at-alshatranj.pages.dev/encyclopedia/piece-values">
 <link rel="stylesheet" href="/sami-color-icon.css?v=3">
@@ -236,336 +260,181 @@ if(l&&l!=='en'&&onEn&&p.indexOf('/en/encyclopedia')===0){location.replace(p.repl
 <p class="enc-back"><a href="/encyclopedia/"><svg class="arw" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M4 12h15M13 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>الموسوعة</span></a></p>
 <p class="lesson-crumb">المجلد الأول: الأساسيات · الدرس 5 من 46</p>
 <h1 class="enc-h1">قيمة القطع والتبادل</h1>
-<p class="enc-lead">لو مش عارف قيمة القطع، مش هتعرف تبدّل ولا ما تبدّلش، ومش هتعرف انت كسبان ولا خسران في أي تبادل. الدرس ده بيحط الأرقام اللي بيستخدمها كل لاعبي الشطرنج، وبيوريك إمتى الأرقام دي بتغلط.</p>
+<p class="enc-lead">لكل قطعة ثمن تقريبي يساعد اللاعب على المقارنة. هذا الثمن ليس قانونًا من قوانين اللعب، لكنه أداة يومية: به يعرف اللاعب هل أخذ قطعة رابحة، أم دخل في تبادل خاسر، أم ترك قطعة بلا حماية.</p>
+
 <div class="enc-sec">
-<h2>1. الجدول الأساسي</h2>
-<p class="enc-p">القيم دي بتُحسب بالنسبة للبيدق، والبيدق = 1. الأرقام تقريبية، لكنها بتغطي أغلب المواقف العادية:</p>
-<ul class="enc-list"><li>البيدق = 1</li><li>الحصان = 3</li><li>الفيل = 3</li><li>الرخ = 5</li><li>الوزير = 9</li><li>الملك = لا يُقدّر</li></ul>
-<p class="enc-p">ليه الحصان والفيل نفس القيمة؟ لأن كل واحد فيهم بيغطي جزء من الرقعة بطريقته: الحصان بيغطي ثمانية مربعات بس لكنه بينط، والفيل بيغطي مسافات طويلة لكن على لون واحد. القيمتين متعادلتين تقريبًا.</p>
-<p class="enc-p">وليه الرخ 5؟ لأنه بيسيطر على صفوف وملفات كاملة. والوزير 9 لأنه بيجمع الاتنين مع بعض. وفي معظم المواقف، الوزير أقوى من رخ وفيل (6)، وأضعف من رخين (10).</p>
+<h2>مقدمة</h2>
+<p class="enc-p">القواعد تقول كيف تتحرك القطعة. والقيمة تقول ماذا يخسر اللاعب إذا سقطت تلك القطعة. الحصان يصل إلى مربعات لا يصل إليها الفيل في النقلة نفسها، لكن كليهما يُحسب في التعليم المعتاد بثلاث وحدات. الرخ أثقل، والوزير أثقل منهما، والملك لا يدخل في هذا الحساب لأنه لا يُؤخذ.</p>
+<p class="enc-p">القيم الشائعة في التعليم هي: البيدق وحدة واحدة، والحصان ثلاث، والفيل ثلاث، والرخ خمس، والوزير تسع. هذه أرقام اصطلاحية للمقارنة، وليست نصًا في قوانين اللعب. اللاعب يستعملها ليرى الميزان، ثم ينظر إلى الموقف نفسه.</p>
+<p class="enc-p">الموقف قد يرفع قيمة قطعة أو يخفضها. فيل محصور خلف بيادقه أضعف من رقمه. وحصان في الوسط قد يعمل عملًا أكبر من رقمه. لذلك تبقى الأرقام بداية الحساب، ولا تغني عن النظر إلى الحماية والمربعات.</p>
+<p class="enc-p">هذا الفصل يدرّب على سؤالين قبل الأخذ: هل القطعة محمية؟ وماذا يبقى بعد رد الخصم؟ الجواب عن هذين السؤالين يمنع كثيرًا من الخسائر المبكرة.</p>
 </div>
+
+<div class="enc-sec enc-goals">
+<h2>أهداف التعلم</h2>
+<ol>
+<li>ذكر القيم التعليمية للبيدق والحصان والفيل والرخ والوزير.</li>
+<li>بيان أن الملك لا يُقدَّر بهذه الوحدات، وأن المباراة تنتهي إذا مات.</li>
+<li>التمييز بين قطعة بلا حماية وقطعة محمية.</li>
+<li>حساب نتيجة أخذ ثم رد الخصم، لا نتيجة الأخذ وحده.</li>
+<li>معرفة أن القيمة تتغير بالموقع، مع بقاء الرقم دليلًا أوليًا.</li>
+<li>حل تمارين قصيرة على مواضع قانونية، ثم مراجعة المفتاح.</li>
+</ol>
+</div>
+
 <div class="enc-sec">
-<h2>2. حساب التبادل خطوة بخطوة</h2>
-<p class="enc-p">التبادل مش تخمين. الطريقة: احسب اللي دخل واللي خرج. لو خدت قطعة بـ3 وخسرت قطعة بـ3، التبادل متساوي. لو خدت 5 وخسرت 3، كسبت 2.</p>
-<p class="enc-p">وأهم من الحساب: هل التبادل بيحسّن موقفك؟ ممكن تبادل متساوي بالأرقام يكون كسبان ليك لأنه بيبسّط الموقف وانت متقدم، أو بيخرّب بيت بيادق قدام ملك الخصم.</p>
-<div class="enc-board" role="img" aria-label="موقف متساوي في القطع. أي تبادل هنا لازم يتحسب بالقطع اللي على الرقعة، مش بالعدد.">
-<div class="enc-lbl">8</div>
-<div class="enc-sq l"><span class="bp">♜</span></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"><span class="bp">♝</span></div>
-<div class="enc-sq d"><span class="bp">♛</span></div>
-<div class="enc-sq l"><span class="bp">♚</span></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"><span class="bp">♜</span></div>
-<div class="enc-lbl">7</div>
-<div class="enc-sq d"><span class="bp">♟</span></div>
-<div class="enc-sq l"><span class="bp">♟</span></div>
-<div class="enc-sq d"><span class="bp">♟</span></div>
-<div class="enc-sq l"><span class="bp">♟</span></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"><span class="bp">♟</span></div>
-<div class="enc-sq d"><span class="bp">♟</span></div>
-<div class="enc-sq l"><span class="bp">♟</span></div>
-<div class="enc-lbl">6</div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"><span class="bp">♞</span></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"><span class="bp">♞</span></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-lbl">5</div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"><span class="bp">♝</span></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"><span class="bp">♟</span></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-lbl">4</div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"><span class="wp">♗</span></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"><span class="wp">♙</span></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-lbl">3</div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"><span class="wp">♘</span></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"><span class="wp">♘</span></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-lbl">2</div>
-<div class="enc-sq l"><span class="wp">♙</span></div>
-<div class="enc-sq d"><span class="wp">♙</span></div>
-<div class="enc-sq l"><span class="wp">♙</span></div>
-<div class="enc-sq d"><span class="wp">♙</span></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"><span class="wp">♙</span></div>
-<div class="enc-sq l"><span class="wp">♙</span></div>
-<div class="enc-sq d"><span class="wp">♙</span></div>
-<div class="enc-lbl">1</div>
-<div class="enc-sq d"><span class="wp">♖</span></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"><span class="wp">♗</span></div>
-<div class="enc-sq l"><span class="wp">♕</span></div>
-<div class="enc-sq d"><span class="wp">♔</span></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"><span class="wp">♖</span></div>
-<div class="enc-lbl"></div>
-<div class="enc-file">a</div>
-<div class="enc-file">b</div>
-<div class="enc-file">c</div>
-<div class="enc-file">d</div>
-<div class="enc-file">e</div>
-<div class="enc-file">f</div>
-<div class="enc-file">g</div>
-<div class="enc-file">h</div>
+<h2>سلّم القيم التعليمية</h2>
+<p class="enc-p">البيدق هو وحدة القياس. هو أبطأ القطع، ولا يرجع إلى الوراء، لكن ثمانية بيادق تصنع جدارًا، والبيدق الذي يبلغ الصف الأخير يصير قطعة. لذلك لا يُستهان به، وإن كان رقمه واحدًا.</p>
+<p class="enc-p">الحصان والفيل يُسميان القطعتين الخفيفتين، وقيمة كل منهما ثلاث وحدات في السلم التعليمي. الحصان يقفز ويغيّر اللون. والفيل يلزم لونًا واحدًا، لكنه يبلغ طرف الرقعة في نقلة إذا خلا طريقه. الزوج من الفيلين له شأن خاص في المواقف المفتوحة، وسيأتي تفصيله في مجلد لاحق.</p>
+<p class="enc-p">الرخ خمس وحدات. هو أقوى من الحصان أو الفيل، وأضعف من الوزير. قيمته تظهر حين ينفتح عمود، لأن حركته على الصف والعمود تحتاج طريقًا خاليًا. في الوضع الابتدائي يكون الرخان محصورين، فلا يعملان بقيمتهما الكاملة بعد.</p>
+<p class="enc-p">الوزير تسع وحدات. يجمع حركة الرخ والفيل، ولذلك هو أثقل قطعة بعد الملك. خسارة الوزير مقابل قطعة أخف خسارة كبيرة في أكثر المواقف. ومع ذلك لا يُخرج الوزير مبكرًا بلا حاجة، لأن القطع الأخف تطرده وتكسب وقتًا.</p>
+<div class="board-wrap"><div class="board" role="img" dir="ltr" data-no-ar-num data-fen="rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1" data-verify="fen" data-claim-status="play" aria-label="الوضع الابتدائي وميزان القطع متساو. الدور على الأبيض."></div></div>
+<p class="enc-cap">في البداية الميزان متساو: لكل طرف القطع نفسها والبيادق نفسها. <span class="enc-turn">الدور على الأبيض.</span></p>
+<p class="enc-p">الملك لا يساوي تسعًا ولا عشرًا. إذا صار في كش مات انتهت المباراة ولو بقيت كل القطع الأخرى. حماية الملك مقدمة على جمع الوحدات.</p>
 </div>
-<p class="enc-cap">موقف متساوي في القطع. أي تبادل هنا لازم يتحسب بالقطع اللي على الرقعة، مش بالعدد.</p>
-</div>
+
 <div class="enc-sec">
-<h2>3. إمتى القيمة بتتغير</h2>
-<p class="enc-p">الأرقام بتفترض إن القطع بتشتغل بكفاءة. ولما قطعة تبقى عاطلة، قيمتها بتنزل فعليًا:</p>
-<ul class="enc-list"><li><b>الحصان على الحرف</b> بيغطي أربعة مربعات بدل ثمانية، فقيمته بتنزل. القاعدة: «الحصان على الحرف ينام».</li><li><b>الرخ المقفول</b> ورا بيادقه في ملف مقفول قيمته أقل من 5 بكثير. الرخ محتاج ملف مفتوح.</li><li><b>زوج الفيلين</b> في موقف مفتوح بيبقى أقوى من فيل وحصان، لأن الفيلين بيغطوا اللونين.</li><li><b>البيدق المار</b> على الصف السادس أو السابع قيمته بتزيد لحد ما تقرب من الترقية، وساعات بيبقى أغلى من قطعة.</li><li><b>الملك في النهاية</b> بيتحوّل من صفر لقطعة قوية. في الافتتاح بيتخبى، وفي النهاية بيقرب ويشتغل.</li></ul>
-<div class="enc-note"><p>قاعدة عملية: قبل أي تبادل، اسأل «القطعة اللي هتفضل معايا هتشتغل ولا هتبقى عاطلة؟». التبادل اللي بيسيب لك رخ مقفول مش تبادل كسبان.</p></div>
+<h2>القطعة بلا حماية</h2>
+<p class="enc-p">القطعة بلا حماية هي القطعة التي يستطيع الخصم أخذها دون أن يدفع ثمنًا مقابلًا في النقلة نفسها. أخذها مكسب صاف، ما لم يكن الأخذ نفسه نقلة خاسرة لسبب آخر، مثل ترك الملك في كش.</p>
+<p class="enc-p">في الرسم يقف الوزير الأسود على <bdi class="mv" dir="ltr">d5</bdi> بلا حماية. الحصان الأبيض على <bdi class="mv" dir="ltr">c3</bdi> يستطيع أن يلعب <bdi class="mv" dir="ltr">Nxd5</bdi>. الحصان قيمته ثلاث، والوزير قيمته تسع، والوزير غير محمي. هذا أخذ رابح بالميزان وبالقاعدة معًا.</p>
+<div class="board-wrap"><div class="board" role="img" dir="ltr" data-no-ar-num data-fen="4k3/8/8/3q4/8/2N5/8/4K3 w - - 0 1" data-verify="fen" data-claim-san="Nxd5" data-claim-status="play" aria-label="وزير أسود بلا حماية. الدور على الأبيض."></div></div>
+<p class="enc-cap">الوزير على <bdi class="mv" dir="ltr">d5</bdi> غير محمي، والحصان يصل إليه. <span class="enc-turn">الدور على الأبيض.</span></p>
+<p class="enc-p">البيدق أيضًا يستطيع معاقبة الوزير إذا هاجمه. في الرسم التالي يهاجم البيدق الأبيض على <bdi class="mv" dir="ltr">e4</bdi> الوزير على <bdi class="mv" dir="ltr">d5</bdi>. النقلة <bdi class="mv" dir="ltr">exd5</bdi> أخذ قانوني، والبيدق أرخص من الوزير بكثير.</p>
+<div class="board-wrap"><div class="board" role="img" dir="ltr" data-no-ar-num data-fen="4k3/8/8/3q4/4P3/8/8/4K3 w - - 0 1" data-verify="fen" data-claim-san="exd5" data-claim-status="play" aria-label="بيدق يهاجم وزيرًا. الدور على الأبيض."></div></div>
+<p class="enc-cap">البيدق يهدد الوزير. <span class="enc-turn">الدور على الأبيض.</span></p>
+<p class="enc-p">قبل كل نقلة ينظر اللاعب إلى قطعه: هل منها قطعة لا يحميها أحد، ويقف عليها تهديد؟ هذا السؤال أبسط من أي خطة بعيدة، وأثره مباشر.</p>
 </div>
+
 <div class="enc-sec">
-<h2>4. تبادل القطع مش تبادل البيادق</h2>
-<p class="enc-p">لما تبدّل قطعة بقطعة، لازم تفكر في اللي فاضل على الرقعة. لو انت متقدم في القطع، التبادل بيقرّبك من الكسب لأن النهاية بتسهل. ولو انت متأخر، التبادل بيقلل فرصك في التعويض.</p>
-<p class="enc-p">وبيادقك هي أساس موقفك في النهاية. بيدق زيادة في النهاية كفاية للكسب في مواقف كتير، وخصوصًا لو بيدق مار.</p>
-<div class="enc-board" role="img" aria-label="البيادق هي اللي بتحسم النهايات: كل بيدق زيادة بيفرق.">
-<div class="enc-lbl">8</div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-lbl">7</div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"><span class="bp">♟</span></div>
-<div class="enc-sq d"><span class="bp">♟</span></div>
-<div class="enc-sq l"><span class="bp">♟</span></div>
-<div class="enc-lbl">6</div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-lbl">5</div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-lbl">4</div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-lbl">3</div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-lbl">2</div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"><span class="wp">♙</span></div>
-<div class="enc-sq l"><span class="wp">♙</span></div>
-<div class="enc-sq d"><span class="wp">♙</span></div>
-<div class="enc-lbl">1</div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-lbl"></div>
-<div class="enc-file">a</div>
-<div class="enc-file">b</div>
-<div class="enc-file">c</div>
-<div class="enc-file">d</div>
-<div class="enc-file">e</div>
-<div class="enc-file">f</div>
-<div class="enc-file">g</div>
-<div class="enc-file">h</div>
+<h2>القطعة المحمية والتبادل</h2>
+<p class="enc-p">إذا كانت القطعة محمية، فأخذها ليس مكسبًا تلقائيًا. الخصم قد يرد بأخذ القطعة الآخذة. عندئذ يُحسب الميزان بعد الرد، لا بعد الأخذ الأول.</p>
+<p class="enc-p">في الرسم التالي الوزير الأسود على <bdi class="mv" dir="ltr">d5</bdi> محمي بالبيدق على <bdi class="mv" dir="ltr">c6</bdi>. الحصان يستطيع <bdi class="mv" dir="ltr">Nxd5</bdi>، ثم يرد الأسود <bdi class="mv" dir="ltr">cxd5</bdi>. النتيجة: ذهب الوزير وذهب الحصان. الأبيض أعطى حصانًا وأخذ وزيرًا، فالميزان في صالحه رغم الرد.</p>
+<div class="board-wrap"><div class="board" role="img" dir="ltr" data-no-ar-num data-fen="4k3/8/2p5/3q4/8/2N5/8/4K3 w - - 0 1" data-verify="fen" data-claim-san="Nxd5" data-claim-status="play" aria-label="وزير محمي ببيدق. الدور على الأبيض."></div></div>
+<p class="enc-cap">الوزير محمي، لكن الحصان أرخص منه، فالتبادل بعد الرد يربح وزيرًا مقابل حصان. <span class="enc-turn">الدور على الأبيض.</span></p>
+<p class="enc-p">الصورة المعاكسة أن يأخذ اللاعب قطعة رخيصة بقطعة ثمينة، ثم يرد الخصم. الرخ على <bdi class="mv" dir="ltr">a1</bdi> يستطيع أخذ الفيل على <bdi class="mv" dir="ltr">a4</bdi> بالنقلة <bdi class="mv" dir="ltr">Rxa4</bdi>. لكن الفيل محمي بالبيدق على <bdi class="mv" dir="ltr">b5</bdi>، والرد <bdi class="mv" dir="ltr">bxa4</bdi> يأخذ الرخ. الرخ خمس والفيل ثلاث، فهذه خسارة.</p>
+<div class="board-wrap"><div class="board" role="img" dir="ltr" data-no-ar-num data-fen="4k3/8/8/1p6/b7/8/8/R3K3 w - - 0 1" data-verify="fen" data-claim-san="Rxa4" data-claim-status="play" aria-label="فيل محمي ببيدق. الدور على الأبيض."></div></div>
+<p class="enc-cap">الفيل محمي بالبيدق. أخذ الرخ له يعرّض الرخ للسقوط. <span class="enc-turn">الدور على الأبيض.</span></p>
+<p class="enc-p">التبادل المتكافئ أن تذهب قطعة وتعود قطعة بالقيمة نفسها تقريبًا. حصان مقابل حصان، أو فيل مقابل فيل، يبقي الميزان كما كان من جهة الوحدات. وقد يتغير الموقف بعد ذلك، لكن الحساب الأول يبقى حساب الوحدات.</p>
 </div>
-<p class="enc-cap">البيادق هي اللي بتحسم النهايات: كل بيدق زيادة بيفرق.</p>
-</div>
+
 <div class="enc-sec">
-<h2>5. مثال مشروح: سلسلة تبادلات</h2>
-<p class="enc-p">في المواقف الحقيقية، التبادل مش بيبقى نقلة واحدة، بيبقى سلسلة: أخذ، ورد، وأخذ تاني. اللي بيحسب السلسلة صح هو اللي بيكسب القطعة، واللي بيوقف في النص بيخسرها.</p>
-<p class="enc-p">بص على الموقف ده: الطرفين طوّروا قطعهم، والمركز مفتوح. لو حصل تبادل على e5، لازم تحسب مين بياخد الأول، ومين بياخد الأخير، وإيه اللي بيفضل على الرقعة بعد آخر أخذ.</p>
-<p class="enc-p">طريقة الحساب: ابدأ من آخر أخذ وارجع للخلف. آخر قطعة بتاخد هي اللي بتحدد نتيجة السلسلة. لو آخر أخذ لصالحك، السلسلة كلها لصالحك حتى لو أول أخذ كان ضدك.</p>
-<div class="enc-board" role="img" aria-label="مركز مفتوح وقطع مطوّرة: أي سلسلة تبادلات هنا لازم تتحسب لآخر أخذ فيها.">
-<div class="enc-lbl">8</div>
-<div class="enc-sq l"><span class="bp">♜</span></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"><span class="bp">♝</span></div>
-<div class="enc-sq d"><span class="bp">♛</span></div>
-<div class="enc-sq l"><span class="bp">♚</span></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"><span class="bp">♜</span></div>
-<div class="enc-lbl">7</div>
-<div class="enc-sq d"><span class="bp">♟</span></div>
-<div class="enc-sq l"><span class="bp">♟</span></div>
-<div class="enc-sq d"><span class="bp">♟</span></div>
-<div class="enc-sq l"><span class="bp">♟</span></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"><span class="bp">♟</span></div>
-<div class="enc-sq d"><span class="bp">♟</span></div>
-<div class="enc-sq l"><span class="bp">♟</span></div>
-<div class="enc-lbl">6</div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"><span class="bp">♞</span></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"><span class="bp">♞</span></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-lbl">5</div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"><span class="bp">♝</span></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"><span class="bp">♟</span></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-lbl">4</div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"><span class="wp">♗</span></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"><span class="wp">♙</span></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-lbl">3</div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"><span class="wp">♘</span></div>
-<div class="enc-sq l"><span class="wp">♙</span></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"><span class="wp">♘</span></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-lbl">2</div>
-<div class="enc-sq l"><span class="wp">♙</span></div>
-<div class="enc-sq d"><span class="wp">♙</span></div>
-<div class="enc-sq l"><span class="wp">♙</span></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"><span class="wp">♙</span></div>
-<div class="enc-sq l"><span class="wp">♙</span></div>
-<div class="enc-sq d"><span class="wp">♙</span></div>
-<div class="enc-lbl">1</div>
-<div class="enc-sq d"><span class="wp">♖</span></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"><span class="wp">♗</span></div>
-<div class="enc-sq l"><span class="wp">♕</span></div>
-<div class="enc-sq d"><span class="wp">♔</span></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"><span class="wp">♖</span></div>
-<div class="enc-lbl"></div>
-<div class="enc-file">a</div>
-<div class="enc-file">b</div>
-<div class="enc-file">c</div>
-<div class="enc-file">d</div>
-<div class="enc-file">e</div>
-<div class="enc-file">f</div>
-<div class="enc-file">g</div>
-<div class="enc-file">h</div>
+<h2>متى يتغير الرقم</h2>
+<p class="enc-p">الرقم التعليمي يفترض قطعة تستطيع العمل. الرخ خلف بيادقه لا يبلغ الأعمدة. والفيل الذي تسد بيادقه أقطاره لا يرى بعيدًا. في هذه الحال يكون الرقم أعلى من العمل الفعلي، إلى أن ينفتح الطريق.</p>
+<p class="enc-p">وفي النهاية، حين تقل القطع، قد يصير البيدق الحر أخطر من قطعة خفيفة إذا اقترب من الترقية. هذا لا يلغي السلم، لكنه يمنع اللاعب من عد الوحدات وحدها وهو يرى بيدقًا على وشك أن يصير وزيرًا.</p>
+<p class="enc-p">كذلك لا يُقاس الملك بالوحدات. تضحية وزير قد تكون صحيحة إذا أدت إلى كش مات، لأن المات ينهي المباراة. والحكم هنا للموقف، لا للرقم. المبتدئ يتعلم الرقم أولًا، ثم يتعلم متى يعلو المات على الرقم.</p>
+<p class="enc-p">القيمة أيضًا لا تعني أن القطعة الأغلى يجب أن تتحرك في كل نقلة. الوزير الثمين إذا خرج مبكرًا صار هدفًا للحصان والفيل. إبقاؤه في أمان جزء من الحفاظ على قيمته.</p>
+<p class="enc-p">عند المقارنة بين عرضين، يحسب اللاعب ما يعطي وما يأخذ. إذا أعطى رخًا وأخذ حصانًا، فقد خسر وحدتين في السلم المعتاد. وإذا أعطى حصانًا وأخذ رخًا، فقد ربح وحدتين. هذا الحساب لا يغني عن النظر إلى الكش والمات، لكنه يمنع الخسارة الصامتة.</p>
 </div>
-<p class="enc-cap">مركز مفتوح وقطع مطوّرة: أي سلسلة تبادلات هنا لازم تتحسب لآخر أخذ فيها.</p>
-</div>
+
 <div class="enc-sec">
-<h2>6. القيمة في الافتتاح مش زي النهاية</h2>
-<p class="enc-p">في الافتتاح، القطع بتبقى كتير والرقعة مزحومة، فالحصان بيساوي الفيل تقريبًا، وساعات الحصان أحسن لأنه بينط فوق الزحمة. وكل ما الرقعة تفضى، الفيل بيكسب لأنه بيشتغل على مسافات طويلة.</p>
-<p class="enc-p">وفي النهاية، القيم بتتغير أكتر: البيدق المار بيبقى أهم من قيمته، والرخ بيبقى أقوى لو عنده ملف مفتوح، والملك بيتحول من قطعة بتتخبى لقطعة شغل حقيقية.</p>
-<p class="enc-p">ولما تحسب تبادل في النهاية، احسب بالمربعات مش بالأرقام: مين بيوصل لمربع الترقية الأول؟ مين ملكه أقرب للبيادق؟ الأرقام بتديك نقطة بداية، لكن الموقف هو الحكم.</p>
-<p class="enc-p">قاعدة أخيرة: لو مش متأكد من تبادل، اسأل «مين هيبقى مرتاح بعد التبادل؟». الطرف اللي قطعه بتشتغل بسهولة هو اللي كسبان، حتى لو الأرقام متساوية.</p>
+<h2>أخطاء شائعة</h2>
+<ul class="enc-list">
+<li>أخذ أول قطعة يمكن أخذها، دون سؤال: هل هي محمية؟ ومن يرد؟</li>
+<li>اعتبار القيم قانونًا ثابتًا، ونسيان أن القطعة المحصورة تعمل أقل من رقمها.</li>
+<li>إعطاء رخ مقابل فيل أو حصان، ثم الظن أن التبادل متكافئ.</li>
+<li>ترك الوزير أو الرخ بلا حماية لأن القطعة ثمينة، مع أن الثمن العالي يجعل خسارتها أفدح.</li>
+<li>مطاردة قطعة الخصم بالوزير في الافتتاح، فتضيع النقلات والوزير نفسه يصير هدفًا.</li>
+<li>عد الوحدات ونسيان أن الملك في خطر. المات يسبق أي ميزان.</li>
+<li>الظن أن الحصان والفيل متساويان في كل موقف. الرقم واحد في السلم، والعمل يختلف باختلاف المربعات.</li>
+</ul>
 </div>
+
+<div class="enc-sec enc-sum">
+<h2>خلاصة الفصل</h2>
+<ul>
+<li>السلم التعليمي: بيدق 1، حصان 3، فيل 3، رخ 5، وزير 9. والملك خارج هذا السلم.</li>
+<li>القطعة بلا حماية تُؤخذ مكسبًا إذا كان الأخذ قانونيًا.</li>
+<li>القطعة المحمية تُحسب بعد رد الخصم.</li>
+<li>أخذ قطعة رخيصة بقطعة ثمينة ثم خسارة القطعة الثمينة تبادل خاسر.</li>
+<li>الرقم دليل أول، والموقع والحماية والمات تكمل الحكم.</li>
+</ul>
+</div>
+
 <div class="enc-sec">
-<h2>7. تمرين حساب سريع</h2>
-<p class="enc-p">قبل كل تبادل، عدّ القيم في دماغك: إيه اللي هيتشال وإيه اللي هيفضل. لو المحصلة لصالحك بيدق أو أكتر من غير مقابل واضح، التبادل مكسب. ولو المحصلة متساوية، اسأل عن النشاط والبنية.</p>
-<p class="enc-p">والتمرين: في أي مباراة بتلعبها، وقبل كل أخذ قطعة، قول بصوت واطي القيمة اللي بتديها واللي بتاخدها. بعد عشر مباريات، الحساب هيبقى تلقائي.</p>
+<h2>تمارين</h2>
+<p class="enc-p">احسب قبل أن تجيب. في مواضع الأخذ، اذكر ما يحدث بعد رد الخصم إن وُجد رد.</p>
+
+<div class="enc-ex" data-exercise="1">
+<h3>التمرين 1</h3>
+<p class="enc-p">ما القيم التعليمية للبيدق والحصان والفيل والرخ والوزير؟ ولماذا لا يدخل الملك في هذا السلم؟</p>
 </div>
-<div class="enc-sec">
-<h2>8. متى تتخلى عن الحساب وتلعب على الموقف</h2>
-<p class="enc-p">الحساب بيشتغل لما القطع قليلة والنقلات محدودة. لكن في المواقف المفتوحة بقطع كتير، الحساب بيبقى صعب، والأفضل تلعب على مبادئ: نشاط القطع، أمان الملك، وسيطرة على المركز. الأرقام بتديك اتجاه، لكنها مش بديل عن تقييم الموقف.</p>
+
+<div class="enc-ex" data-exercise="2">
+<h3>التمرين 2</h3>
+<p class="enc-p">هل الوزير الأسود محمي؟ وما النقلة التي يأخذ بها الحصان هذا الوزير؟</p>
+<div class="board-wrap"><div class="board" role="img" dir="ltr" data-no-ar-num data-fen="4k3/8/8/3q4/8/2N5/8/4K3 w - - 0 1" data-verify="fen" data-claim-san="Nxd5" data-claim-status="play" aria-label="وزير بلا حماية. الدور على الأبيض."></div></div>
+<p class="enc-cap"><span class="enc-turn">الدور على الأبيض.</span></p>
 </div>
-<div class="enc-sec">
-<h2>9. تمرين أخير: قيّم موقفك في عشر ثواني</h2>
-<p class="enc-p">في أي موقف، عدّ القطع: مين عنده فيلين؟ مين عنده حصان على مربع قوي؟ مين عنده رخ على ملف مفتوح؟ الإجابات دي بتديك صورة أسرع وأدق من حساب كل تبادل على حدة، وبتوريك على أي جناح تلعب.</p>
-<p class="enc-p">ولو لقيت نفسك بتحسب أكتر من دقيقة في موقف عادي، يبقى الحساب مش هيفيدك أكتر: العب على المبادئ، وسجّل الموقف وارجعله بعد المباراة بالتحليل.</p>
+
+<div class="enc-ex" data-exercise="3">
+<h3>التمرين 3</h3>
+<p class="enc-p">البيدق يهاجم الوزير. ما نقلة الأخذ؟ وهل البيدق أرخص من الوزير؟</p>
+<div class="board-wrap"><div class="board" role="img" dir="ltr" data-no-ar-num data-fen="4k3/8/8/3q4/4P3/8/8/4K3 w - - 0 1" data-verify="fen" data-claim-san="exd5" data-claim-status="play" aria-label="بيدق ضد وزير. الدور على الأبيض."></div></div>
+<p class="enc-cap"><span class="enc-turn">الدور على الأبيض.</span></p>
 </div>
-<div class="enc-sec"><h2>أخطاء المبتدئين الشائعة</h2>
-<p class="enc-p"><b>1. تبديل القطع من غير سبب.</b> المبتدئ بيبدّل عشان «يخفف الرقعة» أو «يبقى في أمان». النتيجة: بيوصل لنهاية وهو مش عارف يلعبها، أو بيسيب للخصم قطعة أقوى. التبادل لازم يكون له هدف: تحسين بنية، أو تخفيف هجوم، أو تبسيط وانت متقدم.</p>
-<p class="enc-p"><b>2. حساب التبادل بالعدد مش بالقيمة.</b> «عندي قطعتين وهو عنده قطعة، أنا كسبان». لأ. حصانين (6) مش أقوى من رخ (5) بالضرورة، ووزير (9) أقوى من رخ وفيل (8). احسب القيم.</p>
-<p class="enc-p"><b>3. إهمال البيدق المار في النهاية.</b> لاعب بيبدّل قطعة ببيدق مار قريب من الترقية ويفتكر إنه كسبان، وبعد نقلتين البيدق بيترقى ويقلب المباراة. البيدق المار على السادس أو السابع بيستاهل أكتر من قيمته الرقمية.</p>
+
+<div class="enc-ex" data-exercise="4">
+<h3>التمرين 4</h3>
+<p class="enc-p">الحصان يأخذ الوزير، والبيدق يرد. ماذا يبقى لكل طرف من هاتين القطعتين بعد <bdi class="mv" dir="ltr">Nxd5 cxd5</bdi>؟ ومن ربح بالميزان؟</p>
+<div class="board-wrap"><div class="board" role="img" dir="ltr" data-no-ar-num data-fen="4k3/8/2p5/3q4/8/2N5/8/4K3 w - - 0 1" data-verify="fen" data-claim-san="Nxd5" data-claim-status="play" aria-label="وزير محمي. الدور على الأبيض."></div></div>
+<p class="enc-cap"><span class="enc-turn">الدور على الأبيض.</span></p>
 </div>
-<div class="enc-sec"><h2>تمارين</h2>
-<div class="enc-q"><p><b>تمرين 1.</b> خدت رخ وخسرت فيل. إيه صافي التبادل؟</p>
-<details><summary>الجواب</summary><p>كسبت 2. الرخ = 5 والفيل = 3، فالصافي لصالحك +2.</p></details></div>
-<div class="enc-q"><p><b>تمرين 2.</b> خدت وزير وخسرت رخ وفيل. هل التبادل كسبان ليك؟</p>
-<details><summary>الجواب</summary><p>لأ. الوزير = 9، والرخ + الفيل = 8، فخسرت 1. الفرق صغير لكنه مش لصالحك.</p></details></div>
-<div class="enc-q"><p><b>تمرين 3.</b> فيه تبادل قدامك: تاخد حصان (3) وتخسر رخ (5). تعملها؟</p>
-<details><summary>الجواب</summary><p>لأ، إلا لو التبادل بيعمل مات أو بيكسب تعادل مستحيل. 5 مقابل 3 خسارة 2، والخسارة دي بتفرق في النهاية.</p></details></div>
-<div class="enc-q"><p><b>تمرين 4.</b> رخك واقف في ملف مقفول ورا بيادقك من أول المباراة. قيمته الحقيقية إيه؟</p>
-<details><summary>الجواب</summary><p>أقل من 5 بكتير، لأنه مش قادر يشتغل. الحل: افتح الملف، أو حرّك الرخ لملف مفتوح أو لصف تالت/سابع.</p></details></div>
-<div class="enc-q"><p><b>تمرين 5.</b> إيه أقوى: وزير ولا رخين؟ وليه؟</p>
-<details><summary>الجواب</summary><p>رخين في أغلب المواقف (10 مقابل 9)، والأهم إنهم بيحموا بعض. لكن لو الملك مكشوف والوزير بيدي كشات متتالية، الوزير بيكسب.</p></details></div>
-<div class="enc-q"><p><b>تمرين 6.</b> سلسلة: انت بتاخد حصان (3)، الخصم بياخد فيل (3)، وانت بتاخد رخ (5). إيه صافي النتيجة؟</p>
-<details><summary>الجواب</summary><p>+5 لصالحك: خدت 3+5=8 وخسرت 3. الصافي 8-3=5.</p></details></div>
-<div class="enc-q"><p><b>تمرين 7.</b> إمتى البيدق الزيادة في النهاية يبقى أهم من قطعة؟</p>
-<details><summary>الجواب</summary><p>لما يكون بيدق مار على الصف السادس أو السابع وقريب من الترقية، أو لما تكون النهاية ملك وبيدق ضد ملك. ساعتها قيمته الحقيقية أعلى من قيمته الرقمية (1).</p></details></div>
-<div class="enc-q"><p><b>تمرين 8.</b> ليه الحصان بيساوي الفيل في الافتتاح وأقل منه في النهاية؟</p>
-<details><summary>الجواب</summary><p>في الافتتاح الرقعة مزحومة، والحصان بينط فوق القطع فيبقى فعّال. في النهاية الرقعة فاضية، والفيل بيغطي مسافات طويلة على لون واحد بسرعة، فبيبقى أقوى.</p></details></div>
-<div class="enc-q"><p><b>تمرين 9.</b> إيه أسرع طريقة تتعود بيها على حساب القيم في المباراة؟</p>
-<details><summary>الجواب</summary><p>قول القيمة بصوت واطي قبل كل أخذ: «باخد 3 وبدّي 3، يبقى متساوي» أو «باخد 5 وبدّي 3، يبقى كسبان 2». التكرار بيخلي الحساب تلقائي مع الوقت.</p></details></div>
+
+<div class="enc-ex" data-exercise="5">
+<h3>التمرين 5</h3>
+<p class="enc-p">هل يصح أن يأخذ الرخ الفيل بالنقلة <bdi class="mv" dir="ltr">Rxa4</bdi>؟ احسب الرد <bdi class="mv" dir="ltr">bxa4</bdi>.</p>
+<div class="board-wrap"><div class="board" role="img" dir="ltr" data-no-ar-num data-fen="4k3/8/8/1p6/b7/8/8/R3K3 w - - 0 1" data-verify="fen" data-claim-san="Rxa4" data-claim-status="play" aria-label="رخ وفيل محمي. الدور على الأبيض."></div></div>
+<p class="enc-cap"><span class="enc-turn">الدور على الأبيض.</span></p>
 </div>
+
+<div class="enc-ex" data-exercise="6">
+<h3>التمرين 6</h3>
+<p class="enc-p">رخ أسود على <bdi class="mv" dir="ltr">d2</bdi> بلا حماية. اذكر نقلتين قانونيتين تأخذان هذا الرخ.</p>
+<div class="board-wrap"><div class="board" role="img" dir="ltr" data-no-ar-num data-fen="4k3/8/8/8/8/8/3r4/3RK3 w - - 0 1" data-verify="fen" data-claim-san="Rxd2" data-claim-status="play" aria-label="رخ أسود بلا حماية. الدور على الأبيض."></div></div>
+<p class="enc-cap"><span class="enc-turn">الدور على الأبيض.</span></p>
+</div>
+
+<div class="enc-ex" data-exercise="7">
+<h3>التمرين 7</h3>
+<p class="enc-p">لماذا قد يقبل لاعب خسارة وحدات إذا كانت النتيجة كش مات؟</p>
+</div>
+</div>
+
+<div class="enc-sec enc-key">
+<h2>مفتاح الأجوبة</h2>
+<p class="enc-p">القيم هنا هي القيم التعليمية المعتادة، والحكم النهائي ينظر أيضًا إلى قانونية النقلة.</p>
+<details data-answer="1">
+<summary>جواب التمرين 1</summary>
+<p>البيدق 1، والحصان 3، والفيل 3، والرخ 5، والوزير 9. الملك لا يدخل السلم لأن كش مات عليه ينهي المباراة، وهو لا يُؤخذ أخذ القطع الأخرى.</p>
+</details>
+<details data-answer="2" data-check-fen="4k3/8/8/3q4/8/2N5/8/4K3 w - - 0 1" data-san="Nxd5" data-claim-status="play">
+<summary>جواب التمرين 2</summary>
+<p>الوزير غير محمي. النقلة <bdi class="mv" dir="ltr">Nxd5</bdi> تأخذ الوزير، ولا يملك الأسود ردًا يسترد به القطعة في هذا الموقف.</p>
+</details>
+<details data-answer="3" data-check-fen="4k3/8/8/3q4/4P3/8/8/4K3 w - - 0 1" data-san="exd5" data-claim-status="play">
+<summary>جواب التمرين 3</summary>
+<p>النقلة <bdi class="mv" dir="ltr">exd5</bdi>. البيدق وحدة، والوزير تسع، والوزير غير محمي، فالأخذ رابح.</p>
+</details>
+<details data-answer="4" data-check-fen="4k3/8/2p5/3q4/8/2N5/8/4K3 w - - 0 1" data-san="Nxd5" data-claim-status="play">
+<summary>جواب التمرين 4</summary>
+<p>بعد <bdi class="mv" dir="ltr">Nxd5 cxd5</bdi> يختفي الوزير والحصان، ويقف البيدق الأسود على <bdi class="mv" dir="ltr">d5</bdi>. الأبيض خسر حصانًا وأخذ وزيرًا، فالميزان في صالحه.</p>
+</details>
+<details data-answer="5" data-check-fen="4k3/8/8/1p6/b7/8/8/R3K3 w - - 0 1" data-san="Rxa4" data-claim-status="play">
+<summary>جواب التمرين 5</summary>
+<p>النقلة <bdi class="mv" dir="ltr">Rxa4</bdi> قانونية، لكنها خاسرة بعد <bdi class="mv" dir="ltr">bxa4</bdi>. الرخ خمس والفيل ثلاث، والبيدق يسترد الرخ.</p>
+</details>
+<details data-answer="6" data-check-fen="4k3/8/8/8/8/8/3r4/3RK3 w - - 0 1" data-san="Rxd2" data-claim-status="play">
+<summary>جواب التمرين 6</summary>
+<p>النقلتان <bdi class="mv" dir="ltr">Rxd2</bdi> و<bdi class="mv" dir="ltr">Kxd2</bdi>. الرخ الأسود غير محمي، والملك الأبيض ملاصق له فيستطيع أخذه أيضًا.</p>
+</details>
+<details data-answer="7">
+<summary>جواب التمرين 7</summary>
+<p>لأن كش مات ينهي المباراة. الوحدات مهمة ما دامت المباراة مستمرة، أما المات فيسبق حساب الرخ والوزير.</p>
+</details>
+</div>
+
 <div class="enc-sec enc-rel"><h2>مواضيع قريبة</h2><ul style="list-style:none;padding:0;margin:0;display:grid;gap:10px">
-<li style="margin:0"><a href="/encyclopedia/trading-pieces" style="color:inherit;text-decoration:none;border-bottom:1px solid rgba(224,181,82,.35)">الدرس 7: التبادل — إمتى تبدّل وإمتى ترفض</a></li>
+<li style="margin:0"><a href="/encyclopedia/trading-pieces" style="color:inherit;text-decoration:none;border-bottom:1px solid rgba(224,181,82,.35)">الدرس 7: مبادئ التبادل</a></li>
 <li style="margin:0"><a href="/encyclopedia/board-and-pieces" style="color:inherit;text-decoration:none;border-bottom:1px solid rgba(224,181,82,.35)">الدرس 1: الرقعة والقطع</a></li>
 <li style="margin:0"><a href="/encyclopedia/notation" style="color:inherit;text-decoration:none;border-bottom:1px solid rgba(224,181,82,.35)">الدرس 4: تسجيل النقلات وقراءة المباريات</a></li>
 <li style="margin:0"><a href="/encyclopedia/draws-and-rules" style="color:inherit;text-decoration:none;border-bottom:1px solid rgba(224,181,82,.35)">الدرس 3: التعادل وقواعد المباراة</a></li>
@@ -573,7 +442,7 @@ if(l&&l!=='en'&&onEn&&p.indexOf('/en/encyclopedia')===0){location.replace(p.repl
 <nav class="lesson-nav" aria-label="التنقل بين الدروس">
 <a class="ln-prev" href="/encyclopedia/notation"><span class="ln-dir" aria-hidden="true">→</span> <span class="ln-lbl">الدرس 4</span> <span class="ln-title">تسجيل النقلات وقراءة المباريات</span></a>
 <a class="ln-up" href="/encyclopedia/#vol-1">كل دروس الأساسيات</a>
-<a class="ln-next" href="/encyclopedia/thinking-checklist"><span class="ln-lbl">الدرس 6</span> <span class="ln-title">إزاي تفكر في نقلة: قائمة الفحص</span> <span class="ln-dir" aria-hidden="true">←</span></a>
+<a class="ln-next" href="/encyclopedia/thinking-checklist"><span class="ln-lbl">الدرس 6</span> <span class="ln-title">منهج التفكير قبل النقلة</span> <span class="ln-dir" aria-hidden="true">←</span></a>
 </nav>
 <p class="enc-by">موسوعة الشطرنج. المحتوى أصلي مكتوب لهذا الموقع، وجميع حقوقه محفوظة.</p>
 </div>
@@ -656,7 +525,7 @@ upd();});
 <script src="/update.js?v=298" defer></script>
 
 <script>(function(){
-var ORDER=[["board-and-pieces","الرقعة والقطع"],["check-mate-castling","الكش والمات والتبييت"],["draws-and-rules","التعادل وقواعد المباراة"],["notation","تسجيل النقلات"],["piece-values","قيمة القطع"],["thinking-checklist","إزاي تفكر في نقلة"],["trading-pieces","التبادل"],["full-game","مباراة كاملة"],["world-championship","تاريخ بطولة العالم"],["opening-principles","مبادئ الافتتاح"],["open-games","الافتتاحيات المفتوحة"],["semi-open","الصقلية ونصف المفتوحة"],["closed-openings","المواقف المغلقة"],["traps","الأفخاخ المشهورة"],["opening-mistakes","أخطاء الافتتاح"],["repertoire","بناء مجموعة افتتاحيات"],["tactics-fork-pin","الشوكة والتثبيت"],["sacrifices","التضحيات"],["pawns","البيادق والبنية"],["open-files","العمود المفتوح"],["bishop-pair","زوج الأسقفة"],["king-attack","الهجوم على الملك"],["outpost","المربع الأمامي"]];
+var ORDER=[["board-and-pieces","الرقعة والقطع"],["check-mate-castling","الكش والمات والتبييت"],["draws-and-rules","التعادل وقواعد المباراة"],["notation","تسجيل النقلات"],["piece-values","قيمة القطع"],["thinking-checklist","منهج التفكير قبل النقلة"],["trading-pieces","التبادل"],["full-game","مباراة كاملة"],["world-championship","تاريخ بطولة العالم"],["opening-principles","مبادئ الافتتاح"],["open-games","الافتتاحيات المفتوحة"],["semi-open","الصقلية ونصف المفتوحة"],["closed-openings","المواقف المغلقة"],["traps","الأفخاخ المشهورة"],["opening-mistakes","أخطاء الافتتاح"],["repertoire","بناء مجموعة افتتاحيات"],["tactics-fork-pin","الشوكة والتثبيت"],["sacrifices","التضحيات"],["pawns","البيادق والبنية"],["open-files","العمود المفتوح"],["bishop-pair","زوج الأسقفة"],["king-attack","الهجوم على الملك"],["outpost","المربع الأمامي"]];
 var wrap=document.querySelector('.enc-wrap'); if(!wrap) return;
 var slug=(location.pathname.split('/').pop()||'').replace('.html','');
 // فهرس جانبي
@@ -688,5 +557,6 @@ wrap.appendChild(ask);
 })();</script>
   <script src="/sami-colors.js?v=94" data-site="shatranj" data-name="موسوعة الشطرنج" data-icon="/brand/shatranj-v1/header.webp" defer></script>
 <script src="/sami-color-icon.js?v=4" defer></script>
+<script src="/fresh-check.js" defer></script>
 </body>
 </html>
