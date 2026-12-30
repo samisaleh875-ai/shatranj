@@ -7,7 +7,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
-  loadEngine, validateFen, statusOf, applySan, playLine, fenOf, findSan
+  loadEngine, validateFen, statusOf, applySan, playLine, fenOf, findSan, moveToSan
 } from './lib-chess-san.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -159,6 +159,35 @@ for (const rel of LESSONS) {
   }
 
   if (lesson.diagrams < 3) fail(rel, 'need at least 3 board diagrams, found ' + lesson.diagrams);
+
+  const mateExercises = [];
+  const exercises = [...html.matchAll(/<div class="enc-ex" data-exercise="(\d+)">([\s\S]*?)<\/div>\s*<\/div>/g)];
+  for (const ex of exercises) {
+    const id = ex[1];
+    const block = ex[2];
+    const fen = (block.match(/data-fen="([^"]+)"/) || [])[1];
+    if (!fen) continue;
+    const asksMate = /مات/.test(block);
+    if (!asksMate) continue;
+    const pos = C.parseFEN(fen);
+    const legal = C.legalMoves(pos);
+    const mates = legal
+      .filter(m => statusOf(C, C.makeMove(pos, m)) === 'mate')
+      .map(m => moveToSan(C, pos, m, legal))
+      .sort();
+    const answer = (html.match(new RegExp('<details data-answer="' + id + '"[\\s\\S]*?<\\/details>')) || [])[0] || '';
+    const answerText = answer.replace(/<[^>]+>/g, ' ');
+    const missing = mates.filter(san => !answerText.includes(san));
+    const item = { exercise: Number(id), fen, mates, missingFromAnswer: missing };
+    mateExercises.push(item);
+    if (mates.length > 1 && missing.length) {
+      fail(rel, 'exercise ' + id + ' has multiple mate-in-1 solutions [' + mates.join(', ') + '] but the answer omits [' + missing.join(', ') + ']');
+    }
+    if (mates.length > 1 && !missing.length) {
+      item.note = 'multiple mate-in-1 solutions, all listed in the answer';
+    }
+  }
+  lesson.mateInOne = mateExercises;
   report.lessons.push(lesson);
 }
 
