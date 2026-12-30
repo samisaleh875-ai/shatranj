@@ -230,6 +230,7 @@ jobs:
         run: |
           set -euo pipefail
           node scripts/test-chess-engine.mjs
+          node scripts/check-book-reply-openings.mjs
           node scripts/test-pwa-config.mjs
           node scripts/test-api-bridge.mjs
           node scripts/audit-routes.mjs

@@ -22,14 +22,8 @@
   }
   function save() { W.storeJsonSet(KEY, state); }
   function parseUci(s) {
-    var out = [], i = 0;
-    s = String(s || '');
-    while (i + 3 < s.length) {
-      var n = (i + 4 < s.length && /[qrbnQRBN]/.test(s.charAt(i + 4))) ? 5 : 4;
-      out.push(s.slice(i, i + n).toLowerCase());
-      i += n;
-    }
-    return out;
+    var parsed = window.BookReplyUci && window.BookReplyUci.parseOpeningLine(C, s);
+    return parsed && parsed.ok ? parsed.moves : [];
   }
   function titleOf(o) { return L(o[3] || o[1], o[1]); }
   function dueNow(card) { return !card.due || card.due <= Date.now(); }
@@ -40,9 +34,16 @@
   }
   function addLine(o, idx) {
     var uci = parseUci(o[2]);
-    if (!uci.length) return;
+    if (!uci.length) {
+      setMsg(L('تعذّر قراءة نقلات هذا الخط.', 'Could not read the moves of this line.'), 'bad');
+      return;
+    }
     var id = o[0] + ':' + idx;
-    if (!state.cards[id]) state.cards[id] = { id: id, eco: o[0], title: titleOf(o), uci: uci, box: 1, due: 0 };
+    if (!state.cards[id]) state.cards[id] = { id: id, eco: o[0], title: titleOf(o), raw: o[2], uci: uci, box: 1, due: 0 };
+    else {
+      state.cards[id].raw = o[2];
+      state.cards[id].uci = uci;
+    }
     save(); paintDue();
     setMsg(L('أُضيف الخط إلى المراجعة.', 'The line was added to review.'), 'good');
   }
@@ -68,7 +69,26 @@
       elHits.appendChild(li);
     });
   }
+  function movesFor(card) {
+    var raw = card.raw;
+    if (!raw && card.id) {
+      var all = window.OPENINGS || [];
+      var idx = parseInt(String(card.id).split(':').pop(), 10);
+      if (all[idx] && all[idx][0] === card.eco) raw = all[idx][2];
+    }
+    if (raw) {
+      var fresh = parseUci(raw);
+      if (fresh.length) {
+        card.raw = raw;
+        card.uci = fresh;
+        save();
+        return fresh;
+      }
+    }
+    return card.uci || [];
+  }
   function startCard(card) {
+    card.uci = movesFor(card);
     var pos = C.parseFEN(C.START);
     var ply = Math.min(card.uci.length - 1, 4 + (card.box || 1));
     if (ply < 0) ply = 0;
