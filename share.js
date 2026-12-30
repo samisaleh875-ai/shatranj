@@ -6,9 +6,19 @@
   'use strict';
 
   function curLang() {
+    var forced = '';
+    try { forced = document.documentElement.getAttribute('data-force-lang') || ''; } catch (e) {}
+    if (forced) return String(forced).toLowerCase().slice(0, 2);
+    var path = location.pathname || '/';
+    if (path === '/shatranj') path = '/';
+    else if (path.indexOf('/shatranj/') === 0) path = path.slice('/shatranj'.length) || '/';
+    if (path === '/en' || path.indexOf('/en/') === 0) return 'en';
+    var doc = '';
+    try { doc = (document.documentElement.getAttribute('lang') || '').slice(0, 2); } catch (e2) {}
+    if (doc === 'en' || doc === 'ar') return doc;
     var l = '';
-    try { if (window.getLang) l = window.getLang(); } catch (e) {}
-    if (!l) { try { l = localStorage.getItem('sc_lang') || ''; } catch (e) {} }
+    try { if (window.getLang) l = window.getLang(); } catch (e3) {}
+    if (!l) { try { l = localStorage.getItem('sc_lang') || ''; } catch (e4) {} }
     if (!l) l = document.documentElement.lang || 'ar';
     return String(l).toLowerCase().slice(0, 2);
   }

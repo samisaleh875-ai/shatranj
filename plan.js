@@ -3,9 +3,19 @@
   'use strict';
   var $ = function (id) { return document.getElementById(id); };
   if (!$('plDays')) return;
-  var EN = (document.documentElement.getAttribute('data-force-lang') === 'en') || /^\/en(\/|$)/.test(location.pathname);
+  var EN = (document.documentElement.getAttribute('data-force-lang') === 'en') || /^\/(?:shatranj\/)?en(\/|$)/.test(location.pathname);
   function L(ar, en) { return EN ? en : ar; }
-  function U(u) { return EN ? '/en' + u : u; }
+  function siteRoot() {
+    var p = location.pathname || '/';
+    if (p === '/shatranj' || p.indexOf('/shatranj/') === 0) return '/shatranj';
+    return '';
+  }
+  function U(u) {
+    var path = u || '/';
+    if (path === '/shatranj' || path.indexOf('/shatranj/') === 0) path = path.slice('/shatranj'.length) || '/';
+    if (path.charAt(0) !== '/') path = '/' + path;
+    return siteRoot() + (EN ? '/en' : '') + path;
+  }
 
   var LEVELS = {
     beginner: { ar: 'مبتدئ', en: 'Beginner', w: { tac: 0.35, end: 0.20, opn: 0.15, play: 0.30 } },

@@ -10,7 +10,7 @@
   var items = DATA.items || [];
   if (!items.length) return;
 
-  var ENPAGE = (document.documentElement.lang === 'en') || /^\/en(\/|$)/.test(location.pathname);
+  var ENPAGE = (document.documentElement.lang === 'en') || /^\/(?:shatranj\/)?en(\/|$)/.test(location.pathname);
   var FALL_EN = {pc_pick:'Tap one of your pieces, then tap the square you want to move it to.',pc_ok:'Yes, that is the champion\u2019s move.',pc_bad:'Not the champion\u2019s move. Look at the position again and try.',pc_hint:'Hint',pc_after:'What happened next'};
   var FALL_AR = {pc_pick:"اضغط على قطعة من قطعك، وبعدين اضغط على المربع اللي عايز تنقلها فيه.",pc_ok:"أيوه، دي نقلة البطل.",pc_bad:"دي مش نقلة البطل. بص في الموقف تاني وجرّب.",pc_hint:"مساعدة",pc_after:"اللي حصل بعدها"};
   var FALL = ENPAGE ? FALL_EN : FALL_AR;

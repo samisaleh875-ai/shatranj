@@ -8,7 +8,7 @@
   var KEY = 'm3solved';
   var pos, puz, n, selected = null, targets = [], last = null, locked = false, wrong = 0, dayKey = null, pendingPromo = null;
 
-  var EN = (document.documentElement.lang === 'en') || /^\/en(\/|$)/.test(location.pathname);
+  var EN = (document.documentElement.lang === 'en') || /^\/(?:shatranj\/)?en(\/|$)/.test(location.pathname);
   function t(ar, en) { return EN ? en : ar; }
   function ymd(d) { return d.getFullYear() * 10000 + (d.getMonth() + 1) * 100 + d.getDate(); }
   function dayNum(d) { return Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 86400000); }

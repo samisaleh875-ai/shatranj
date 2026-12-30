@@ -21,7 +21,7 @@
     return wrap;
   }
 
-  var EN = (document.documentElement.lang === 'en') || /^\/en(\/|$)/.test(location.pathname);
+  var EN = (document.documentElement.lang === 'en') || /^\/(?:shatranj\/)?en(\/|$)/.test(location.pathname);
   function card(t) {
     var c = el('article', 'card term');
     var h = el('h3');

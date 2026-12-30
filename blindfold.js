@@ -2,7 +2,7 @@
 (function () {
   'use strict';
   var C = window.Chess;
-  var EN = (document.documentElement.lang === 'en') || /^\/en(\/|$)/.test(location.pathname);
+  var EN = (document.documentElement.lang === 'en') || /^\/(?:shatranj\/)?en(\/|$)/.test(location.pathname);
   function T(ar, en) { return EN ? en : ar; }
   var KEY = 'sc.blindfold.v1';
   var FILES = 'abcdefgh';

@@ -6,7 +6,7 @@
   var DATA_SRC = '/rated-puzzles.js';
   var root = document.getElementById('board') ? document.querySelector('main') : null;
   if (!root || !window.Chess) return;
-  var EN = (document.documentElement.getAttribute('data-force-lang') === 'en') || /^\/en(\/|$)/.test(location.pathname);
+  var EN = (document.documentElement.getAttribute('data-force-lang') === 'en') || /^\/(?:shatranj\/)?en(\/|$)/.test(location.pathname);
   function L(ar, en) { return EN ? en : ar; }
 
   var elR = document.getElementById('ptrRating');

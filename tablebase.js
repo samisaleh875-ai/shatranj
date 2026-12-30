@@ -2,7 +2,7 @@
 (function () {
   'use strict';
   var API = 'https://tablebase.lichess.ovh/standard';
-  var EN = (document.documentElement.lang === 'en') || /^\/en(\/|$)/.test(location.pathname);
+  var EN = (document.documentElement.lang === 'en') || /^\/(?:shatranj\/)?en(\/|$)/.test(location.pathname);
   function T(ar, en) { return EN ? ar === null ? en : en : ar; }
   var cache = {};
 

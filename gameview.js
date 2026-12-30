@@ -7,9 +7,17 @@
   var DATA;
   try { DATA = JSON.parse(dataEl.textContent); } catch (e) { return; }
 
+  var EN = (document.documentElement.getAttribute('data-force-lang') === 'en') || ((document.documentElement.lang || '').slice(0, 2) === 'en') || /^\/(?:shatranj\/)?en(\/|$)/.test(location.pathname);
+  var ENFB = {
+    gv_hint_start: 'Press Next or Play to start the game.',
+    gv_hint_mid: 'Continue move by move. The note appears here.',
+    gv_move: 'Move {n} of {t}',
+    gv_play: '▶ Play'
+  };
   function T(k, fb) {
     var f = window.T;
     if (f) { var v = f(k); if (v && v !== k) return v; }
+    if (EN && ENFB[k]) return ENFB[k];
     return fb;
   }
   function validFen(fen) {

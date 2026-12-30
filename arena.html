@@ -9,17 +9,103 @@
 <link rel="canonical" href="https://mawso3at-alshatranj.pages.dev/arena">
 <meta name="theme-color" content="#0a171d">
 <link rel="icon" href="/brand/shatranj-v1/favicon.ico?v=2" sizes="16x16 32x32 48x48 64x64"><link rel="icon" type="image/png" sizes="192x192" href="/brand/shatranj-v1/icon-192.png?v=2">
-<link rel="stylesheet" href="/style.css?v=20261230b">
-<script>try{var _k='sami.a11y.v1';if(!localStorage.getItem(_k)){var f=parseInt(localStorage.getItem('sc_fs')||'0',10)||0;var c=localStorage.getItem('sc_hc')==='1';if(f||c){localStorage.setItem(_k,JSON.stringify({index:Math.min(6,f+1),contrast:c}));}}var _t=localStorage.getItem('sc_theme');if((_t==='light'||_t==='dark')&&!localStorage.getItem('sh_theme')){localStorage.setItem('sh_theme',JSON.stringify(_t));}}catch(e){}</script><script src="/colors-bridge.js?v=20261230d"></script><script defer src="/sami-a11y.js?v=3.0" data-mount="accessibility-slot" data-side="start"></script>
+<link rel="stylesheet" href="/style.css?v=20261230e">
+<script>try{var _k='sami.a11y.v1';if(!localStorage.getItem(_k)){var f=parseInt(localStorage.getItem('sc_fs')||'0',10)||0;var c=localStorage.getItem('sc_hc')==='1';if(f||c){localStorage.setItem(_k,JSON.stringify({index:Math.min(6,f+1),contrast:c}));}}var _t=localStorage.getItem('sc_theme');if((_t==='light'||_t==='dark')&&!localStorage.getItem('sh_theme')){localStorage.setItem('sh_theme',JSON.stringify(_t));}}catch(e){}</script><script src="/colors-bridge.js?v=20261230e"></script><script defer src="/sami-a11y.js?v=3.0" data-mount="accessibility-slot" data-side="start"></script>
 
 <link rel="stylesheet" href="/sami-color-icon.css?v=3">
+<link rel="stylesheet" href="/navgroups.css?v=20261230e">
 </head>
 <body data-page="live">
+<a class="skip" href="#main" data-i18n="skip">تخطَّ إلى المحتوى</a>
+
+<header class="site">
+  <div class="wrap">
+    <div class="bar">
+      <a class="brand" href="/">
+        <img class="logo" src="/brand/shatranj-v1/header.webp" alt="" width="34" height="34" decoding="async">
+        <span data-i18n="brand">موسوعة الشطرنج</span>
+      </a>
+      <div class="spacer"></div>
+      <a class="themebtn apk-hdr" id="apkHdr" href="/download/latest.apk" download data-i18n-aria="apk_btn" aria-label="تحميل التطبيق (APK)" title="تحميل التطبيق (APK) — الإصدار 1.28.1 · 3.8 ميجا"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v10"/><path d="M8 11l4 4 4-4"/><path d="M5 19h14"/></svg><span class="apk-hdr-t">تحميل</span></a><a class="themebtn ac-hdr" href="/account" data-i18n-aria="nav_account" aria-label="حسابي"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8.5" r="4"/><path d="M4.5 20c.9-3.6 4-5.5 7.5-5.5s6.6 1.9 7.5 5.5"/></svg></a>
+      <span id="accessibility-slot"></span><span class="langwrap" style="display:inline-flex;align-items:center;gap:4px"><select id="lang" class="langsel" data-i18n-aria="lang_aria" aria-label="اللغة"></select><span id="colorsSlot" class="colorslot"></span><div class="sc-wrap"><button class="sc-btn" type="button" aria-label="تغيير الألوان"></button></div></span>
+    </div>
+    <nav class="main" data-i18n-aria="menu" aria-label="القائمة">
+<div class="navhome"><a href="/" data-page="index" data-i18n="nav_home">الرئيسية</a></div>
+<div class="navhome"><a href="/mystats" data-page="mystats" data-i18n="nav_mystats">إحصائياتي</a></div>
+<div class="navg" data-navgrp="play">
+<button type="button" class="navg-b" data-navg="play" data-i18n="navg_play" aria-expanded="false">شطرنج برو</button>
+<div class="navg-list">
+<a href="/pro" data-page="pro" data-i18n="nav_pro">قسم شطرنج برو</a>
+<a href="/#play" data-page="play" data-i18n="nav_play">العب</a>
+<a href="/replay" data-page="replay" data-i18n="nav_replay">مشغّل الأدوار</a>
+<a href="/games" data-page="games" data-i18n="nav_games">ألعاب</a>
+<a href="/duel" data-page="duel" data-i18n="nav_duel">لاعب ضد لاعب</a>
+<a href="/speed" data-page="speed" data-i18n="nav_speed">مسابقة السرعة</a>
+<a href="/rush" data-page="rush" data-i18n="nav_rush">تحدي الدقيقة</a>
+<a href="/impossible" data-page="impossible" data-i18n="nav_impossible">موقف مستحيل</a>
+<a href="/level" data-page="level" data-i18n="nav_level">مستواي</a>
+</div></div>
+<div class="navg" data-navgrp="puzzles">
+<button type="button" class="navg-b" data-navg="puzzles" data-i18n="navg_puzzles" aria-expanded="false">الألغاز</button>
+<div class="navg-list">
+<a href="/tactics" data-page="tactics" data-i18n="nav_tactics">تكتيكات الأبطال</a>
+<a href="/mate3" data-page="mate3" data-i18n="nav_mate3">كش مات في 3</a>
+<a href="/coords" data-page="coords" data-i18n="nav_coords">مدرّب الإحداثيات</a>
+<a href="/quiz" data-page="quiz" data-i18n="nav_quiz">اختبار القطع</a>
+<a href="/puzzles" data-page="puzzles" data-i18n="nav_puzzles">ألغاز</a><a href="/levels" data-page="levels" data-i18n="nav_levels">مستويات الألغاز</a><a href="/daily" data-page="daily" data-i18n="nav_daily">تحدي اليوم</a>
+<a href="/opening-quiz" data-page="opening-quiz" data-i18n="nav_oquiz">خمّن الافتتاح</a>
+</div></div>
+<div class="navg" data-navgrp="learn">
+<button type="button" class="navg-b" data-navg="learn" data-i18n="navg_learn" aria-expanded="false">التعلّم</button>
+<div class="navg-list">
+<a href="/rules" data-page="rules" data-i18n="nav_rules">قواعد</a>
+<a href="/mistakes" data-page="mistakes" data-i18n="nav_mistakes">أخطاء شائعة</a>
+<a href="/museum" data-page="museum" data-i18n="nav_museum">المتحف</a>
+<a href="/opening-tree" data-page="opening-tree" data-i18n="nav_opening_tree">شجرة الافتتاحيات</a>
+<a href="/openings" data-page="openings" data-i18n="nav_openings">موسوعة الافتتاحيات</a><a href="/opening-explorer" data-page="opening-explorer" data-i18n="nav_opening_explorer">عارض الافتتاحيات</a><a href="/puzzle-trainer" data-page="puzzle-trainer" data-i18n="nav_puzzle_trainer">مدرب الألغاز</a>
+<a href="/coach" data-page="coach" data-i18n="nav_coach">المدرّب</a>
+<a href="/endgames" data-page="endgames" data-i18n="nav_endgames">النهايات</a>
+<a href="/encyclopedia/" data-page="enc" data-i18n="nav_enc">الموسوعة</a>
+<a href="/glossary" data-page="glossary" data-i18n="nav_glossary">مصطلحات</a>
+<a href="/videos" data-page="videos" data-i18n="nav_videos">دروس فيديو</a>
+</div></div>
+<div class="navg" data-navgrp="watch">
+<button type="button" class="navg-b" data-navg="watch" data-i18n="navg_watch" aria-expanded="false">المتابعة</button>
+<div class="navg-list">
+<a href="/news" data-page="news" data-i18n="nav_news">أخبار</a>
+<a href="/history" data-page="history" data-i18n="nav_history">تاريخ</a>
+<a href="/champions" data-page="champions" data-i18n="nav_champions">أبطال</a>
+<a href="/legends" data-page="legends" data-i18n="nav_legends">أسطورية</a>
+<a href="/tournaments" data-page="tournaments" data-i18n="nav_tournaments">البطولات</a>
+<a href="/channels" data-page="channels" data-i18n="nav_channels">قنوات</a>
+<a href="/videos" data-page="videos" data-i18n="nav_videos">دروس فيديو</a>
+</div></div>
+<div class="navg" data-navgrp="tools">
+<button type="button" class="navg-b" data-navg="tools" data-i18n="navg_tools" aria-expanded="false">الأدوات</button>
+<div class="navg-list">
+<a href="/tools" data-page="tools" data-i18n="nav_tools">كل الأدوات</a>
+<a href="/wallpapers" data-page="wallpapers" data-i18n="nav_wallpapers">خلفيات</a>
+<a href="/analyze" data-page="analyze" data-i18n="nav_analyze">تحليل</a>
+<a href="/game-review" data-page="game-review" data-i18n="nav_review">مراجعة مباراة</a>
+<a href="/leaderboard" data-page="leaderboard" data-i18n="nav_leaderboard">لوحة الصدارة</a>
+<a href="/download" data-page="download" data-i18n="nav_download">تحميل التطبيق</a>
+<a href="/feedback" data-page="feedback" data-i18n="nav_feedback">آراء واقتراحات</a>
+</div></div>
+<div class="navg" data-navgrp="account">
+<button type="button" class="navg-b" data-navg="account" data-i18n="navg_account" aria-expanded="false">الحساب</button>
+<div class="navg-list">
+<a href="/account" data-page="account" data-i18n="nav_account">حسابي</a>
+<a href="/vip" data-page="vip" data-i18n="nav_vip">VIP</a>
+<a href="/mystats" data-page="mystats" data-i18n="nav_mystats">إحصائياتي</a>
+</div></div>
+    </nav>
+  </div>
+</header>
+
 <main id="main" dir="rtl">
 <div class="wrap">
   <p class="small muted"><a href="/">← الرئيسية</a> · <a href="/lobby">اللوبي</a></p>
   <h1>أرينا الشطرنج</h1>
-<div class="sc-inline-row"><div class="sc-wrap"><button class="sc-btn" type="button" aria-label="تغيير الألوان"></button></div></div>
   <p class="lead">بطولة كل ساعتين، ٣ دقايق + ٢، مدتها ساعة. ادخل، والسيرفر يزوّجك مع أقرب لاعب في النقط. كل مباراة بتنتهي بتلاقي نفسك في مباراة تانية لحد ما الوقت يخلص.</p>
   <div id="arRoot"><p class="small muted">بنجيب حالة البطولة…</p></div>
 </div>
@@ -33,5 +119,7 @@
 <script src="/busy.js?v=2" defer></script>
   <script src="/sami-colors.js?v=94" data-site="shatranj" data-name="موسوعة الشطرنج" data-icon="/brand/shatranj-v1/header.webp" defer></script>
 <script src="/sami-color-icon.js?v=4" defer></script>
+<script defer src="/app.js?v=20261230e"></script><script defer src="/pagelang.js?v=20261230e"></script>
+<script src="/navgroups.js?v=20261230e" defer></script>
 </body>
 </html>

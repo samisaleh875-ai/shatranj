@@ -577,9 +577,19 @@ var COACH={"المدرّب العربي": "The Arabic coach", "خلصت": "Done"
   var orig = [];   /* [{node, text}] */
   var busy = false;
 
+  function pageIsEnglish() {
+    try {
+      if (document.documentElement.getAttribute('data-force-lang') === 'en') return true;
+      if ((document.documentElement.getAttribute('lang') || '').slice(0, 2) === 'en') return true;
+      var path = location.pathname || '/';
+      if (path === '/shatranj') path = '/';
+      else if (path.indexOf('/shatranj/') === 0) path = path.slice('/shatranj'.length) || '/';
+      if (path === '/en' || path.indexOf('/en/') === 0) return true;
+    } catch (e) {}
+    return typeof window.getLang === 'function' && window.getLang() === 'en';
+  }
   function apply() {
-    if (typeof window.getLang !== 'function') return;
-    var en = window.getLang() === 'en';
+    var en = pageIsEnglish();
     if (!en) {
       for (var i = 0; i < orig.length; i++) {
         try { orig[i].node.nodeValue = orig[i].text; } catch (e) {}
@@ -616,19 +626,20 @@ var COACH={"المدرّب العربي": "The Arabic coach", "خلصت": "Done"
     setTimeout(function () { busy = false; try { apply(); } catch (e) {} }, 30);
   };
 
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', function () { setTimeout(apply, 60); });
-  } else {
-    setTimeout(apply, 60);
-  }
+  function startApply() { setTimeout(apply, 60); setTimeout(apply, 400); }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', startApply);
+  else startApply();
+  window.addEventListener('load', function () { setTimeout(apply, 80); });
   /* المحتوى اللي بيتولد بعد كده (كتب، أخبار، نهايات، ألعاب) */
   var t = null;
-  document.addEventListener('DOMContentLoaded', function () {
-    if (!window.MutationObserver) return;
+  function watch() {
+    if (!window.MutationObserver || !document.body) return;
     var mo = new MutationObserver(function () {
       if (t) clearTimeout(t);
       t = setTimeout(apply, 150);
     });
-    mo.observe(document.body, { childList: true, subtree: true });
-  });
+    mo.observe(document.body, { childList: true, subtree: true, characterData: true });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', watch);
+  else watch();
 })();

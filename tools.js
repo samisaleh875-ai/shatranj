@@ -6,7 +6,7 @@
   var FILES = 'abcdefgh';
   document.body.classList.add('no-fab');
   var EN = (document.documentElement.getAttribute('data-force-lang') === 'en') ||
-    /^\/en(\/|$)/.test(location.pathname);
+    /^\/(?:shatranj\/)?en(\/|$)/.test(location.pathname);
   function L(ar, en) { return EN ? en : ar; }
 
   /* جدول فرق التقييم المعتمد في لوائح الاتحاد الدولي (النسبة → فرق الأداء). */

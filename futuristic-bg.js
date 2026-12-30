@@ -106,7 +106,7 @@
 
     ctx.save();
     ctx.beginPath();
-    ctx.rect(0, horizon - 2, w, h - horizon + 2);
+    ctx.rect(0, horizon - 56, w, h - horizon + 58);
     ctx.clip();
 
     for (i = 0; i <= rows; i++) {
@@ -138,11 +138,19 @@
       ctx.stroke();
     }
 
-    var glow = ctx.createLinearGradient(0, horizon, 0, horizon + 90);
-    glow.addColorStop(0, isLight() ? 'rgba(11,127,153,0.12)' : 'rgba(50,224,255,0.18)');
+    var glow = ctx.createLinearGradient(0, horizon - 8, 0, horizon + 90);
+    glow.addColorStop(0, isLight() ? 'rgba(11,127,153,0)' : 'rgba(50,224,255,0)');
+    glow.addColorStop(0.35, isLight() ? 'rgba(11,127,153,0.10)' : 'rgba(50,224,255,0.16)');
     glow.addColorStop(1, isLight() ? 'rgba(244,239,230,0)' : 'rgba(4,7,17,0)');
     ctx.fillStyle = glow;
-    ctx.fillRect(0, horizon, w, 90);
+    ctx.fillRect(0, horizon - 8, w, 98);
+
+    var fade = ctx.createLinearGradient(0, horizon - 56, 0, horizon + 72);
+    fade.addColorStop(0, isLight() ? 'rgba(244,239,230,1)' : 'rgba(4,7,17,1)');
+    fade.addColorStop(0.42, isLight() ? 'rgba(244,239,230,0.62)' : 'rgba(4,7,17,0.62)');
+    fade.addColorStop(1, isLight() ? 'rgba(244,239,230,0)' : 'rgba(4,7,17,0)');
+    ctx.fillStyle = fade;
+    ctx.fillRect(0, horizon - 56, w, 128);
     ctx.restore();
   }
 

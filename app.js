@@ -56,6 +56,7 @@ try { if (navigator.serviceWorker) { navigator.serviceWorker.register = function
   function localizedPath(code, slug) {
     var root = siteRoot();
     var clean = slug || '/';
+    if (clean === '/shatranj' || clean.indexOf('/shatranj/') === 0) clean = clean.slice('/shatranj'.length) || '/';
     if (clean.charAt(0) !== '/') clean = '/' + clean;
     if (!code || code === 'ar') return root + (clean === '/' ? '/' : clean);
     return root + '/' + code + (clean === '/' ? '/' : clean);
@@ -314,8 +315,10 @@ try { if (navigator.serviceWorker) { navigator.serviceWorker.register = function
     a.setAttribute('data-i18n', 'nav_search');
     var lc = lang || 'ar';
     a.textContent = lc === 'en' ? 'Search' : (lc === 'es' ? 'Buscar' : 'بحث');
-    var home = nav.querySelector('a[data-page="index"]');
-    if (home && home.nextSibling) nav.insertBefore(a, home.nextSibling);
+    var homes = nav.querySelectorAll('.navhome');
+    var anchor = homes.length ? homes[homes.length - 1] : nav.querySelector('a[data-page="index"]');
+    if (anchor && anchor.nextSibling) nav.insertBefore(a, anchor.nextSibling);
+    else if (anchor && anchor.parentNode === nav) nav.appendChild(a);
     else nav.insertBefore(a, nav.firstChild);
   }
 
@@ -481,7 +484,7 @@ try { if (navigator.serviceWorker) { navigator.serviceWorker.register = function
     a.href = '/openings';
     a.setAttribute('data-page', 'openings');
     a.setAttribute('data-i18n', 'nav_openings');
-    a.textContent = '\u0627\u0641\u062a\u062a\u0627\u062d\u064a\u0627\u062a';
+    a.textContent = (lang === 'en' || document.documentElement.getAttribute('data-force-lang') === 'en' || (document.documentElement.lang || '').slice(0, 2) === 'en') ? 'Openings' : '\u0627\u0641\u062a\u062a\u0627\u062d\u064a\u0627\u062a';
     var ch = nav.querySelector('a[data-page="champions"]');
     if (ch && ch.parentNode === nav) ch.insertAdjacentElement('afterend', a);
     else nav.insertBefore(a, nav.firstChild);
@@ -513,11 +516,15 @@ try { if (navigator.serviceWorker) { navigator.serviceWorker.register = function
       nav.classList.remove('open');
       btn.textContent = '\u2630';
       btn.setAttribute('aria-expanded', 'false');
+      document.body.classList.remove('nav-open');
+      document.documentElement.classList.remove('nav-open');
     }
     function open() {
       nav.classList.add('open');
       btn.textContent = '\u2715';
       btn.setAttribute('aria-expanded', 'true');
+      document.body.classList.add('nav-open');
+      document.documentElement.classList.add('nav-open');
     }
 
     btn.addEventListener('click', function () {
@@ -1019,16 +1026,20 @@ try { if (navigator.serviceWorker) { navigator.serviceWorker.register = function
 /* روابط الأدوات الجديدة في قائمة «الأدوات» على كل الصفحات */
 (function () {
   'use strict';
-  var LINKS = [['/clock', '\u0633\u0627\u0639\u0629 \u0627\u0644\u0634\u0637\u0631\u0646\u062c', 'clock'], ['/plan', '\u062e\u0637\u0629 \u062a\u062f\u0631\u064a\u0628 \u0623\u0633\u0628\u0648\u0639\u064a\u0629', 'plan']];
+  var EN = (document.documentElement.getAttribute('data-force-lang') === 'en') || ((document.documentElement.lang || '').slice(0, 2) === 'en') || /^\/(?:shatranj\/)?en(\/|$)/.test(location.pathname);
+  var LINKS = EN
+    ? [['/en/clock', 'Chess clock', 'clock'], ['/en/plan', 'Weekly training plan', 'plan']]
+    : [['/clock', '\u0633\u0627\u0639\u0629 \u0627\u0644\u0634\u0637\u0631\u0646\u062c', 'clock'], ['/plan', '\u062e\u0637\u0629 \u062a\u062f\u0631\u064a\u0628 \u0623\u0633\u0628\u0648\u0639\u064a\u0629', 'plan']];
   function add() {
     var list = document.querySelector('header.site .navg[data-navgrp="tools"] .navg-list');
     if (!list) return;
     for (var i = 0; i < LINKS.length; i++) {
       var href = LINKS[i][0];
-      if (list.querySelector('a[href="' + href + '"]')) continue;
+      var page = LINKS[i][2];
+      if (list.querySelector('a[data-page="' + page + '"]')) continue;
       var a = document.createElement('a');
       a.href = href;
-      a.setAttribute('data-page', LINKS[i][2]);
+      a.setAttribute('data-page', page);
       a.textContent = LINKS[i][1];
       list.appendChild(a);
     }

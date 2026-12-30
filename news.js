@@ -30,7 +30,7 @@
     box.textContent = '';
     var items = (data && data.items) || [];
     if (!items.length) {
-      msg.textContent = 'مفيش أخبار جديدة دلوقتي. جرّب تحديث الصفحة بعد شوية.';
+      msg.textContent = tx('مفيش أخبار جديدة دلوقتي. جرّب تحديث الصفحة بعد شوية.', 'No new stories right now. Refresh the page in a little while.');
       return;
     }
     msg.textContent = '';
@@ -52,16 +52,18 @@
     if (upd && data.fetchedAt) {
       try {
         var t = new Date(data.fetchedAt);
-        upd.textContent = 'آخر تحديث: ' + new Intl.DateTimeFormat(locale(), { hour: '2-digit', minute: '2-digit', day: 'numeric', month: 'long' }).format(t);
+        upd.textContent = tx('آخر تحديث: ', 'Last updated: ') + new Intl.DateTimeFormat(locale(), { hour: '2-digit', minute: '2-digit', day: 'numeric', month: 'long' }).format(t);
       } catch (e) {}
     }
   }
 
   function fail() {
-    msg.textContent = 'مش قادرين نجيب الأخبار دلوقتي. جرّب تاني بعد شوية، أو افتح صفحة أخبار الاتحاد الدولي من اللينك تحت.';
+    msg.textContent = tx('مش قادرين نجيب الأخبار دلوقتي. جرّب تاني بعد شوية، أو افتح صفحة أخبار الاتحاد الدولي من اللينك تحت.', 'The news could not be loaded right now. Try again shortly, or open the FIDE news page from the link below.');
   }
 
-  msg.textContent = 'بحمّل الأخبار…';
+  var EN = (document.documentElement.getAttribute('data-force-lang') === 'en') || ((document.documentElement.lang || '').slice(0, 2) === 'en') || /^\/(?:shatranj\/)?en(\/|$)/.test(location.pathname);
+  function tx(ar, en) { return EN ? en : ar; }
+  msg.textContent = tx('بحمّل الأخبار…', 'Loading news…');
   fetch('/api/news', { headers: { accept: 'application/json' } })
     .then(function (r) { if (!r.ok) throw new Error('bad'); return r.json(); })
     .then(render)

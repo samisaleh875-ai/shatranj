@@ -51,7 +51,15 @@ function buildMiniBoard(){
  });
 }
 function currentLanguage(){
- var code=(window.getLang&&window.getLang())||document.documentElement.lang||'ar';
+ var forced=document.documentElement.getAttribute('data-force-lang');
+ if(forced==='en'||forced==='ar') return forced;
+ var doc=(document.documentElement.lang||'').slice(0,2);
+ if(doc==='en'||doc==='ar') return doc;
+ var path=location.pathname||'/';
+ if(path==='/shatranj') path='/';
+ else if(path.indexOf('/shatranj/')===0) path=path.slice(9)||'/';
+ if(path==='/en'||path.indexOf('/en/')===0) return 'en';
+ var code=(window.getLang&&window.getLang())||'ar';
  return /^(ar|en|es)$/.test(code)?code:'ar';
 }
 function tick(){
