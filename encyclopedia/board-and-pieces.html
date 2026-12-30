@@ -1,10 +1,10 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
-<head><script>try{var s=localStorage.getItem("sami.a11y.v2"),p=null;if(s){try{p=(JSON.parse(s)||{}).palette}catch(e){}}if(!p)p=localStorage.getItem("jq_theme");if(p&&/^(bronze|sky|gold|emerald)$/.test(p))document.documentElement.setAttribute("data-jqt",p);}catch(e){}</script>
+<head><meta name="build" content="source"><script>try{var s=localStorage.getItem("sami.a11y.v2"),p=null;if(s){try{p=(JSON.parse(s)||{}).palette}catch(e){}}if(!p)p=localStorage.getItem("jq_theme");if(p&&/^(bronze|sky|gold|emerald)$/.test(p))document.documentElement.setAttribute("data-jqt",p);}catch(e){}</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>الرقعة والقطع: إيه اسم كل قطعة وإزاي بتتحرك؟ | موسوعة الشطرنج</title>
-<meta name="description" content="تعريف برقعة الشطرنج الـ٦٤ مربع وأسماء القطع الستة وحركة كل واحدة، مع صورة توضيحية وتمارين قصيرة تثبّت الحركة.">
+<title>الرقعة والقطع: الأسماء والحركة | موسوعة الشطرنج</title>
+<meta name="description" content="فصل موسوعي في الرقعة وأسماء المربعات والوضع الابتدائي وحركة القطع الست، مع أمثلة على اللوحة وتمارين ومفتاح أجوبة.">
 <!-- preview build: remove the next line when the site goes public -->
 <meta name="robots" content="index,follow">
 <meta name="theme-color" content="#0a171d">
@@ -22,15 +22,15 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="موسوعة الشطرنج">
 <meta property="og:locale" content="ar_AR">
-<meta property="og:title" content="الدرس 1: الرقعة والقطع — دليل كامل للمبتدئ | موسوعة الشطرنج">
-<meta property="og:description" content="درس كامل عن رقعة الشطرنج والقطع الستة: أسماء المربعات، حركة كل قطعة وقيمتها، موقف مشروح بالنقلات، أخطاء شائعة، وخمسة تمارين بأجوبتها.">
+<meta property="og:title" content="الدرس 1: الرقعة والقطع | موسوعة الشطرنج">
+<meta property="og:description" content="فصل موسوعي في الرقعة وأسماء المربعات والوضع الابتدائي وحركة القطع الست، مع أمثلة على اللوحة وتمارين ومفتاح أجوبة.">
 <meta property="og:url" content="https://mawso3at-alshatranj.pages.dev/encyclopedia/board-and-pieces">
 <meta property="og:image" content="https://samisaleh875-ai.github.io/shatranj/og/shatranj.jpg">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="موسوعة الشطرنج: دروس وألغاز ولعب شطرنج">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="الدرس 1: الرقعة والقطع — دليل كامل للمبتدئ | موسوعة الشطرنج">
-<meta name="twitter:description" content="درس كامل عن رقعة الشطرنج والقطع الستة: أسماء المربعات، حركة كل قطعة وقيمتها، موقف مشروح بالنقلات، أخطاء شائعة، وخمسة تمارين بأجوبتها.">
+<meta name="twitter:title" content="الدرس 1: الرقعة والقطع | موسوعة الشطرنج">
+<meta name="twitter:description" content="فصل موسوعي في الرقعة وأسماء المربعات والوضع الابتدائي وحركة القطع الست، مع أمثلة على اللوحة وتمارين ومفتاح أجوبة.">
 <meta name="twitter:image" content="https://samisaleh875-ai.github.io/shatranj/og/shatranj.jpg">
 <!--/seo-->
 <link rel="stylesheet" href="/navgroups.css?v=20261230e">
@@ -130,6 +130,30 @@ html[data-theme="light"] .enc-pgn .pgn-pl{color:#4b4636}
 html[data-theme="light"] .enc-cap{color:#4b4636}
 html[data-theme="light"] .enc-by{color:#4b4636}
 html[data-theme="light"] .enc-list{color:#22303a}
+.enc-pgn .pgn-board{direction:ltr}
+.enc-wrap .board-wrap{max-width:360px;margin:16px auto 8px}
+.enc-wrap .board{max-width:360px;width:100%}
+.enc-fig{margin:8px 0 18px}
+.enc-goals,.enc-sum,.enc-key,.enc-ex{background:#101f26;border:1px solid #23414a;border-radius:12px;padding:14px 16px;margin:16px 0}
+.enc-goals h2,.enc-sum h2,.enc-key h2{margin-top:0}
+.enc-goals ol,.enc-sum ul,.enc-ex ol{margin:0;padding-inline-start:22px;font-size:1.14rem;line-height:2;color:#e7e1d4}
+.enc-ex{margin:12px 0}
+.enc-ex h3{margin:0 0 8px;font-size:1.12rem;color:#f0c96a}
+.enc-key details{background:#12232b;border:1px solid #23414a;border-radius:10px;padding:12px 14px;margin:10px 0}
+.enc-key summary{cursor:pointer;font-weight:700;color:#f0c96a;font-size:1.08rem}
+.enc-key details p,.enc-key details li{color:#e7e1d4;line-height:1.95;font-size:1.08rem}
+.enc-turn{display:inline-block;margin-inline-start:6px;font-weight:700;color:#f0c96a}
+.enc-note p{margin:0}
+html[data-theme="light"] .enc-goals,html[data-theme="light"] .enc-sum,html[data-theme="light"] .enc-key,html[data-theme="light"] .enc-ex{background:#fff;border-color:#cfd8dc}
+html[data-theme="light"] .enc-goals ol,html[data-theme="light"] .enc-sum ul,html[data-theme="light"] .enc-ex ol,html[data-theme="light"] .enc-key details p,html[data-theme="light"] .enc-key details li{color:#22303a}
+html[data-theme="light"] .enc-key details{background:#f7f4ea;border-color:#cfd8dc}
+html[data-theme="light"] .enc-key summary,html[data-theme="light"] .enc-ex h3,html[data-theme="light"] .enc-turn{color:#8a5a00}
+html[data-theme="light"] .enc-note{background:#fff;color:#22303a}
+html[data-theme="light"] .enc-q{background:#fff;border-color:#cfd8dc}
+html[data-theme="light"] .enc-q p{color:#22303a}
+html[data-theme="light"] .enc-side a{color:#22303a}
+html[data-theme="light"] .enc-side a.on,html[data-theme="light"] .enc-side a:hover{color:#12232b}
+@media(max-width:420px){.enc-wrap .board-wrap,.enc-wrap .board{max-width:100%}}
 </style>
 
 <script>(function(){try{var l=localStorage.getItem('sc_lang');var p=location.pathname;
@@ -137,7 +161,7 @@ var onEn=(p==='/en'||p.indexOf('/en/')===0);
 if(l==='en'&&!onEn&&p.indexOf('/encyclopedia')===0){location.replace('/en'+p);return;}
 if(l&&l!=='en'&&onEn&&p.indexOf('/en/encyclopedia')===0){location.replace(p.replace(/^\/en/,'')+'?lang='+l);}
 }catch(e){}})();</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "الدرس 1: الرقعة والقطع", "description": "درس كامل عن رقعة الشطرنج والقطع الستة: أسماء المربعات، حركة كل قطعة وقيمتها، موقف مشروح بالنقلات، أخطاء شائعة، وخمسة تمارين بأجوبتها.", "inLanguage": "ar", "url": "https://mawso3at-alshatranj.pages.dev/encyclopedia/board-and-pieces", "author": {"@type": "Organization", "name": "موسوعة الشطرنج"}, "publisher": {"@type": "Organization", "name": "موسوعة الشطرنج", "url": "https://mawso3at-alshatranj.pages.dev/"}, "isPartOf": {"@type": "WebSite", "name": "موسوعة الشطرنج", "url": "https://mawso3at-alshatranj.pages.dev/"}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://mawso3at-alshatranj.pages.dev/encyclopedia/board-and-pieces"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "الدرس 1: الرقعة والقطع", "description": "فصل موسوعي في الرقعة وأسماء المربعات والوضع الابتدائي وحركة القطع الست، مع أمثلة على اللوحة وتمارين ومفتاح أجوبة.", "inLanguage": "ar", "url": "https://mawso3at-alshatranj.pages.dev/encyclopedia/board-and-pieces", "author": {"@type": "Organization", "name": "موسوعة الشطرنج"}, "publisher": {"@type": "Organization", "name": "موسوعة الشطرنج", "url": "https://mawso3at-alshatranj.pages.dev/"}, "isPartOf": {"@type": "WebSite", "name": "موسوعة الشطرنج", "url": "https://mawso3at-alshatranj.pages.dev/"}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://mawso3at-alshatranj.pages.dev/encyclopedia/board-and-pieces"}}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "الرئيسية", "item": "https://mawso3at-alshatranj.pages.dev/"}, {"@type": "ListItem", "position": 2, "name": "موسوعة الشطرنج", "item": "https://mawso3at-alshatranj.pages.dev/encyclopedia/"}, {"@type": "ListItem", "position": 3, "name": "الدرس 1: الرقعة والقطع", "item": "https://mawso3at-alshatranj.pages.dev/encyclopedia/board-and-pieces"}]}</script>
 <script>try{var _k='sami.a11y.v1';if(!localStorage.getItem(_k)){var f=parseInt(localStorage.getItem('sc_fs')||'0',10)||0;var c=localStorage.getItem('sc_hc')==='1';if(f||c){localStorage.setItem(_k,JSON.stringify({index:Math.min(6,f+1),contrast:c}));}}var _t=localStorage.getItem('sc_theme');if((_t==='light'||_t==='dark')&&!localStorage.getItem('sh_theme')){localStorage.setItem('sh_theme',JSON.stringify(_t));}}catch(e){}</script><script src="/colors-bridge.js?v=20261230e"></script><script defer src="/sami-a11y.js?v=3.0" data-mount="accessibility-slot" data-side="start"></script>
 <link rel="alternate" hreflang="ar" href="https://mawso3at-alshatranj.pages.dev/encyclopedia/board-and-pieces"><link rel="alternate" hreflang="en" href="https://mawso3at-alshatranj.pages.dev/en/encyclopedia/board-and-pieces"><link rel="alternate" hreflang="x-default" href="https://mawso3at-alshatranj.pages.dev/encyclopedia/board-and-pieces">
@@ -236,944 +260,238 @@ if(l&&l!=='en'&&onEn&&p.indexOf('/en/encyclopedia')===0){location.replace(p.repl
 <p class="enc-back"><a href="/encyclopedia/"><svg class="arw" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M4 12h15M13 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>الموسوعة</span></a></p>
 <p class="lesson-crumb">المجلد الأول: الأساسيات · الدرس 1 من 46</p>
 <h1 class="enc-h1">الرقعة والقطع</h1>
-<p class="enc-lead">قبل أي خطة أو افتتاح، لا بد أن تعرف الأرض التي تلعب عليها، وكيف تتحرك كل قطعة، وكم تساوي. الدرس ده هو الأساس الذي يقوم عليه كل ما بعده: كل خطة في الشطرنج مبنية على أنك تعرف بالضبط إلى أين تصل كل قطعة، وإيه اللي بتخسره لما تبدّل قطعة بقطعة.</p>
+<p class="enc-lead">هذا الفصل هو مدخل الموسوعة. قبل الخطط والافتتاحيات، يتعيّن على اللاعب أن يعرف الرقعة التي تجري عليها المباراة، وأن يسمّي كل مربع باسمه، وأن يحرّك كل قطعة وفق قاعدتها. كل ما يأتي بعد ذلك يعتمد على هذه المعرفة الهادئة الدقيقة.</p>
+
 <div class="enc-sec">
-<h2>1. الرقعة: أربعة وستون مربعًا</h2>
-<p class="enc-p">تُلعب الشطرنج على رقعة من ثمانية صفوف في ثمانية أعمدة، أي أربعة وستين مربعًا. المربعات لونان بالتبادل: فاتح وغامق. الفاتح يُسمّى «بيتًا أبيض» والغامق «بيتًا أسود»، وهذه أسماء فقط، لا تعني أن هناك قطعًا واقفة عليها.</p>
-<p class="enc-p">قاعدة واحدة تضبط اتجاه الرقعة كلها: <b>المربع الذي على يمينك من الأسفل يجب أن يكون فاتحًا</b>. لو كان الفاتح على يسارك، فالرقعة مقلوبة أو أنت تنظر إليها من الجهة الخطأ. القاعدة دي بسيطة لكنها بتفرق: أي إشارة لـ«الجناح الملكي» أو «الجناح الوزيري» مبنية على الاتجاه الصحيح.</p>
-<p class="enc-p">كل لاعب يبدأ بمجموعة من ست عشرة قطعة: ثمانية بيادق في الصف الثاني، وقطعتان ثقيلتان (رخّان) في الطرفين، وحصانان، وفيلان، ووزير، وملك. الأبيض في الصفين الأول والثاني، والأسود في السابع والثامن. الوزير دائمًا على مربع من لونه: الوزير الأبيض على مربع فاتح، والأسود على مربع غامق.</p>
-<div class="enc-board" role="img" aria-label="الوضع الابتدائي: كل قطعة في مكانها قبل أول نقلة.">
-<div class="enc-lbl">8</div>
-<div class="enc-sq l"><span class="bp">♜</span></div>
-<div class="enc-sq d"><span class="bp">♞</span></div>
-<div class="enc-sq l"><span class="bp">♝</span></div>
-<div class="enc-sq d"><span class="bp">♛</span></div>
-<div class="enc-sq l"><span class="bp">♚</span></div>
-<div class="enc-sq d"><span class="bp">♝</span></div>
-<div class="enc-sq l"><span class="bp">♞</span></div>
-<div class="enc-sq d"><span class="bp">♜</span></div>
-<div class="enc-lbl">7</div>
-<div class="enc-sq d"><span class="bp">♟</span></div>
-<div class="enc-sq l"><span class="bp">♟</span></div>
-<div class="enc-sq d"><span class="bp">♟</span></div>
-<div class="enc-sq l"><span class="bp">♟</span></div>
-<div class="enc-sq d"><span class="bp">♟</span></div>
-<div class="enc-sq l"><span class="bp">♟</span></div>
-<div class="enc-sq d"><span class="bp">♟</span></div>
-<div class="enc-sq l"><span class="bp">♟</span></div>
-<div class="enc-lbl">6</div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-lbl">5</div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-lbl">4</div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-lbl">3</div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-lbl">2</div>
-<div class="enc-sq l"><span class="wp">♙</span></div>
-<div class="enc-sq d"><span class="wp">♙</span></div>
-<div class="enc-sq l"><span class="wp">♙</span></div>
-<div class="enc-sq d"><span class="wp">♙</span></div>
-<div class="enc-sq l"><span class="wp">♙</span></div>
-<div class="enc-sq d"><span class="wp">♙</span></div>
-<div class="enc-sq l"><span class="wp">♙</span></div>
-<div class="enc-sq d"><span class="wp">♙</span></div>
-<div class="enc-lbl">1</div>
-<div class="enc-sq d"><span class="wp">♖</span></div>
-<div class="enc-sq l"><span class="wp">♘</span></div>
-<div class="enc-sq d"><span class="wp">♗</span></div>
-<div class="enc-sq l"><span class="wp">♕</span></div>
-<div class="enc-sq d"><span class="wp">♔</span></div>
-<div class="enc-sq l"><span class="wp">♗</span></div>
-<div class="enc-sq d"><span class="wp">♘</span></div>
-<div class="enc-sq l"><span class="wp">♖</span></div>
-<div class="enc-lbl"></div>
-<div class="enc-file">a</div>
-<div class="enc-file">b</div>
-<div class="enc-file">c</div>
-<div class="enc-file">d</div>
-<div class="enc-file">e</div>
-<div class="enc-file">f</div>
-<div class="enc-file">g</div>
-<div class="enc-file">h</div>
+<h2>مقدمة</h2>
+<p class="enc-p">الشطرنج لعبة قرار على رقعة محدودة. الرقعة ثابتة، والقطع تتغير مواضعها في كل نقلة. لذلك يبدأ الفهم من المكان، ثم من الحركة، ثم من علاقة القطعة بالمربع.</p>
+<p class="enc-p">كثير من أخطاء البداية تأتي من قراءة ناقصة: مربع يُحسب خطأ، أو قطعة يُظن أنها تصل إلى هدف وهي لا تصل، أو بيدق يتقدم بينما كان الأخذ هو النقلة الصحيحة. هذا الفصل يعالج هذه الطبقة الأولى.</p>
+<p class="enc-p">سنسير من الرقعة إلى أسماء المربعات، ثم الوضع الابتدائي، ثم حركة كل قطعة مع مثال على اللوحة، ثم تمارين يمكن مراجعتها على الرقعة الحقيقية.</p>
 </div>
-<p class="enc-cap">الوضع الابتدائي: كل قطعة في مكانها قبل أول نقلة.</p>
+
+<div class="enc-sec enc-goals">
+<h2>أهداف التعلم</h2>
+<ol>
+<li>وصف الرقعة وصفًا صحيحًا: الصفوف والأعمدة وعدد المربعات واتجاه الجلوس.</li>
+<li>تسمية أي مربع بحرفه ورقمه، وقراءة الاسم اللاتيني قراءة سليمة.</li>
+<li>إعادة الوضع الابتدائي ووضع كل قطعة في مكانها دون تردد.</li>
+<li>بيان حركة البيدق والحصان والفيل والرخ والوزير والملك، مع التفريق بين الحركة والأخذ.</li>
+<li>تمييز الحالات الخاصة للبيدق: الخطوة المزدوجة، والأخذ، وأخذ التجاوز، والوصول إلى الترقية تمهيدًا للفصل التالي.</li>
+<li>حل تمارين قصيرة على مواضع قانونية، ثم مراجعة الأجوبة بعد المحاولة.</li>
+</ol>
 </div>
+
 <div class="enc-sec">
-<h2>2. أسماء المربعات: الملفات والصفوف والأقطار</h2>
-<p class="enc-p">لكل مربع اسم من حرف ورقم. الأعمدة الثمانية تسمى <b>ملفات</b> وتُسمّى من اليسار لليمين من ناحية الأبيض: a، b، c، d، e، f، g، h. الصفوف الثمانية تسمى <b>صفوفًا</b> وتُرقّم من الأسفل للأعلى من ناحية الأبيض: 1 إلى 8.</p>
-<p class="enc-p">فمربع البيدق الأبيض اللي قدام الملك اسمه e2، والمربع اللي قدامه مباشرة اسمه e3. ومربع الوزير الأسود في البداية d8. الاسم ده مش تفصيلة شكلية: كل نقلات الشطرنج المكتوبة في العالم مكتوبة بالأسماء دي، وأي كتاب أو درس هتشوفه هيقول لك «الحصان على f3» مش «الحصان اللي على شمال الفيل».</p>
-<p class="enc-p">الأقطار هي الخطوط المائلة: مربعات لون واحد متجاورة بالزاوية. الفيل هو القطعة الوحيدة اللي بتتحرك على الأقطار فقط، وده اللي بيخلي لون المربع اللي واقف عليه ثابت طول المباراة. القطر الطويل اللي من a1 لـ h8 بيمر بـ b2 وc3 وd4 وe5 وf6 وg7.</p>
-<div class="enc-note"><p>طريقة سريعة للحفظ: الحرف أولًا ثم الرقم، دائمًا. e4 يُقرأ «إي أربعة»، وليس «أربعة إي».</p></div>
+<h2>الرقعة: أربعة وستون مربعًا</h2>
+<p class="enc-p">تُلعب المباراة على رقعة من ثمانية صفوف وثمانية أعمدة، أي أربعة وستين مربعًا. المربعات لونان يتبادلان: فاتح وغامق. الاسمان وصف للون المربع، لا للقطع الواقفة عليه.</p>
+<p class="enc-p">قاعدة الاتجاه ثابتة: المربع الطرفي في يمين كل لاعب يجب أن يكون فاتحًا. إذا ظهر الفاتح في اليسار فالرقعة مقلوبة، وتختل أسماء المربعات ومعنى الجناحين.</p>
+<p class="enc-p">الأبيض عند الصف الأول والأسود عند الصف الثامن. الصفوف تُعد من جهة الأبيض، والأعمدة من يساره إلى يمينه. منظور الأسود يختلف، لكن أسماء المربعات واحدة.</p>
+<p class="enc-p">الرقعة ساحة مغلقة. لا مربع خارج الصف الثامن أو العمود <bdi class="mv" dir="ltr">a</bdi>. لذلك تقل حركة القطعة عند الحافة، ويكون الحصان في الركن أضعف منه في الوسط.</p>
 </div>
+
 <div class="enc-sec">
-<h2>3. القطع الستة: كيف تتحرك كل واحدة</h2>
-<p class="enc-p">كل قطعة لها طريقة حركة واحدة ثابتة لا تتغير. اللي بيتغير هو الموقف اللي حوالين القطعة.</p>
+<h2>أسماء المربعات: العمود والصف</h2>
+<p class="enc-p">لكل مربع اسم من حرف ورقم. تُسمّى الأعمدة من يسار الأبيض بالحروف: <bdi class="mv" dir="ltr">a b c d e f g h</bdi>. الصفوف تُرقَّم من جهته: 1 أسفل و8 أعلى.</p>
+<p class="enc-p">يُقرأ الاسم بالحرف ثم الرقم. <bdi class="mv" dir="ltr">e4</bdi> تقاطع العمود <bdi class="mv" dir="ltr">e</bdi> والصف الرابع. ملك الأبيض يبدأ على <bdi class="mv" dir="ltr">e1</bdi> وملك الأسود على <bdi class="mv" dir="ltr">e8</bdi>. هذه الأسماء لغة التدوين، فتُحفظ بالحروف اللاتينية.</p>
+<p class="enc-p">القطر خط مائل من مربعات متجاورة بالزاوية. الفيل يبقى على لون مربعه. القطر من <bdi class="mv" dir="ltr">a1</bdi> إلى <bdi class="mv" dir="ltr">h8</bdi> يمر بـ <bdi class="mv" dir="ltr">b2 c3 d4 e5 f6 g7</bdi>.</p>
+<div class="enc-note"><p>طريقة ثابتة للحفظ: الحرف قبل الرقم دائمًا. يُقال <bdi class="mv" dir="ltr">e4</bdi>، ولا يُعكس الترتيب. وعند الكتابة تُترك الرموز اللاتينية باتجاهها الأصلي من اليسار إلى اليمين.</p></div>
 </div>
+
 <div class="enc-sec">
-<h2>3.1 البيدق</h2>
-<p class="enc-p">البيدق هو القطعة الوحيدة اللي بتتحرك للأمام فقط، وما بترجعش أبدًا. البيدق الأبيض بيتحرك للأعلى (ناحية الصف الثامن) والأسود للأسفل. من مكانه الأصلي يقدر يتقدم خطوتين، وبعد كده خطوة واحدة في كل نقلة.</p>
-<p class="enc-p">البيدق بياخد قطع الخصم بشكل مختلف عن حركته: بياخد على المربع اللي قدامه بالجنب (مائل بمربع واحد)، مش قدامه مباشرة. وده اللي بيخلي البيادق تتشابك وما تقدرش تعدّي بعضها.</p>
-<p class="enc-p">للبيدق قاعدتان خاصتان: <b>الأخذ بالتجاوز (en passant)</b>، و<b>الترقية</b>. الترقية هي إن البيدق لما يوصل لآخر صف بيتحول لأي قطعة تختارها غير الملك، وأغلب الوقت بتختار الوزير.</p>
-<div class="enc-board" role="img" aria-label="البيدق الأبيض على e4 اتقدم خطوتين، والبيدق الأسود على d5 قافل طريقه.">
-<div class="enc-lbl">8</div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-lbl">7</div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-lbl">6</div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-lbl">5</div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"><span class="bp">♟</span></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-lbl">4</div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"><span class="wp">♙</span></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-lbl">3</div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-lbl">2</div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-lbl">1</div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-lbl"></div>
-<div class="enc-file">a</div>
-<div class="enc-file">b</div>
-<div class="enc-file">c</div>
-<div class="enc-file">d</div>
-<div class="enc-file">e</div>
-<div class="enc-file">f</div>
-<div class="enc-file">g</div>
-<div class="enc-file">h</div>
+<h2>الوضع الابتدائي</h2>
+<p class="enc-p">يبدأ كل لاعب بست عشرة قطعة: ثمانية بيادق، ورخان، وحصانان، وفيلان، ووزير، وملك. البيادق في الصف الثاني والسابع، وسائر القطع في الصفين الطرفيين.</p>
+<p class="enc-p">ترتيب الصف الأول للأبيض من اليسار: رخ، حصان، فيل، وزير، ملك، فيل، حصان، رخ. وزير الأبيض يبدأ على المربع الفاتح <bdi class="mv" dir="ltr">d1</bdi>، ووزير الأسود على المربع الغامق <bdi class="mv" dir="ltr">d8</bdi>. الملك على العمود <bdi class="mv" dir="ltr">e</bdi>.</p>
+<p class="enc-p">الأبيض يبدأ، ثم يتناوب اللاعبان. لا تمرير للدور، ولا تحريك قطعتين في نقلة واحدة، إلا في التبييت الذي يأتي في الفصل التالي.</p>
+<figure class="enc-fig">
+<div class="board-wrap"><div class="board" role="img" dir="ltr" data-no-ar-num data-fen="rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1" data-verify="fen" aria-label="الوضع الابتدائي. الدور على الأبيض."></div></div>
+<figcaption class="enc-cap">مثال 1: الوضع الابتدائي قبل النقلة الأولى. <span class="enc-turn">الدور على الأبيض.</span></figcaption>
+</figure>
+<p class="enc-p">في هذا الوضع يملك الأبيض عشرين نقلة قانونية: ست عشرة للبيادق وأربعًا للحصانين. سائر القطع محصورة خلف البيادق. الحصان وحده يقفز، ولذلك يظهر مبكرًا في كثير من المباريات.</p>
 </div>
-<p class="enc-cap">البيدق الأبيض على e4 اتقدم خطوتين، والبيدق الأسود على d5 قافل طريقه.</p>
-</div>
+
 <div class="enc-sec">
-<h2>3.2 الحصان</h2>
-<p class="enc-p">الحصان بيتحرك على شكل حرف L: مربعين في اتجاه، ومربع عمودي عليه. يعني من مربع في النص عنده ثمانية مربعات ممكنة.</p>
-<p class="enc-p">الحصان هو القطعة الوحيدة اللي <b>بتنط فوق القطع</b>. لو حواليه قطع على كل المربعات، يقدر يعدّيها كلها ويوصل للمربع اللي بعده. وده اللي بيخليه خطير في المواقف المقفولة اللي البيادق فيها متشابكة.</p>
-<p class="enc-p">قاعدة مهمة: الحصان بيغيّر لون المربع اللي واقف عليه في كل نقلة. لو واقف على مربع فاتح، نقلته الجاية على مربع غامق دائمًا.</p>
-<div class="enc-board" role="img" aria-label="الحصان على d5: من النص بيوصل لثمانية مربعات.">
-<div class="enc-lbl">8</div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-lbl">7</div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-lbl">6</div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-lbl">5</div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"><span class="wp">♘</span></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-lbl">4</div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-lbl">3</div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-lbl">2</div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-lbl">1</div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-lbl"></div>
-<div class="enc-file">a</div>
-<div class="enc-file">b</div>
-<div class="enc-file">c</div>
-<div class="enc-file">d</div>
-<div class="enc-file">e</div>
-<div class="enc-file">f</div>
-<div class="enc-file">g</div>
-<div class="enc-file">h</div>
+<h2>البيدق: القطعة التي لا تعود</h2>
+<p class="enc-p">البيدق يتقدم إلى الأمام فقط. بيدق الأبيض يصعد وبيدق الأسود ينزل. من مربعه الأصلي يجوز التقدم مربعًا أو مربعين إذا خلا الطريق، ثم مربعًا واحدًا بعد ذلك.</p>
+<p class="enc-p">البيدق يأخذ على القطر الأمامي، لا على المربع الذي أمامه مباشرة. إذا وقف خصم أمامه امتنع التقدم والأخذ إلى الأمام، فتتشابك السلاسل ويختلف حال كل عمود.</p>
+<p class="enc-p">قاعدتان خاصتان: أخذ التجاوز، إذا تقدم بيدق الخصم مربعين ووقف بمحاذاة بيدقك، جاز أخذه في النقلة التالية فقط كأنما تقدم مربعًا واحدًا. والترقية: إذا بلغ الصف الأخير تحول إلى وزير أو رخ أو فيل أو حصان، لا إلى ملك. التفصيل في الفصل التالي.</p>
+<figure class="enc-fig">
+<div class="board-wrap"><div class="board" role="img" dir="ltr" data-no-ar-num data-fen="4k3/8/8/3p4/4P3/8/8/4K3 w - - 0 1" data-verify="fen" data-claim-san="exd5" data-claim-status="play" aria-label="بيدق أبيض على e4 وبيدق أسود على d5. الدور على الأبيض."></div></div>
+<figcaption class="enc-cap">مثال 2: البيدق الأبيض على <bdi class="mv" dir="ltr">e4</bdi> يستطيع التقدم إلى <bdi class="mv" dir="ltr">e5</bdi> أو أخذ البيدق الأسود بالنقلة <bdi class="mv" dir="ltr">exd5</bdi>. <span class="enc-turn">الدور على الأبيض.</span></figcaption>
+</figure>
+<p class="enc-p">الطريق أمام البيدق خال، والأخذ متاح على القطر. يجب أن يرى اللاعب الخيارين قبل لمس القطعة، بدل أن يتقدم آليًا ويترك قطعة الخصم قائمة.</p>
+<figure class="enc-fig">
+<div class="board-wrap"><div class="board" role="img" dir="ltr" data-no-ar-num data-fen="4k3/8/8/3pP3/8/8/8/4K3 w - d6 0 1" data-verify="fen" data-claim-san="exd6" data-claim-status="play" aria-label="أخذ التجاوز متاح للأبيض. الدور على الأبيض."></div></div>
+<figcaption class="enc-cap">مثال 3: أخذ التجاوز. البيدق الأسود تقدم لتوه من <bdi class="mv" dir="ltr">d7</bdi> إلى <bdi class="mv" dir="ltr">d5</bdi>، فيجوز للأبيض <bdi class="mv" dir="ltr">exd6</bdi> في هذه النقلة وحدها. <span class="enc-turn">الدور على الأبيض.</span></figcaption>
+</figure>
+<p class="enc-p">إذا لم يُؤخذ بالتجاوز في هذه النقلة سقط الحق. لذلك يُشار في وضع الرقعة إلى مربع الأخذ، وهنا <bdi class="mv" dir="ltr">d6</bdi>.</p>
 </div>
-<p class="enc-cap">الحصان على d5: من النص بيوصل لثمانية مربعات.</p>
-</div>
+
 <div class="enc-sec">
-<h2>3.3 الفيل</h2>
-<p class="enc-p">الفيل بيتحرك على الأقطار فقط، أي عدد من المربعات، بشرط ما يكونش في قطعة في طريقه. الفيل اللي بيبدأ على المربع الفاتح بيفضل على المربعات الفاتحة طول المباراة، والتاني على الغامقة.</p>
-<p class="enc-p">عشان كده الفيل الواحد بيغطي نص الرقعة بس. والاتنين مع بعض بيغطوا الرقعة كلها، وده اللي بيخلي «زوج الفيلين» قوة حقيقية في المواقف المفتوحة.</p>
-<div class="enc-board" role="img" aria-label="الفيل على d5: بيتحرك على الأقطار الأربعة.">
-<div class="enc-lbl">8</div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-lbl">7</div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-lbl">6</div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-lbl">5</div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"><span class="wp">♗</span></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-lbl">4</div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-lbl">3</div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-lbl">2</div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-lbl">1</div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-lbl"></div>
-<div class="enc-file">a</div>
-<div class="enc-file">b</div>
-<div class="enc-file">c</div>
-<div class="enc-file">d</div>
-<div class="enc-file">e</div>
-<div class="enc-file">f</div>
-<div class="enc-file">g</div>
-<div class="enc-file">h</div>
+<h2>الحصان: القفز وتغيير اللون</h2>
+<p class="enc-p">الحصان يتحرك مربعين في اتجاه ثم مربعًا عموديًا عليه. من الوسط يبلغ ثمانية مربعات، ومن الحافة يقل العدد، ومن الركن يبلغ مربعين إذا كانا متاحين.</p>
+<p class="enc-p">الحصان وحده يقفز فوق القطع. المربعات المجاورة لا تمنعه إذا كان مقصده خاليًا أو فيه قطعة خصم. لذلك ينفع حين تغلق البيادق طرق الفيل والرخ.</p>
+<p class="enc-p">في كل نقلة يغيّر الحصان لون مربعه. هذا يساعد على تتبعه، ويفسر حاجته أحيانًا إلى نقلتين لبلوغ مربع يبدو قريبًا.</p>
+<figure class="enc-fig">
+<div class="board-wrap"><div class="board" role="img" dir="ltr" data-no-ar-num data-fen="4k3/8/8/8/3N4/8/8/4K3 w - - 0 1" data-verify="fen" data-claim-san="Nf5" data-claim-status="play" aria-label="حصان أبيض على d4. الدور على الأبيض."></div></div>
+<figcaption class="enc-cap">مثال 4: الحصان على <bdi class="mv" dir="ltr">d4</bdi> في وسط الرقعة يبلغ ثمانية مربعات، منها <bdi class="mv" dir="ltr">f5</bdi> بالنقلة <bdi class="mv" dir="ltr">Nf5</bdi>. <span class="enc-turn">الدور على الأبيض.</span></figcaption>
+</figure>
+<p class="enc-p">من <bdi class="mv" dir="ltr">d4</bdi> يبلغ: <bdi class="mv" dir="ltr">e2 f3 f5 e6 c6 b5 b3 c2</bdi>. احفظ الصورة: مربعان ثم انعطاف. إذا وقفت قطعة صديقة على أحد هذه المربعات سقط ذلك المربع من الحساب.</p>
 </div>
-<p class="enc-cap">الفيل على d5: بيتحرك على الأقطار الأربعة.</p>
-</div>
+
 <div class="enc-sec">
-<h2>3.4 الرخ</h2>
-<p class="enc-p">الرخ بيتحرك على الصفوف والملفات، أي عدد من المربعات، في خطوط مستقيمة. هو أقوى قطعة بعد الوزير، وأهميته الحقيقية بتظهر في النهايات لما الصفوف تفتح.</p>
-<p class="enc-p">الرخ محتاج <b>ملف مفتوح</b> (ملف مفيهوش بيادق) عشان يشتغل. رخ واقف ورا بيادقه في ملف مقفول يبقى قطعة بطالة تقريبًا، وده من أشهر أخطاء المبتدئين.</p>
-<div class="enc-board" role="img" aria-label="الرخ على d5: الملف والصف كله قدامه.">
-<div class="enc-lbl">8</div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-lbl">7</div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-lbl">6</div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-lbl">5</div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"><span class="wp">♖</span></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-lbl">4</div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-lbl">3</div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-lbl">2</div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-lbl">1</div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-lbl"></div>
-<div class="enc-file">a</div>
-<div class="enc-file">b</div>
-<div class="enc-file">c</div>
-<div class="enc-file">d</div>
-<div class="enc-file">e</div>
-<div class="enc-file">f</div>
-<div class="enc-file">g</div>
-<div class="enc-file">h</div>
+<h2>الفيل: القطر ولون المربع</h2>
+<p class="enc-p">الفيل يتحرك على الأقطار أي عدد من المربعات إذا خلا الطريق. لا يقفز. إذا اعترضته قطعة توقف قبلها، أو أخذ قطعة الخصم إن كانت أول عقبة.</p>
+<p class="enc-p">لكل لاعب فيل فاتح وفيل غامق. الفيل لا يبدل لونه، فنصف الرقعة خارج متناوله المباشر ما دام على لونه.</p>
+<p class="enc-p">في البداية لا يملك الفيل على <bdi class="mv" dir="ltr">c1</bdi> نقلة، لأن <bdi class="mv" dir="ltr">b2</bdi> و<bdi class="mv" dir="ltr">d2</bdi> يغلقان قطريه. تطوير الفيل مرتبط بحركة البيادق.</p>
+<figure class="enc-fig">
+<div class="board-wrap"><div class="board" role="img" dir="ltr" data-no-ar-num data-fen="4k3/8/8/3P4/2B5/8/8/4K3 w - - 0 1" data-verify="fen" aria-label="فيل أبيض على c4 وبيدق أبيض على d5. الدور على الأبيض."></div></div>
+<figcaption class="enc-cap">مثال 5: الفيل على <bdi class="mv" dir="ltr">c4</bdi> طريقه إلى <bdi class="mv" dir="ltr">d5</bdi> مغلق ببيدق صديق، فيبقى له سبعة مربعات على الأقطار الأخرى. <span class="enc-turn">الدور على الأبيض.</span></figcaption>
+</figure>
+<p class="enc-p">كلما خلت الأقطار طال أثر الفيل. وفي المواضع المغلقة قد يحبسه بيدقه، فيصير أضعف من حصان يقفز فوق العوائق.</p>
 </div>
-<p class="enc-cap">الرخ على d5: الملف والصف كله قدامه.</p>
-</div>
+
 <div class="enc-sec">
-<h2>3.5 الوزير</h2>
-<p class="enc-p">الوزير بيجمع حركة الرخ والفيل: بيتحرك على الصفوف والملفات والأقطار، أي عدد من المربعات. هو أقوى قطعة على الرقعة.</p>
-<p class="enc-p">والقوة دي هي مصدر أول مشكلة للمبتدئ: الوزير بيطلع بدري، الخصم بيهاجمه بالقطع الصغيرة، واللاعب بيضطر يحركه كل نقلة بدل ما يطوّر باقي قطعه. القاعدة العملية: الوزير ما يتحركش غير بعد ما الحصانين والفيلين يطلعوا والملك يتبيّت.</p>
-<div class="enc-board" role="img" aria-label="الوزير على d5: كل خطوط الرخ وكل أقطار الفيل.">
-<div class="enc-lbl">8</div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-lbl">7</div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-lbl">6</div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-lbl">5</div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"><span class="wp">♕</span></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-lbl">4</div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-lbl">3</div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-lbl">2</div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-lbl">1</div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-lbl"></div>
-<div class="enc-file">a</div>
-<div class="enc-file">b</div>
-<div class="enc-file">c</div>
-<div class="enc-file">d</div>
-<div class="enc-file">e</div>
-<div class="enc-file">f</div>
-<div class="enc-file">g</div>
-<div class="enc-file">h</div>
+<h2>الرخ والوزير والملك</h2>
+<h3>الرخ</h3>
+<p class="enc-p">الرخ يتحرك على الصف أو العمود أي عدد من المربعات، ولا يتحرك على القطر، ولا يقفز. أثره يظهر حين تخلو الأعمدة. في البداية يقف في الركن، ويحتاج إلى خروج القطع وإلى التبييت غالبًا حتى يدخل اللعب.</p>
+<figure class="enc-fig">
+<div class="board-wrap"><div class="board" role="img" dir="ltr" data-no-ar-num data-fen="4k3/8/8/8/8/8/P7/R3K3 w - - 0 1" data-verify="fen" aria-label="رخ أبيض على a1 وبيدق أبيض على a2. الدور على الأبيض."></div></div>
+<figcaption class="enc-cap">مثال 6: الرخ على <bdi class="mv" dir="ltr">a1</bdi> لا يصعد العمود لأن البيدق على <bdi class="mv" dir="ltr">a2</bdi> يغلقه، ويبقى له الصف الأول حتى يبلغ الملك. <span class="enc-turn">الدور على الأبيض.</span></figcaption>
+</figure>
+<p class="enc-p">هنا يبلغ الرخ <bdi class="mv" dir="ltr">b1</bdi> أو <bdi class="mv" dir="ltr">c1</bdi> أو <bdi class="mv" dir="ltr">d1</bdi> فقط. العمود <bdi class="mv" dir="ltr">a</bdi> مغلق، والملك يقطع الصف. انظر دائمًا إلى أول قطعة في كل اتجاه.</p>
+<h3>الوزير</h3>
+<p class="enc-p">الوزير يجمع حركة الرخ والفيل: صف وعمود وقطر، دون قفز. هو أقوى القطع، وأخطرها إذا خرج مبكرًا وتعرض لمضايقة البيادق. في البداية هو محصور حتى ينفتح له طريق.</p>
+<h3>الملك</h3>
+<p class="enc-p">الملك يخطو مربعًا واحدًا في أي اتجاه. هو أبطأ القطع، ولا يجوز أن ينتقل إلى مربع مهدد أو يبقى في تهديد. تفاصيل الكش في الفصل التالي. وفي النهاية يقترب من البيادق ويحميها.</p>
+<p class="enc-p">الملكان لا يتجاوران أبدًا، لأن كل ملك يهدد ما حوله. لذلك يبقى بينهما مربع على الأقل عند التقابل.</p>
 </div>
-<p class="enc-cap">الوزير على d5: كل خطوط الرخ وكل أقطار الفيل.</p>
-</div>
+
 <div class="enc-sec">
-<h2>3.6 الملك</h2>
-<p class="enc-p">الملك بيتحرك مربع واحد في أي اتجاه. مش قطعة هجوم، لكنه في النهايات بيبقى قطعة شغل حقيقية: بيقرب، بيساند البيادق، وبيمنع ملك الخصم من التقدم.</p>
-<p class="enc-p">الملك ما ينفعش يتحرك لمربع مهدد بقطعة من قطع الخصم، وما ينفعش يبقى على مربع جنب ملك الخصم مباشرة. والقاعدة الأهم في الافتتاح: <b>بيّت بدري</b>. التبييت هو النقلة الوحيدة اللي بتنقل الملك لمكان آمن وتطوّر الرخ في نفس الوقت.</p>
-<div class="enc-board" role="img" aria-label="الملكان على e1 وe8.">
-<div class="enc-lbl">8</div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"><span class="bp">♚</span></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-lbl">7</div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-lbl">6</div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-lbl">5</div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-lbl">4</div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-lbl">3</div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-lbl">2</div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-lbl">1</div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"><span class="wp">♔</span></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-lbl"></div>
-<div class="enc-file">a</div>
-<div class="enc-file">b</div>
-<div class="enc-file">c</div>
-<div class="enc-file">d</div>
-<div class="enc-file">e</div>
-<div class="enc-file">f</div>
-<div class="enc-file">g</div>
-<div class="enc-file">h</div>
+<h2>مثال مشروح: ثلاث نقلات أولى</h2>
+<p class="enc-p">سلسلة قصيرة من الوضع الابتدائي: الأبيض يتقدم بالبيدق الملكي، والأسود يرد بالمثل، ثم يخرج الأبيض حصانه.</p>
+<div class="enc-pgn" data-verify-line="1" data-fens='["rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1","rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq e3 0 1","rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq e6 0 2","rnbqkbnr/pppp1ppp/8/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R b KQkq - 1 2"]' data-sans='["e4","e5","Nf3"]'>
+<div class="pgn-board enc-board" dir="ltr" data-no-ar-num></div>
+<p class="pgn-state" dir="ltr" data-no-ar-num></p>
+<div class="pgn-bar" dir="ltr"><button type="button" data-go="start">⏮</button><button type="button" data-go="prev">◀</button><button type="button" data-go="next">▶</button><button type="button" data-go="end">⏭</button></div>
 </div>
-<p class="enc-cap">الملكان على e1 وe8.</p>
+<p class="enc-cap">حرّك النقلات بنفسك: <bdi class="mv" dir="ltr">1.e4 e5 2.Nf3</bdi>. بعد <bdi class="mv" dir="ltr">e4</bdi> الدور على الأسود، وبعد <bdi class="mv" dir="ltr">Nf3</bdi> الدور على الأسود كذلك.</p>
+<p class="enc-p"><bdi class="mv" dir="ltr">e4</bdi> تفتح طريق الفيل والوزير وتضع بيدقًا في المركز. <bdi class="mv" dir="ltr">e5</bdi> تفعل مثل ذلك للأسود. ثم <bdi class="mv" dir="ltr">Nf3</bdi> تخرج الحصان وتهاجم <bdi class="mv" dir="ltr">e5</bdi>. المثال يبيّن أن حركة قطعة قد تفتح طريقًا لقطعة أخرى.</p>
+<p class="enc-p">الحصان قفز من <bdi class="mv" dir="ltr">g1</bdi> إلى <bdi class="mv" dir="ltr">f3</bdi> فوق الصف الثاني. لو حاول الفيل ذلك لتعذر عليه. الفرق بين القفز والمشي على الخط أول فرق عملي بين القطع.</p>
 </div>
+
 <div class="enc-sec">
-<h2>4. القيمة النسبية للقطع</h2>
-<p class="enc-p">عشان تعرف تبدّل ولا ما تبدّلش، لازم يكون عندك مقياس. المقياس المتعارف عليه بيحسب البيدق وحدة واحدة، وباقي القطع بالنسبة له. الأرقام دي مش قانون، لكنها بتغطي أغلب المواقف العادية.</p>
-<ul class="enc-list"><li>البيدق = 1</li><li>الحصان = 3</li><li>الفيل = 3 (وأحيانًا 3.25، لأنه بيشتغل من بعيد وبيغطي نص الرقعة بسرعة)</li><li>الرخ = 5</li><li>الوزير = 9</li><li>الملك = لا يُقدّر، خسارته خسارة المباراة</li></ul>
-<p class="enc-p">القاعدة العملية: التبادل يكون عادل لما تكون القيم متساوية. لو خدت رخ (5) وخسرت فيل (3)، يبقى كسبت قطعتين. لكن القيمة دي بتتغير حسب الموقف: حصان في مربع قوي وسط معسكر الخصم أقوى من رخ محبوس، وبيدق على وش الترقية في النهاية يساوي قطعة كاملة.</p>
-<p class="enc-p">وفي حالة خاصة: <b>رخين (10) أقوى من وزير (9)</b> في أغلب المواقف، لأن الاتنين بيغطوا بعض. لكن وزير + بيدق (10) بيساوي رخين تقريبًا، والموقف هو اللي بيحكم.</p>
+<h2>أخطاء شائعة</h2>
+<ul class="enc-list">
+<li>قلب الرقعة عند الجلوس، فيصبح المربع الفاتح في اليسار، وتختل أسماء الأعمدة.</li>
+<li>قراءة اسم المربع بالرقم قبل الحرف، أو خلط العمود <bdi class="mv" dir="ltr">e</bdi> بالعمود <bdi class="mv" dir="ltr">d</bdi> عند النظر من جهة الأسود.</li>
+<li>تحريك البيدق إلى الأمام دائمًا، ونسيان أن أخذه يكون على القطر.</li>
+<li>الظن أن الحصان يمشي على المربعات المجاورة مشي الملك، أو أنه يحتاج إلى طريق خال مثل الفيل.</li>
+<li>محاولة إخراج الفيل في النقلة الأولى وهو ما يزال محصورًا بين البيادق.</li>
+<li>تحريك الرخ على القطر، أو تحريك الفيل على الصف. كل قطعة تلتزم بشكل حركتها.</li>
+<li>إغفال أخذ التجاوز في نقلته، ثم محاولة استعماله بعد فوات وقته. الصواب أن يُستعمل في النقلة التالية مباشرة.</li>
+</ul>
 </div>
+
+<div class="enc-sec enc-sum">
+<h2>خلاصة الفصل</h2>
+<ul>
+<li>الرقعة أربعة وستون مربعًا، والمربع الفاتح يكون في يمين كل لاعب.</li>
+<li>اسم المربع حرف لاتيني ثم رقم، ويُكتب باتجاهه الأصلي.</li>
+<li>الوضع الابتدائي ثابت: البيادق في الصف الثاني والسابع، والقطع في الصفين الطرفيين، والأبيض يبدأ.</li>
+<li>البيدق يتقدم ويأخذ على القطر، والحصان يقفز، والفيل على اللون الواحد، والرخ على الصف والعمود، والوزير يجمع الحركتين، والملك يخطو مربعًا واحدًا.</li>
+<li>أخذ التجاوز حق مؤقت، والترقية تأتي عند بلوغ الصف الأخير.</li>
+<li>قبل كل نقلة: سمِّ المربع، وتحقق من الطريق، وانظر هل القطعة تأخذ أم تنتقل إلى مربع خال.</li>
+</ul>
+</div>
+
 <div class="enc-sec">
-<h2>5. موقف مشروح: أول ثلاث نقلات</h2>
-<p class="enc-p">الافتتاح الإسباني (روي لوبيز) من أشهر الافتتاحيات في التاريخ، وبنستخدمه هنا لأنه بيوضح كل حاجة اتكلمنا عنها: تطوير القطع، السيطرة على المركز، وأمان الملك.</p>
-<div class="enc-pgn" data-fens='["rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1", "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq e3 0 1", "rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq e6 0 1", "rnbqkbnr/pppp1ppp/8/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R b KQkq - 0 1", "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 0 1", "r1bqkbnr/pppp1ppp/2n5/1B2p3/4P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 0 1", "r1bqkbnr/1ppp1ppp/p1n5/1B2p3/4P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 0 1"]' data-sans='["e4", "e5", "Nf3", "Nc6", "Bb5", "a6"]'>
-<div class="pgn-board enc-board"></div>
-<p class="pgn-state"></p>
-<div class="pgn-bar" style="direction:ltr"><button type="button" data-go="start">⏮</button><button type="button" data-go="prev">◀</button><button type="button" data-go="next">▶</button><button type="button" data-go="end">⏭</button></div>
+<h2>تمارين</h2>
+<p class="enc-p">حاول الإجابة قبل فتح مفتاح الأجوبة. بعض التمارين يعتمد على رسم اللوحة، وبعضها يعتمد على القاعدة وحدها.</p>
+
+<div class="enc-ex" data-exercise="1">
+<h3>التمرين 1</h3>
+<p class="enc-p">في الوضع الابتدائي، هل يملك الفيل الأبيض على <bdi class="mv" dir="ltr">c1</bdi> نقلة قانونية؟</p>
+<div class="board-wrap"><div class="board" role="img" dir="ltr" data-no-ar-num data-fen="rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1" data-verify="fen" aria-label="الوضع الابتدائي. الدور على الأبيض."></div></div>
+<p class="enc-cap">الوضع الابتدائي. <span class="enc-turn">الدور على الأبيض.</span></p>
 </div>
-<p class="enc-cap">حرّك النقلات بالأزرار تحت الرقعة، وشوف الموقف بيتغير نقلة بنقلة.</p>
-<div class="enc-note"><p>لاحظ في الموقف ده: الأبيض طوّر حصان وفيل، وفتح الطريق للتبييت. الأسود عمل نفس الحاجة. مفيش قطعة اتحركت مرتين، ومفيش بيدق اتقدم من غير سبب. ده معنى «تطوير».</p></div>
-<p class="enc-p"><b>1.e4</b>: البيدق بياخد مربعين في المركز وبيفتح الطريق للفيل والوزير. <b>1...e5</b>: الأسود بيرد بنفس المنطق، وبيحجز المركز.</p>
-<p class="enc-p"><b>2.Nf3</b>: الحصان بيتطور وبيضرب البيدق e5 في نفس الوقت. لاحظ إن دي نقلة تطوير وتهديد مع بعض — وده اللي بيميز النقلات الكويسة. <b>2...Nc6</b>: الأسود بيحمي e5 بحصان بيطوره.</p>
-<p class="enc-p"><b>3.Bb5</b>: الفيل بيتطور وبيضغط على الحصان c6 اللي بيحمي e5، فبقى التهديد غير مباشر على البيدق. <b>3...a6</b>: الأسود بيسأل الفيل: تنزل ولا تاخد الحصان؟ من هنا بيبدأ فرع كامل من النظرية اسمه «الإسباني المغلق».</p>
+
+<div class="enc-ex" data-exercise="2">
+<h3>التمرين 2</h3>
+<p class="enc-p">الحصان الأبيض على <bdi class="mv" dir="ltr">e4</bdi>. اذكر المربعات التي يستطيع بلوغها في نقلة واحدة، علمًا أن الرقعة خالية إلا من الملكين.</p>
+<div class="board-wrap"><div class="board" role="img" dir="ltr" data-no-ar-num data-fen="4k3/8/8/8/4N3/8/8/4K3 w - - 0 1" data-verify="fen" aria-label="حصان أبيض على e4. الدور على الأبيض."></div></div>
+<p class="enc-cap">الحصان على <bdi class="mv" dir="ltr">e4</bdi>. <span class="enc-turn">الدور على الأبيض.</span></p>
 </div>
-<div class="enc-sec"><h2>أخطاء المبتدئين الشائعة</h2>
-<p class="enc-p"><b>1. تحريك الوزير بدري.</b> الوزير بيطلع في النقلة التانية أو التالتة، الخصم بيهاجمه بحصان أو فيل، واللاعب بيقضي بقية الافتتاح وهو بيهرب بالوزير. القاعدة: طوّر الحصانين والفيلين الأول، وبيّت، وبعد كده حرّك الوزير.</p>
-<p class="enc-p"><b>2. تحريك نفس القطعة مرتين في الافتتاح.</b> لو الحصان طلع لـ f3 ورجع لـ e5 في أول خمس نقلات، يبقى ضيّعت نقلتين من غير ما تطوّر حاجة جديدة. كل نقلة في الافتتاح المفروض تجيب قطعة جديدة للّعب.</p>
-<p class="enc-p"><b>3. دفع بيادق الأمان قدام الملك من غير سبب.</b> دفع بيدق f أو g قدام الملك بيفتح مربعات حواليه. المبتدئ بيدفعه عشان «يطرد» قطعة، وبيكتشف بعد نقلتين إن الملك بقى مكشوف. لو مش مضطر، سيب بيادق الأمان مكانها.</p>
+
+<div class="enc-ex" data-exercise="3">
+<h3>التمرين 3</h3>
+<p class="enc-p">البيدق الأبيض على <bdi class="mv" dir="ltr">e4</bdi> والبيدق الأسود على <bdi class="mv" dir="ltr">d5</bdi>. هل النقلة <bdi class="mv" dir="ltr">exd5</bdi> قانونية؟</p>
+<div class="board-wrap"><div class="board" role="img" dir="ltr" data-no-ar-num data-fen="4k3/8/8/3p4/4P3/8/8/4K3 w - - 0 1" data-verify="fen" data-claim-san="exd5" data-claim-status="play" aria-label="أخذ بيدق ممكن. الدور على الأبيض."></div></div>
+<p class="enc-cap"><span class="enc-turn">الدور على الأبيض.</span></p>
 </div>
-<div class="enc-sec"><h2>تمارين</h2>
-<div class="enc-q"><p><b>تمرين 1.</b> إيه لون المربع e4؟</p>
-<details><summary>الجواب</summary><p>فاتح. أسهل طريقة إنك تتبع اللون من مربع تعرفه: a1 غامق، وb1 فاتح، وc1 غامق، وd1 فاتح، وe1 غامق. وبعدين اطلع بالعمود: e2 فاتح، e3 غامق، e4 فاتح. ولو عايز تحسبها: رتّب الملفات a=1 إلى h=8، والصفوف 1 إلى 8. لو مجموع رقم الملف ورقم الصف عدد فردي، المربع فاتح. e = 5 والصف 4، والمجموع 9 فردي، يبقى فاتح.</p></details></div>
-<div class="enc-q"><p><b>تمرين 2.</b> كام مربع يقدر الرخ يوصله وهو لوحده على رقعة فاضية من d4؟</p>
-<div class="enc-board" role="img" aria-label="الرخ على d4 على رقعة فاضية.">
-<div class="enc-lbl">8</div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-lbl">7</div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-lbl">6</div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-lbl">5</div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-lbl">4</div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"><span class="wp">♖</span></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-lbl">3</div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-lbl">2</div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-lbl">1</div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-lbl"></div>
-<div class="enc-file">a</div>
-<div class="enc-file">b</div>
-<div class="enc-file">c</div>
-<div class="enc-file">d</div>
-<div class="enc-file">e</div>
-<div class="enc-file">f</div>
-<div class="enc-file">g</div>
-<div class="enc-file">h</div>
+
+<div class="enc-ex" data-exercise="4">
+<h3>التمرين 4</h3>
+<p class="enc-p">الرخ الأبيض على <bdi class="mv" dir="ltr">a1</bdi> وبيدق أبيض على <bdi class="mv" dir="ltr">a2</bdi>. هل يستطيع الرخ أن يصعد العمود <bdi class="mv" dir="ltr">a</bdi> في هذه النقلة؟</p>
+<div class="board-wrap"><div class="board" role="img" dir="ltr" data-no-ar-num data-fen="4k3/8/8/8/8/8/P7/R3K3 w - - 0 1" data-verify="fen" aria-label="رخ محصور ببيدق. الدور على الأبيض."></div></div>
+<p class="enc-cap"><span class="enc-turn">الدور على الأبيض.</span></p>
 </div>
-<p class="enc-cap">الرخ على d4 على رقعة فاضية.</p>
-<details><summary>الجواب</summary><p>أربعتاشر مربعًا: سبعة على الملف d (من d1 لـ d8 ما عدا d4)، وسبعة على الصف الرابع (من a4 لـ h4 ما عدا d4). الرخ ما بيغطيش المربع اللي هو واقف عليه.</p></details></div>
-<div class="enc-q"><p><b>تمرين 3.</b> إيه أقوى: رخين ولا وزير؟ وليه؟</p>
-<details><summary>الجواب</summary><p>رخين في أغلب المواقف. القيمة الرقمية 10 مقابل 9، لكن الأهم إن الرخين بيغطوا بعض، فبيقدروا يهددوا مربع واحد في نفس الوقت. الوزير لوحده ما يقدرش يهاجم مربع محمي برخ من غير ما يخسر نفسه. الاستثناء: لما الملك مكشوف والوزير بيدي كشات متتالية.</p></details></div>
-<div class="enc-q"><p><b>تمرين 4.</b> بيدق أبيض على e4 وبيدق أسود على d5. البيدق الأبيض يقدر يتقدم لـ e5؟</p>
-<div class="enc-board" role="img" aria-label="بيدقان متقابلان في المركز.">
-<div class="enc-lbl">8</div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-lbl">7</div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-lbl">6</div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-lbl">5</div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"><span class="bp">♟</span></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-lbl">4</div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"><span class="wp">♙</span></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-lbl">3</div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-lbl">2</div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-lbl">1</div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-lbl"></div>
-<div class="enc-file">a</div>
-<div class="enc-file">b</div>
-<div class="enc-file">c</div>
-<div class="enc-file">d</div>
-<div class="enc-file">e</div>
-<div class="enc-file">f</div>
-<div class="enc-file">g</div>
-<div class="enc-file">h</div>
+
+<div class="enc-ex" data-exercise="5">
+<h3>التمرين 5</h3>
+<p class="enc-p">البيدق الأسود تقدم من <bdi class="mv" dir="ltr">d7</bdi> إلى <bdi class="mv" dir="ltr">d5</bdi> ووقف بمحاذاة البيدق الأبيض على <bdi class="mv" dir="ltr">e5</bdi>. هل يجوز للأبيض أن يلعب <bdi class="mv" dir="ltr">exd6</bdi> الآن؟</p>
+<div class="board-wrap"><div class="board" role="img" dir="ltr" data-no-ar-num data-fen="4k3/8/8/3pP3/8/8/8/4K3 w - d6 0 1" data-verify="fen" data-claim-san="exd6" data-claim-status="play" aria-label="أخذ التجاوز. الدور على الأبيض."></div></div>
+<p class="enc-cap"><span class="enc-turn">الدور على الأبيض.</span></p>
 </div>
-<p class="enc-cap">بيدقان متقابلان في المركز.</p>
-<details><summary>الجواب</summary><p>أيوه، e5 فاضي والبيدق بيتحرك للأمام. اللي مش مسموح إنه ياخد البيدق d5 بشكل مباشر: الأخذ بيبقى على المربع المائل (d5 مش قدامه مباشرة)، والبيدق الأبيض ماشي للأمام فمش بياخده.</p></details></div>
-<div class="enc-q"><p><b>تمرين 5.</b> الملك الأبيض على e1 والرخ الأبيض على h1، والملك الأسود على e8. إيه أسرع طريقة تحمي بيها الملك وتطوّر الرخ في نقلة واحدة؟</p>
-<div class="enc-board" role="img" aria-label="الملك والرخ في مكانهما الأصلي.">
-<div class="enc-lbl">8</div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"><span class="bp">♚</span></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-lbl">7</div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-lbl">6</div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-lbl">5</div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-lbl">4</div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-lbl">3</div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-lbl">2</div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-lbl">1</div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"><span class="wp">♔</span></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"><span class="wp">♖</span></div>
-<div class="enc-lbl"></div>
-<div class="enc-file">a</div>
-<div class="enc-file">b</div>
-<div class="enc-file">c</div>
-<div class="enc-file">d</div>
-<div class="enc-file">e</div>
-<div class="enc-file">f</div>
-<div class="enc-file">g</div>
-<div class="enc-file">h</div>
+
+<div class="enc-ex" data-exercise="6">
+<h3>التمرين 6</h3>
+<p class="enc-p">بعد النقلة <bdi class="mv" dir="ltr">1.e4</bdi>، على من يكون الدور؟ وهل يجوز للأبيض أن يلعب نقلة ثانية مباشرة؟</p>
 </div>
-<p class="enc-cap">الملك والرخ في مكانهما الأصلي.</p>
-<details><summary>الجواب</summary><p>التبييت الصغير: الملك يروح g1 والرخ يروح f1 في نقلة واحدة، بشرط إن الملك والرخ ما اتحركوش قبل كده، وما يكونش فيه كش، والملك ما يعدّيش على مربع مهدد، والمربعات بينهم فاضية.</p></details></div>
-<div class="enc-q"><p><b>تمرين 6.</b> إيه الفرق بين الحصان والفيل في أول المباراة؟</p>
-<details><summary>الجواب</summary><p>الحصان بينط فوق القطع، فبيلاقي مكانه حتى لو البيادق مسدودة. الفيل بيتحرك على أقطار، فمحتاج ملفات وأقطار مفتوحة عشان يبقى فعّال.</p></details></div>
-<div class="enc-q"><p><b>تمرين 7.</b> ليه تطوير القطع الصغيرة قبل الوزير؟</p>
-<details><summary>الجواب</summary><p>لأن الوزير قطعة غالية، ولو خرج بدري بيتطرد من البيادق والقطع الصغيرة ويضيّع وقت. القطع الصغيرة بتاخد مربعات الأول، والوزير بيخرج بعد ما يلاقي مكان آمن وفعّال.</p></details></div>
+
+<div class="enc-ex" data-exercise="7">
+<h3>التمرين 7</h3>
+<p class="enc-p">لماذا يُمنع الملك من الوقوف على مربع مجاور لملك الخصم؟</p>
 </div>
+</div>
+
+<div class="enc-sec enc-key">
+<h2>مفتاح الأجوبة</h2>
+<p class="enc-p">افتح المفتاح بعد المحاولة. كل نقلة مذكورة هنا نقلة قانونية في الموضع المعطى.</p>
+<details data-answer="1" data-check-fen="rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1" data-claim-status="play">
+<summary>جواب التمرين 1</summary>
+<p>لا. الفيل على <bdi class="mv" dir="ltr">c1</bdi> محصور بـ <bdi class="mv" dir="ltr">b2</bdi> و<bdi class="mv" dir="ltr">d2</bdi>. الحصان على <bdi class="mv" dir="ltr">g1</bdi> يملك <bdi class="mv" dir="ltr">Nf3</bdi> و<bdi class="mv" dir="ltr">Nh3</bdi>.</p>
+</details>
+<details data-answer="2" data-check-fen="4k3/8/8/8/4N3/8/8/4K3 w - - 0 1">
+<summary>جواب التمرين 2</summary>
+<p>المربعات: <bdi class="mv" dir="ltr">f2 g3 g5 f6 d6 c5 c3 d2</bdi>. الحصان في الوسط يبلغ أقصى عدد.</p>
+</details>
+<details data-answer="3" data-check-fen="4k3/8/8/3p4/4P3/8/8/4K3 w - - 0 1" data-san="exd5" data-claim-status="play">
+<summary>جواب التمرين 3</summary>
+<p>نعم. <bdi class="mv" dir="ltr">exd5</bdi> أخذ قانوني، ويقف البيدق الأبيض على <bdi class="mv" dir="ltr">d5</bdi>. ويجوز أيضًا <bdi class="mv" dir="ltr">e5</bdi> لأن المربع أمامه خال.</p>
+</details>
+<details data-answer="4" data-check-fen="4k3/8/8/8/8/8/P7/R3K3 w - - 0 1">
+<summary>جواب التمرين 4</summary>
+<p>لا. البيدق على <bdi class="mv" dir="ltr">a2</bdi> يغلق العمود. نقلات الرخ هنا: <bdi class="mv" dir="ltr">Rb1 Rc1 Rd1</bdi>.</p>
+</details>
+<details data-answer="5" data-check-fen="4k3/8/8/3pP3/8/8/8/4K3 w - d6 0 1" data-san="exd6" data-claim-status="play">
+<summary>جواب التمرين 5</summary>
+<p>نعم. <bdi class="mv" dir="ltr">exd6</bdi> أخذ تجاوز قانوني الآن فقط. بعدها يقف البيدق الأبيض على <bdi class="mv" dir="ltr">d6</bdi> ويختفي الأسود من <bdi class="mv" dir="ltr">d5</bdi>.</p>
+</details>
+<details data-answer="6" data-check-fen="rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq e3 0 1">
+<summary>جواب التمرين 6</summary>
+<p>الدور على الأسود. لا يلعب الأبيض نقلة ثانية قبل الأسود، لأن النقل متناوب.</p>
+</details>
+<details data-answer="7">
+<summary>جواب التمرين 7</summary>
+<p>لأن كل ملك يهدد ما حوله. تجاور الملكين يجعل كلًا منهما في تهديد الآخر، وهذا غير قانوني.</p>
+</details>
+</div>
+
 <div class="enc-sec enc-rel"><h2>مواضيع قريبة</h2><ul style="list-style:none;padding:0;margin:0;display:grid;gap:10px">
 <li style="margin:0"><a href="/encyclopedia/check-mate-castling" style="color:inherit;text-decoration:none;border-bottom:1px solid rgba(224,181,82,.35)">الدرس 2: الكش والمات والتبييت والترقية</a></li>
 <li style="margin:0"><a href="/encyclopedia/notation" style="color:inherit;text-decoration:none;border-bottom:1px solid rgba(224,181,82,.35)">الدرس 4: تسجيل النقلات وقراءة المباريات</a></li>
 <li style="margin:0"><a href="/encyclopedia/piece-values" style="color:inherit;text-decoration:none;border-bottom:1px solid rgba(224,181,82,.35)">قيمة القطع والتبادل</a></li>
-<li style="margin:0"><a href="/encyclopedia/trading-pieces" style="color:inherit;text-decoration:none;border-bottom:1px solid rgba(224,181,82,.35)">التبادل: إمتى تبدّل وإمتى ترفض</a></li>
-<li style="margin:0"><a href="/encyclopedia/full-game" style="color:inherit;text-decoration:none;border-bottom:1px solid rgba(224,181,82,.35)">مباراة كاملة من النقلة الأولى إلى الأخيرة</a></li>
+<li style="margin:0"><a href="/glossary" style="color:inherit;text-decoration:none;border-bottom:1px solid rgba(224,181,82,.35)">معجم المصطلحات</a></li>
 </ul></div>
 <nav class="lesson-nav" aria-label="التنقل بين الدروس">
 <span class="ln-empty"></span>
@@ -1195,14 +513,14 @@ document.addEventListener('touchstart',function(){clearTimeout(t);},{passive:tru
 })();</script>
 
 <script>(function(){
-var GLY={K:'\u2654',Q:'\u2655',R:'\u2656',B:'\u2657',N:'\u2658',P:'\u2659'};
+var GLY={K:'\u2654',Q:'\u2655',R:'\u2656',B:'\u2657',N:'\u2658',P:'\u2659',k:'\u265A',q:'\u265B',r:'\u265C',b:'\u265D',n:'\u265E',p:'\u265F'};
 function grid(fen){var rows=[],p=fen.split(' ')[0].split('/'),i,j;
 for(i=0;i<8;i++){var r='',s=p[i];for(j=0;j<s.length;j++){var c=s[j];r+=(c>='1'&&c<='9')?new Array(parseInt(c,10)+1).join('.'):c;}rows.push(r);}return rows;}
 function draw(el,fens,k){var rows=grid(fens[k]),files='abcdefgh',h='',r,c;
 for(r=0;r<8;r++){h+='<div class="enc-lbl">'+(8-r)+'</div>';
 for(c=0;c<8;c++){var ch=rows[r][c],cls=(((r+c)%2===0)?'l':'d');
 if(ch==='.'){h+='<div class="enc-sq '+cls+'"></div>';}
-else{var up=ch===ch.toUpperCase();h+='<div class="enc-sq '+cls+'"><span class="'+(up?'wp':'bp')+'">'+(GLY[ch.toUpperCase()]||ch)+'</span></div>';}}}
+else{var up=ch===ch.toUpperCase();h+='<div class="enc-sq '+cls+'"><span class="'+(up?'wp':'bp')+'">'+(GLY[ch]||ch)+'</span></div>';}}}
 h+='<div class="enc-lbl"></div>';
 for(c=0;c<8;c++){h+='<div class="enc-lbl">'+files[c]+'</div>';}
 h+='<div class="enc-lbl"></div>';
@@ -1293,5 +611,6 @@ wrap.appendChild(ask);
 })();</script>
   <script src="/sami-colors.js?v=94" data-site="shatranj" data-name="موسوعة الشطرنج" data-icon="/brand/shatranj-v1/header.webp" defer></script>
 <script src="/sami-color-icon.js?v=4" defer></script>
+<script src="/fresh-check.js" defer></script>
 </body>
 </html>
