@@ -1,10 +1,10 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
-<head><script>try{var s=localStorage.getItem("sami.a11y.v2"),p=null;if(s){try{p=(JSON.parse(s)||{}).palette}catch(e){}}if(!p)p=localStorage.getItem("jq_theme");if(p&&/^(bronze|sky|gold|emerald)$/.test(p))document.documentElement.setAttribute("data-jqt",p);}catch(e){}</script>
+<head><meta name="build" content="source"><script>try{var s=localStorage.getItem("sami.a11y.v2"),p=null;if(s){try{p=(JSON.parse(s)||{}).palette}catch(e){}}if(!p)p=localStorage.getItem("jq_theme");if(p&&/^(bronze|sky|gold|emerald)$/.test(p))document.documentElement.setAttribute("data-jqt",p);}catch(e){}</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>إيه الفرق بين الكش والمات؟ وإزاي تعمل التبييت صح؟ | موسوعة الشطرنج</title>
-<meta name="description" content="الكش والمات والتبييت والترقية في صفحة واحدة: معنى كل مصطلح، شروط التبييت، وأمثلة على مات في نقلة، وأخطاء شائعة.">
+<title>الكش والمات والتبييت والترقية | موسوعة الشطرنج</title>
+<meta name="description" content="فصل موسوعي في الكش وطرق الرد، والكش مات، وشروط التبييت، واختيار قطعة الترقية، مع أمثلة محلولة وتمارين ومفتاح أجوبة.">
 <!-- preview build: remove the next line when the site goes public -->
 <meta name="robots" content="index,follow">
 <meta name="theme-color" content="#0a171d">
@@ -22,15 +22,15 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="موسوعة الشطرنج">
 <meta property="og:locale" content="ar_AR">
-<meta property="og:title" content="الدرس 2: الكش والمات والتبييت والترقية — شرح كامل | موسوعة الشطرنج">
-<meta property="og:description" content="كل ما يخص الكش والمات والتبييت والترقية: الطرق الثلاث للرد على الكش، أشهر أنواع المات، شروط التبييت، واختيار قطعة الترقية، مع موقف مشروح وخمسة تمارين.">
+<meta property="og:title" content="الدرس 2: الكش والمات والتبييت والترقية | موسوعة الشطرنج">
+<meta property="og:description" content="فصل موسوعي في الكش وطرق الرد، والكش مات، وشروط التبييت، واختيار قطعة الترقية، مع أمثلة محلولة وتمارين ومفتاح أجوبة.">
 <meta property="og:url" content="https://mawso3at-alshatranj.pages.dev/encyclopedia/check-mate-castling">
 <meta property="og:image" content="https://samisaleh875-ai.github.io/shatranj/og/shatranj.jpg">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="موسوعة الشطرنج: دروس وألغاز ولعب شطرنج">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="الدرس 2: الكش والمات والتبييت والترقية — شرح كامل | موسوعة الشطرنج">
-<meta name="twitter:description" content="كل ما يخص الكش والمات والتبييت والترقية: الطرق الثلاث للرد على الكش، أشهر أنواع المات، شروط التبييت، واختيار قطعة الترقية، مع موقف مشروح وخمسة تمارين.">
+<meta name="twitter:title" content="الدرس 2: الكش والمات والتبييت والترقية | موسوعة الشطرنج">
+<meta name="twitter:description" content="فصل موسوعي في الكش وطرق الرد، والكش مات، وشروط التبييت، واختيار قطعة الترقية، مع أمثلة محلولة وتمارين ومفتاح أجوبة.">
 <meta name="twitter:image" content="https://samisaleh875-ai.github.io/shatranj/og/shatranj.jpg">
 <!--/seo-->
 <link rel="stylesheet" href="/navgroups.css?v=20261230e">
@@ -130,6 +130,30 @@ html[data-theme="light"] .enc-pgn .pgn-pl{color:#4b4636}
 html[data-theme="light"] .enc-cap{color:#4b4636}
 html[data-theme="light"] .enc-by{color:#4b4636}
 html[data-theme="light"] .enc-list{color:#22303a}
+.enc-pgn .pgn-board{direction:ltr}
+.enc-wrap .board-wrap{max-width:360px;margin:16px auto 8px}
+.enc-wrap .board{max-width:360px;width:100%}
+.enc-fig{margin:8px 0 18px}
+.enc-goals,.enc-sum,.enc-key,.enc-ex{background:#101f26;border:1px solid #23414a;border-radius:12px;padding:14px 16px;margin:16px 0}
+.enc-goals h2,.enc-sum h2,.enc-key h2{margin-top:0}
+.enc-goals ol,.enc-sum ul,.enc-ex ol{margin:0;padding-inline-start:22px;font-size:1.14rem;line-height:2;color:#e7e1d4}
+.enc-ex{margin:12px 0}
+.enc-ex h3{margin:0 0 8px;font-size:1.12rem;color:#f0c96a}
+.enc-key details{background:#12232b;border:1px solid #23414a;border-radius:10px;padding:12px 14px;margin:10px 0}
+.enc-key summary{cursor:pointer;font-weight:700;color:#f0c96a;font-size:1.08rem}
+.enc-key details p,.enc-key details li{color:#e7e1d4;line-height:1.95;font-size:1.08rem}
+.enc-turn{display:inline-block;margin-inline-start:6px;font-weight:700;color:#f0c96a}
+.enc-note p{margin:0}
+html[data-theme="light"] .enc-goals,html[data-theme="light"] .enc-sum,html[data-theme="light"] .enc-key,html[data-theme="light"] .enc-ex{background:#fff;border-color:#cfd8dc}
+html[data-theme="light"] .enc-goals ol,html[data-theme="light"] .enc-sum ul,html[data-theme="light"] .enc-ex ol,html[data-theme="light"] .enc-key details p,html[data-theme="light"] .enc-key details li{color:#22303a}
+html[data-theme="light"] .enc-key details{background:#f7f4ea;border-color:#cfd8dc}
+html[data-theme="light"] .enc-key summary,html[data-theme="light"] .enc-ex h3,html[data-theme="light"] .enc-turn{color:#8a5a00}
+html[data-theme="light"] .enc-note{background:#fff;color:#22303a}
+html[data-theme="light"] .enc-q{background:#fff;border-color:#cfd8dc}
+html[data-theme="light"] .enc-q p{color:#22303a}
+html[data-theme="light"] .enc-side a{color:#22303a}
+html[data-theme="light"] .enc-side a.on,html[data-theme="light"] .enc-side a:hover{color:#12232b}
+@media(max-width:420px){.enc-wrap .board-wrap,.enc-wrap .board{max-width:100%}}
 </style>
 
 <script>(function(){try{var l=localStorage.getItem('sc_lang');var p=location.pathname;
@@ -137,8 +161,8 @@ var onEn=(p==='/en'||p.indexOf('/en/')===0);
 if(l==='en'&&!onEn&&p.indexOf('/encyclopedia')===0){location.replace('/en'+p);return;}
 if(l&&l!=='en'&&onEn&&p.indexOf('/en/encyclopedia')===0){location.replace(p.replace(/^\/en/,'')+'?lang='+l);}
 }catch(e){}})();</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "الدرس 2: الكش والمات والتبييت والترقية", "description": "كل ما يخص الكش والمات والتبييت والترقية: الطرق الثلاث للرد على الكش، أشهر أنواع المات، شروط التبييت، واختيار قطعة الترقية، مع موقف مشروح وخمسة تمارين.", "inLanguage": "ar", "url": "https://mawso3at-alshatranj.pages.dev/encyclopedia/board-and-pieces", "author": {"@type": "Organization", "name": "موسوعة الشطرنج"}, "publisher": {"@type": "Organization", "name": "موسوعة الشطرنج", "url": "https://mawso3at-alshatranj.pages.dev/"}, "isPartOf": {"@type": "WebSite", "name": "موسوعة الشطرنج", "url": "https://mawso3at-alshatranj.pages.dev/"}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://mawso3at-alshatranj.pages.dev/encyclopedia/board-and-pieces"}}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "الرئيسية", "item": "https://mawso3at-alshatranj.pages.dev/"}, {"@type": "ListItem", "position": 2, "name": "موسوعة الشطرنج", "item": "https://mawso3at-alshatranj.pages.dev/encyclopedia/"}, {"@type": "ListItem", "position": 3, "name": "الدرس 2: الكش والمات والتبييت والترقية", "item": "https://mawso3at-alshatranj.pages.dev/encyclopedia/board-and-pieces"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "الدرس 2: الكش والمات والتبييت والترقية", "description": "فصل موسوعي في الكش وطرق الرد، والكش مات، وشروط التبييت، واختيار قطعة الترقية، مع أمثلة محلولة وتمارين ومفتاح أجوبة.", "inLanguage": "ar", "url": "https://mawso3at-alshatranj.pages.dev/encyclopedia/check-mate-castling", "author": {"@type": "Organization", "name": "موسوعة الشطرنج"}, "publisher": {"@type": "Organization", "name": "موسوعة الشطرنج", "url": "https://mawso3at-alshatranj.pages.dev/"}, "isPartOf": {"@type": "WebSite", "name": "موسوعة الشطرنج", "url": "https://mawso3at-alshatranj.pages.dev/"}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://mawso3at-alshatranj.pages.dev/encyclopedia/check-mate-castling"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "الرئيسية", "item": "https://mawso3at-alshatranj.pages.dev/"}, {"@type": "ListItem", "position": 2, "name": "موسوعة الشطرنج", "item": "https://mawso3at-alshatranj.pages.dev/encyclopedia/"}, {"@type": "ListItem", "position": 3, "name": "الدرس 2: الكش والمات والتبييت والترقية", "item": "https://mawso3at-alshatranj.pages.dev/encyclopedia/check-mate-castling"}]}</script>
 <script>try{var _k='sami.a11y.v1';if(!localStorage.getItem(_k)){var f=parseInt(localStorage.getItem('sc_fs')||'0',10)||0;var c=localStorage.getItem('sc_hc')==='1';if(f||c){localStorage.setItem(_k,JSON.stringify({index:Math.min(6,f+1),contrast:c}));}}var _t=localStorage.getItem('sc_theme');if((_t==='light'||_t==='dark')&&!localStorage.getItem('sh_theme')){localStorage.setItem('sh_theme',JSON.stringify(_t));}}catch(e){}</script><script src="/colors-bridge.js?v=20261230e"></script><script defer src="/sami-a11y.js?v=3.0" data-mount="accessibility-slot" data-side="start"></script>
 <link rel="alternate" hreflang="ar" href="https://mawso3at-alshatranj.pages.dev/encyclopedia/check-mate-castling"><link rel="alternate" hreflang="en" href="https://mawso3at-alshatranj.pages.dev/en/encyclopedia/check-mate-castling"><link rel="alternate" hreflang="x-default" href="https://mawso3at-alshatranj.pages.dev/encyclopedia/check-mate-castling">
 <link rel="stylesheet" href="/sami-color-icon.css?v=3">
@@ -236,417 +260,234 @@ if(l&&l!=='en'&&onEn&&p.indexOf('/en/encyclopedia')===0){location.replace(p.repl
 <p class="enc-back"><a href="/encyclopedia/"><svg class="arw" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M4 12h15M13 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>الموسوعة</span></a></p>
 <p class="lesson-crumb">المجلد الأول: الأساسيات · الدرس 2 من 46</p>
 <h1 class="enc-h1">الكش والمات والتبييت والترقية</h1>
-<p class="enc-lead">أربع كلمات تحكم نتيجة كل مباراة: الكش، والمات، والتبييت، والترقية. الأول والثاني عن نهاية المباراة، والثالث عن أمان الملك في أولها، والرابع عن البيدق الذي يصل لآخر الرقعة. الدرس ده بيشرح الأربعة بالتفصيل، وبيربط بينهم بموقف مشروح.</p>
+<p class="enc-lead">أربع قواعد تحكم سلامة الملك ونهاية كثير من المباريات: الكش، والكش مات، والتبييت، والترقية. هذا الفصل يشرح كل قاعدة بشرطها ومثالها، حتى لا يختلط التهديد بالنتيجة، ولا يختلط حق التبييت بمجرد الرغبة في إخفاء الملك.</p>
+
 <div class="enc-sec">
-<h2>1. الكش: لما الملك يبقى تحت التهديد</h2>
-<p class="enc-p">الكش معناه إن قطعة من قطع الخصم بتهدد مربع الملك اللي واقف عليه دلوقتي. مش معناه إن المباراة خلصت، ومش معناه إنك لازم تتحرك بالملك. معناها حاجة واحدة: <b>لازم ترد في نفس النقلة</b>.</p>
-<p class="enc-p">وفيه ثلاث طرق للرد على الكش، ومفيش رابع:</p>
-<ul class="enc-list"><li><b>تحرّك الملك</b> لمربع آمن ما يكونش مهدد ولا جنب ملك الخصم.</li><li><b>اسدّ الكش</b> بقطعة تتحرك في خط الكش بين القطعة المهاجمة والملك. الطريقة دي ما تنفعش مع كش الحصان، لأن الحصان بينط ومفيش خط تسدّه.</li><li><b>خد القطعة المهاجمة</b>، إما بالملك أو بقطعة تانية.</li></ul>
-<div class="enc-note"><p>خطأ شائع جدًا: اللاعب يشوف الكش ويرد عليه بأول حاجة تيجي في دماغه. قبل ما ترد، بص: هل فيه رد بياخد القطعة المهاجمة ويحسّن موقفك في نفس الوقت؟</p></div>
-<p class="enc-p">ولو مفيش ولا واحدة من التلاتة متاحة، يبقى الموقف <b>كش مات</b>، والمباراة خلصت. الكش اللي مش بيتحول لمات ما بيساويش حاجة لوحده: كشات متتالية من غير خطة بتستهلك وقتك في الساعة وبس.</p>
+<h2>مقدمة</h2>
+<p class="enc-p">في الفصل السابق عرفنا حركة القطع. هنا ننتقل إلى أثر تلك الحركة على الملك. الملك ليس قطعة تُؤخذ كما تُؤخذ القطع الأخرى. إذا هُدد، وجب رد التهديد في النقلة نفسها. وإذا تعذر الرد، انتهت المباراة.</p>
+<p class="enc-p">الكش إنذار. الكش مات حكم. التبييت نقلة خاصة تحمي الملك وتشرك الرخ. الترقية نهاية حياة البيدق وبداية قطعة جديدة. هذه الموضوعات تبدو متفرقة، لكنها تجتمع حول سؤال واحد: أين يقف الملك، وما الذي يهدده، وما القطعة التي ستظهر على الرقعة بعد بلوغ البيدق آخر صف.</p>
+<p class="enc-p">سنبدأ بتعريف الكش وطرق الرد الثلاث، ثم نعرض صورًا واضحة للكش مات، ثم شروط التبييت، ثم اختيار قطعة الترقية. وفي كل موضع سنذكر الدور على من، لأن الحكم على الكش والمات يتوقف على صاحب النقلة.</p>
 </div>
+
+<div class="enc-sec enc-goals">
+<h2>أهداف التعلم</h2>
+<ol>
+<li>تعريف الكش تعريفًا دقيقًا، وتمييزه من مجرد التهديد بقطعة أخرى.</li>
+<li>تطبيق طرق الرد الثلاث: تحريك الملك، أو أخذ القطعة المهاجمة، أو سد خط الكش.</li>
+<li>الحكم على موضع بأنه كش مات أو غير ذلك بعد فحص الردود القانونية.</li>
+<li>بيان شروط التبييت الصغير والكبير، ومعرفة متى يمتنع التبييت.</li>
+<li>تنفيذ الترقية واختيار القطعة المناسبة، مع الانتباه إلى الكش والجمود.</li>
+<li>قراءة مثال مشروح لنهاية سريعة، ثم حل تمارين ومراجعة المفتاح.</li>
+</ol>
+</div>
+
 <div class="enc-sec">
-<h2>2. المات: أشهر أربع صور</h2>
-<p class="enc-p">المات هو كش مفيش له رد. مش لازم يكون بقطعة كبيرة، ومش لازم يكون معقّد. أربع صور بتغطي أغلب ماتات المبتدئين:</p>
-<p class="enc-p"><b>مات الصف الأخير:</b> الملك واقف ورا بيادقه اللي ما اتحركتش، والرخ أو الوزير بيدي كش على نفس الصف. الملك محبوس ومفيش قطعة تقدر تسد. أشهر مات في الشطرنج كله، وبيحصل في المباريات القصيرة أكتر من أي حاجة تانية.</p>
-<p class="enc-p"><b>مات الوزير والملك:</b> الملك بيقف على بعد مربع من ملك الخصم، والوزير بيدي الكش من مربع محمي بالملك. ما بيحصلش في الافتتاح، لكنه المات الأساسي في النهايات.</p>
-<p class="enc-p"><b>مات الحصان المسدود:</b> ملك الخصم محبوس بقطعه هو نفسه، والحصان بيدي كش من مربع ما فيش قطعة تقدر تاخده منه. صورة نادرة بس بتحصل.</p>
-<p class="enc-p"><b>مات الحصان والفيل:</b> الحصان بيدي الكش والملك بيسدّ مربعات الهروب. ده أشهر مات بيحصل في المباريات العادية.</p>
-<div class="enc-board" role="img" aria-label="مات الحصان: الحصان على g5 بينط لـ f7 ويعمل كش مات. الملك في h8 قافل على نفسه بالرخ والبيدقين.">
-<div class="enc-lbl">8</div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"><span class="bp">♜</span></div>
-<div class="enc-sq d"><span class="bp">♚</span></div>
-<div class="enc-lbl">7</div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"><span class="bp">♟</span></div>
-<div class="enc-sq l"><span class="bp">♟</span></div>
-<div class="enc-lbl">6</div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-lbl">5</div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"><span class="wp">♘</span></div>
-<div class="enc-sq l"></div>
-<div class="enc-lbl">4</div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-lbl">3</div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-lbl">2</div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-lbl">1</div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"><span class="wp">♔</span></div>
-<div class="enc-lbl"></div>
-<div class="enc-file">a</div>
-<div class="enc-file">b</div>
-<div class="enc-file">c</div>
-<div class="enc-file">d</div>
-<div class="enc-file">e</div>
-<div class="enc-file">f</div>
-<div class="enc-file">g</div>
-<div class="enc-file">h</div>
+<h2>الكش: الملك تحت التهديد</h2>
+<p class="enc-p">يكون الملك في كش إذا هاجمت قطعة من قطع الخصم المربع الذي يقف عليه. الكش لا يعني أن المباراة انتهت، ولا يعني أن تحريك الملك هو الرد الوحيد. معناه حكم واحد: يجب إزالة التهديد في هذه النقلة. لا يجوز لعب نقلة تترك الملك في الكش، ولا يجوز تجاهل الكش لمهاجمة هدف آخر.</p>
+<p class="enc-p">طرق الرد ثلاث لا رابع لها:</p>
+<ul class="enc-list">
+<li>تحريك الملك إلى مربع لا تهاجمه أي قطعة خصم، وليس مجاورًا لملك الخصم.</li>
+<li>أخذ القطعة التي توجه الكش، بالملك إن كان الأخذ آمنًا، أو بقطعة أخرى.</li>
+<li>سد الخط بين القطعة المهاجمة والملك، إذا كان الكش صادرًا عن رخ أو فيل أو وزير. كش الحصان لا يُسد، لأن الحصان يقفز ولا يسير على خط.</li>
+</ul>
+<figure class="enc-fig">
+<div class="board-wrap"><div class="board" role="img" dir="ltr" data-no-ar-num data-fen="4k3/8/8/8/8/8/8/4R1K1 b - - 0 1" data-verify="fen" data-claim-status="check" aria-label="الملك الأسود في كش من الرخ. الدور على الأسود."></div></div>
+<figcaption class="enc-cap">مثال 1: الرخ الأبيض على <bdi class="mv" dir="ltr">e1</bdi> يهدد الملك الأسود على <bdi class="mv" dir="ltr">e8</bdi>. الملك يملك أربع نقلات للخروج من الكش. <span class="enc-turn">الدور على الأسود.</span></figcaption>
+</figure>
+<p class="enc-p">في هذا الموضع لا توجد قطعة سوداء تأخذ الرخ أو تسد العمود، فالرد يكون بتحريك الملك. المربعات القانونية هي <bdi class="mv" dir="ltr">d7</bdi> و<bdi class="mv" dir="ltr">d8</bdi> و<bdi class="mv" dir="ltr">f7</bdi> و<bdi class="mv" dir="ltr">f8</bdi>. المربع <bdi class="mv" dir="ltr">e7</bdi> ما يزال على خط الرخ، فلا يصلح مهربًا. قبل اختيار المربع، يُنظر إلى أمانه لا إلى قربه فقط.</p>
+<div class="enc-note"><p>قبل الرد على الكش، اسأل: هل يمكن أخذ القطعة المهاجمة؟ وهل يمكن سد الخط؟ الرد الأول الذي يخطر في الذهن ليس دائمًا أفضل رد، لكنه يجب أن يكون ردًا قانونيًا يزيل الكش.</p></div>
 </div>
-<p class="enc-cap">مات الحصان: الحصان على g5 بينط لـ f7 ويعمل كش مات. الملك في h8 قافل على نفسه بالرخ والبيدقين.</p>
-</div>
+
 <div class="enc-sec">
-<h2>3. التبييت: النقلة اللي بتحمي الملك وتطوّر الرخ</h2>
-<p class="enc-p">التبييت هو النقلة الوحيدة في الشطرنج اللي بتحرك قطعتين في نفس الوقت: الملك بيتحرك مربعين ناحية الرخ، والرخ بينط على المربع اللي عدّى عليه الملك. التبييت الصغير (ناحية الرخ h1) الملك لـ g1 والرخ لـ f1. التبييت الكبير (ناحية الرخ a1) الملك لـ c1 والرخ لـ d1.</p>
-<p class="enc-p">والتبييت مش مسموح في كل وقت. شروطه كلها لازم تتحقق:</p>
-<ul class="enc-list"><li>الملك والرخ ما اتحركوش من مكانهم الأصلي قبل كده. لو رجعوا لمكانهم، حق التبييت بيضيع.</li><li>ما يكونش فيه قطعة بين الملك والرخ.</li><li>الملك ما يكونش في كش وقت التبييت.</li><li>الملك ما يعدّيش على مربع مهدد بقطعة من قطع الخصم.</li><li>الملك ما يوصلش لمربع مهدد.</li></ul>
-<div class="enc-note"><p>التبييت بيوفّر نقلة كمان: بتحمي الملك وتطوّر الرخ في نفس الوقت، وده معناه إن عندك نقلة زيادة لباقي التطوير.</p></div>
-<p class="enc-p">لاحظ إن المربع اللي بيمر عليه الرخ ممكن يكون مهدد، ده مش مانع. المهم الملك فقط.</p>
-<p class="enc-p">متى تبيّت؟ القاعدة العملية: في أول عشر نقلات، وبعد ما تطوّر الحصانين والفيلين. لو بيّتت بدري قبل التطوير، الخصم بيهجم على الملك بملكه وبيادقه وانت لسه بتحاول تطلّع قطعك. ولو اتأخرت كتير، الخصم بيفتح المركز قبل ما ملكك يبقى في أمان.</p>
+<h2>الكش المزدوج</h2>
+<p class="enc-p">الكش المزدوج يقع حين تهاجم قطعتان الملك في النقلة نفسها. في هذه الحالة لا ينفع أخذ إحدى القطعتين، ولا ينفع سد أحد الخطين، لأن الكش الآخر يبقى قائمًا. الرد الوحيد الممكن هو تحريك الملك. لذلك يُعد الكش المزدوج من أخطر صور الكش، وكثيرًا ما يقود إلى كش مات أو إلى كسب قطعة ثمينة.</p>
+<p class="enc-p">الصورة المعتادة أن تتحرك قطعة فتكشف كش قطعة أخرى، وفي الوقت نفسه توجه هي كشًا بنفسها. على المتعلم أن يفحص بعد كل نقلة خصم: هل الملك مهدد من جهة واحدة أم من جهتين؟</p>
 </div>
+
 <div class="enc-sec">
-<h2>4. الترقية: آخر نقلة في حياة البيدق</h2>
-<p class="enc-p">البيدق اللي بيوصل لآخر صف (الصف الثامن للأبيض والأول للأسود) بيتحول لأي قطعة يختارها صاحبه، غير الملك. الاختيار بيتم في نفس النقلة، وما ينفعش تختار بيدق ولا تفضل بيدق.</p>
-<p class="enc-p">أغلب الوقت بتختار الوزير، وده صح في 95% من الحالات. لكن فيه حالات الحصان يكون أحسن: لو الوزير الجديد هيعمل بات (تعادل) بدل المات، أو لو الحصان بيدي كش مع شوكة على قطعة تانية. القاعدة: اختار القطعة اللي بتكسب، مش القطعة اللي قيمتها أكبر.</p>
-<p class="enc-p">ملاحظة مهمة للمبتدئين: ممكن يكون عندك أكتر من بيدق قريب من الترقية. لو الخصم أخد واحد، التاني بيكمل. متبصش لبيدق واحد وبس.</p>
-<div class="enc-board" role="img" aria-label="البيدق على a7 على بعد خطوة من الترقية.">
-<div class="enc-lbl">8</div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-lbl">7</div>
-<div class="enc-sq d"><span class="wp">♙</span></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-lbl">6</div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-lbl">5</div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-lbl">4</div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-lbl">3</div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-lbl">2</div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-lbl">1</div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"><span class="wp">♔</span></div>
-<div class="enc-lbl"></div>
-<div class="enc-file">a</div>
-<div class="enc-file">b</div>
-<div class="enc-file">c</div>
-<div class="enc-file">d</div>
-<div class="enc-file">e</div>
-<div class="enc-file">f</div>
-<div class="enc-file">g</div>
-<div class="enc-file">h</div>
+<h2>الكش مات: حين ينعدم الرد</h2>
+<p class="enc-p">الكش مات هو كش لا يملك صاحبه أي رد قانوني. الملك مهدد، ولا يستطيع الهرب، ولا أخذ القطعة المهاجمة، ولا سد الخط. عندئذ تنتهي المباراة بفوز صاحب النقلة الأخيرة. لا تُستكمل المباراة بعد الكش مات، ولا يُطلب من الخصم أن يسلّم ملكه تسليمًا ماديًا.</p>
+<p class="enc-p">ليس شرطًا أن يكون المات بقطعة كبيرة. الرخ يكفي إذا حُبس الملك في الصف الأخير خلف بيادقه. والحصان يكفي إذا أحاطت قطع الملك به فمنعت الهرب. المهم انعدام الرد، لا قيمة القطعة التي وجهت الكش.</p>
+<figure class="enc-fig">
+<div class="board-wrap"><div class="board" role="img" dir="ltr" data-no-ar-num data-fen="6k1/5ppp/8/8/8/8/8/R5K1 w - - 0 1" data-verify="fen" data-claim-san="Ra8#" data-claim-status="mate" aria-label="مات الصف الأخير جاهز. الدور على الأبيض."></div></div>
+<figcaption class="enc-cap">مثال 2: مات الصف الأخير. النقلة <bdi class="mv" dir="ltr">Ra8#</bdi> كش مات، لأن الملك محبوس خلف البيادق ولا توجد قطعة تسد الصف الثامن. <span class="enc-turn">الدور على الأبيض.</span></figcaption>
+</figure>
+<p class="enc-p">هذا أشهر مات في مباريات المبتدئين. الملك الأسود على <bdi class="mv" dir="ltr">g8</bdi>، والبيادق على <bdi class="mv" dir="ltr">f7</bdi> و<bdi class="mv" dir="ltr">g7</bdi> و<bdi class="mv" dir="ltr">h7</bdi> لم تتحرك. الرخ يصل إلى الصف الثامن، والملك لا يجد مربعًا آمنًا. الوقاية العملية أن يُفتح للملك متنفس قبل أن ينفتح العمود أو الصف الأخير أمام رخ الخصم.</p>
+<figure class="enc-fig">
+<div class="board-wrap"><div class="board" role="img" dir="ltr" data-no-ar-num data-fen="6rk/6pp/7N/8/8/8/8/6K1 w - - 0 1" data-verify="fen" data-claim-san="Nf7#" data-claim-status="mate" aria-label="مات مخنوق بالحصان. الدور على الأبيض."></div></div>
+<figcaption class="enc-cap">مثال 3: المات المخنوق. الحصان على <bdi class="mv" dir="ltr">h6</bdi> يلعب <bdi class="mv" dir="ltr">Nf7#</bdi>، والملك الأسود محاصر بقطعه. <span class="enc-turn">الدور على الأبيض.</span></figcaption>
+</figure>
+<p class="enc-p">في المات المخنوق يكون الملك محاطًا بقطعه هو، فلا يجد مربعًا فارغًا يهرب إليه. الحصان يوجه الكش من مربع لا تستطيع تلك القطع أخذه غالبًا. الصورة نادرة نسبيًا، لكنها تعلم درسًا عامًا: كثرة القطع حول الملك قد تكون حبسًا لا حماية.</p>
 </div>
-<p class="enc-cap">البيدق على a7 على بعد خطوة من الترقية.</p>
-</div>
+
 <div class="enc-sec">
-<h2>5. موقف مشروح: فخ المات في أربع نقلات</h2>
-<p class="enc-p">الفخ ده أشهر فخ في الشطرنج، وبيحصل كل يوم في آلاف المباريات. بنشوفه من ناحية الأسود عشان نفهم إزاي نوقف الكش قبل ما يتحول لمات.</p>
-<div class="enc-pgn" data-fens='["rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1", "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq e3 0 1", "rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq e6 0 1", "rnbqkbnr/pppp1ppp/8/4p3/2B1P3/8/PPPP1PPP/RNBQK1NR b KQkq - 0 1", "r1bqkbnr/pppp1ppp/2n5/4p3/2B1P3/8/PPPP1PPP/RNBQK1NR w KQkq - 0 1", "r1bqkbnr/pppp1ppp/2n5/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR b KQkq - 0 1", "r1bqkb1r/pppp1ppp/2n2n2/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR w KQkq - 0 1"]' data-sans='["e4", "e5", "Bc4", "Nc6", "Qh5", "Nf6"]'>
-<div class="pgn-board enc-board"></div>
-<p class="pgn-state"></p>
-<div class="pgn-bar" style="direction:ltr"><button type="button" data-go="start">⏮</button><button type="button" data-go="prev">◀</button><button type="button" data-go="next">▶</button><button type="button" data-go="end">⏭</button></div>
+<h2>التبييت: نقلة الملك والرخ معًا</h2>
+<p class="enc-p">التبييت هو النقلة الوحيدة التي تتحرك فيها قطعتان معًا. الملك يخطو مربعين نحو الرخ، والرخ يقف على المربع الذي عبره الملك. التبييت الصغير جهة الرخ على <bdi class="mv" dir="ltr">h1</bdi> أو <bdi class="mv" dir="ltr">h8</bdi>: الملك إلى <bdi class="mv" dir="ltr">g1</bdi> أو <bdi class="mv" dir="ltr">g8</bdi>، والرخ إلى <bdi class="mv" dir="ltr">f1</bdi> أو <bdi class="mv" dir="ltr">f8</bdi>. التبييت الكبير جهة الرخ على <bdi class="mv" dir="ltr">a1</bdi> أو <bdi class="mv" dir="ltr">a8</bdi>: الملك إلى <bdi class="mv" dir="ltr">c1</bdi> أو <bdi class="mv" dir="ltr">c8</bdi>، والرخ إلى <bdi class="mv" dir="ltr">d1</bdi> أو <bdi class="mv" dir="ltr">d8</bdi>.</p>
+<p class="enc-p">شروط التبييت كلها لازمة:</p>
+<ul class="enc-list">
+<li>ألا يكون الملك قد تحرك قبل ذلك، وألا يكون الرخ المقصود قد تحرك. إذا تحرك أحدهما ثم عاد، سقط الحق.</li>
+<li>أن تكون المربعات بين الملك والرخ خالية.</li>
+<li>ألا يكون الملك في كش وقت التبييت.</li>
+<li>ألا يعبر الملك مربعًا مهددًا، وألا يصل إلى مربع مهدد.</li>
+</ul>
+<p class="enc-p">المربع الذي يعبره الرخ قد يكون مهددًا، وهذا لا يمنع التبييت. المنع متعلق بالملك وحده. كذلك لا يشترط أن يكون الرخ في أمان بعد التبييت، وإن كان ذلك مطلوبًا من جهة حسن اللعب.</p>
+<figure class="enc-fig">
+<div class="board-wrap"><div class="board" role="img" dir="ltr" data-no-ar-num data-fen="r3k2r/8/8/8/8/8/8/R3K2R w KQkq - 0 1" data-verify="fen" data-claim-san="O-O" data-claim-status="play" aria-label="التبييت متاح في الجهتين. الدور على الأبيض."></div></div>
+<figcaption class="enc-cap">مثال 4: المربعات بين الملك والرخين خالية، فيجوز <bdi class="mv" dir="ltr">O-O</bdi> أو <bdi class="mv" dir="ltr">O-O-O</bdi>. <span class="enc-turn">الدور على الأبيض.</span></figcaption>
+</figure>
+<p class="enc-p">بعد <bdi class="mv" dir="ltr">O-O</bdi> يقف الملك على <bdi class="mv" dir="ltr">g1</bdi> والرخ على <bdi class="mv" dir="ltr">f1</bdi>. بعد <bdi class="mv" dir="ltr">O-O-O</bdi> يقف الملك على <bdi class="mv" dir="ltr">c1</bdi> والرخ على <bdi class="mv" dir="ltr">d1</bdi>. التبييت يوفر نقلة، لأنه يحقق هدفين: إبعاد الملك عن وسط قد ينفتح، وإشراك الرخ في الصف الأول.</p>
+<figure class="enc-fig">
+<div class="board-wrap"><div class="board" role="img" dir="ltr" data-no-ar-num data-fen="4k3/8/8/8/8/8/5r2/R3K2R w KQ - 0 1" data-verify="fen" aria-label="التبييت الصغير ممنوع لأن f1 مهدد. الدور على الأبيض."></div></div>
+<figcaption class="enc-cap">مثال 5: الرخ الأسود على <bdi class="mv" dir="ltr">f2</bdi> يهدد <bdi class="mv" dir="ltr">f1</bdi>، فلا يجوز التبييت الصغير. التبييت الكبير ما يزال ممكنًا إذا تحققت شروطه. <span class="enc-turn">الدور على الأبيض.</span></figcaption>
+</figure>
+<p class="enc-p">القاعدة العملية للمبتدئ: طوّر الحصانين والفيلين، ثم بيّت في الغالب خلال النقلات الأولى، قبل أن ينفتح الوسط. التبييت المتأخر قد يأتي بعد أن يصبح الملك هدفًا مباشرًا. والتبييت إلى جهة تحركت بيادقها كثيرًا قد يضع الملك في مهب الريح.</p>
 </div>
-<p class="enc-cap">حرّك النقلات وشوف إزاي الأسود بيدخل نفسه في الفخ بنقلة واحدة طبيعية.</p>
-<div class="enc-note"><p>القاعدة: قبل أي نقلة تطوير في الافتتاح، اسأل: النقلة دي بتسيّب أي مربع حوالين ملكي من غير حماية؟</p></div>
-<p class="enc-p"><b>1.e4 e5 2.Bc4 Nc6 3.Qh5</b>: الوزير الأبيض بيطلع بدري (وده غلط في العادة)، لكن هنا بيهدد f7 وe5 في نفس الوقت. الأسود لازم يرد على التهديد.</p>
-<p class="enc-p"><b>3...Nf6؟</b> نقلة تطوير طبيعية في الشكل، لكنها بتسيّب f7 لوحده. الأبيض بيلعب <b>4.Qxf7#</b> والوزير محمي بالفيل على c4، فالملك ما يقدرش ياخده، ومفيش مربع هروب.</p>
-<p class="enc-p"><b>الرد الصح</b> كان 3...g6، يطرد الوزير الأول. الوزير بيتحرك، وبعدها الأسود بيطوّر الحصان لـ f6 بأمان. النقلة اللي بتحمي تهديد لازم تتأكد إنها بتحمي كل التهديدات، مش واحد بس.</p>
+
+<div class="enc-sec">
+<h2>الترقية: آخر نقلة للبيدق</h2>
+<p class="enc-p">إذا بلغ البيدق الصف الأخير، وجبت ترقيته في النقلة نفسها. يختار اللاعب وزيرًا أو رخًا أو فيلًا أو حصانًا من لونه. لا يجوز إبقاؤه بيدقًا، ولا تحويله إلى ملك. الاختيار جزء من النقلة، ويُعلن قبل إتمامها على الرقعة الحقيقية.</p>
+<p class="enc-p">الوزير هو الاختيار المعتاد، لأنه أقوى القطع. غير أن القوة ليست المعيار الوحيد. أحيانًا تكون ترقية الحصان أفضل لأنها توجه كشًا لا يوجهه الوزير، أو لأنها تتجنب الجمود. القاعدة: اختر القطعة التي تحقق النتيجة المطلوبة، لا القطعة الأعلى قيمة على الورق.</p>
+<figure class="enc-fig">
+<div class="board-wrap"><div class="board" role="img" dir="ltr" data-no-ar-num data-fen="4k3/P7/8/8/8/8/8/4K3 w - - 0 1" data-verify="fen" data-claim-san="a8=Q" data-claim-status="check" aria-label="بيدق على a7 جاهز للترقية. الدور على الأبيض."></div></div>
+<figcaption class="enc-cap">مثال 6: البيدق على <bdi class="mv" dir="ltr">a7</bdi> يلعب <bdi class="mv" dir="ltr">a8=Q</bdi> فيصبح وزيرًا ويوجه كشًا إلى الملك على <bdi class="mv" dir="ltr">e8</bdi>. <span class="enc-turn">الدور على الأبيض.</span></figcaption>
+</figure>
+<p class="enc-p">الترقية قد تكون بتقدم البيدق إلى مربع خال، أو بأخذه قطعة على الصف الأخير. في الحالين تختفي صفة البيدق فورًا، وتظهر القطعة المختارة. وإذا وُجد أكثر من بيدق قريب من الترقية، حُسب كل بيدق على حدة، ولا يكفي النظر إلى بيدق واحد.</p>
+<figure class="enc-fig">
+<div class="board-wrap"><div class="board" role="img" dir="ltr" data-no-ar-num data-fen="8/5P1k/8/8/8/8/8/4K3 w - - 0 1" data-verify="fen" data-claim-san="f8=N+" data-claim-status="check" aria-label="ترقية الحصان توجه كشًا. الدور على الأبيض."></div></div>
+<figcaption class="enc-cap">الترقية إلى حصان: <bdi class="mv" dir="ltr">f8=N+</bdi> توجه كشًا إلى الملك على <bdi class="mv" dir="ltr">h7</bdi>، بينما <bdi class="mv" dir="ltr">f8=Q</bdi> لا توجه كشًا في هذا الموضع. <span class="enc-turn">الدور على الأبيض.</span></figcaption>
+</figure>
 </div>
-<div class="enc-sec"><h2>أخطاء المبتدئين الشائعة</h2>
-<p class="enc-p"><b>1. الرد على الكش بأول نقلة متاحة.</b> مثلًا الكش بحصان، واللاعب يحرك الملك لمربع أسوأ. الأفضل إنه يشوف الأول: هل فيه قطعة تقدر تاخد الحصان؟ وهل فيه قطعة تتحرك وتسد في نفس الوقت؟ الرد الصح بيحسّن الموقف، مش بس بيوقف الكش.</p>
-<p class="enc-p"><b>2. التبييت في اتجاه بيادق متقدمة.</b> التبييت الصغير والملك محمي ببيادق f2 وg2 وh2 اللي ما اتحركتش، ده تبييت سليم. لكن لو البيادق دي اتقدمت، التبييت في الاتجاه ده بيبقى بابًا مفتوحًا. لو بيادقك قدام الملك اتقدمت، فكّر في التبييت الكبير.</p>
-<p class="enc-p"><b>3. الترقية لوزير في كل حالة.</b> في مواقف نادرة، الوزير الجديد بيعمل بات (تعادل) بدل المات، أو الحصان بيدي شوكة بتكسب قطعة. قبل ما تختار، بص على ملك الخصم: هل عندي مات أقرب بقطعة تانية؟</p>
+
+<div class="enc-sec">
+<h2>مثال مشروح: تهديد مبكر على المربع <bdi class="mv" dir="ltr">f7</bdi></h2>
+<p class="enc-p">المثال التالي يبيّن كيف يجتمع ضعف المربع <bdi class="mv" dir="ltr">f7</bdi> مع خروج الوزير. السلسلة ليست نموذجًا يُحتذى في كل افتتاح، لكنها درس في الكش والمات وقراءة التهديد قبل نقلة التطوير.</p>
+<div class="enc-pgn" data-verify-line="1" data-fens='["rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1","rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq e3 0 1","rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq e6 0 2","rnbqkbnr/pppp1ppp/8/4p3/2B1P3/8/PPPP1PPP/RNBQK1NR b KQkq - 1 2","r1bqkbnr/pppp1ppp/2n5/4p3/2B1P3/8/PPPP1PPP/RNBQK1NR w KQkq - 2 3","r1bqkbnr/pppp1ppp/2n5/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR b KQkq - 3 3","r1bqkb1r/pppp1ppp/2n2n2/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR w KQkq - 4 4","r1bqkb1r/pppp1Qpp/2n2n2/4p3/2B1P3/8/PPPP1PPP/RNB1K1NR b KQkq - 0 4"]' data-sans='["e4","e5","Bc4","Nc6","Qh5","Nf6","Qxf7#"]'>
+<div class="pgn-board enc-board" dir="ltr" data-no-ar-num></div>
+<p class="pgn-state" dir="ltr" data-no-ar-num></p>
+<div class="pgn-bar" dir="ltr"><button type="button" data-go="start">⏮</button><button type="button" data-go="prev">◀</button><button type="button" data-go="next">▶</button><button type="button" data-go="end">⏭</button></div>
 </div>
-<div class="enc-sec"><h2>تمارين</h2>
-<div class="enc-q"><p><b>تمرين 1.</b> الملك الأبيض على e1 والرخ الأسود على e8، والصف التاني للأبيض فيه بيادق f2 وg2 وh2. الأسود بيدي كش بالرخ على e8. إيه الحل للأبيض؟</p>
-<div class="enc-board" role="img" aria-label="كش على الصف الأول.">
-<div class="enc-lbl">8</div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"><span class="bp">♜</span></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"><span class="bp">♚</span></div>
-<div class="enc-sq d"></div>
-<div class="enc-lbl">7</div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-lbl">6</div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-lbl">5</div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-lbl">4</div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-lbl">3</div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-lbl">2</div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"><span class="wp">♙</span></div>
-<div class="enc-sq l"><span class="wp">♙</span></div>
-<div class="enc-sq d"><span class="wp">♙</span></div>
-<div class="enc-lbl">1</div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"><span class="wp">♔</span></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-lbl"></div>
-<div class="enc-file">a</div>
-<div class="enc-file">b</div>
-<div class="enc-file">c</div>
-<div class="enc-file">d</div>
-<div class="enc-file">e</div>
-<div class="enc-file">f</div>
-<div class="enc-file">g</div>
-<div class="enc-file">h</div>
+<p class="enc-cap">السلسلة: <bdi class="mv" dir="ltr">1.e4 e5 2.Bc4 Nc6 3.Qh5 Nf6 4.Qxf7#</bdi>. بعد النقلة الأخيرة الدور على الأسود، والموقف كش مات.</p>
+<p class="enc-p">بعد <bdi class="mv" dir="ltr">3.Qh5</bdi> يهدد الوزير البيدق على <bdi class="mv" dir="ltr">e5</bdi> والمربع <bdi class="mv" dir="ltr">f7</bdi>. النقلة <bdi class="mv" dir="ltr">3...Nf6</bdi> تبدو تطويرًا طبيعيًا، لكنها تترك <bdi class="mv" dir="ltr">f7</bdi> بلا حماية كافية أمام الوزير والفيل. عندئذ تأتي <bdi class="mv" dir="ltr">4.Qxf7#</bdi>، والوزير محمي بالفيل على <bdi class="mv" dir="ltr">c4</bdi>، فلا يستطيع الملك أخذه، ولا يجد مربع هرب.</p>
+<p class="enc-p">الرد الأسلم على <bdi class="mv" dir="ltr">3.Qh5</bdi> هو <bdi class="mv" dir="ltr">3...g6</bdi>، فيُطرد الوزير أولًا. بعد ذلك يمكن تطوير الحصان إلى <bdi class="mv" dir="ltr">f6</bdi> في ظروف أهدأ. الدرس: نقلة التطوير لا تُلعب إذا كانت تترك تهديد مات قائمًا.</p>
 </div>
-<p class="enc-cap">كش على الصف الأول.</p>
-<details><summary>الجواب</summary><p>الحل الوحيد إن الملك يتحرك لمربع آمن. مربعات d1 وf1 مهددة بالرخ على نفس الصف، ومربع e2 مهدد برضه. الملك لازم يروح لـ d2 أو f2 (لو كان فاضي)، أو إنك تسد بالقطعة لو عندك واحدة. الحل الوقائي: حرّك بيدق h خطوة واحدة قبل ما يحصل الكش، فيبقى عند الملك مربع هروب.</p></details></div>
-<div class="enc-q"><p><b>تمرين 2.</b> إيه شروط التبييت الصغير الأربعة الأساسية؟</p>
-<details><summary>الجواب</summary><p>١) الملك والرخ ما اتحركوش قبل كده. ٢) مفيش قطعة بينهم. ٣) الملك مش في كش. ٤) الملك ما يعدّيش على مربع مهدد وما يوصلش لمربع مهدد. (مربع الرخ ممكن يكون مهدد، ده مش مانع.)</p></details></div>
-<div class="enc-q"><p><b>تمرين 3.</b> عندك بيدق على الصف السابع، وملك الخصم في الركن، والوزير الجديد هيعمل بات. إيه القطعة اللي ترقّيها؟</p>
-<details><summary>الجواب</summary><p>الحصان. لو رقّيت لوزير والملك مش في كش ومش لاقي نقلة، يبقى بات وتعادل وانت كنت كسبان. الحصان بيدي كش من مربع قريب وبيسدّ مربعات الهروب، وبيكمل المات. القاعدة: اختار القطعة اللي بتكسب، مش اللي قيمتها أكبر.</p></details></div>
-<div class="enc-q"><p><b>تمرين 4.</b> الأسود لعب 1.e4 e5 2.Bc4 Nc6 3.Qh5. إيه الرد الصح وإيه الفخ؟</p>
-<details><summary>الجواب</summary><p>الرد الصح 3...g6، بيطرد الوزير ويمنع المات على f7. الفخ هو 3...Nf6، وبعدها 4.Qxf7# مات لأن الوزير محمي بالفيل على c4.</p></details></div>
-<div class="enc-q"><p><b>تمرين 5.</b> الملك الأبيض على g1، وبيادقه f2 وg2 وh2 في مكانها. الأسود عنده رخ على e8. هل فيه خطر؟</p>
-<div class="enc-board" role="img" aria-label="الصف الأول فاضي إلا من الملك.">
-<div class="enc-lbl">8</div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"><span class="bp">♚</span></div>
-<div class="enc-sq d"></div>
-<div class="enc-lbl">7</div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-lbl">6</div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-lbl">5</div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-lbl">4</div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-lbl">3</div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-lbl">2</div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"><span class="wp">♙</span></div>
-<div class="enc-sq l"><span class="wp">♙</span></div>
-<div class="enc-sq d"><span class="wp">♙</span></div>
-<div class="enc-lbl">1</div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"><span class="wp">♖</span></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"><span class="wp">♔</span></div>
-<div class="enc-sq l"></div>
-<div class="enc-lbl"></div>
-<div class="enc-file">a</div>
-<div class="enc-file">b</div>
-<div class="enc-file">c</div>
-<div class="enc-file">d</div>
-<div class="enc-file">e</div>
-<div class="enc-file">f</div>
-<div class="enc-file">g</div>
-<div class="enc-file">h</div>
+
+<div class="enc-sec">
+<h2>أخطاء شائعة</h2>
+<ul class="enc-list">
+<li>الرد على الكش بأول نقلة متاحة دون فحص الأخذ والسد.</li>
+<li>محاولة سد كش الحصان، مع أن الحصان لا يسير على خط يمكن قطعه.</li>
+<li>التبييت والملك في كش، أو عبور مربع مهدد، أو التبييت بعد تحريك الملك ثم إعادته.</li>
+<li>الظن أن تهديد الرخ لمربع عبور الرخ يمنع التبييت. الممنوع تهديد مربعات الملك فقط.</li>
+<li>تأخير التبييت حتى ينفتح الوسط والملك ما يزال في الوسط.</li>
+<li>ترقية البيدق إلى وزير في كل موضع، دون نظر إلى الكش أو الجمود أو الشوكة.</li>
+<li>ترك الملك خلف بيادق لم تتحرك، مع فتح الصف الأخير أمام رخ الخصم.</li>
+</ul>
 </div>
-<p class="enc-cap">الصف الأول فاضي إلا من الملك.</p>
-<details><summary>الجواب</summary><p>أيوه، خطر مات الصف الأخير. الصف الأول فاضي، وأي كش من الرخ على e1 بيبقى مات لأن الملك محبوس ببيادقه. الوقاية: حرّك بيدق h خطوة (h3) عشان تعمل مربع هروب، أو حط قطعة تحمي الصف الأول.</p></details></div>
-<div class="enc-q"><p><b>تمرين 6.</b> امتى ينفع تعمل تبييت طويل (O-O-O) بدل القصير؟</p>
-<details><summary>الجواب</summary><p>لما تكون القطع اتطوّرت على جناح الملكة (الوزير والفيل والحصان)، والبيادق على جناح الملكة اتحركت وفتحت الطريق للرخ. كمان لو جناح الملكة أهدأ من جناح الملك.</p></details></div>
-<div class="enc-q"><p><b>تمرين 7.</b> إيه أخطر حاجة في التبييت؟</p>
-<details><summary>الجواب</summary><p>البيادق اللي قدام الملك. أي بيدق بيتحرك قدام الملك بيسيب مربع ضعيف، وأي بيدق بيتقدم بدري بيفتح خط على الملك. سيبلهم مكانهم لحد ما تحتاج تفتح نافذة أو تدفع بيدق في الهجوم.</p></details></div>
+
+<div class="enc-sec enc-sum">
+<h2>خلاصة الفصل</h2>
+<ul>
+<li>الكش تهديد مباشر للملك، ويجب رده في النقلة نفسها.</li>
+<li>الرد يكون بتحريك الملك أو أخذ القطعة المهاجمة أو سد الخط، إلا في كش الحصان والكش المزدوج حيث يضيق الخيار.</li>
+<li>الكش مات كش بلا رد قانوني، وبه تنتهي المباراة.</li>
+<li>التبييت نقلة واحدة للملك والرخ، وله شروط صارمة تتعلق بحركة القطعتين وخلو الطريق وسلامة مربعات الملك.</li>
+<li>الترقية واجبة عند بلوغ الصف الأخير، والاختيار بين أربع قطع بحسب حاجة الموقف.</li>
+<li>قبل نقلة التطوير في الافتتاح، افحص سلامة الملك والمربعات القريبة منه.</li>
+</ul>
 </div>
+
+<div class="enc-sec">
+<h2>تمارين</h2>
+<p class="enc-p">أجب أولًا، ثم راجع المفتاح. انتبه إلى صاحب الدور في كل رسم.</p>
+
+<div class="enc-ex" data-exercise="1">
+<h3>التمرين 1</h3>
+<p class="enc-p">ما النقلة التي تحقق كش مات للرخ الأبيض في هذا الموضع؟</p>
+<div class="board-wrap"><div class="board" role="img" dir="ltr" data-no-ar-num data-fen="6k1/5ppp/8/8/8/8/5PPP/R5K1 w - - 0 1" data-verify="fen" data-claim-san="Ra8#" data-claim-status="mate" aria-label="مات الصف الأخير. الدور على الأبيض."></div></div>
+<p class="enc-cap"><span class="enc-turn">الدور على الأبيض.</span></p>
+</div>
+
+<div class="enc-ex" data-exercise="2">
+<h3>التمرين 2</h3>
+<p class="enc-p">هل يجوز للأبيض أن يلعب <bdi class="mv" dir="ltr">O-O</bdi> في هذا الموضع؟</p>
+<div class="board-wrap"><div class="board" role="img" dir="ltr" data-no-ar-num data-fen="r3k2r/8/8/8/8/8/8/R3K2R w KQkq - 0 1" data-verify="fen" data-claim-san="O-O" data-claim-status="play" aria-label="تبييت ممكن. الدور على الأبيض."></div></div>
+<p class="enc-cap"><span class="enc-turn">الدور على الأبيض.</span></p>
+</div>
+
+<div class="enc-ex" data-exercise="3">
+<h3>التمرين 3</h3>
+<p class="enc-p">الرخ الأسود على <bdi class="mv" dir="ltr">f2</bdi>. هل التبييت الصغير قانوني للأبيض؟</p>
+<div class="board-wrap"><div class="board" role="img" dir="ltr" data-no-ar-num data-fen="4k3/8/8/8/8/8/5r2/R3K2R w KQ - 0 1" data-verify="fen" aria-label="تبييت صغير ممنوع. الدور على الأبيض."></div></div>
+<p class="enc-cap"><span class="enc-turn">الدور على الأبيض.</span></p>
+</div>
+
+<div class="enc-ex" data-exercise="4">
+<h3>التمرين 4</h3>
+<p class="enc-p">بعد <bdi class="mv" dir="ltr">1.e4 e5 2.Bc4 Nc6 3.Qh5 Nf6</bdi>، ما نقلة الأبيض التي تنهي المباراة؟</p>
+<div class="board-wrap"><div class="board" role="img" dir="ltr" data-no-ar-num data-fen="r1bqkb1r/pppp1ppp/2n2n2/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR w KQkq - 4 4" data-verify="fen" data-claim-san="Qxf7#" data-claim-status="mate" aria-label="تهديد مات على f7. الدور على الأبيض."></div></div>
+<p class="enc-cap"><span class="enc-turn">الدور على الأبيض.</span></p>
+</div>
+
+<div class="enc-ex" data-exercise="5">
+<h3>التمرين 5</h3>
+<p class="enc-p">البيدق على <bdi class="mv" dir="ltr">a7</bdi>. هل <bdi class="mv" dir="ltr">a8=Q</bdi> نقلة قانونية؟ وهل توجه كشًا؟</p>
+<div class="board-wrap"><div class="board" role="img" dir="ltr" data-no-ar-num data-fen="4k3/P7/8/8/8/8/8/4K3 w - - 0 1" data-verify="fen" data-claim-san="a8=Q" data-claim-status="check" aria-label="ترقية إلى وزير. الدور على الأبيض."></div></div>
+<p class="enc-cap"><span class="enc-turn">الدور على الأبيض.</span></p>
+</div>
+
+<div class="enc-ex" data-exercise="6">
+<h3>التمرين 6</h3>
+<p class="enc-p">لماذا لا يمكن سد كش الحصان بقطعة توضع بين الحصان والملك؟</p>
+</div>
+
+<div class="enc-ex" data-exercise="7">
+<h3>التمرين 7</h3>
+<p class="enc-p">الملك الأسود في كش من الرخ على العمود <bdi class="mv" dir="ltr">e</bdi>. اذكر مربعًا واحدًا قانونيًا يهرب إليه الملك.</p>
+<div class="board-wrap"><div class="board" role="img" dir="ltr" data-no-ar-num data-fen="4k3/8/8/8/8/8/8/4R1K1 b - - 0 1" data-verify="fen" data-claim-status="check" aria-label="كش على الملك الأسود. الدور على الأسود."></div></div>
+<p class="enc-cap"><span class="enc-turn">الدور على الأسود.</span></p>
+</div>
+</div>
+
+<div class="enc-sec enc-key">
+<h2>مفتاح الأجوبة</h2>
+<details data-answer="1" data-check-fen="6k1/5ppp/8/8/8/8/5PPP/R5K1 w - - 0 1" data-san="Ra8#" data-claim-status="mate">
+<summary>جواب التمرين 1</summary>
+<p>النقلة <bdi class="mv" dir="ltr">Ra8#</bdi>. الرخ يصل إلى الصف الثامن، والملك محبوس خلف بيادقه، ولا توجد قطعة سوداء تسد الصف أو تأخذ الرخ.</p>
+</details>
+<details data-answer="2" data-check-fen="r3k2r/8/8/8/8/8/8/R3K2R w KQkq - 0 1" data-san="O-O" data-claim-status="play">
+<summary>جواب التمرين 2</summary>
+<p>نعم. الملك والرخ على <bdi class="mv" dir="ltr">h1</bdi> لم يتحركا، والمربعات بينهما خالية، والملك ليس في كش ولا يعبر مربعًا مهددًا. بعد <bdi class="mv" dir="ltr">O-O</bdi> يقف الملك على <bdi class="mv" dir="ltr">g1</bdi> والرخ على <bdi class="mv" dir="ltr">f1</bdi>.</p>
+</details>
+<details data-answer="3" data-check-fen="4k3/8/8/8/8/8/5r2/R3K2R w KQ - 0 1">
+<summary>جواب التمرين 3</summary>
+<p>لا. التبييت الصغير ممنوع لأن الملك سيعبر <bdi class="mv" dir="ltr">f1</bdi> وهو مهدد بالرخ على <bdi class="mv" dir="ltr">f2</bdi>. التبييت الكبير <bdi class="mv" dir="ltr">O-O-O</bdi> يبقى قانونيًا في هذا الموضع.</p>
+</details>
+<details data-answer="4" data-check-fen="r1bqkb1r/pppp1ppp/2n2n2/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR w KQkq - 4 4" data-san="Qxf7#" data-claim-status="mate">
+<summary>جواب التمرين 4</summary>
+<p>النقلة <bdi class="mv" dir="ltr">Qxf7#</bdi>. الوزير يأخذ البيدق ويوجه كش مات، وهو محمي بالفيل على <bdi class="mv" dir="ltr">c4</bdi>.</p>
+</details>
+<details data-answer="5" data-check-fen="4k3/P7/8/8/8/8/8/4K3 w - - 0 1" data-san="a8=Q" data-claim-status="check">
+<summary>جواب التمرين 5</summary>
+<p>نعم، <bdi class="mv" dir="ltr">a8=Q</bdi> قانونية، والوزير الجديد يوجه كشًا إلى الملك على <bdi class="mv" dir="ltr">e8</bdi> على الصف الثامن. الموقف بعد الترقية كش وليس كش مات، لأن الأسود ما يزال يملك ردودًا.</p>
+</details>
+<details data-answer="6">
+<summary>جواب التمرين 6</summary>
+<p>لأن الحصان يقفز إلى مربع الملك ولا يسير على صف أو عمود أو قطر. لا يوجد خط بين الحصان والملك يمكن وضع قطعة عليه لقطع التهديد. الرد يكون بتحريك الملك أو بأخذ الحصان إن أمكن.</p>
+</details>
+<details data-answer="7" data-check-fen="4k3/8/8/8/8/8/8/4R1K1 b - - 0 1" data-claim-status="check">
+<summary>جواب التمرين 7</summary>
+<p>من المربعات القانونية: <bdi class="mv" dir="ltr">Kd7</bdi> أو <bdi class="mv" dir="ltr">Kd8</bdi> أو <bdi class="mv" dir="ltr">Kf7</bdi> أو <bdi class="mv" dir="ltr">Kf8</bdi>. أي واحد منها يكفي جوابًا صحيحًا. المربع <bdi class="mv" dir="ltr">e7</bdi> غير قانوني لأنه ما يزال على خط الرخ.</p>
+</details>
+</div>
+
 <div class="enc-sec enc-rel"><h2>مواضيع قريبة</h2><ul style="list-style:none;padding:0;margin:0;display:grid;gap:10px">
 <li style="margin:0"><a href="/encyclopedia/board-and-pieces" style="color:inherit;text-decoration:none;border-bottom:1px solid rgba(224,181,82,.35)">الدرس 1: الرقعة والقطع</a></li>
 <li style="margin:0"><a href="/encyclopedia/draws-and-rules" style="color:inherit;text-decoration:none;border-bottom:1px solid rgba(224,181,82,.35)">الدرس 3: التعادل وقواعد المباراة</a></li>
-<li style="margin:0"><a href="/encyclopedia/full-game" style="color:inherit;text-decoration:none;border-bottom:1px solid rgba(224,181,82,.35)">مباراة كاملة من النقلة الأولى إلى الأخيرة</a></li>
-<li style="margin:0"><a href="/encyclopedia/notation" style="color:inherit;text-decoration:none;border-bottom:1px solid rgba(224,181,82,.35)">الدرس 4: تسجيل النقلات وقراءة المباريات</a></li>
+<li style="margin:0"><a href="/encyclopedia/king-attack" style="color:inherit;text-decoration:none;border-bottom:1px solid rgba(224,181,82,.35)">الهجوم على الملك والدفاع عنه</a></li>
+<li style="margin:0"><a href="/glossary" style="color:inherit;text-decoration:none;border-bottom:1px solid rgba(224,181,82,.35)">معجم المصطلحات</a></li>
 </ul></div>
 <nav class="lesson-nav" aria-label="التنقل بين الدروس">
-<a class="ln-prev" href="/encyclopedia/board-and-pieces"><span class="ln-dir" aria-hidden="true">→</span> <span class="ln-lbl">الدرس 1</span> <span class="ln-title">الرقعة والقطع: المكان والقيمة</span></a>
+<a class="ln-prev" href="/encyclopedia/board-and-pieces"><span class="ln-dir" aria-hidden="true">→</span> <span class="ln-lbl">الدرس 1</span> <span class="ln-title">الرقعة والقطع</span></a>
 <a class="ln-up" href="/encyclopedia/#vol-1">كل دروس الأساسيات</a>
 <a class="ln-next" href="/encyclopedia/draws-and-rules"><span class="ln-lbl">الدرس 3</span> <span class="ln-title">التعادل وقواعد المباراة</span> <span class="ln-dir" aria-hidden="true">←</span></a>
 </nav>
@@ -665,14 +506,14 @@ document.addEventListener('touchstart',function(){clearTimeout(t);},{passive:tru
 })();</script>
 
 <script>(function(){
-var GLY={K:'\u2654',Q:'\u2655',R:'\u2656',B:'\u2657',N:'\u2658',P:'\u2659'};
+var GLY={K:'\u2654',Q:'\u2655',R:'\u2656',B:'\u2657',N:'\u2658',P:'\u2659',k:'\u265A',q:'\u265B',r:'\u265C',b:'\u265D',n:'\u265E',p:'\u265F'};
 function grid(fen){var rows=[],p=fen.split(' ')[0].split('/'),i,j;
 for(i=0;i<8;i++){var r='',s=p[i];for(j=0;j<s.length;j++){var c=s[j];r+=(c>='1'&&c<='9')?new Array(parseInt(c,10)+1).join('.'):c;}rows.push(r);}return rows;}
 function draw(el,fens,k){var rows=grid(fens[k]),files='abcdefgh',h='',r,c;
 for(r=0;r<8;r++){h+='<div class="enc-lbl">'+(8-r)+'</div>';
 for(c=0;c<8;c++){var ch=rows[r][c],cls=(((r+c)%2===0)?'l':'d');
 if(ch==='.'){h+='<div class="enc-sq '+cls+'"></div>';}
-else{var up=ch===ch.toUpperCase();h+='<div class="enc-sq '+cls+'"><span class="'+(up?'wp':'bp')+'">'+(GLY[ch.toUpperCase()]||ch)+'</span></div>';}}}
+else{var up=ch===ch.toUpperCase();h+='<div class="enc-sq '+cls+'"><span class="'+(up?'wp':'bp')+'">'+(GLY[ch]||ch)+'</span></div>';}}}
 h+='<div class="enc-lbl"></div>';
 for(c=0;c<8;c++){h+='<div class="enc-lbl">'+files[c]+'</div>';}
 h+='<div class="enc-lbl"></div>';
@@ -763,5 +604,6 @@ wrap.appendChild(ask);
 })();</script>
   <script src="/sami-colors.js?v=94" data-site="shatranj" data-name="موسوعة الشطرنج" data-icon="/brand/shatranj-v1/header.webp" defer></script>
 <script src="/sami-color-icon.js?v=4" defer></script>
+<script src="/fresh-check.js" defer></script>
 </body>
 </html>

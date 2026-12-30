@@ -1,10 +1,10 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
-<head><script>try{var s=localStorage.getItem("sami.a11y.v2"),p=null;if(s){try{p=(JSON.parse(s)||{}).palette}catch(e){}}if(!p)p=localStorage.getItem("jq_theme");if(p&&/^(bronze|sky|gold|emerald)$/.test(p))document.documentElement.setAttribute("data-jqt",p);}catch(e){}</script>
+<head><meta name="build" content="source"><script>try{var s=localStorage.getItem("sami.a11y.v2"),p=null;if(s){try{p=(JSON.parse(s)||{}).palette}catch(e){}}if(!p)p=localStorage.getItem("jq_theme");if(p&&/^(bronze|sky|gold|emerald)$/.test(p))document.documentElement.setAttribute("data-jqt",p);}catch(e){}</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>ما حالات التعادل في الشطرنج؟ | موسوعة الشطرنج</title>
-<meta name="description" content="كل حالات التعادل: الجمود، التكرار الثلاثي، قاعدة الخمسين نقلة، والاتفاق، مع شرح كل واحدة بمثال.">
+<title>التعادل وقواعد المباراة | موسوعة الشطرنج</title>
+<meta name="description" content="فصل موسوعي في الجمود وتكرار الوضع وقاعدة الخمسين نقلة وعدم كفاية القوة وقواعد اللمس والساعة، مع أمثلة وتمارين ومفتاح أجوبة.">
 <!-- preview build: remove the next line when the site goes public -->
 <meta name="robots" content="index,follow">
 <meta name="theme-color" content="#0a171d">
@@ -22,15 +22,15 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="موسوعة الشطرنج">
 <meta property="og:locale" content="ar_AR">
-<meta property="og:title" content="الدرس 3: التعادل وقواعد المباراة — كل الحالات | موسوعة الشطرنج">
-<meta property="og:description" content="حالات التعادل الخمس في الشطرنج (البات، تكرار الوضع، قاعدة الخمسين نقلة، القوة غير الكافية، الاتفاق)، وقواعد اللمس والساعة والسلوك، مع أمثلة وخمسة تمارين.">
+<meta property="og:title" content="الدرس 3: التعادل وقواعد المباراة | موسوعة الشطرنج">
+<meta property="og:description" content="فصل موسوعي في الجمود وتكرار الوضع وقاعدة الخمسين نقلة وعدم كفاية القوة وقواعد اللمس والساعة، مع أمثلة وتمارين ومفتاح أجوبة.">
 <meta property="og:url" content="https://mawso3at-alshatranj.pages.dev/encyclopedia/draws-and-rules">
 <meta property="og:image" content="https://samisaleh875-ai.github.io/shatranj/og/shatranj.jpg">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="موسوعة الشطرنج: دروس وألغاز ولعب شطرنج">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="الدرس 3: التعادل وقواعد المباراة — كل الحالات | موسوعة الشطرنج">
-<meta name="twitter:description" content="حالات التعادل الخمس في الشطرنج (البات، تكرار الوضع، قاعدة الخمسين نقلة، القوة غير الكافية، الاتفاق)، وقواعد اللمس والساعة والسلوك، مع أمثلة وخمسة تمارين.">
+<meta name="twitter:title" content="الدرس 3: التعادل وقواعد المباراة | موسوعة الشطرنج">
+<meta name="twitter:description" content="فصل موسوعي في الجمود وتكرار الوضع وقاعدة الخمسين نقلة وعدم كفاية القوة وقواعد اللمس والساعة، مع أمثلة وتمارين ومفتاح أجوبة.">
 <meta name="twitter:image" content="https://samisaleh875-ai.github.io/shatranj/og/shatranj.jpg">
 <!--/seo-->
 <link rel="stylesheet" href="/navgroups.css?v=20261230e">
@@ -130,6 +130,30 @@ html[data-theme="light"] .enc-pgn .pgn-pl{color:#4b4636}
 html[data-theme="light"] .enc-cap{color:#4b4636}
 html[data-theme="light"] .enc-by{color:#4b4636}
 html[data-theme="light"] .enc-list{color:#22303a}
+.enc-pgn .pgn-board{direction:ltr}
+.enc-wrap .board-wrap{max-width:360px;margin:16px auto 8px}
+.enc-wrap .board{max-width:360px;width:100%}
+.enc-fig{margin:8px 0 18px}
+.enc-goals,.enc-sum,.enc-key,.enc-ex{background:#101f26;border:1px solid #23414a;border-radius:12px;padding:14px 16px;margin:16px 0}
+.enc-goals h2,.enc-sum h2,.enc-key h2{margin-top:0}
+.enc-goals ol,.enc-sum ul,.enc-ex ol{margin:0;padding-inline-start:22px;font-size:1.14rem;line-height:2;color:#e7e1d4}
+.enc-ex{margin:12px 0}
+.enc-ex h3{margin:0 0 8px;font-size:1.12rem;color:#f0c96a}
+.enc-key details{background:#12232b;border:1px solid #23414a;border-radius:10px;padding:12px 14px;margin:10px 0}
+.enc-key summary{cursor:pointer;font-weight:700;color:#f0c96a;font-size:1.08rem}
+.enc-key details p,.enc-key details li{color:#e7e1d4;line-height:1.95;font-size:1.08rem}
+.enc-turn{display:inline-block;margin-inline-start:6px;font-weight:700;color:#f0c96a}
+.enc-note p{margin:0}
+html[data-theme="light"] .enc-goals,html[data-theme="light"] .enc-sum,html[data-theme="light"] .enc-key,html[data-theme="light"] .enc-ex{background:#fff;border-color:#cfd8dc}
+html[data-theme="light"] .enc-goals ol,html[data-theme="light"] .enc-sum ul,html[data-theme="light"] .enc-ex ol,html[data-theme="light"] .enc-key details p,html[data-theme="light"] .enc-key details li{color:#22303a}
+html[data-theme="light"] .enc-key details{background:#f7f4ea;border-color:#cfd8dc}
+html[data-theme="light"] .enc-key summary,html[data-theme="light"] .enc-ex h3,html[data-theme="light"] .enc-turn{color:#8a5a00}
+html[data-theme="light"] .enc-note{background:#fff;color:#22303a}
+html[data-theme="light"] .enc-q{background:#fff;border-color:#cfd8dc}
+html[data-theme="light"] .enc-q p{color:#22303a}
+html[data-theme="light"] .enc-side a{color:#22303a}
+html[data-theme="light"] .enc-side a.on,html[data-theme="light"] .enc-side a:hover{color:#12232b}
+@media(max-width:420px){.enc-wrap .board-wrap,.enc-wrap .board{max-width:100%}}
 </style>
 
 <script>(function(){try{var l=localStorage.getItem('sc_lang');var p=location.pathname;
@@ -137,7 +161,7 @@ var onEn=(p==='/en'||p.indexOf('/en/')===0);
 if(l==='en'&&!onEn&&p.indexOf('/encyclopedia')===0){location.replace('/en'+p);return;}
 if(l&&l!=='en'&&onEn&&p.indexOf('/en/encyclopedia')===0){location.replace(p.replace(/^\/en/,'')+'?lang='+l);}
 }catch(e){}})();</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"ما حالات التعادل في الشطرنج؟","description":"حالات التعادل الخمس في الشطرنج (البات، تكرار الوضع، قاعدة الخمسين نقلة، القوة غير الكافية، الاتفاق)، وقواعد اللمس والساعة والسلوك، مع أمثلة وخمسة تمارين.","inLanguage":"ar","url":"https://mawso3at-alshatranj.pages.dev/encyclopedia/draws-and-rules","author": {"@type": "Organization", "name": "موسوعة الشطرنج"},"publisher":{"@type":"Organization","name":"موسوعة الشطرنج","url":"https://mawso3at-alshatranj.pages.dev/"},"isPartOf":{"@type":"WebSite","name":"موسوعة الشطرنج","url":"https://mawso3at-alshatranj.pages.dev/"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://mawso3at-alshatranj.pages.dev/encyclopedia/draws-and-rules"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "الدرس 3: التعادل وقواعد المباراة", "description": "فصل موسوعي في الجمود وتكرار الوضع وقاعدة الخمسين نقلة وعدم كفاية القوة وقواعد اللمس والساعة، مع أمثلة وتمارين ومفتاح أجوبة.", "inLanguage": "ar", "url": "https://mawso3at-alshatranj.pages.dev/encyclopedia/draws-and-rules", "author": {"@type": "Organization", "name": "موسوعة الشطرنج"}, "publisher": {"@type": "Organization", "name": "موسوعة الشطرنج", "url": "https://mawso3at-alshatranj.pages.dev/"}, "isPartOf": {"@type": "WebSite", "name": "موسوعة الشطرنج", "url": "https://mawso3at-alshatranj.pages.dev/"}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://mawso3at-alshatranj.pages.dev/encyclopedia/draws-and-rules"}}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "الرئيسية", "item": "https://mawso3at-alshatranj.pages.dev/"}, {"@type": "ListItem", "position": 2, "name": "موسوعة الشطرنج", "item": "https://mawso3at-alshatranj.pages.dev/encyclopedia/"}, {"@type": "ListItem", "position": 3, "name": "الدرس 3: التعادل وقواعد المباراة", "item": "https://mawso3at-alshatranj.pages.dev/encyclopedia/draws-and-rules"}]}</script>
 <script>try{var _k='sami.a11y.v1';if(!localStorage.getItem(_k)){var f=parseInt(localStorage.getItem('sc_fs')||'0',10)||0;var c=localStorage.getItem('sc_hc')==='1';if(f||c){localStorage.setItem(_k,JSON.stringify({index:Math.min(6,f+1),contrast:c}));}}var _t=localStorage.getItem('sc_theme');if((_t==='light'||_t==='dark')&&!localStorage.getItem('sh_theme')){localStorage.setItem('sh_theme',JSON.stringify(_t));}}catch(e){}</script><script src="/colors-bridge.js?v=20261230e"></script><script defer src="/sami-a11y.js?v=3.0" data-mount="accessibility-slot" data-side="start"></script>
 <link rel="alternate" hreflang="ar" href="https://mawso3at-alshatranj.pages.dev/encyclopedia/draws-and-rules"><link rel="alternate" hreflang="en" href="https://mawso3at-alshatranj.pages.dev/en/encyclopedia/draws-and-rules"><link rel="alternate" hreflang="x-default" href="https://mawso3at-alshatranj.pages.dev/encyclopedia/draws-and-rules">
@@ -236,338 +260,230 @@ if(l&&l!=='en'&&onEn&&p.indexOf('/en/encyclopedia')===0){location.replace(p.repl
 <p class="enc-back"><a href="/encyclopedia/"><svg class="arw" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M4 12h15M13 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>الموسوعة</span></a></p>
 <p class="lesson-crumb">المجلد الأول: الأساسيات · الدرس 3 من 46</p>
 <h1 class="enc-h1">التعادل وقواعد المباراة</h1>
-<p class="enc-lead">لا تنتهي المباراة بالكش مات وحده؛ فهناك حالات متعددة للتعادل، وقد يفقد المبتدئ نقاطًا بسبب عدم معرفتها. فقد يحقق التعادل بالبات رغم تفوقه، أو لا ينتبه إلى تكرار الوضعية ثلاث مرات. يشرح هذا الدرس حالات التعادل وقواعد اللعب الأساسية قبل خوض مباراة رسمية.</p>
+<p class="enc-lead">لا تنتهي كل مباراة بكش مات. هناك طرق نظامية للتعادل، وقواعد للمس القطع والساعة والسلوك. من يجهل هذه القواعد قد يهدر فوزًا محققًا، أو يستسلم وفي يده مورد للتعادل. هذا الفصل يجمع الحالات الأساسية بلغة واضحة وأمثلة على الرقعة.</p>
+
 <div class="enc-sec">
-<h2>1. البات: تعادل يبدد فوزًا محققًا</h2>
-<p class="enc-p">يحدث البات عندما يكون الدور على لاعب لا يكون ملكه <b>في كش</b>، ولا تتوفر له أي نقلة قانونية. والنتيجة تعادل فوري، مهما كانت القطع الموجودة على الرقعة.</p>
-<p class="enc-p">وهذا من أكثر أنواع التعادل إضرارًا بالمبتدئ؛ فقد يحدث وهو متفوق ماديًا. فإذا كان لديه وزير إضافي، وكان ملك الخصم محاصرًا في الركن، ثم لعب نقلة تمنع آخر مربع متاح له دون توجيه كش، تحقق البات وانتهت المباراة بالتعادل.</p>
-<div class="enc-board" role="img" aria-label="الوزير على f7 والملك على g6. لو لعبت Qg7 يبقى مات. لكن لو لعبت الوزير لمربع بيسدّ من غير كش، يبقى بات.">
-<div class="enc-lbl">8</div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"><span class="bp">♚</span></div>
-<div class="enc-lbl">7</div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"><span class="wp">♕</span></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-lbl">6</div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"><span class="wp">♔</span></div>
-<div class="enc-sq d"></div>
-<div class="enc-lbl">5</div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-lbl">4</div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-lbl">3</div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-lbl">2</div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-lbl">1</div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-lbl"></div>
-<div class="enc-file">a</div>
-<div class="enc-file">b</div>
-<div class="enc-file">c</div>
-<div class="enc-file">d</div>
-<div class="enc-file">e</div>
-<div class="enc-file">f</div>
-<div class="enc-file">g</div>
-<div class="enc-file">h</div>
+<h2>مقدمة</h2>
+<p class="enc-p">نتيجة المباراة ثلاث: فوز الأبيض، أو فوز الأسود، أو التعادل. الفوز يأتي غالبًا من الكش مات أو من استسلام الخصم أو من سقوط رايته في الوقت. أما التعادل فله أبواب متعددة، وبعضها يقع دون أن يقصد اللاعب المتفوق إنهاء المباراة.</p>
+<p class="enc-p">أخطر هذه الأبواب على المبتدئ هو الجمود، ويُعرف أيضًا بالبات: اللاعب صاحب الدور ليس في كش، ومع ذلك لا يملك أي نقلة قانونية. النتيجة تعادل فوري، ولو كان أحدهما يملك وزيرًا زائدًا. لذلك يجب في النهايات أن يُسأل بعد كل نقلة: هل بقي للخصم نقلة؟ وهل ملكه في كش؟</p>
+<p class="enc-p">إلى جانب الجمود، يعرض هذا الفصل تكرار الوضع، وقاعدة الخمسين نقلة، وعدم كفاية القوة، والتعادل بالاتفاق. ثم يعرض قواعد عملية يحتاجها اللاعب قبل مباراة نظامية: لمس القطعة، والنقلة غير القانونية، والساعة، والصمت أثناء اللعب.</p>
 </div>
-<p class="enc-cap">الوزير على f7 والملك على g6. إذا لعبت Qg7 تحقق الكش مات، أما إذا نقلت الوزير إلى مربع يغلق الحركة دون توجيه كش، فيتحقق البات.</p>
-<p class="enc-p">القاعدة الوقائية: قبل أي نقلة في نهاية اللعب، اسأل نفسك سؤالين: هل سيكون ملك الخصم في كش بعد النقلة؟ وهل ستبقى لديه نقلة قانونية؟ إذا كانت الإجابة «لا» عن السؤالين، فالنتيجة بات لا كش مات.</p>
-<p class="enc-p">ومن أسهل طرق تجنب البات أن تترك للخصم مربعًا قانونيًا واحدًا على الأقل ما دمت لا توجه كش، وأن تقلل حركته تدريجيًا. لا داعي للاستعجال؛ فالهدف هو تحقيق الكش مات لا إهدار الفوز بالبات.</p>
+
+<div class="enc-sec enc-goals">
+<h2>أهداف التعلم</h2>
+<ol>
+<li>التمييز بين الكش مات والجمود، ومعرفة أثر كل منهما في النتيجة.</li>
+<li>تجنب الجمود عند التفوق المادي، ولا سيما في نهايات الوزير.</li>
+<li>شرح تكرار الوضع ثلاث مرات وخمس مرات، والفرق بين حق المطالبة والتعادل التلقائي.</li>
+<li>بيان قاعدة الخمسين نقلة وقاعدة الخمس والسبعين نقلة بلغة مبسطة.</li>
+<li>معرفة الصور التي يستحيل فيها الكش مات بسبب عدم كفاية القوة.</li>
+<li>تطبيق قواعد اللمس والساعة، وحل تمارين على مواضع قانونية.</li>
+</ol>
 </div>
+
 <div class="enc-sec">
-<h2>2. تكرار الوضع ثلاث مرات</h2>
-<p class="enc-p">إذا تكررت الوضعية نفسها ثلاث مرات أثناء المباراة، مع تطابق اللاعب صاحب الدور وحقوق التبييت والأخذ بالتجاوز، جاز لأي لاعب المطالبة بالتعادل. ولا تنتهي المباراة تلقائيًا بمجرد التكرار؛ بل يجب تقديم المطالبة وفق القواعد.</p>
-<p class="enc-p">تحدث هذه الحالة كثيرًا عندما يسعى الطرف الأضعف إلى التعادل، فيكرر الكش أو يعيد الملك إلى المربعات نفسها حتى تتكرر الوضعية. وقد لا ينتبه الطرف الأقوى إلى ذلك إلا بعد أن يصبح من حق الخصم المطالبة بالتعادل.</p>
-<p class="enc-p">وتوجد أيضًا قاعدة التكرار الخماسي: إذا ظهرت الوضعية نفسها خمس مرات، وفق شروط تطابق الوضعية في القواعد، تنتهي المباراة بالتعادل تلقائيًا دون حاجة إلى مطالبة أحد اللاعبين. ويختلف ذلك عن التكرار الثلاثي الذي يتيح للاعب المطالبة بالتعادل.</p>
-<div class="enc-note"><p>التكرار لازم يكون <b>نفس الوضع بالحرف</b>. لو بيدق اتحرك في النص، الوضع اتغيّر والعدّ بيبدأ من الأول.</p></div>
+<h2>الجمود: تعادل يبدد فوزًا</h2>
+<p class="enc-p">يقع الجمود إذا تحقق شرطان معًا: الملك صاحب الدور ليس في كش، ولا توجد له أي نقلة قانونية، لا بملكه ولا بأي قطعة أخرى إن بقيت له قطع. عندئذ تنتهي المباراة بالتعادل فورًا. لا يُشترط اتفاق اللاعبين، ولا يُنتظر إعلان إضافي بعد ثبوت انعدام النقلات.</p>
+<p class="enc-p">الجمود ليس كش مات. في الكش مات يكون الملك مهددًا ولا يجد مخرجًا، فتكون النتيجة خسارة. في الجمود لا يكون الملك مهددًا، لكنه محبوس حبسًا تامًا، فتكون النتيجة تعادلًا. الخلط بين الصورتين هو سبب كثير من النقاط الضائعة.</p>
+<figure class="enc-fig">
+<div class="board-wrap"><div class="board" role="img" dir="ltr" data-no-ar-num data-fen="7k/5Q2/6K1/8/8/8/8/8 b - - 0 1" data-verify="fen" data-claim-status="stalemate" aria-label="جمود: الملك الأسود ليس في كش ولا يملك نقلة. الدور على الأسود."></div></div>
+<figcaption class="enc-cap">مثال 1: جمود. الوزير على <bdi class="mv" dir="ltr">f7</bdi> يحاصر الملك على <bdi class="mv" dir="ltr">h8</bdi> دون أن يهدده تهديدًا مباشرًا. <span class="enc-turn">الدور على الأسود.</span></figcaption>
+</figure>
+<p class="enc-p">الملك الأسود ليس في كش، لأن الوزير على <bdi class="mv" dir="ltr">f7</bdi> لا يهاجم <bdi class="mv" dir="ltr">h8</bdi>. ومع ذلك فالمربعات <bdi class="mv" dir="ltr">g8</bdi> و<bdi class="mv" dir="ltr">g7</bdi> و<bdi class="mv" dir="ltr">h7</bdi> كلها ممنوعة. لا توجد نقلة، والنتيجة جمود.</p>
+<figure class="enc-fig">
+<div class="board-wrap"><div class="board" role="img" dir="ltr" data-no-ar-num data-fen="7k/6Q1/6K1/8/8/8/8/8 b - - 0 1" data-verify="fen" data-claim-status="mate" aria-label="كش مات بالوزير. الدور على الأسود."></div></div>
+<figcaption class="enc-cap">مثال 2: الصورة المقابلة. الوزير على <bdi class="mv" dir="ltr">g7</bdi> يهدد الملك، والملك الأبيض يحمي الوزير، فالموقف كش مات. <span class="enc-turn">الدور على الأسود.</span></figcaption>
+</figure>
+<p class="enc-p">الفرق بين المثالين مربع واحد للوزير. لو لعب الأبيض <bdi class="mv" dir="ltr">Qg7#</bdi> من موضع الوزير على <bdi class="mv" dir="ltr">f7</bdi> والملك على <bdi class="mv" dir="ltr">g6</bdi> لتحقق المات. الاستعجال أو تقريب الوزير دون حساب قد يقلب الفوز تعادلًا.</p>
+<figure class="enc-fig">
+<div class="board-wrap"><div class="board" role="img" dir="ltr" data-no-ar-num data-fen="7k/5Q2/6K1/8/8/8/8/8 w - - 0 1" data-verify="fen" data-claim-san="Qg7#" data-claim-status="mate" aria-label="الأبيض يستطيع كش مات بنقلة واحدة. الدور على الأبيض."></div></div>
+<figcaption class="enc-cap">مثال 3: قبل الجمود بنقلة. الأبيض يلعب <bdi class="mv" dir="ltr">Qg7#</bdi> فيفوز، ولا يقرّب الوزير تقريبًا يحبس الملك دون كش. <span class="enc-turn">الدور على الأبيض.</span></figcaption>
+</figure>
+<div class="enc-note"><p>قاعدة وقائية في النهاية: إذا لم تكن نقلتك كشًا، فاترك للخصم مربعًا قانونيًا واحدًا على الأقل. ضيّق الحركة بالتدريج، ولا تغلق الرقعة كلها إلا ومع الإغلاق كش مات.</p></div>
 </div>
+
 <div class="enc-sec">
-<h2>3. قاعدة الخمسين نقلة</h2>
-<p class="enc-p">إذا مرّت خمسون نقلة لكل لاعب دون تحريك أي بيدق أو أخذ أي قطعة، جاز لأي لاعب المطالبة بالتعادل وفق قاعدة الخمسين نقلة.</p>
-<p class="enc-p">تحمي هذه القاعدة الطرف المدافع في نهاية صعبة؛ فإذا لم يتمكن الخصم من إحراز تقدم خلال خمسين نقلة لكل لاعب دون تحريك بيدق أو أخذ قطعة، جاز المطالبة بالتعادل.</p>
-<p class="enc-p">وتنص القواعد كذلك على التعادل تلقائيًا إذا أكمل كل لاعب خمسًا وسبعين نقلة دون تحريك أي بيدق أو أخذ أي قطعة. وإذا أدت النقلة الأخيرة في هذه السلسلة إلى الكش مات، تكون الأولوية للكش مات وتنتهي المباراة بالفوز.</p>
+<h2>تكرار الوضع</h2>
+<p class="enc-p">إذا تكرر الوضع نفسه ثلاث مرات، مع تطابق صاحب الدور وحقوق التبييت وإمكان أخذ التجاوز، جاز لأي لاعب أن يطالب بالتعادل وفق القواعد المعتمدة. التكرار لا ينهي المباراة من تلقاء نفسه عند المرة الثالثة. لا بد من المطالبة في وقتها، وقبل أن يتغير الوضع.</p>
+<p class="enc-p">يقع التكرار كثيرًا حين يسعى الطرف الأضعف إلى التعادل، فيعيد الكش أو يعيد القطع إلى المربعات نفسها. وقد لا ينتبه الطرف الأقوى إلا بعد أن يصبح الحق قائمًا. لذلك يُراقب تكرار النقلات، ولا سيما إذا كان الخصم يكتفي بالكش المتتابع.</p>
+<p class="enc-p">وتوجد قاعدة التكرار الخمس مرات: إذا ظهر الوضع نفسه خمس مرات وفق شروط التطابق، انتهت المباراة بالتعادل تلقائيًا دون حاجة إلى مطالبة. هذا يختلف عن التكرار الثلاثي الذي يفتح باب المطالبة ولا يفرض التعادل وحده.</p>
+<figure class="enc-fig">
+<div class="board-wrap"><div class="board" role="img" dir="ltr" data-no-ar-num data-fen="6k1/5p1p/6p1/8/8/8/5PPP/4Q1K1 w - - 0 1" data-verify="fen" data-claim-san="Qe8+" data-claim-status="check" aria-label="الوزير يستطيع بدء سلسلة كش متكرر. الدور على الأبيض."></div></div>
+<figcaption class="enc-cap">مثال 4: الوزير على <bdi class="mv" dir="ltr">e1</bdi> يستطيع <bdi class="mv" dir="ltr">Qe8+</bdi>، ثم قد تتكرر أوضاع الكش إذا أعاد الأسود ملكه. <span class="enc-turn">الدور على الأبيض.</span></figcaption>
+</figure>
+<p class="enc-p">التكرار يشترط الوضع نفسه بالحرف. إذا تحرك بيدق، أو أُخذت قطعة، أو سقط حق تبييت، فالوضع قد تغير، ويبدأ العد من جديد. لا يكفي تشابه الشكل العام.</p>
+<div class="enc-pgn" data-verify-line="1" data-fens='["6k1/5p1p/6p1/8/8/8/5PPP/4Q1K1 w - - 0 1","4Q1k1/5p1p/6p1/8/8/8/5PPP/6K1 b - - 1 1","4Q3/5pkp/6p1/8/8/8/5PPP/6K1 w - - 2 2","8/5pkp/6p1/4Q3/8/8/5PPP/6K1 b - - 3 2","6k1/5p1p/6p1/4Q3/8/8/5PPP/6K1 w - - 4 3","4Q1k1/5p1p/6p1/8/8/8/5PPP/6K1 b - - 5 3"]' data-sans='["Qe8+","Kg7","Qe5+","Kg8","Qe8+"]'>
+<div class="pgn-board enc-board" dir="ltr" data-no-ar-num></div>
+<p class="pgn-state" dir="ltr" data-no-ar-num></p>
+<div class="pgn-bar" dir="ltr"><button type="button" data-go="start">⏮</button><button type="button" data-go="prev">◀</button><button type="button" data-go="next">▶</button><button type="button" data-go="end">⏭</button></div>
 </div>
+<p class="enc-cap">مثال مشروح: <bdi class="mv" dir="ltr">Qe8+ Kg7 Qe5+ Kg8 Qe8+</bdi>. الوضع بعد الكش الأخير يعود قريبًا من وضع سابق، وهذه هي مادة التكرار إذا استمر الدوران.</p>
+</div>
+
 <div class="enc-sec">
-<h2>4. عدم كفاية القوة</h2>
-<p class="enc-p">توجد وضعيات يستحيل فيها تحقيق الكش مات بأي سلسلة نقلات قانونية، ولذلك تكون النتيجة تعادلًا تلقائيًا:</p>
-<ul class="enc-list"><li>ملك ضد ملك: مفيش قطع تانية، مفيش مات.</li><li>ملك وفيل ضد ملك: الفيل بيلعب على لون واحد، مش قادر يغطي مربعات الهروب كلها.</li><li>ملك وحصان ضد ملك: نفس المشكلة.</li><li>ملك وفيل ضد ملك وفيل على نفس اللون: تعادل في أغلب الحالات.</li></ul>
-<p class="enc-p">انتبه: ملك وفيل ضد ملك وحصان ليس تعادلًا تلقائيًا في جميع الحالات، وملك وفيلين ضد ملك قد يكون كافيًا لتحقيق الكش مات. تتعلق هذه القاعدة بالوضعيات التي يستحيل فيها تحقيق الكش مات بأي سلسلة نقلات قانونية.</p>
+<h2>قاعدة الخمسين نقلة</h2>
+<p class="enc-p">إذا لعب كل من اللاعبين خمسين نقلة دون تحريك أي بيدق ودون أخذ أي قطعة، جازت المطالبة بالتعادل. العدّ يُعاد إلى الصفر بعد أي نقلة بيدق أو أي أخذ. المقصود خمسون نقلة لكل لاعب، لا خمسون نقلة في مجموع المباراة.</p>
+<p class="enc-p">تحمي هذه القاعدة المدافع في نهاية طويلة لا يتقدم فيها المهاجم. فإذا عجز صاحب الأفضلية عن إحراز تقدم ملموس خلال هذه المدة، لم يبق للمباراة أن تدور بلا نهاية.</p>
+<p class="enc-p">وتنص القواعد كذلك على التعادل التلقائي إذا أكمل كل لاعب خمسًا وسبعين نقلة دون تحريك بيدق ودون أخذ قطعة. وإذا كانت النقلة الأخيرة في هذه السلسلة كش مات، قُدّم الكش مات على التعادل، وانتهت المباراة بالفوز.</p>
+<figure class="enc-fig">
+<div class="board-wrap"><div class="board" role="img" dir="ltr" data-no-ar-num data-fen="8/8/8/4k3/8/8/8/R3K3 w - - 50 80" data-verify="fen" aria-label="نهاية رخ وملك بعد خمسين نقلة بلا أخذ ولا تحريك بيدق. الدور على الأبيض."></div></div>
+<figcaption class="enc-cap">مثال 5: عدّاد النقلات بلغ خمسين دون أخذ ودون حركة بيدق. في المباراة النظامية يجوز عندئذ بحث المطالبة بالتعادل وفق القاعدة. <span class="enc-turn">الدور على الأبيض.</span></figcaption>
+</figure>
 </div>
+
 <div class="enc-sec">
-<h2>5. التعادل بالاتفاق</h2>
-<p class="enc-p">يجوز لأي لاعب عرض التعادل، وللخصم قبول العرض أو رفضه. وينبغي أن يتم العرض وفق إجراءات اللعب المعتمدة، دون تكرار يعرقل سير المباراة.</p>
-<p class="enc-p">متى تعرض التعادل؟ عندما تكون في وضع أضعف ولا تملك فرصة عملية للفوز، أو عندما يكون الموقف متوازنًا والوقت المتبقي قليلًا، أو عندما يكون الموقف مغلقًا ولا يملك أي طرف خطة للتقدم. ومتى ترفضه؟ عندما تكون في وضع أفضل، أو تملك خطة واضحة، أو يكون لدى الخصم وقت أقل.</p>
+<h2>عدم كفاية القوة</h2>
+<p class="enc-p">بعض المواضع يستحيل فيها الكش مات بأي سلسلة نقلات قانونية. عندئذ تكون النتيجة تعادلًا بسبب عدم كفاية القوة. الصور الأساسية:</p>
+<ul class="enc-list">
+<li>ملك ضد ملك: لا توجد قطع أخرى، ولا يمكن إنشاء كش مات.</li>
+<li>ملك وفيل ضد ملك: الفيل يلعب على لون واحد، فلا يغطي مربعات الهروب كلها.</li>
+<li>ملك وحصان ضد ملك: الحصان وحده لا يكفي لفرض المات على ملك حر الحركة في الجملة النظامية لهذه القاعدة.</li>
+</ul>
+<figure class="enc-fig">
+<div class="board-wrap"><div class="board" role="img" dir="ltr" data-no-ar-num data-fen="4k3/8/8/8/8/8/8/4KB2 w - - 0 1" data-verify="fen" aria-label="ملك وفيل ضد ملك. الدور على الأبيض."></div></div>
+<figcaption class="enc-cap">مثال 6: ملك وفيل ضد ملك. لا يمكن فرض الكش مات، والنتيجة تعادل بسبب عدم كفاية القوة. <span class="enc-turn">الدور على الأبيض.</span></figcaption>
+</figure>
+<p class="enc-p">انتبه إلى ما لا يدخل في هذه القاعدة دخولًا تلقائيًا. ملك ورخ ضد ملك قوة كافية، والمات ممكن. ملك وفيلان ضد ملك قوة كافية في الأصل. وملك وفيل ضد ملك وحصان ليس تعادلًا آليًا في كل موضع. القاعدة تتعلق باستحالة المات، لا بمجرد قلة القطع.</p>
+<figure class="enc-fig">
+<div class="board-wrap"><div class="board" role="img" dir="ltr" data-no-ar-num data-fen="4k3/8/8/8/8/8/8/R3K3 w - - 0 1" data-verify="fen" aria-label="ملك ورخ ضد ملك. الدور على الأبيض."></div></div>
+<figcaption class="enc-cap">ملك ورخ ضد ملك: القوة كافية، والكش مات ممكن بالتعاون بين الملك والرخ. <span class="enc-turn">الدور على الأبيض.</span></figcaption>
+</figure>
 </div>
+
 <div class="enc-sec">
-<h2>6. قواعد اللعب التي ينبغي معرفتها</h2>
-<p class="enc-p">هناك قواعد لا تتعلق بحركة القطع مباشرة، لكنها تؤثر في نتائج المباريات والبطولات:</p>
-<ul class="enc-list"><li><b>اللمس:</b> لو لمست قطعة من قطعك بنية تحريكها، لازم تحركها. ولو لمست قطعة خصم، لازم تاخدها. «عدّلت القطعة» لازم تتقال قبل اللمس.</li><li><b>النقلة غير القانونية:</b> لو لعبت نقلة غير مسموحة، لازم ترجعها وتلعب نقلة قانونية، وفي البطولات بتحصل عقوبة وقت.</li><li><b>الساعة:</b> لازم تضغط الزر بعد نقلتك، مش قبله. ولو خلص وقتك، بتخسر حتى لو عندك وزير زيادة.</li><li><b>الكش:</b> ما ينفعش تسيب ملكك في كش. لو عملت نقلة بتسيّب ملكك في كش، النقلة غير قانونية وبترجع.</li><li><b>الهدوء:</b> الكلام أو التشتيت أثناء لعب الخصم بيعرّضك لعقوبة. المباراة الرسمية صامتة.</li></ul>
+<h2>التعادل بالاتفاق</h2>
+<p class="enc-p">يجوز لأي لاعب أن يعرض التعادل، وللخصم أن يقبل أو يرفض. يُقدَّم العرض وفق نظام البطولة، ودون تكرار يعرقل سير المباراة. العرض ليس واجب القبول، حتى لو بدا الموقف متقاربًا.</p>
+<p class="enc-p">يُعرض التعادل عادة حين يضعف الموقف وتقل فرص الفوز العملية، أو حين يتوازن الموقف ويضيق الوقت، أو حين ينغلق اللعب ولا يجد أي طرف خطة واضحة. ويُرفض العرض حين تكون الأفضلية قائمة، أو حين تكون للخصم ساعة أضعف، أو حين تملك خطة لم تُستنفد بعد.</p>
+<p class="enc-p">لا يجوز أن يتحول عرض التعادل إلى وسيلة لإزعاج الخصم في كل نقلة. النظام يحفظ حق العرض، ويحفظ كذلك حق الخصم في متابعة اللعب.</p>
 </div>
+
 <div class="enc-sec">
-<h2>7. وضعية مشروحة: البات الذي أضاع فوزًا محققًا</h2>
-<p class="enc-p">تأمل الوضعية المعروضة في القسم الأول: الملك الأبيض على g6، والوزير الأبيض على f7، والملك الأسود على h8، والدور للأسود.</p>
-<p class="enc-p">الملك الأسود ليس في كش؛ فالوزير على f7 يسيطر على g8 وg7 وh7، لكنه لا يهاجم h8. ولا يجد الملك الأسود مربعًا قانونيًا: فالمربعات g8 وg7 وh7 واقعة تحت سيطرة قطع الأبيض. لذلك تكون الوضعية <b>بات</b>، وتنتهي بالتعادل رغم تفوق الأبيض بوزير.</p>
-<p class="enc-p">إذا لعب الأبيض <b>Qg7#</b> بدلًا من إبقاء الوزير على f7، تحقق الكش مات؛ فالوزير على g7 يهاجم h8 ويحميه الملك الموجود على g6، ولا يجد الملك الأسود مربعًا قانونيًا. كانت النقلة الصحيحة متاحة، لكن الأبيض لم يحسبها.</p>
-<p class="enc-p">الدرس العملي: تحقّق بعد كل نقلة في نهاية اللعب من أمرين: هل أصبح ملك الخصم في كش؟ وهل ما زال لديه أي تحرك قانوني؟ إذا كانت الإجابة «لا» عن السؤالين، فقد تحقق البات لا الكش مات.</p>
+<h2>قواعد اللعب التي ينبغي معرفتها</h2>
+<p class="enc-p">إلى جانب حركة القطع، هناك قواعد تنظم المباراة النظامية وتؤثر في النتيجة:</p>
+<ul class="enc-list">
+<li><b>لمس القطعة:</b> إذا لمس اللاعب قطعة من قطعه بقصد تحريكها، وجب عليه تحريكها إن وُجدت نقلة قانونية. وإذا لمس قطعة خصم بقصد الأخذ، وجب الأخذ إن كان قانونيًا. ومن أراد تعديل وضع قطعة قال ذلك قبل اللمس وفق العبارة المعتمدة.</li>
+<li><b>النقلة غير القانونية:</b> إذا لُعبت نقلة غير مسموحة، أُعيدت الرقعة ولُعبت نقلة قانونية، وقد تترتب عقوبة وقت في البطولات.</li>
+<li><b>الساعة:</b> تُضغط الساعة بعد تنفيذ النقلة، لا قبلها. وإذا نفد الوقت خسر اللاعب في الأحوال التي يكون فيها للخصم قوة كافية للمات، حتى لو بقيت على الرقعة قطع كثيرة.</li>
+<li><b>الكش:</b> لا يجوز ترك الملك في كش. النقلة التي تفعل ذلك غير قانونية وتُعاد.</li>
+<li><b>الهدوء:</b> الكلام أو التشويش أثناء تفكير الخصم يعرّض صاحبه للعقوبة. المباراة النظامية تجري في صمت.</li>
+</ul>
+<p class="enc-p">هذه القواعد ليست تفصيلًا إداريًا بعيدًا عن اللعب. لمسة متعجلة قد تفرض نقلة سيئة، وضغطة ساعة قبل النقل قد تخالف النظام، ونقلة تترك الملك في الكش تُلغى ويضيع الوقت. التعلم الصحيح يجمع بين فهم الرقعة واحترام إجراء المباراة.</p>
 </div>
+
 <div class="enc-sec">
-<h2>8. أخطاء المبتدئين في قواعد التعادل</h2>
-<p class="enc-p">أشهر خطأ: اللاعب يستسلم وهو ممكن يوصل لبات أو تعادل بالتكرار، أو العكس — يفضل يلعب على الفوز في موقف خسران ويستنزف نفسه بدل ما يدور على تعادل.</p>
-<p class="enc-p">ومن الأخطاء أيضًا الاعتقاد بأن «خمسين نقلة» تعني خمسين دورًا إجمالًا. والصحيح أنها خمسون نقلة لكل لاعب دون أخذ قطعة أو تحريك بيدق، ويُعاد احتسابها بعد أي أخذ أو تحريك لبيدق.</p>
-<p class="enc-p">ومن الأخطاء أيضًا الاعتقاد بأن كثرة القطع تمنع الكش مات. فقد تسد بعض القطع مربعات الهروب عن ملكها، وقد يكون وجود عمود مفتوح كافيًا لشن هجوم حاسم.</p>
+<h2>أخطاء شائعة</h2>
+<ul class="enc-list">
+<li>تقريب الوزير في النهاية دون سؤال: هل الملك في كش؟ وهل بقيت للخصم نقلة؟</li>
+<li>الاستسلام مع إمكان الجمود أو التكرار أو عدم كفاية قوة الخصم.</li>
+<li>الظن أن التكرار الثلاثي ينهي المباراة تلقائيًا دون مطالبة.</li>
+<li>حساب الخمسين نقلة على أنها خمسون نقلة في مجموع الدورين معًا.</li>
+<li>قبول التعادل مع أفضلية واضحة، بسبب ضيق الوقت أو الرغبة في إنهاء التوتر.</li>
+<li>لمس القطعة ثم التراجع دون حق، أو ضغط الساعة قبل إتمام النقلة.</li>
+<li>الاعتقاد أن كثرة القطع تمنع المات دائمًا، مع أن القطع قد تحبس ملكها.</li>
+</ul>
 </div>
+
+<div class="enc-sec enc-sum">
+<h2>خلاصة الفصل</h2>
+<ul>
+<li>الجمود: لا كش ولا نقلة قانونية، والنتيجة تعادل.</li>
+<li>الكش مات: كش بلا مخرج، والنتيجة خسارة صاحب الملك.</li>
+<li>التكرار الثلاثي يفتح باب المطالبة، والتكرار الخماسي يفرض التعادل تلقائيًا.</li>
+<li>خمسون نقلة لكل لاعب بلا أخذ وبلا حركة بيدق تجيز المطالبة، وخمس وسبعون تفرض التعادل مع تقديم الكش مات إن وقع في النقلة الأخيرة.</li>
+<li>ملك ضد ملك، وملك وفيل ضد ملك، وملك وحصان ضد ملك: قوة غير كافية للمات.</li>
+<li>التعادل بالاتفاق يحتاج إلى عرض وقبول. وقواعد اللمس والساعة جزء من اللعب النظامي.</li>
+</ul>
+</div>
+
 <div class="enc-sec">
-<h2>9. خلاصة سريعة</h2>
-<p class="enc-p">البات: لا توجد نقلة قانونية والملك ليس في كش. التكرار الثلاثي: يتيح المطالبة بالتعادل. التكرار الخماسي: يؤدي إلى التعادل تلقائيًا. قاعدة الخمسين نقلة: تتيح المطالبة بالتعادل بعد خمسين نقلة لكل لاعب دون أخذ أو تحريك بيدق. قاعدة الخمس والسبعين نقلة: تؤدي إلى التعادل تلقائيًا، مع أولوية الكش مات إن تحقق في النقلة الأخيرة. عدم كفاية القوة: تعادل عندما يستحيل تحقيق الكش مات بأي سلسلة نقلات قانونية. اتفاق الطرفين: تعادل يقبله اللاعبان وفق لوائح البطولة.</p>
+<h2>تمارين</h2>
+<p class="enc-p">حدد النتيجة أو القاعدة قبل فتح المفتاح. الرسوم تبيّن صاحب الدور.</p>
+
+<div class="enc-ex" data-exercise="1">
+<h3>التمرين 1</h3>
+<p class="enc-p">هل هذا الموضع جمود أم كش مات أم موقف فيه نقلات؟</p>
+<div class="board-wrap"><div class="board" role="img" dir="ltr" data-no-ar-num data-fen="7k/5Q2/6K1/8/8/8/8/8 b - - 0 1" data-verify="fen" data-claim-status="stalemate" aria-label="موضع جمود. الدور على الأسود."></div></div>
+<p class="enc-cap"><span class="enc-turn">الدور على الأسود.</span></p>
 </div>
-<div class="enc-sec"><h2>أخطاء المبتدئين الشائعة</h2>
-<p class="enc-p"><b>1. الاستعجال في نهاية اللعب.</b> قد يدفعك امتلاك وزير إضافي إلى تقريب الوزير بسرعة دون حساب، فتقع في البات. الحل: قبل كل نقلة في نهاية اللعب، تحقّق من أن ملك الخصم في كش أو أن لديه نقلة قانونية.</p>
-<p class="enc-p"><b>2. قبول التعادل رغم امتلاك موقف أفضل.</b> قد يقبل المبتدئ التعادل بسبب ضيق الوقت أو صعوبة الموقف، رغم أنه متفوق بقطعة. قبل قبول العرض، قيّم المادة والوضعية والخطط المتاحة، وحدد أي الطرفين يملك فرصًا أفضل إذا استمر اللعب.</p>
-<p class="enc-p"><b>3. الضغط على الساعة قبل النقلة.</b> تحسب وقتك ثم تضغط زر الساعة قبل تنفيذ النقلة؛ وهذا يستهلك وقتك وقد يُعد مخالفة لقواعد البطولة. اضغط الساعة بعد تنفيذ النقلة، وفق نظام اللعب المعتمد.</p>
+
+<div class="enc-ex" data-exercise="2">
+<h3>التمرين 2</h3>
+<p class="enc-p">هل هذا الموضع كش مات؟</p>
+<div class="board-wrap"><div class="board" role="img" dir="ltr" data-no-ar-num data-fen="7k/6Q1/6K1/8/8/8/8/8 b - - 0 1" data-verify="fen" data-claim-status="mate" aria-label="كش مات. الدور على الأسود."></div></div>
+<p class="enc-cap"><span class="enc-turn">الدور على الأسود.</span></p>
 </div>
-<div class="enc-sec"><h2>تمارين</h2>
-<div class="enc-q"><p><b>تمرين 1.</b> ملك أسود على a8، وملك أبيض على c7، والدور للأسود. هل هذه الوضعية بات؟</p>
-<div class="enc-board" role="img" aria-label="ملك أسود في الركن وملك أبيض على c7.">
-<div class="enc-lbl">8</div>
-<div class="enc-sq l"><span class="bp">♚</span></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-lbl">7</div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"><span class="wp">♔</span></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-lbl">6</div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-lbl">5</div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-lbl">4</div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-lbl">3</div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-lbl">2</div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-lbl">1</div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-lbl"></div>
-<div class="enc-file">a</div>
-<div class="enc-file">b</div>
-<div class="enc-file">c</div>
-<div class="enc-file">d</div>
-<div class="enc-file">e</div>
-<div class="enc-file">f</div>
-<div class="enc-file">g</div>
-<div class="enc-file">h</div>
+
+<div class="enc-ex" data-exercise="3">
+<h3>التمرين 3</h3>
+<p class="enc-p">الملك الأسود على <bdi class="mv" dir="ltr">a8</bdi> والملك الأبيض على <bdi class="mv" dir="ltr">c6</bdi>. هل الموضع جمود؟</p>
+<div class="board-wrap"><div class="board" role="img" dir="ltr" data-no-ar-num data-fen="k7/8/2K5/8/8/8/8/8 b - - 0 1" data-verify="fen" data-claim-status="play" aria-label="ملكان فقط. الدور على الأسود."></div></div>
+<p class="enc-cap"><span class="enc-turn">الدور على الأسود.</span></p>
 </div>
-<p class="enc-cap">ملك أسود في الركن وملك أبيض على c7.</p>
-<details><summary>الجواب</summary><p>لا. الملك الأسود ليس في كش، ولديه نقلة قانونية واحدة هي a7. أما b8 وb7 فيسيطر عليهما الملك الأبيض الموجود على c7. ولا يتحقق البات إلا إذا لم تتوفر أي نقلة قانونية، وهذا غير متحقق هنا.</p></details></div>
-<div class="enc-q"><p><b>تمرين 2.</b> ما الفرق بين البات والكش مات؟</p>
-<details><summary>الجواب</summary><p>الكش مات: يكون الملك في كش ولا توجد نقلة قانونية تنقذه. البات: لا يكون الملك في كش ولا توجد لديه نقلة قانونية. الأول يعني الخسارة، والثاني يعني التعادل.</p></details></div>
-<div class="enc-q"><p><b>تمرين 3.</b> إذا كان لديك ملك ورخ، ولدى خصمك ملك فقط، فهل يمكن تحقيق الكش مات؟</p>
-<details><summary>الجواب</summary><p>نعم. يستطيع الملك والرخ فرض الكش مات؛ إذ يسيطر الرخ على صف أو عمود، ويساعد الملك على حصر ملك الخصم حتى يمكن توجيه الكش مات. أما ملك ضد ملك وحده فتعادل بسبب استحالة تحقيق الكش مات.</p></details></div>
-<div class="enc-q"><p><b>تمرين 4.</b> الخصم كرر نفس الوضع ثلاث مرات. هل المباراة بتنتهي تلقائيًا؟</p>
-<details><summary>الجواب</summary><p>لأ. تكرار الوضع بيدي الحق لأي لاعب إنه يطالب بالتعادل، لكن المباراة مستمرة لو محدش طالب. في المباريات الرسمية لازم تقول «أطالب بالتعادل» أو تنادي الحكم قبل ما تلعب نقلتك.</p></details></div>
-<div class="enc-q"><p><b>تمرين 5.</b> بيدق أبيض على a7 وملك أسود على a8 وملكك بعيد على h1. هل البيدق يقدر يترقّى؟</p>
-<div class="enc-board" role="img" aria-label="بيدق الرخ على a7 والملك الأسود واقف قدامه في الركن.">
-<div class="enc-lbl">8</div>
-<div class="enc-sq l"><span class="bp">♚</span></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-lbl">7</div>
-<div class="enc-sq d"><span class="wp">♙</span></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-lbl">6</div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-lbl">5</div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-lbl">4</div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-lbl">3</div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-lbl">2</div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-lbl">1</div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"></div>
-<div class="enc-sq d"></div>
-<div class="enc-sq l"><span class="wp">♔</span></div>
-<div class="enc-lbl"></div>
-<div class="enc-file">a</div>
-<div class="enc-file">b</div>
-<div class="enc-file">c</div>
-<div class="enc-file">d</div>
-<div class="enc-file">e</div>
-<div class="enc-file">f</div>
-<div class="enc-file">g</div>
-<div class="enc-file">h</div>
+
+<div class="enc-ex" data-exercise="4">
+<h3>التمرين 4</h3>
+<p class="enc-p">هل ملك وفيل ضد ملك قوة كافية لفرض الكش مات؟</p>
+<div class="board-wrap"><div class="board" role="img" dir="ltr" data-no-ar-num data-fen="4k3/8/8/8/8/8/8/4KB2 w - - 0 1" data-verify="fen" aria-label="ملك وفيل ضد ملك. الدور على الأبيض."></div></div>
+<p class="enc-cap"><span class="enc-turn">الدور على الأبيض.</span></p>
 </div>
-<p class="enc-cap">بيدق الرخ على a7 والملك الأسود واقف قدامه في الركن.</p>
-<details><summary>الجواب</summary><p>لأ. المربع a8 مشغول بملك الخصم، والبيدق بياخد بالمائل مش للأمام، فمالوش أي نقلة. ده أشهر موقف تعادل في نهايات البيادق: بيدق الرخ على الحرف وملك الخصم في ركن الترقية. عشان تكسب لازم ملكك يبقى قدام البيدق بمربعين، وده مش متاح هنا.</p></details></div>
-<div class="enc-q"><p><b>تمرين 6.</b> متى يتيح تكرار الوضعية المطالبة بالتعادل؟</p>
-<details><summary>الجواب</summary><p>عندما تتكرر الوضعية نفسها ثلاث مرات مع تطابق اللاعب صاحب الدور وحقوق التبييت وإمكان الأخذ بالتجاوز (en passant). ولا يشترط أن يكون التكرار متتابعًا، لكن يجب أن تتطابق الوضعية وفق شروط القواعد.</p></details></div>
-<div class="enc-q"><p><b>تمرين 7.</b> لو انت كسبان وملك الخصم عنده نقلة واحدة بس، إيه اللي تخاف منه؟</p>
-<details><summary>الجواب</summary><p>البات. لو النقلة الوحيدة دي مسدودة أو الملك مش في كش، النتيجة تعادل. الحل: سيب للخصم نقلة قانونية، أو اعمله كش بحيث تكمل مات بدل ما تقفل كل حاجة.</p></details></div>
+
+<div class="enc-ex" data-exercise="5">
+<h3>التمرين 5</h3>
+<p class="enc-p">هل ملك ورخ ضد ملك قوة كافية؟</p>
+<div class="board-wrap"><div class="board" role="img" dir="ltr" data-no-ar-num data-fen="4k3/8/8/8/8/8/8/R3K3 w - - 0 1" data-verify="fen" aria-label="ملك ورخ ضد ملك. الدور على الأبيض."></div></div>
+<p class="enc-cap"><span class="enc-turn">الدور على الأبيض.</span></p>
 </div>
+
+<div class="enc-ex" data-exercise="6">
+<h3>التمرين 6</h3>
+<p class="enc-p">الأبيض يملك الوزير على <bdi class="mv" dir="ltr">f7</bdi> والملك على <bdi class="mv" dir="ltr">g6</bdi>، والأسود ملكه على <bdi class="mv" dir="ltr">h8</bdi>. ما نقلة المات؟</p>
+<div class="board-wrap"><div class="board" role="img" dir="ltr" data-no-ar-num data-fen="7k/5Q2/6K1/8/8/8/8/8 w - - 0 1" data-verify="fen" data-claim-san="Qg7#" data-claim-status="mate" aria-label="مات في نقلة. الدور على الأبيض."></div></div>
+<p class="enc-cap"><span class="enc-turn">الدور على الأبيض.</span></p>
+</div>
+
+<div class="enc-ex" data-exercise="7">
+<h3>التمرين 7</h3>
+<p class="enc-p">تكرر الوضع ثلاث مرات. هل تنتهي المباراة تلقائيًا دون مطالبة؟</p>
+</div>
+</div>
+
+<div class="enc-sec enc-key">
+<h2>مفتاح الأجوبة</h2>
+<details data-answer="1" data-check-fen="7k/5Q2/6K1/8/8/8/8/8 b - - 0 1" data-claim-status="stalemate">
+<summary>جواب التمرين 1</summary>
+<p>جمود. الملك الأسود ليس في كش، ولا يملك أي نقلة قانونية. النتيجة تعادل، رغم زيادة الوزير عند الأبيض.</p>
+</details>
+<details data-answer="2" data-check-fen="7k/6Q1/6K1/8/8/8/8/8 b - - 0 1" data-claim-status="mate">
+<summary>جواب التمرين 2</summary>
+<p>نعم، كش مات. الوزير على <bdi class="mv" dir="ltr">g7</bdi> يهدد الملك، والملك الأبيض يحمي الوزير، ولا يوجد رد قانوني.</p>
+</details>
+<details data-answer="3" data-check-fen="k7/8/2K5/8/8/8/8/8 b - - 0 1" data-claim-status="play">
+<summary>جواب التمرين 3</summary>
+<p>لا. الملك الأسود ليس في كش، وله نقلتان قانونيتان: <bdi class="mv" dir="ltr">Ka7</bdi> و<bdi class="mv" dir="ltr">Kb8</bdi>. الجمود يشترط انعدام النقلات كلها.</p>
+</details>
+<details data-answer="4" data-check-fen="4k3/8/8/8/8/8/8/4KB2 w - - 0 1">
+<summary>جواب التمرين 4</summary>
+<p>لا. ملك وفيل ضد ملك قوة غير كافية، ويستحيل الكش مات، فالنتيجة تعادل.</p>
+</details>
+<details data-answer="5" data-check-fen="4k3/8/8/8/8/8/8/R3K3 w - - 0 1">
+<summary>جواب التمرين 5</summary>
+<p>نعم. الرخ مع الملك يستطيع حصر ملك الخصم وفرض الكش مات. هذه القوة كافية، بخلاف الفيل وحده أو الحصان وحده.</p>
+</details>
+<details data-answer="6" data-check-fen="7k/5Q2/6K1/8/8/8/8/8 w - - 0 1" data-san="Qg7#" data-claim-status="mate">
+<summary>جواب التمرين 6</summary>
+<p>النقلة <bdi class="mv" dir="ltr">Qg7#</bdi>. الوزير يجاور الملك ويحميه الملك الأبيض، فيتحقق الكش مات. أي نقلة تحبس الملك دون كش قد تقلب النتيجة إلى جمود.</p>
+</details>
+<details data-answer="7">
+<summary>جواب التمرين 7</summary>
+<p>لا. التكرار ثلاث مرات يجيز المطالبة بالتعادل، ولا ينهي المباراة تلقائيًا. أما التكرار خمس مرات فيفرض التعادل تلقائيًا وفق القواعد.</p>
+</details>
+</div>
+
 <div class="enc-sec enc-rel"><h2>مواضيع قريبة</h2><ul style="list-style:none;padding:0;margin:0;display:grid;gap:10px">
 <li style="margin:0"><a href="/encyclopedia/check-mate-castling" style="color:inherit;text-decoration:none;border-bottom:1px solid rgba(224,181,82,.35)">الدرس 2: الكش والمات والتبييت والترقية</a></li>
-<li style="margin:0"><a href="/encyclopedia/board-and-pieces" style="color:inherit;text-decoration:none;border-bottom:1px solid rgba(224,181,82,.35)">الدرس 1: الرقعة والقطع</a></li>
 <li style="margin:0"><a href="/encyclopedia/notation" style="color:inherit;text-decoration:none;border-bottom:1px solid rgba(224,181,82,.35)">الدرس 4: تسجيل النقلات وقراءة المباريات</a></li>
-<li style="margin:0"><a href="/encyclopedia/piece-values" style="color:inherit;text-decoration:none;border-bottom:1px solid rgba(224,181,82,.35)">قيمة القطع والتبادل</a></li>
+<li style="margin:0"><a href="/encyclopedia/draw-or-win" style="color:inherit;text-decoration:none;border-bottom:1px solid rgba(224,181,82,.35)">تعادل أم فوز؟ القرار في النهاية</a></li>
+<li style="margin:0"><a href="/laws" style="color:inherit;text-decoration:none;border-bottom:1px solid rgba(224,181,82,.35)">قوانين الشطرنج</a></li>
 </ul></div>
 <nav class="lesson-nav" aria-label="التنقل بين الدروس">
 <a class="ln-prev" href="/encyclopedia/check-mate-castling"><span class="ln-dir" aria-hidden="true">→</span> <span class="ln-lbl">الدرس 2</span> <span class="ln-title">الكش والمات والتبييت والترقية</span></a>
@@ -589,14 +505,14 @@ document.addEventListener('touchstart',function(){clearTimeout(t);},{passive:tru
 })();</script>
 
 <script>(function(){
-var GLY={K:'\u2654',Q:'\u2655',R:'\u2656',B:'\u2657',N:'\u2658',P:'\u2659'};
+var GLY={K:'\u2654',Q:'\u2655',R:'\u2656',B:'\u2657',N:'\u2658',P:'\u2659',k:'\u265A',q:'\u265B',r:'\u265C',b:'\u265D',n:'\u265E',p:'\u265F'};
 function grid(fen){var rows=[],p=fen.split(' ')[0].split('/'),i,j;
 for(i=0;i<8;i++){var r='',s=p[i];for(j=0;j<s.length;j++){var c=s[j];r+=(c>='1'&&c<='9')?new Array(parseInt(c,10)+1).join('.'):c;}rows.push(r);}return rows;}
 function draw(el,fens,k){var rows=grid(fens[k]),files='abcdefgh',h='',r,c;
 for(r=0;r<8;r++){h+='<div class="enc-lbl">'+(8-r)+'</div>';
 for(c=0;c<8;c++){var ch=rows[r][c],cls=(((r+c)%2===0)?'l':'d');
 if(ch==='.'){h+='<div class="enc-sq '+cls+'"></div>';}
-else{var up=ch===ch.toUpperCase();h+='<div class="enc-sq '+cls+'"><span class="'+(up?'wp':'bp')+'">'+(GLY[ch.toUpperCase()]||ch)+'</span></div>';}}}
+else{var up=ch===ch.toUpperCase();h+='<div class="enc-sq '+cls+'"><span class="'+(up?'wp':'bp')+'">'+(GLY[ch]||ch)+'</span></div>';}}}
 h+='<div class="enc-lbl"></div>';
 for(c=0;c<8;c++){h+='<div class="enc-lbl">'+files[c]+'</div>';}
 h+='<div class="enc-lbl"></div>';
@@ -687,5 +603,6 @@ wrap.appendChild(ask);
 })();</script>
   <script src="/sami-colors.js?v=94" data-site="shatranj" data-name="موسوعة الشطرنج" data-icon="/brand/shatranj-v1/header.webp" defer></script>
 <script src="/sami-color-icon.js?v=4" defer></script>
+<script src="/fresh-check.js" defer></script>
 </body>
 </html>
