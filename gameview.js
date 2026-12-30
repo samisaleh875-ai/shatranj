@@ -112,6 +112,11 @@
         var tk = g.key + '_n' + noteIdx, tv = window.T(tk);
         if (tv && tv !== tk) note = tv;
       }
+      if (EN && note && /[\u0600-\u06FF]/.test(note)) {
+        var played = idx > 0 && g.steps[idx - 1] ? g.steps[idx - 1].san : '';
+        var who = (idx % 2 === 1) ? 'White' : 'Black';
+        note = played ? (who + ' played ' + played + '.') : '';
+      }
       noteEl.textContent = note || (idx === 0
         ? T('gv_hint_start', 'اضغط «اللي بعده» أو «شغّل» عشان تبدأ الدور.')
         : T('gv_hint_mid', 'كمّل نقلة نقلة، والشرح بيظهر هنا.'));

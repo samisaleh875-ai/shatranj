@@ -17,10 +17,10 @@
   var elMsg = document.getElementById('impMsg');
   var idx = 0, solved = [];
 
-  function fmt(n) { try { return Number(n).toLocaleString('ar-EG-u-nu-latn'); } catch (e) { return String(n); } }
+  function fmt(n) { try { return Number(n).toLocaleString(EN ? 'en' : 'ar-EG-u-nu-latn'); } catch (e) { return String(n); } }
   function diffText(d) {
-    if (d === 0) return 'المادة متساوية';
-    return d > 0 ? 'أنت زيادة ' + fmt(d) : 'أنت ناقصك ' + fmt(-d);
+    if (d === 0) return tx('المادة متساوية', 'Material is equal');
+    return d > 0 ? tx('أنت زيادة ', 'You are ahead by ') + fmt(d) : tx('أنت ناقصك ', 'You are behind by ') + fmt(-d);
   }
 
   pp.recordSolved = function () {
@@ -34,7 +34,7 @@
     var p = all[idx];
     pp.load(p);
     if (elSrc) elSrc.textContent = p.src + tx(' · النقلة ', ' · Move ') + fmt(p.ply);
-    if (elDiff) elDiff.textContent = diffText(p.diff) + ' · ' + fmt(p.legal) + ' نقلة قانونية';
+    if (elDiff) elDiff.textContent = diffText(p.diff) + ' · ' + fmt(p.legal) + tx(' نقلة قانونية', ' legal moves');
     if (elReveal) elReveal.hidden = true;
     if (elMsg) elMsg.textContent = '';
   }

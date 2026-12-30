@@ -16,8 +16,8 @@ window.Endgames = [
   "practice": [
    {
     "fen": "7k/8/6K1/8/8/8/8/1Q6 w - - 0 1",
-    "to": "a8",
-    "ask": "Move the queen from b1 to a8, that is the final mate.",
+    "to": "b8",
+    "ask": "Move the queen from b1 to b8, that is the final mate.",
     "hint": "Your king on g6 covers g7 and h7.",
     "ok": "Checkmate: the queen is protected by the king."
    },

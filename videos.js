@@ -6,7 +6,10 @@
   var q = document.getElementById('vdQ'), chips = document.getElementById('vdChips'),
       cnt = document.getElementById('vdCount'), more = document.getElementById('vdMore');
   var STEP = 12, shown = 0, cur = [], cat = '';
-  var CATS = { '': 'الكل', learn: 'تعليم وأساسيات', openings: 'افتتاحيات', endgames: 'نهايات', analysis: 'تحليل مباريات', history: 'تاريخ' };
+  var EN = (document.documentElement.getAttribute('data-force-lang') === 'en') || ((document.documentElement.lang || '').slice(0, 2) === 'en') || /^\/(?:shatranj\/)?en(\/|$)/.test(location.pathname);
+  var CATS = EN
+    ? { '': 'All', learn: 'Beginners', openings: 'Openings', endgames: 'Endgames', analysis: 'Game analysis', history: 'History' }
+    : { '': 'الكل', learn: 'تعليم وأساسيات', openings: 'افتتاحيات', endgames: 'نهايات', analysis: 'تحليل مباريات', history: 'تاريخ' };
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
 
   var h = '';
@@ -24,7 +27,7 @@
 
   function card(v) {
     return '<li class="vd" data-id="' + esc(v.i) + '">' +
-      '<button class="vd-thumb" type="button" aria-label="تشغيل: ' + esc(v.t) + '">' +
+      '<button class="vd-thumb" type="button" aria-label="' + (EN ? 'Play: ' : 'تشغيل: ') + esc(v.t) + '">' +
       '<img src="https://i.ytimg.com/vi/' + esc(v.i) + '/mqdefault.jpg" alt="" loading="lazy" decoding="async" width="320" height="180">' +
       '<span class="vd-play" aria-hidden="true">▶</span></button>' +
       '<p class="vd-t">' + esc(v.t) + '</p>' +
@@ -43,7 +46,7 @@
     cur = window.VIDEOS.filter(function (v) {
       return (!cat || v.g === cat) && (!s || (v.t + ' ' + v.c).toLowerCase().indexOf(s) >= 0);
     });
-    cnt.textContent = cur.length + ' فيديو من ' + window.VIDEOS.length;
+    cnt.textContent = EN ? (cur.length + ' of ' + window.VIDEOS.length + ' videos') : (cur.length + ' فيديو من ' + window.VIDEOS.length);
     draw(true);
   }
   box.addEventListener('click', function (e) {
@@ -53,7 +56,7 @@
     var f = document.createElement('iframe');
     f.className = 'vd-frame';
     f.src = 'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&rel=0';
-    f.title = 'فيديو';
+    f.title = EN ? 'Video' : 'فيديو';
     f.allow = 'accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture';
     f.setAttribute('allowfullscreen', '');
     f.loading = 'lazy';

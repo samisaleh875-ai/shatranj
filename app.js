@@ -510,7 +510,8 @@ try { if (navigator.serviceWorker) { navigator.serviceWorker.register = function
 
     function setLabel() {
       var k = window.T ? window.T('menu') : 'menu';
-      btn.setAttribute('aria-label', k === 'menu' ? '\u0627\u0644\u0642\u0627\u0626\u0645\u0629' : k);
+      var enPage = (document.documentElement.getAttribute('data-force-lang') === 'en') || ((document.documentElement.lang || '').slice(0, 2) === 'en');
+      btn.setAttribute('aria-label', k === 'menu' ? (enPage ? 'Menu' : '\u0627\u0644\u0642\u0627\u0626\u0645\u0629') : k);
     }
     function close() {
       nav.classList.remove('open');
@@ -821,7 +822,17 @@ try { if (navigator.serviceWorker) { navigator.serviceWorker.register = function
   var deferred = null;
   var ua = navigator.userAgent || '';
   var ios = /iphone|ipad|ipod/i.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
-  function tt(k, f) { var v = window.T ? window.T(k) : k; return v && v !== k ? v : f; }
+  function tt(k, f) {
+    var v = window.T ? window.T(k) : k;
+    if (v && v !== k) return v;
+    var enPage = (document.documentElement.getAttribute('data-force-lang') === 'en') || ((document.documentElement.lang || '').slice(0, 2) === 'en') || /^\/(?:shatranj\/)?en(\/|$)/.test(location.pathname);
+    if (enPage) {
+      if (k === 'install_btn') return 'Install the app on your device';
+      if (k === 'install_ios') return 'In Safari, tap Share, then Add to Home Screen.';
+      if (k === 'apk_btn') return 'Download the app (APK)';
+    }
+    return f;
+  }
   function build() {
     /* قسم التثبيت: آخر حاجة في الصفحة قبل الفوتر (مش جوه الفوتر) */
     var footer = document.querySelector('footer.site');

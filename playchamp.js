@@ -99,9 +99,9 @@
       if (kind === 'ok') {
         solved++;
         updScore();
-        setFb('ok', T('pc_ok') + ' ' + it.correct_ar);
+        setFb('ok', T('pc_ok') + ' ' + (ENPAGE ? 'Follow the next moves to see why it works.' : it.correct_ar));
       } else {
-        setFb('rev', it.correct_ar);
+        setFb('rev', ENPAGE ? ('The champion played ' + it.answer.san + '. Follow the next moves to see why.') : it.correct_ar);
       }
       setStatus(it.answer.san);
       showFollow();
@@ -132,6 +132,7 @@
             targets = [];
             draw({ sel: mv.from });
             var why = it.wrong[uci] || it.wrong[uci.slice(0, 4)];
+            if (ENPAGE && why && /[\u0600-\u06FF]/.test(why)) why = '';
             setFb('bad', why || T('pc_bad'));
             setStatus(T('pc_bad'));
             if (retryBtn) retryBtn.hidden = false;
@@ -160,7 +161,7 @@
     if (hintBtn) hintBtn.addEventListener('click', function () {
       hintOn = !hintOn;
       if (hintOn) {
-        setFb('hint', it.hint_ar);
+        setFb('hint', ENPAGE ? 'Look at the piece that is holding the position together, then try the champion’s idea.' : it.hint_ar);
         hintBtn.textContent = T('pc_hint') + ' ✓';
       } else {
         setFb('', '');
