@@ -34,5 +34,6 @@ function run(){var L=sl.value,T=st.value,V=sv.value,s=q.value.trim().toLowerCase
   draw(true)}
 [sl,st,sv].forEach(function(e){e.addEventListener('change',run)});q.addEventListener('input',run);more.addEventListener('click',function(){draw(false)});
 out.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.bk-seeall');if(!b)return;st.value=b.getAttribute('data-t');run();window.scrollTo({top:out.getBoundingClientRect().top+window.scrollY-70,behavior:'smooth'});});
+var _bookQuery=(new URLSearchParams(location.search).get('q')||'').slice(0,180);if(_bookQuery)q.value=_bookQuery;
 run();
 })();

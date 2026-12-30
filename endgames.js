@@ -27,6 +27,8 @@
   });
   var search = document.getElementById('egSearch');
   if (search) search.addEventListener('input', function () { q = this.value.trim(); paint(); });
+  var initialEndgameQuery = (new URLSearchParams(location.search).get('q') || '').slice(0, 160);
+  if (search && initialEndgameQuery) { q = initialEndgameQuery; search.value = initialEndgameQuery; }
 
   function match(e) {
     if (curCat !== 'all' && e.cat !== curCat) return false;

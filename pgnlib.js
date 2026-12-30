@@ -95,7 +95,8 @@
   function key(pos) {
     var s = '';
     for (var i = 0; i < 64; i++) { var p = pos.b[i]; s += p ? (p.c === 'w' ? p.t.toUpperCase() : p.t) : '.'; }
-    return s + pos.turn + pos.castling + (pos.ep === null ? '-' : pos.ep);
+    var ep = pos.ep !== null && C.legalMoves(pos).some(function (mv) { return !!mv.ep; }) ? pos.ep : null;
+    return s + pos.turn + pos.castling + (ep === null ? '-' : ep);
   }
 
   // يرجع { tags, startFen, positions[], moves[{san,from,to}], result, error }
