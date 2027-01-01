@@ -61,4 +61,10 @@ const seventyFive = P.status({ positions: [seventyFivePosition] }, 0);
 assert.equal(seventyFive.fifty, true, '50-move threshold remains reported');
 assert.equal(seventyFive.seventyFive, true, '75-move threshold is reported');
 
+const mateAt75 = C.parseFEN('7k/6Q1/6K1/8/8/8/8/8 b - - 150 75');
+const mateStatus = P.status({ positions: [mateAt75] }, 0);
+assert.equal(mateStatus.mate, true, 'checkmate remains the terminal result');
+assert.equal(mateStatus.fifty, false, 'checkmate takes precedence over the 50-move claim');
+assert.equal(mateStatus.seventyFive, false, 'checkmate takes precedence over the automatic 75-move draw');
+
 console.log('PGN status tests passed: repetition en-passant identity, threefold/fivefold, and 50/75-move thresholds.');

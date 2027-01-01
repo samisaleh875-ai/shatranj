@@ -138,13 +138,23 @@
     var pos = g.positions[idx];
     var legal = C.legalMoves(pos);
     var chk = C.inCheck(pos);
-    var st = { turn: pos.turn, check: chk, mate: false, stalemate: false, insufficient: false, fifty: false, threefold: false };
+    var st = {
+      turn: pos.turn, check: chk, mate: false, stalemate: false, insufficient: false,
+      fifty: false, seventyFive: false, threefold: false, fivefold: false
+    };
     if (legal.length === 0) { if (chk) st.mate = true; else st.stalemate = true; }
     if (insufficient(pos)) st.insufficient = true;
-    if (pos.half >= 100) st.fifty = true;
+
+    // Claimable 50-move / threefold thresholds and automatic 75-move / fivefold draws.
+    // Checkmate takes precedence over the automatic draw thresholds.
+    if (!st.mate) {
+      if (pos.half >= 100) st.fifty = true;
+      if (pos.half >= 150) st.seventyFive = true;
+    }
     var k = key(pos), n = 0;
     for (var i = 0; i <= idx; i++) if (key(g.positions[i]) === k) n++;
-    if (n >= 3) st.threefold = true;
+    if (!st.mate && n >= 3) st.threefold = true;
+    if (!st.mate && n >= 5) st.fivefold = true;
     return st;
   }
 
