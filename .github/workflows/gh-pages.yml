@@ -39,6 +39,7 @@ jobs:
           preview = root / "preview"
           copied = 0
           skipped = 0
+          labbed = 0
 
           if preview.exists():
               for source in sorted(preview.iterdir()):
@@ -49,10 +50,20 @@ jobs:
                   name = "preview-hub.html" if source.name == "index.html" else source.name
                   target = root / name
                   if target.exists():
-                      skipped += 1
-                      continue
+                      # المسار الحي ما يتلمسش. صفحات HTML المكرّرة تتنشر نسخة مختبر جنبه
+                      # باسم <name>-lab.html؛ الأصول (css/js/json) تفضل على نسختها الحية.
+                      if source.suffix.lower() != ".html":
+                          skipped += 1
+                          continue
+                      target = root / (source.stem + "-lab.html")
+                      labbed += 1
+                      if target.exists():
+                          skipped += 1
+                          continue
 
                   content = source.read_text(encoding="utf-8")
+                  # الصفحات المنقولة بقت جزء من الموقع: تتشال منها منع الفهرسة.
+                  content = re.sub(r"""<meta[^>]+name=["']robots["'][^>]*>\s*""", "", content, flags=re.I)
                   # Pages are promoted from /preview/ to the site root: lift parent-relative references.
                   content = re.sub(r"""(["'`])(?:\.\./)+""", r"\1./", content)
                   content = re.sub(r"""url\(\s*(["']?)(?:\.\./)+""", r"url(\1./", content)
@@ -73,7 +84,7 @@ jobs:
               # Do not publish a separate /preview/ section.
               shutil.rmtree(preview)
 
-          print("Preview files promoted to site root:", copied, "| existing live paths preserved:", skipped)
+          print("Preview files promoted to site root:", copied, "| lab copies:", labbed, "| skipped (path already taken):", skipped)
           PYFLAT
           python3 - <<'PY'
           import glob, re, urllib.parse
