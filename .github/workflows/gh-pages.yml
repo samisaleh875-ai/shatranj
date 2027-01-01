@@ -320,6 +320,116 @@ jobs:
           node tools/site-gate.mjs --url http://127.0.0.1:8099/encyclopedia/ --widths 360,390,430,768,800,853,911,1366 --publish \
             --build-ok "${{ job.status == 'success' }}" \
             --tests-ok "${{ job.status == 'success' }}" --out gate-encyclopedia.json
+      - name: تجهيز Lychee (أداة فحص الروابط)
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/lychee"
+          curl -sSL -o "$RUNNER_TEMP/lychee/lychee.tar.gz" \
+            https://github.com/lycheeverse/lychee/releases/download/lychee-v0.25.0/lychee-x86_64-unknown-linux-gnu.tar.gz
+          tar xzf "$RUNNER_TEMP/lychee/lychee.tar.gz" -C "$RUNNER_TEMP/lychee"
+          "$RUNNER_TEMP/lychee/lychee-x86_64-unknown-linux-gnu/lychee" --version
+      - name: فحص كل روابط الموقع — Lychee (داخلية، أي رابط مكسور يوقف النشر)
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/site && ln -sfn "$PWD/out" /tmp/site/shatranj
+          python3 -m http.server 8099 --directory /tmp/site --bind 127.0.0.1 >/dev/null 2>&1 &
+          SRV=$!
+          trap 'kill $SRV 2>/dev/null || true' EXIT
+          for i in $(seq 1 20); do curl -sf -o /dev/null http://127.0.0.1:8099/shatranj/ && break; sleep 0.5; done
+          LYCHEE="$RUNNER_TEMP/lychee/lychee-x86_64-unknown-linux-gnu/lychee"
+          mapfile -t PAGES < <(cd out && find . -name '*.html' -print | sed 's|^\./|http://127.0.0.1:8099/shatranj/|' | sort)
+          echo "صفحات مفحوصة: ${#PAGES[@]}"
+          set +e
+          "$LYCHEE" --no-progress --verbose --format markdown --output lychee-links.md \
+            --max-concurrency 16 --timeout 20 --max-retries 2 --accept '200..=299' \
+            --remap 'https://samisaleh875-ai.github.io http://127.0.0.1:8099' \
+            --include '^http://127\.0\.0\.1:8099/' \
+            "${PAGES[@]}"
+          RC=$?
+          set -e
+          echo "---- lychee (داخلية) exit=$RC"
+          head -40 lychee-links.md 2>/dev/null || true
+          if [ "$RC" -ne 0 ]; then echo "::error::فيه روابط داخلية مكسورة — النشر اتوقف"; fi
+          exit $RC
+      - name: فحص الروابط الخارجية — Lychee (تقرير فقط، ما يوقفش النشر)
+        continue-on-error: true
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/site && ln -sfn "$PWD/out" /tmp/site/shatranj
+          python3 -m http.server 8099 --directory /tmp/site --bind 127.0.0.1 >/dev/null 2>&1 &
+          SRV=$!
+          trap 'kill $SRV 2>/dev/null || true' EXIT
+          for i in $(seq 1 20); do curl -sf -o /dev/null http://127.0.0.1:8099/shatranj/ && break; sleep 0.5; done
+          LYCHEE="$RUNNER_TEMP/lychee/lychee-x86_64-unknown-linux-gnu/lychee"
+          mapfile -t PAGES < <(cd out && find . -name '*.html' -print | sed 's|^\./|http://127.0.0.1:8099/shatranj/|' | sort)
+          "$LYCHEE" --no-progress --format markdown --output lychee-external.md \
+            --max-concurrency 24 --timeout 20 --max-retries 2 --accept '200..=299,403,429' \
+            --remap 'https://samisaleh875-ai.github.io http://127.0.0.1:8099' \
+            --exclude '^http://127\.0\.0\.1:8099/' \
+            "${PAGES[@]}"
+      - name: فحص الوصول — Pa11y CI على الصفحات الأساسية
+        run: |
+          set -euo pipefail
+          npm i -g pa11y-ci@3.1.0 --no-fund --no-audit
+          mkdir -p /tmp/site && ln -sfn "$PWD/out" /tmp/site/shatranj
+          python3 -m http.server 8099 --directory /tmp/site --bind 127.0.0.1 >/dev/null 2>&1 &
+          SRV=$!
+          trap 'kill $SRV 2>/dev/null || true' EXIT
+          for i in $(seq 1 20); do curl -sf -o /dev/null http://127.0.0.1:8099/shatranj/ && break; sleep 0.5; done
+          pa11y-ci --config .pa11yci.json --threshold 70 --json > pa11y-report.json || RC=$?
+          python3 - <<'PY11'
+          import json
+          try:
+              d = json.load(open('pa11y-report.json'))
+              print('Pa11y:', d.get('total'), 'صفحة · نجح', d.get('passes'), '· أخطاء', d.get('errors'))
+              for r in d.get('results', []):
+                  if isinstance(r, dict) and r.get('issues'):
+                      print(' -', r.get('pageUrl'), len(r['issues']))
+          except Exception as e:
+              print('تعذر قراءة تقرير Pa11y:', e)
+          PY11
+          if [ "${RC:-0}" -ne 0 ]; then echo "::error::Pa11y رصد أخطاء وصول أكتر من الحد المسموح"; fi
+          exit "${RC:-0}"
+      - name: Lighthouse CI — الأداء والوصول وSEO
+        run: |
+          set -euo pipefail
+          npm i -g @lhci/cli@0.14.0 --no-fund --no-audit
+          mkdir -p /tmp/site && ln -sfn "$PWD/out" /tmp/site/shatranj
+          python3 -m http.server 8099 --directory /tmp/site --bind 127.0.0.1 >/dev/null 2>&1 &
+          SRV=$!
+          trap 'kill $SRV 2>/dev/null || true' EXIT
+          for i in $(seq 1 20); do curl -sf -o /dev/null http://127.0.0.1:8099/shatranj/ && break; sleep 0.5; done
+          lhci autorun --config .lighthouserc.json
+      - name: تقرير الفحص الموحّد
+        if: always()
+        run: |
+          set -euo pipefail
+          {
+            echo "## فحص الموسوعة (Lychee + Pa11y + Lighthouse)"
+            echo ""
+            if [ -f lychee-links.md ]; then
+              echo "### الروابط الداخلية"
+              echo ""
+              head -30 lychee-links.md
+            fi
+            if [ -f lychee-external.md ]; then
+              echo ""
+              echo "### الروابط الخارجية"
+              echo ""
+              head -30 lychee-external.md
+            fi
+          } >> "$GITHUB_STEP_SUMMARY"
+      - name: رفع تقارير الفحص
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: qa-reports
+          path: |
+            lychee-links.md
+            lychee-external.md
+            pa11y-report.json
+            lhci-reports/**
+          if-no-files-found: ignore
       - uses: actions/upload-artifact@v4
         if: always()
         with:
