@@ -59,11 +59,22 @@
       for (var i = 0; i < legal.length; i++) if (legal[i].castle === side) return legal[i];
       return null;
     }
-    var m = /^([KQRBN])?([a-h])?([1-8])?x?([a-h][1-8])(?:=?([QRBN]))?$/.exec(clean);
+    var m = /^([KQRBN])?([a-h])?([1-8])?(x)?([a-h][1-8])(?:=?([QRBN]))?$/.exec(clean);
     if (!m) return null;
     var pt = (m[1] || 'P').toLowerCase() === 'p' ? 'p' : m[1].toLowerCase();
-    var to = C.sqIndex(m[4]);
-    var promo = m[5] ? m[5].toLowerCase() : null;
+    var capture = !!m[4];
+    var to = C.sqIndex(m[5]);
+    var promo = m[6] ? m[6].toLowerCase() : null;
+
+    // SAN pawn notation: quiet moves have no origin qualifier; captures require
+    // exactly the pawn's origin file and the mandatory "x" marker.
+    if (pt === 'p') {
+      if (capture ? (!m[2] || !!m[3]) : (!!m[2] || !!m[3])) return null;
+    } else if (m[2] && m[3]) {
+      // SAN disambiguates a piece by file OR rank, never both.
+      return null;
+    }
+
     var found = [];
     legal.forEach(function (mv) {
       var pc = pos.b[mv.from];
@@ -72,6 +83,8 @@
       var fn = C.sqName(mv.from);
       if (m[2] && fn[0] !== m[2]) return;
       if (m[3] && fn[1] !== m[3]) return;
+      var isCapture = !!mv.ep || !!pos.b[mv.to];
+      if (capture !== isCapture) return;
       found.push(mv);
     });
     return found.length === 1 ? found[0] : null;

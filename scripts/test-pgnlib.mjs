@@ -25,6 +25,13 @@ assert.equal(pawnRankDisambiguation.error, 'illegal', 'pawn SAN cannot include a
 const falseCapture = P.load({ moves: '1. e4 d5 2. exd4' });
 assert.equal(falseCapture.error, 'illegal', 'SAN with x to an empty square is rejected');
 
+const pieceCapture = P.load({ moves: '1. e4 d5 2. Nf3 Nc6 3. Bb5 a6 4. Bxc6 bxc6' });
+assert.equal(pieceCapture.error, undefined, 'piece capture with x is accepted');
+const pieceMissingCapture = P.load({ moves: '1. e4 d5 2. Nf3 Nc6 3. Bb5 a6 4. Bc6' });
+assert.equal(pieceMissingCapture.error, 'illegal', 'piece capture without x is rejected');
+const pieceFalseCapture = P.load({ moves: '1. e4 e5 2. Nxf3' });
+assert.equal(pieceFalseCapture.error, 'illegal', 'x marker on a quiet piece move is rejected');
+
 const normal = P.load({ moves: '1. e4 e5 2. Nf3 Nc6' });
 assert.equal(normal.error, undefined, 'ordinary non-capture SAN remains accepted');
 
