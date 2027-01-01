@@ -332,22 +332,26 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p /tmp/site && ln -sfn "$PWD/out" /tmp/site/shatranj
-          python3 -m http.server 8099 --directory /tmp/site --bind 127.0.0.1 >/dev/null 2>&1 &
+          # سيرفر متعدد الخيوط: السيرفر الافتراضي بيخدم طلب واحد في المرة، والفحص المتوازي بيخليه يعمل timeout
+          python3 -c "import http.server, socketserver, functools; H = functools.partial(http.server.SimpleHTTPRequestHandler, directory='/tmp/site'); socketserver.ThreadingTCPServer.allow_reuse_address = True; socketserver.ThreadingTCPServer.daemon_threads = True; s = socketserver.ThreadingTCPServer(('127.0.0.1', 8099), H); s.serve_forever()" >/dev/null 2>&1 &
           SRV=$!
           trap 'kill $SRV 2>/dev/null || true' EXIT
-          for i in $(seq 1 20); do curl -sf -o /dev/null http://127.0.0.1:8099/shatranj/ && break; sleep 0.5; done
+          for i in $(seq 1 40); do curl -sf -o /dev/null http://127.0.0.1:8099/shatranj/ && break; sleep 0.5; done
           LYCHEE="$RUNNER_TEMP/lychee/lychee-x86_64-unknown-linux-gnu/lychee"
           mapfile -t PAGES < <(cd out && find . -name '*.html' -print | sed 's|^\./|http://127.0.0.1:8099/shatranj/|' | sort)
           echo "صفحات مفحوصة: ${#PAGES[@]}"
           set +e
           "$LYCHEE" --no-progress --verbose --format markdown --output lychee-links.md \
-            --max-concurrency 16 --timeout 20 --max-retries 2 --accept '200..=299' \
+            --max-concurrency 8 --timeout 30 --max-retries 3 --accept '200..=299' \
             --remap 'https://samisaleh875-ai.github.io http://127.0.0.1:8099' \
             --include '^http://127\.0\.0\.1:8099/' \
             "${PAGES[@]}"
           RC=$?
           set -e
           echo "---- lychee (داخلية) exit=$RC"
+          CHECKED=$(grep -c '^| \[' lychee-links.md 2>/dev/null || true)
+          echo "روابط متحققة: ${CHECKED:-0}"
+          if [ "${CHECKED:-0}" -lt 100 ]; then echo "::error::Lychee ما فحصش روابط كفاية (${CHECKED:-0}) — راجع إعدادات الأداة"; RC=1; fi
           head -40 lychee-links.md 2>/dev/null || true
           if [ "$RC" -ne 0 ]; then echo "::error::فيه روابط داخلية مكسورة — النشر اتوقف"; fi
           exit $RC
@@ -356,14 +360,15 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p /tmp/site && ln -sfn "$PWD/out" /tmp/site/shatranj
-          python3 -m http.server 8099 --directory /tmp/site --bind 127.0.0.1 >/dev/null 2>&1 &
+          # سيرفر متعدد الخيوط: السيرفر الافتراضي بيخدم طلب واحد في المرة، والفحص المتوازي بيخليه يعمل timeout
+          python3 -c "import http.server, socketserver, functools; H = functools.partial(http.server.SimpleHTTPRequestHandler, directory='/tmp/site'); socketserver.ThreadingTCPServer.allow_reuse_address = True; socketserver.ThreadingTCPServer.daemon_threads = True; s = socketserver.ThreadingTCPServer(('127.0.0.1', 8099), H); s.serve_forever()" >/dev/null 2>&1 &
           SRV=$!
           trap 'kill $SRV 2>/dev/null || true' EXIT
-          for i in $(seq 1 20); do curl -sf -o /dev/null http://127.0.0.1:8099/shatranj/ && break; sleep 0.5; done
+          for i in $(seq 1 40); do curl -sf -o /dev/null http://127.0.0.1:8099/shatranj/ && break; sleep 0.5; done
           LYCHEE="$RUNNER_TEMP/lychee/lychee-x86_64-unknown-linux-gnu/lychee"
           mapfile -t PAGES < <(cd out && find . -name '*.html' -print | sed 's|^\./|http://127.0.0.1:8099/shatranj/|' | sort)
           "$LYCHEE" --no-progress --format markdown --output lychee-external.md \
-            --max-concurrency 24 --timeout 20 --max-retries 2 --accept '200..=299,403,429' \
+            --max-concurrency 12 --timeout 30 --max-retries 2 --accept '200..=299,403,429' \
             --remap 'https://samisaleh875-ai.github.io http://127.0.0.1:8099' \
             --exclude '^http://127\.0\.0\.1:8099/' \
             "${PAGES[@]}"
@@ -372,10 +377,11 @@ jobs:
           set -euo pipefail
           npm i -g pa11y-ci@3.1.0 --no-fund --no-audit
           mkdir -p /tmp/site && ln -sfn "$PWD/out" /tmp/site/shatranj
-          python3 -m http.server 8099 --directory /tmp/site --bind 127.0.0.1 >/dev/null 2>&1 &
+          # سيرفر متعدد الخيوط: السيرفر الافتراضي بيخدم طلب واحد في المرة، والفحص المتوازي بيخليه يعمل timeout
+          python3 -c "import http.server, socketserver, functools; H = functools.partial(http.server.SimpleHTTPRequestHandler, directory='/tmp/site'); socketserver.ThreadingTCPServer.allow_reuse_address = True; socketserver.ThreadingTCPServer.daemon_threads = True; s = socketserver.ThreadingTCPServer(('127.0.0.1', 8099), H); s.serve_forever()" >/dev/null 2>&1 &
           SRV=$!
           trap 'kill $SRV 2>/dev/null || true' EXIT
-          for i in $(seq 1 20); do curl -sf -o /dev/null http://127.0.0.1:8099/shatranj/ && break; sleep 0.5; done
+          for i in $(seq 1 40); do curl -sf -o /dev/null http://127.0.0.1:8099/shatranj/ && break; sleep 0.5; done
           pa11y-ci --config .pa11yci.json --threshold 70 --json > pa11y-report.json || RC=$?
           python3 - <<'PY11'
           import json
@@ -395,10 +401,11 @@ jobs:
           set -euo pipefail
           npm i -g @lhci/cli@0.14.0 --no-fund --no-audit
           mkdir -p /tmp/site && ln -sfn "$PWD/out" /tmp/site/shatranj
-          python3 -m http.server 8099 --directory /tmp/site --bind 127.0.0.1 >/dev/null 2>&1 &
+          # سيرفر متعدد الخيوط: السيرفر الافتراضي بيخدم طلب واحد في المرة، والفحص المتوازي بيخليه يعمل timeout
+          python3 -c "import http.server, socketserver, functools; H = functools.partial(http.server.SimpleHTTPRequestHandler, directory='/tmp/site'); socketserver.ThreadingTCPServer.allow_reuse_address = True; socketserver.ThreadingTCPServer.daemon_threads = True; s = socketserver.ThreadingTCPServer(('127.0.0.1', 8099), H); s.serve_forever()" >/dev/null 2>&1 &
           SRV=$!
           trap 'kill $SRV 2>/dev/null || true' EXIT
-          for i in $(seq 1 20); do curl -sf -o /dev/null http://127.0.0.1:8099/shatranj/ && break; sleep 0.5; done
+          for i in $(seq 1 40); do curl -sf -o /dev/null http://127.0.0.1:8099/shatranj/ && break; sleep 0.5; done
           lhci autorun --config .lighthouserc.json
       - name: تقرير الفحص الموحّد
         if: always()
