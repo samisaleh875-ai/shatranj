@@ -141,7 +141,7 @@ for (const slug of promoted) {
   html = html.replace(/<meta\b[^>]*name=["']robots["'][^>]*>\s*/gi, "");
   fs.writeFileSync(file, html, "utf8");
 
-  const url = "/" + slug;
+  const url = "/shatranj/" + slug;
   if (existing.has(url)) continue;
   const titleMatch = html.match(/<title\b[^>]*>([\s\S]*?)<\/title>/i);
   const h1Match = html.match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/i);
@@ -162,7 +162,7 @@ for (const slug of labSlugs) {
   if (!fs.existsSync(file)) continue;
   const html = ensureNoindex(cleanLabels(fs.readFileSync(file, "utf8")));
   fs.writeFileSync(file, html, "utf8");
-  index = index.filter(item => item.u !== "/" + slug);
+  index = index.filter(item => item.u !== "/" + slug && item.u !== "/shatranj/" + slug);
 }
 
 const sitemapPath = path.join(root, "sitemap.xml");

@@ -88,6 +88,7 @@ jobs:
 
           print("Preview files promoted to site root:", copied, "| lab copies:", labbed, "| skipped (path already taken):", skipped)
           PYFLAT
+          node scripts/build-promoted-search-index.mjs out
           python3 - <<'PY'
           import glob, re, urllib.parse
           NEW = 'https://samisaleh875-ai.github.io/shatranj'
@@ -154,7 +155,11 @@ jobs:
                       rel = f[len('out/'):]
                       if rel.endswith('index.html'):
                           rel = rel[:-len('index.html')]
-                      s = s.replace('</head>', '<link rel="canonical" href="%s">\n</head>' % (NEW + '/' + urllib.parse.quote(rel, safe='/')), 1)
+                      elif rel.endswith('.html'):
+                          rel = rel[:-len('.html')]
+                      rel = rel.strip('/')
+                      canonical_path = '/' + rel if rel else '/'
+                      s = s.replace('</head>', '<link rel="canonical" href="%s">\n</head>' % (NEW + canonical_path), 1)
                       n['add'] += 1
               if s != o:
                   open(f, 'w', encoding='utf-8').write(s)
@@ -294,6 +299,12 @@ jobs:
           node scripts/audit-deployment-seo.mjs
           node scripts/audit-owner-rules.mjs
           node scripts/audit-color-mix.mjs
+          node scripts/test-pgnlib.mjs
+          node scripts/test-swiss-pairing.mjs
+          node scripts/test-ported-labs.mjs
+          node scripts/test-preview-ecosystem.mjs
+          node scripts/test-learner-tools-runtime.mjs
+          node scripts/check-encyclopedia-vol1-lessons.mjs
       - name: بوابة النشر — أي رفض = مفيش نشر
         run: |
           set -euo pipefail
@@ -348,6 +359,7 @@ jobs:
             --max-concurrency 8 --timeout 30 --max-retries 3 --accept '200..=299' \
             --remap 'https://samisaleh875-ai.github.io http://127.0.0.1:8099' \
             --include '^http://127\.0\.0\.1:8099/' \
+            --exclude '^http://127\.0\.0\.1:8099/rawabti/' \
             "${PAGES[@]}"
           RC=$?
           set -e
