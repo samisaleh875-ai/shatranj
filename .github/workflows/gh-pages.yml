@@ -61,6 +61,10 @@ jobs:
                       "معاينة الشطرنج": "موسوعة الشطرنج",
                       "نسخة المعاينة المستقلة": "الموسوعة",
                       "نسخة المعاينة": "الموسوعة",
+                      "النسخة التجريبية": "الموسوعة",
+                      "وحدة تجريبية محلية": "وحدة محلية",
+                      "أداة تجريبية": "أداة تدريبية",
+                      "العودة إلى المعاينة": "العودة إلى الموسوعة",
                       "نسخة تجريبية مستقلة": "وحدة مستقلة",
                       "نسخة تجريبية": "وحدة تعليمية",
                       "نسخة معاينة": "وحدة تعليمية",
@@ -95,7 +99,7 @@ jobs:
                   }
                   for old_text, new_text in replacements.items():
                       content = content.replace(old_text, new_text)
-                  content = re.sub(r"""<meta[^>]+name=["']preview-id["'][^>]*>\\s*""", "", content, flags=re.I)
+                  content = re.sub(r"""<meta[^>]+name=["']preview-id["'][^>]*>\s*""", "", content, flags=re.I)
                   # الصفحات المنقولة بقت جزء من الموقع: تتشال منها منع الفهرسة.
                   content = re.sub(r"""<meta[^>]+name=["']robots["'][^>]*>\s*""", "", content, flags=re.I)
                   # Pages are promoted from /preview/ to the site root: lift parent-relative references.
