@@ -284,6 +284,12 @@ jobs:
           node scripts/audit-deployment-seo.mjs
           node scripts/audit-owner-rules.mjs
           node scripts/audit-color-mix.mjs
+          node scripts/test-pgnlib.mjs
+          node scripts/test-swiss-pairing.mjs
+          node scripts/test-ported-labs.mjs
+          node scripts/test-preview-ecosystem.mjs
+          node scripts/test-learner-tools-runtime.mjs
+          node scripts/check-encyclopedia-vol1-lessons.mjs
       - name: بوابة النشر — أي رفض = مفيش نشر
         run: |
           set -euo pipefail
