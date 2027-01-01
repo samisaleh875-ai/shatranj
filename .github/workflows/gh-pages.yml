@@ -31,6 +31,50 @@ jobs:
           set -euo pipefail
           mkdir -p out
           rsync -a ./ out/ --exclude '.git' --exclude '.github' --exclude 'out' --exclude 'functions' --exclude 'docs'
+          python3 - <<'PYFLAT'
+          from pathlib import Path
+          import re, shutil
+
+          root = Path("out")
+          preview = root / "preview"
+          copied = 0
+          skipped = 0
+
+          if preview.exists():
+              for source in sorted(preview.iterdir()):
+                  if not source.is_file() or source.suffix.lower() not in {".html", ".css", ".js", ".json"}:
+                      continue
+
+                  # Keep the live homepage intact; publish the preview launcher as a separate root-level page.
+                  name = "preview-hub.html" if source.name == "index.html" else source.name
+                  target = root / name
+                  if target.exists():
+                      skipped += 1
+                      continue
+
+                  content = source.read_text(encoding="utf-8")
+                  # Pages are promoted from /preview/ to the site root: lift parent-relative references.
+                  content = re.sub(r"""(["'`])(?:\.\./)+""", r"\\1./", content)
+                  content = re.sub(r"""url\(\s*(["']?)(?:\.\./)+""", r"url(\\1./", content)
+                  # Rewrite explicit preview-folder links to their promoted root-level targets.
+                  content = re.sub(
+                      r"""(["'`])(?:\./)?preview/index\.html""",
+                      r"\\1preview-hub.html",
+                      content
+                  )
+                  content = re.sub(
+                      r"""(["'`])(?:\./)?preview/""",
+                      r"\\1",
+                      content
+                  )
+                  target.write_text(content, encoding="utf-8")
+                  copied += 1
+
+              # Do not publish a separate /preview/ section.
+              shutil.rmtree(preview)
+
+          print("Preview files promoted to site root:", copied, "| existing live paths preserved:", skipped)
+          PYFLAT
           python3 - <<'PY'
           import glob, re, urllib.parse
           NEW = 'https://samisaleh875-ai.github.io/shatranj'
