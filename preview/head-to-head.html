@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#080d1b"><meta name="robots" content="noindex,nofollow">
+<title>مركز المواجهات | موسوعة الشطرنج</title><meta name="description" content="مركز رقمي لإدارة التحديات الودية وسجل المواجهات وإحصاء النتائج محليًا.">
+<link rel="stylesheet" href="../style.css"><link rel="stylesheet" href="./head-to-head.css">
+</head>
+<body class="hh-page">
+<header class="hh-top"><a href="./index.html" class="hh-brand"><span>♞</span><b>موسوعة الشطرنج</b><small>HEAD TO HEAD · MATCH INTELLIGENCE</small></a><nav><a href="./index.html">الرئيسية</a><a href="./tournament-center.html">البطولات</a><a href="./pgn-study.html">مختبر PGN</a></nav><span class="hh-local"><i></i> بيانات محلية على هذا الجهاز</span></header>
+<main class="hh-shell">
+<section class="hh-hero"><div><span class="hh-kicker">PLAYER VS PLAYER / LIVE DESK</span><h1>المواجهة تبدأ<br><em>من هنا.</em></h1><p>أنشئ تحديًا وديًا، سجّل النتيجة، ثم شاهد سجل المواجهات يتشكل أمامك بإحصاءات مباشرة.</p><div class="hh-hero-actions"><a class="hh-primary" href="#hh-create">＋ تسجيل مواجهة</a><a class="hh-secondary" href="#hh-history">استعراض السجل ↓</a></div></div><div class="hh-hero-visual"><div class="hh-orbit"></div><div class="hh-versus"><span>♔</span><b>VS</b><span>♚</span></div><div class="hh-visual-foot"><span>PLAYER A</span><span>PLAYER B</span></div><div class="hh-scan"></div></div></section>
+<section class="hh-kpis" aria-label="ملخص المواجهات">
+<article><small>إجمالي المواجهات</small><b id="hh-total">٠</b><span>كل السجلات</span></article><article><small>مكتملة</small><b id="hh-finished">٠</b><span>نتائج مسجلة</span></article><article><small>تعادلات</small><b id="hh-draws">٠</b><span>مواجهات متوازنة</span></article><article><small>قيد الانتظار</small><b id="hh-pending">٠</b><span>لم تُحسم بعد</span></article>
+</section>
+<div class="hh-layout">
+<section class="hh-panel hh-create" id="hh-create"><div class="hh-panel-head"><div><span class="hh-kicker">NEW MATCH</span><h2>تسجيل مواجهة</h2><p>أدخل اللاعبين وتفاصيل المباراة؛ ويمكن تعديل النتيجة لاحقًا.</p></div><span class="hh-panel-icon">＋</span></div>
+<form id="hh-form">
+<div class="hh-fields"><label>اسم اللاعب بالأبيض<input id="hh-white" maxlength="48" required placeholder="مثال: اللاعب الأول"></label><label>اسم اللاعب بالأسود<input id="hh-black" maxlength="48" required placeholder="مثال: اللاعب الثاني"></label><label>نمط الوقت<select id="hh-time"><option value="classic">كلاسيكي</option><option value="rapid" selected>سريع</option><option value="blitz">خاطف</option><option value="bullet">رصاصة</option><option value="untimed">بلا توقيت</option></select></label><label>تاريخ المواجهة<input id="hh-date" type="date" required></label><label class="hh-wide">عنوان أو ملاحظة<input id="hh-note" maxlength="120" placeholder="اختياري — الجولة أو المكان أو ملاحظة مختصرة"></label></div>
+<div class="hh-form-foot"><span>لا يوجد رهان أو تصنيف رسمي؛ هذا سجل شخصي للمواجهات.</span><button class="hh-primary" type="submit">حفظ المواجهة <b>↗</b></button></div><p class="hh-feedback" id="hh-feedback" role="status" aria-live="polite"></p>
+</form></section>
+<aside class="hh-panel hh-rival"><div class="hh-panel-head"><div><span class="hh-kicker">RIVALRY MATRIX</span><h2>مقارنة لاعبين</h2><p>اختر اسمين لقراءة المواجهات المباشرة بينهما.</p></div><span class="hh-panel-icon">⌘</span></div>
+<label>اللاعب الأول<select id="hh-rival-a"><option value="">اختر لاعبًا</option></select></label><label>اللاعب الثاني<select id="hh-rival-b"><option value="">اختر لاعبًا</option></select></label><div class="hh-rival-score" id="hh-rival-score"><div><b>—</b><small>فوز الأول</small></div><strong>VS</strong><div><b>—</b><small>فوز الثاني</small></div></div><div class="hh-rival-meta" id="hh-rival-meta">اختر لاعبين لعرض المقارنة.</div></aside>
+</div>
+<section class="hh-panel hh-history" id="hh-history"><div class="hh-panel-head hh-history-head"><div><span class="hh-kicker">MATCH ARCHIVE</span><h2>سجل المواجهات</h2><p>بحث وتصفية وتحديث النتائج دون فقدان السجل.</p></div><div class="hh-export"><button id="hh-export-csv" type="button">تصدير CSV</button><button id="hh-export-json" type="button">نسخة JSON</button><label class="hh-import">استيراد نسخة<input id="hh-import" type="file" accept="application/json,.json"></label></div></div>
+<div class="hh-toolbar"><input id="hh-search" type="search" placeholder="ابحث باسم لاعب أو ملاحظة…" aria-label="البحث في المواجهات"><select id="hh-filter"><option value="all">كل الحالات</option><option value="pending">قيد الانتظار</option><option value="white">فوز الأبيض</option><option value="black">فوز الأسود</option><option value="draw">تعادل</option></select><select id="hh-sort"><option value="new">الأحدث أولًا</option><option value="old">الأقدم أولًا</option></select></div>
+<div class="hh-table-wrap"><table><thead><tr><th>المواجهة</th><th>النمط / التاريخ</th><th>النتيجة</th><th>الإجراء</th></tr></thead><tbody id="hh-rows"></tbody></table></div><div class="hh-empty" id="hh-empty" hidden><span>♘</span><b>لا توجد مواجهات مطابقة</b><small>أضف مواجهة جديدة أو غيّر خيارات البحث.</small></div><div class="hh-history-foot"><span id="hh-count">٠ مواجهة</span><button id="hh-clear" type="button" class="hh-danger">حذف كل السجل</button></div></section>
+<dialog class="hh-dialog" id="hh-result-dialog"><form method="dialog" id="hh-result-form"><span class="hh-kicker">MATCH RESULT</span><h2>تحديث نتيجة المواجهة</h2><p id="hh-dialog-match"></p><label>النتيجة<select id="hh-dialog-choice"><option value="pending">قيد الانتظار</option><option value="white">فوز الأبيض</option><option value="black">فوز الأسود</option><option value="draw">تعادل</option></select></label><div><button value="cancel" class="hh-secondary">إلغاء</button><button id="hh-dialog-save" value="save" class="hh-primary">حفظ النتيجة</button></div></form></dialog>
+<section class="hh-bottom"><div><span class="hh-kicker">STUDY THE GAME</span><h2>حوّل المباراة إلى معرفة.</h2><p>افتح مختبر PGN لمراجعة النقلات وتحليل المباراة بمحرك الشطرنج المتاح في المعاينة.</p></div><a href="./pgn-study.html" class="hh-primary">انتقل إلى مختبر PGN ↗</a></section>
+<p class="hh-disclaimer">المركز يعمل محليًا داخل المتصفح. لا توجد مزامنة بين الأجهزة أو دعوات شبكية مباشرة أو تقييمات رسمية. احفظ نسخة JSON للاحتفاظ بسجلك ونقله يدويًا.</p>
+</main>
+<footer class="hh-footer"><a href="./index.html">موسوعة الشطرنج — مساحة المعاينة</a><span>LOCAL MATCH INTELLIGENCE / PREVIEW</span></footer>
+<script src="./head-to-head.js" defer></script>
+</body></html>

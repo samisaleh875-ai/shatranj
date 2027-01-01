@@ -1,0 +1,103 @@
+{
+  "schemaVersion": 1,
+  "purpose": "Shared read-only contract for the eight local learner stores used by backup, audit and activity views.",
+  "scope": "Browser-local storage only; no migration, synchronization, or remote transfer.",
+  "stores": [
+    {
+      "id": "lessons",
+      "key": "shatranj-course-lab-done-v1",
+      "kind": "array",
+      "owner": "course-lab",
+      "timeline": "completion identifiers are excluded from the timeline"
+    },
+    {
+      "id": "tests",
+      "key": "shatranj-assessment-history-v1",
+      "kind": "array",
+      "owner": "assessment-lab",
+      "timestampFields": [
+        "completedAt",
+        "finishedAt",
+        "createdAt",
+        "date",
+        "timestamp",
+        "startedAt"
+      ],
+      "timeline": "dated attempts only"
+    },
+    {
+      "id": "practice",
+      "key": "shatranj-practice-history-v1",
+      "kind": "array",
+      "owner": "practice-lab",
+      "timestampFields": [
+        "completedAt",
+        "createdAt",
+        "date",
+        "timestamp"
+      ],
+      "timeline": "dated sessions only"
+    },
+    {
+      "id": "reviews",
+      "key": "shatranj-game-review-notes-v1",
+      "kind": "array",
+      "owner": "game-review",
+      "timestampFields": [
+        "updatedAt",
+        "createdAt",
+        "reviewedAt",
+        "date"
+      ],
+      "timeline": "dated annotations only"
+    },
+    {
+      "id": "coach",
+      "key": "shatranj-coach-plan-v1",
+      "kind": "object",
+      "owner": "coach",
+      "timestampFields": [
+        "completedAt",
+        "updatedAt",
+        "createdAt"
+      ],
+      "timeline": "completed activities only when a valid timestamp exists"
+    },
+    {
+      "id": "revision",
+      "key": "shatranj-spaced-review-v1",
+      "kind": "array",
+      "owner": "revision-center",
+      "timestampFields": [
+        "dueAt"
+      ],
+      "timeline": "due-date events; not proof of completed review"
+    },
+    {
+      "id": "journal",
+      "key": "shatranj-study-journal-v1",
+      "kind": "array",
+      "owner": "study-journal",
+      "timestampFields": [
+        "updatedAt",
+        "createdAt",
+        "date"
+      ],
+      "timeline": "dated journal records only"
+    },
+    {
+      "id": "planner",
+      "key": "shatranj.preview.study-planner.v1",
+      "kind": "object",
+      "owner": "study-planner",
+      "timeline": "state only; no event without a documented timestamp"
+    }
+  ],
+  "invariants": [
+    "All three learner tools must use exactly this key set.",
+    "Missing storage is distinct from malformed storage.",
+    "Never fabricate timestamps for undated records.",
+    "Audit and activity views must not mutate source records.",
+    "Restore may replace only these eight keys after explicit user action."
+  ]
+}

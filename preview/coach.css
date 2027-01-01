@@ -1,0 +1,28 @@
+.coach-body{min-height:100vh;background:radial-gradient(circle at 85% 0,#152746 0,transparent 34%),#080e1c;color:#edf2fb}.coach-header,.coach-main,.coach-footer{width:min(1160px,calc(100% - 32px));margin:auto}.coach-header{padding:24px 0 20px;border-bottom:1px solid #263750;display:grid;gap:18px}.coach-header>a,.coach-header nav a{color:#d7c58d;text-decoration:none}.coach-header h1{font-size:clamp(2rem,5vw,3.4rem);margin:7px 0}.coach-header p{color:#aebbd0;margin:0}.coach-header nav{display:flex;gap:10px 18px;flex-wrap:wrap}.coach-kicker{font-size:.72rem;letter-spacing:.13em;color:#d5b96d}.coach-main{padding:24px 0 48px}.coach-notice,.coach-overview,.coach-method,.coach-day{border:1px solid #293b57;background:rgba(17,29,49,.88);border-radius:18px;padding:20px}.coach-notice{border-color:#78643b}.coach-notice p,.coach-method li{color:#bac6d8;line-height:1.8}.coach-overview{margin-top:18px;display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}.coach-overview h2,.coach-method h2{margin:5px 0 8px}.coach-overview p{color:#bac6d8;margin:0}.coach-actions{display:flex;gap:9px;flex-wrap:wrap}.coach-actions button,.coach-import{background:#d6bd78;color:#121a29;border:0;border-radius:10px;padding:11px 15px;font:inherit;font-weight:700;cursor:pointer}.coach-actions button:nth-child(2){background:#243854;color:#f0dfad;border:1px solid #53647c}.coach-import input{display:none}.coach-metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:16px 0}.coach-metrics article{background:#111d31;border:1px solid #293b57;border-radius:14px;padding:16px}.coach-metrics span,.coach-metrics strong{display:block}.coach-metrics span{color:#aebbd0;font-size:.9rem}.coach-metrics strong{font-size:1.7rem;color:#e6ce8e;margin-top:8px}.coach-plan{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.coach-day{padding:18px}.coach-day header{display:flex;justify-content:space-between;gap:10px;align-items:center}.coach-day h3{margin:0;font-size:1.15rem}.coach-day .coach-focus{color:#e3cb8b;font-size:.9rem;margin:9px 0}.coach-activity{border-top:1px solid #2a3b54;padding-top:12px;margin-top:12px}.coach-activity p{color:#c2cede;line-height:1.65;margin:7px 0}.coach-activity a{color:#e5ce91;text-decoration:none}.coach-activity label{display:flex;gap:9px;align-items:flex-start;line-height:1.6}.coach-activity input{accent-color:#d7bd79;margin-top:6px;width:18px;height:18px;flex:none}.coach-activity textarea{width:100%;min-height:58px;margin-top:9px;background:#0b1424;color:#eaf0f8;border:1px solid #394b65;border-radius:9px;padding:9px;font:inherit}.coach-day.is-complete{border-color:#64836e}.coach-day small{color:#aebbd0}.coach-method{margin-top:16px}.coach-method ul{padding-right:20px}.coach-status{min-height:26px;color:#e2ca8c;margin-top:14px}.coach-empty{grid-column:1/-1;text-align:center;padding:32px;color:#b8c5d8;border:1px dashed #3b4d68;border-radius:16px}.coach-footer{border-top:1px solid #263750;padding:18px 0;color:#aebbd0}@media(max-width:720px){.coach-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.coach-plan{grid-template-columns:1fr}.coach-header nav{gap:9px 14px}.coach-overview{align-items:stretch}.coach-actions>*{flex:1;text-align:center}}@media(max-width:390px){.coach-header,.coach-main,.coach-footer{width:calc(100% - 22px)}.coach-metrics article{padding:12px}.coach-actions button,.coach-import{font-size:.88rem;padding:10px 8px}}
+.coach-actions button:nth-child(3){background:#263c59;color:#f1e2b5;border:1px solid #53647c}
+
+.coach-day-progress{margin:13px 0 4px;padding:11px 12px;background:rgba(7,15,28,.55);border:1px solid #293b57;border-radius:12px}.coach-day-progress>div:first-child{display:flex;justify-content:space-between;gap:8px;align-items:center;color:#b9c6d8;font-size:.88rem}.coach-day-progress b{color:#e6ce8e;font-variant-numeric:tabular-nums}.coach-day-track{height:8px;margin-top:9px;background:#26364d;border-radius:99px;overflow:hidden}.coach-day-track span{display:block;height:100%;background:linear-gradient(90deg,#9e854b,#e5ce91);border-radius:inherit;transition:width .2s ease}
+
+.coach-actions button:nth-child(4){background:#243854;color:#f0dfad;border:1px solid #53647c}
+
+.coach-actions button:nth-child(5){background:#263c59;color:#f1e2b5;border:1px solid #53647c}
+@media print{
+  @page{size:A4;margin:14mm}
+  body.coach-body{background:#fff!important;color:#172033!important;min-height:0}
+  .coach-header,.coach-main,.coach-footer{width:100%;margin:0}
+  .coach-header{padding:0 0 12px;border-bottom:1px solid #aab4c2}
+  .coach-header>a,.coach-header nav,.coach-actions,.coach-notice,.coach-method,.coach-status{display:none!important}
+  .coach-header h1,.coach-header p,.coach-kicker{color:#172033!important}
+  .coach-main{padding:12px 0}
+  .coach-overview,.coach-metrics article,.coach-day{background:#fff!important;color:#172033!important;border:1px solid #b9c2ce!important;box-shadow:none!important;break-inside:avoid}
+  .coach-overview p,.coach-metrics span,.coach-activity p,.coach-day small,.coach-day-progress>div:first-child{color:#344054!important}
+  .coach-metrics strong,.coach-day-progress b,.coach-activity a{color:#172033!important}
+  .coach-plan{display:block}
+  .coach-day{margin:0 0 10px;padding:12px;border-radius:8px}
+  .coach-activity{break-inside:avoid}
+  .coach-activity textarea{background:#fff!important;color:#172033!important;border:1px solid #aab4c2!important;min-height:42px}
+  .coach-day-track{background:#e5e7eb!important}
+  .coach-day-track span{background:#64748b!important}
+  .coach-day-progress{background:#f8fafc!important;border-color:#cbd5e1!important}
+  .coach-day.is-complete{border-color:#64748b!important}
+}

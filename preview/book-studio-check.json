@@ -1,0 +1,47 @@
+{
+  "checked_at": "2026-12-30",
+  "branch": "preview/encyclopedia-complete",
+  "scope": "Static source inspection only. No browser runtime, mobile viewport, desktop viewport, print preview, or live deployment test was performed.",
+  "book_studio": {
+    "files": [
+      "preview/book-studio.html",
+      "preview/book-studio.css",
+      "preview/book-studio.js"
+    ],
+    "features": [
+      "543-entry search index browser",
+      "on-demand source-page extraction with rich-content fallback",
+      "chapter composition, editing, ordering, and deletion",
+      "custom chapters",
+      "optional FEN diagram per chapter",
+      "PGN-to-chapter import using repository chess rules and PGN parser",
+      "Markdown headings, lists, bold, italic, and inline code",
+      "localStorage draft persistence",
+      "JSON project import/export",
+      "cover, contents page, source-path attribution, and print-to-PDF",
+      "single-game or all-games PGN import as separate chapters"
+    ],
+    "static_checks": {
+      "duplicate_html_ids": 0,
+      "missing_js_element_ids": 0,
+      "local_dependencies": [
+        "../style.css",
+        "../engine.js",
+        "../pgnlib.js",
+        "./preview.css",
+        "./book-studio.css",
+        "./book-studio.js"
+      ],
+      "all_dependencies_present": true
+    }
+  },
+  "known_limits": [
+    "Browser print-to-PDF only; no dedicated PDF engine",
+    "One FEN diagram per chapter",
+    "Full source extraction depends on same-origin browser fetch",
+    "No browser rendering or interaction test"
+  ],
+  "is_live_preview_url": false,
+  "main_modified": false,
+  "live_site_modified": false
+}

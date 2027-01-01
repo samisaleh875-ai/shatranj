@@ -1,0 +1,777 @@
+{
+  "schema": "shatranj-preview-knowledge-map",
+  "version": 1,
+  "language": "ar",
+  "status": "derived-from-preview-content",
+  "method": "العلاقات مشتقة حصريًا من courseId وlessonId وmoduleTitle وcourseTitle الموجودة في ملفات المصدر. لا تُستنتج علاقات شطرنجية غير مصرّح بها.",
+  "counts": {
+    "courses": 6,
+    "concepts": 12,
+    "lessons": 12,
+    "questions": 25,
+    "tasks": 6,
+    "nodes": 61,
+    "edges": 55
+  },
+  "nodes": [
+    {
+      "id": "course-1",
+      "type": "course",
+      "title": "أساسيات الشطرنج",
+      "description": "دورة تعليمية كما وردت في بيانات الدروس والتمارين.",
+      "source": "course-lessons.json + practice-tasks.json"
+    },
+    {
+      "id": "course-2",
+      "type": "course",
+      "title": "الحساب والتكتيك",
+      "description": "دورة تعليمية كما وردت في بيانات الدروس والتمارين.",
+      "source": "course-lessons.json + practice-tasks.json"
+    },
+    {
+      "id": "course-3",
+      "type": "course",
+      "title": "الاستراتيجية وصناعة الخطط",
+      "description": "دورة تعليمية كما وردت في بيانات الدروس والتمارين.",
+      "source": "course-lessons.json + practice-tasks.json"
+    },
+    {
+      "id": "course-4",
+      "type": "course",
+      "title": "بناء الذخيرة الافتتاحية",
+      "description": "دورة تعليمية كما وردت في بيانات الدروس والتمارين.",
+      "source": "course-lessons.json + practice-tasks.json"
+    },
+    {
+      "id": "course-5",
+      "type": "course",
+      "title": "مدرسة النهايات",
+      "description": "دورة تعليمية كما وردت في بيانات الدروس والتمارين.",
+      "source": "course-lessons.json + practice-tasks.json"
+    },
+    {
+      "id": "course-6",
+      "type": "course",
+      "title": "التحليل الذاتي والتطور",
+      "description": "دورة تعليمية كما وردت في بيانات الدروس والتمارين.",
+      "source": "course-lessons.json + practice-tasks.json"
+    },
+    {
+      "id": "concept:الرقعة والإحداثيات",
+      "type": "concept",
+      "title": "الرقعة والإحداثيات",
+      "description": "تمييز المربعات والصفوف والأعمدة وقراءة الإحداثيات ثم تطبيق قواعد الحركة والأسر دون خلط بينهما.",
+      "source": "course-lessons.json · moduleTitle / objective"
+    },
+    {
+      "id": "lesson-01",
+      "type": "lesson",
+      "title": "الرقعة والإحداثيات",
+      "description": "تمييز المربعات والصفوف والأعمدة وقراءة الإحداثيات ثم تطبيق قواعد الحركة والأسر دون خلط بينهما.",
+      "courseId": "course-1",
+      "courseTitle": "أساسيات الشطرنج",
+      "source": "course-lessons.json · lesson-01"
+    },
+    {
+      "id": "concept:الكش والكش مات والتعادل",
+      "type": "concept",
+      "title": "الكش والكش مات والتعادل",
+      "description": "تمييز الكش والردود القانونية عليه، وفهم شروط الكش مات وبعض حالات التعادل الأساسية.",
+      "source": "course-lessons.json · moduleTitle / objective"
+    },
+    {
+      "id": "lesson-02",
+      "type": "lesson",
+      "title": "الكش والكش مات والتعادل",
+      "description": "تمييز الكش والردود القانونية عليه، وفهم شروط الكش مات وبعض حالات التعادل الأساسية.",
+      "courseId": "course-1",
+      "courseTitle": "أساسيات الشطرنج",
+      "source": "course-lessons.json · lesson-02"
+    },
+    {
+      "id": "concept:الشوكة والتثبيت والكشف",
+      "type": "concept",
+      "title": "الشوكة والتثبيت والكشف",
+      "description": "اكتشاف العلاقات التكتيكية بين القطع وتوليد مرشحات تكتيكية ثم اختبارها أمام أفضل دفاع.",
+      "source": "course-lessons.json · moduleTitle / objective"
+    },
+    {
+      "id": "lesson-03",
+      "type": "lesson",
+      "title": "الشوكة والتثبيت والكشف",
+      "description": "اكتشاف العلاقات التكتيكية بين القطع وتوليد مرشحات تكتيكية ثم اختبارها أمام أفضل دفاع.",
+      "courseId": "course-2",
+      "courseTitle": "الحساب والتكتيك",
+      "source": "course-lessons.json · lesson-03"
+    },
+    {
+      "id": "concept:توليد النقلات المرشحة",
+      "type": "concept",
+      "title": "توليد النقلات المرشحة",
+      "description": "بناء قائمة مرشحات مرتبة وفحص الموارد الإجبارية للطرفين بدل الحساب العشوائي.",
+      "source": "course-lessons.json · moduleTitle / objective"
+    },
+    {
+      "id": "lesson-04",
+      "type": "lesson",
+      "title": "توليد النقلات المرشحة",
+      "description": "بناء قائمة مرشحات مرتبة وفحص الموارد الإجبارية للطرفين بدل الحساب العشوائي.",
+      "courseId": "course-2",
+      "courseTitle": "الحساب والتكتيك",
+      "source": "course-lessons.json · lesson-04"
+    },
+    {
+      "id": "concept:عناصر التقييم",
+      "type": "concept",
+      "title": "عناصر التقييم",
+      "description": "تحويل قراءة عناصر الوضعية إلى تقييم متوازن يراعي التفاعل بينها.",
+      "source": "course-lessons.json · moduleTitle / objective"
+    },
+    {
+      "id": "lesson-05",
+      "type": "lesson",
+      "title": "عناصر التقييم",
+      "description": "تحويل قراءة عناصر الوضعية إلى تقييم متوازن يراعي التفاعل بينها.",
+      "courseId": "course-3",
+      "courseTitle": "الاستراتيجية وصناعة الخطط",
+      "source": "course-lessons.json · lesson-05"
+    },
+    {
+      "id": "concept:تحويل الميزة إلى خطة",
+      "type": "concept",
+      "title": "تحويل الميزة إلى خطة",
+      "description": "صياغة خطة محددة تربط الميزة بهدف قابل للهجوم وتمنع موارد الخصم.",
+      "source": "course-lessons.json · moduleTitle / objective"
+    },
+    {
+      "id": "lesson-06",
+      "type": "lesson",
+      "title": "تحويل الميزة إلى خطة",
+      "description": "صياغة خطة محددة تربط الميزة بهدف قابل للهجوم وتمنع موارد الخصم.",
+      "courseId": "course-3",
+      "courseTitle": "الاستراتيجية وصناعة الخطط",
+      "source": "course-lessons.json · lesson-06"
+    },
+    {
+      "id": "concept:بناء ذخيرة افتتاحية شخصية",
+      "type": "concept",
+      "title": "بناء ذخيرة افتتاحية شخصية",
+      "description": "إنشاء ملف افتتاحي قابل للمراجعة يربط النقلات بالأفكار والخطط لا بالحفظ وحده.",
+      "source": "course-lessons.json · moduleTitle / objective"
+    },
+    {
+      "id": "lesson-07",
+      "type": "lesson",
+      "title": "بناء ذخيرة افتتاحية شخصية",
+      "description": "إنشاء ملف افتتاحي قابل للمراجعة يربط النقلات بالأفكار والخطط لا بالحفظ وحده.",
+      "courseId": "course-4",
+      "courseTitle": "بناء الذخيرة الافتتاحية",
+      "source": "course-lessons.json · lesson-07"
+    },
+    {
+      "id": "concept:مراجعة الخطوط وتحديثها",
+      "type": "concept",
+      "title": "مراجعة الخطوط وتحديثها",
+      "description": "إدارة مراجعة دورية للذخيرة وتسجيل الانحرافات دون انهيار الخطة أمام نقلة غير متوقعة.",
+      "source": "course-lessons.json · moduleTitle / objective"
+    },
+    {
+      "id": "lesson-08",
+      "type": "lesson",
+      "title": "مراجعة الخطوط وتحديثها",
+      "description": "إدارة مراجعة دورية للذخيرة وتسجيل الانحرافات دون انهيار الخطة أمام نقلة غير متوقعة.",
+      "courseId": "course-4",
+      "courseTitle": "بناء الذخيرة الافتتاحية",
+      "source": "course-lessons.json · lesson-08"
+    },
+    {
+      "id": "concept:نشاط الملك والمعارضة",
+      "type": "concept",
+      "title": "نشاط الملك والمعارضة",
+      "description": "تقييم نشاط الملك وتحديد المعارضة والمربعات الحرجة في نهايات الملك والبيادق.",
+      "source": "course-lessons.json · moduleTitle / objective"
+    },
+    {
+      "id": "lesson-09",
+      "type": "lesson",
+      "title": "نشاط الملك والمعارضة",
+      "description": "تقييم نشاط الملك وتحديد المعارضة والمربعات الحرجة في نهايات الملك والبيادق.",
+      "courseId": "course-5",
+      "courseTitle": "مدرسة النهايات",
+      "source": "course-lessons.json · lesson-09"
+    },
+    {
+      "id": "concept:نشاط القلعة والدفاع",
+      "type": "concept",
+      "title": "نشاط القلعة والدفاع",
+      "description": "تمييز النشاط عن السلبية وتحديد أهداف الهجوم والدفاع في نهايات القلعة.",
+      "source": "course-lessons.json · moduleTitle / objective"
+    },
+    {
+      "id": "lesson-10",
+      "type": "lesson",
+      "title": "نشاط القلعة والدفاع",
+      "description": "تمييز النشاط عن السلبية وتحديد أهداف الهجوم والدفاع في نهايات القلعة.",
+      "courseId": "course-5",
+      "courseTitle": "مدرسة النهايات",
+      "source": "course-lessons.json · lesson-10"
+    },
+    {
+      "id": "concept:مراجعة المباراة وتصنيف الأخطاء",
+      "type": "concept",
+      "title": "مراجعة المباراة وتصنيف الأخطاء",
+      "description": "تحويل المباراة إلى بيانات تعلم قابلة للتكرار مع الفصل بين الخطأ والسبب الجذري.",
+      "source": "course-lessons.json · moduleTitle / objective"
+    },
+    {
+      "id": "lesson-11",
+      "type": "lesson",
+      "title": "مراجعة المباراة وتصنيف الأخطاء",
+      "description": "تحويل المباراة إلى بيانات تعلم قابلة للتكرار مع الفصل بين الخطأ والسبب الجذري.",
+      "courseId": "course-6",
+      "courseTitle": "التحليل الذاتي والتطور",
+      "source": "course-lessons.json · lesson-11"
+    },
+    {
+      "id": "concept:تصميم خطة تدريب قابلة للقياس",
+      "type": "concept",
+      "title": "تصميم خطة تدريب قابلة للقياس",
+      "description": "تحويل هدف عام إلى برنامج أسبوعي بمؤشرات قابلة للرصد ومراجعة واقعية.",
+      "source": "course-lessons.json · moduleTitle / objective"
+    },
+    {
+      "id": "lesson-12",
+      "type": "lesson",
+      "title": "تصميم خطة تدريب قابلة للقياس",
+      "description": "تحويل هدف عام إلى برنامج أسبوعي بمؤشرات قابلة للرصد ومراجعة واقعية.",
+      "courseId": "course-6",
+      "courseTitle": "التحليل الذاتي والتطور",
+      "source": "course-lessons.json · lesson-12"
+    },
+    {
+      "id": "quiz-01",
+      "type": "question",
+      "title": "ما ترتيب كتابة إحداثي المربع في الترميز الجبري؟",
+      "description": "يُكتب حرف العمود أولًا ثم رقم الصف، مثل e4.",
+      "lessonId": "lesson-01",
+      "source": "assessment-questions.json · quiz-01"
+    },
+    {
+      "id": "quiz-02",
+      "type": "question",
+      "title": "أي قطعة تستطيع القفز فوق القطع الأخرى؟",
+      "description": "الحصان وحده يستطيع القفز فوق القطع الواقعة بين نقطة البداية والوصول.",
+      "lessonId": "lesson-01",
+      "source": "assessment-questions.json · quiz-02"
+    },
+    {
+      "id": "quiz-03",
+      "type": "question",
+      "title": "متى تكون الوضعية جمودًا؟",
+      "description": "الجمود تعادل عندما لا توجد نقلة قانونية والملك ليس في كش.",
+      "lessonId": "lesson-02",
+      "source": "assessment-questions.json · quiz-03"
+    },
+    {
+      "id": "quiz-04",
+      "type": "question",
+      "title": "أي رد لا يمكنه إيقاف كش صادر عن حصان؟",
+      "description": "هجوم الحصان قفزي، لذلك لا يمكن اعتراضه بوضع قطعة بينه وبين الملك.",
+      "lessonId": "lesson-02",
+      "source": "assessment-questions.json · quiz-04"
+    },
+    {
+      "id": "quiz-05",
+      "type": "question",
+      "title": "ما المقصود بالشوكة؟",
+      "description": "الشوكة تهدد هدفين أو أكثر في الوقت نفسه، وقد تعجز القطع عن حماية جميع الأهداف.",
+      "lessonId": "lesson-03",
+      "source": "assessment-questions.json · quiz-05"
+    },
+    {
+      "id": "quiz-06",
+      "type": "question",
+      "title": "ما الفرق الأساسي بين التثبيت المطلق والنسبي؟",
+      "description": "في التثبيت المطلق يؤدي تحريك القطعة إلى تعريض الملك للكش، أما النسبي فيتعلق بهدف ثمين خلفها.",
+      "lessonId": "lesson-03",
+      "source": "assessment-questions.json · quiz-06"
+    },
+    {
+      "id": "quiz-07",
+      "type": "question",
+      "title": "ما أول ما ينبغي فحصه عند توليد المرشحات التكتيكية؟",
+      "description": "ابدأ غالبًا بالنقلات الإجبارية: الكشات والأسرات والتهديدات، ثم افحص الخيارات الهادئة.",
+      "lessonId": "lesson-04",
+      "source": "assessment-questions.json · quiz-07"
+    },
+    {
+      "id": "quiz-08",
+      "type": "question",
+      "title": "أمام أي رد ينبغي اختبار المرشح؟",
+      "description": "قوة المرشح تُختبر أمام أفضل دفاع متاح، لا أمام رد مريح أو متوقع فقط.",
+      "lessonId": "lesson-04",
+      "source": "assessment-questions.json · quiz-08"
+    },
+    {
+      "id": "quiz-09",
+      "type": "question",
+      "title": "أي مجموعة عناصر تساعد على تقييم الوضعية؟",
+      "description": "التقييم يوازن عناصر متعددة مترابطة، ولا يعتمد على عامل واحد.",
+      "lessonId": "lesson-05",
+      "source": "assessment-questions.json · quiz-09"
+    },
+    {
+      "id": "quiz-10",
+      "type": "question",
+      "title": "هل البيدق المعزول ضعف دائم لا تعويض له؟",
+      "description": "قد يمنح البيدق المعزول صاحبه نشاطًا أو أعمدة مفتوحة، ويتوقف الحكم على الوضعية.",
+      "lessonId": "lesson-05",
+      "source": "assessment-questions.json · quiz-10"
+    },
+    {
+      "id": "quiz-11",
+      "type": "question",
+      "title": "ما الذي يجعل الخطة عملية وقابلة للاختبار؟",
+      "description": "الخطة الجيدة تحدد الهدف والوسيلة والموارد المضادة التي يجب التعامل معها.",
+      "lessonId": "lesson-05",
+      "source": "assessment-questions.json · quiz-11"
+    },
+    {
+      "id": "quiz-12",
+      "type": "question",
+      "title": "متى يكون احتلال مربع قوي مفيدًا؟",
+      "description": "قيمة المربع ترتبط بهدف عملي وبقدرة القطعة على البقاء فيه.",
+      "lessonId": "lesson-05",
+      "source": "assessment-questions.json · quiz-12"
+    },
+    {
+      "id": "quiz-13",
+      "type": "question",
+      "title": "ماذا ينبغي أن تتضمن بطاقة افتتاح شخصية؟",
+      "description": "الذخيرة المفيدة تسجل أفكار الخط وخطط الطرفين والبنية ومصدر المعرفة.",
+      "lessonId": "lesson-07",
+      "source": "assessment-questions.json · quiz-13"
+    },
+    {
+      "id": "quiz-14",
+      "type": "question",
+      "title": "كيف تتعامل مع نقلة غير مألوفة خارج الذخيرة؟",
+      "description": "خروج الخصم عن المعرفة يتطلب قراءة الوضعية الحالية بدل تطبيق نقلات محفوظة آليًا.",
+      "lessonId": "lesson-07",
+      "source": "assessment-questions.json · quiz-14"
+    },
+    {
+      "id": "quiz-15",
+      "type": "question",
+      "title": "هل امتلاك المعارضة يضمن الفوز في نهاية الملك والبيادق؟",
+      "description": "المعارضة أداة مهمة لكنها لا تحسم النتيجة وحدها.",
+      "lessonId": "lesson-09",
+      "source": "assessment-questions.json · quiz-15"
+    },
+    {
+      "id": "quiz-16",
+      "type": "question",
+      "title": "ما الفكرة العملية المهمة في نهاية القلعة؟",
+      "description": "نشاط القلعة يساعد على مهاجمة الأهداف وقطع طريق الملك وخلق تهديدات.",
+      "lessonId": "lesson-09",
+      "source": "assessment-questions.json · quiz-16"
+    },
+    {
+      "id": "quiz-17",
+      "type": "question",
+      "title": "ما الفرق بين وصف الخطأ وتحديد سببه الجذري؟",
+      "description": "تحديد السبب الجذري يوجه التدريب إلى معالجة نمط التفكير الذي أدى للخطأ.",
+      "lessonId": "lesson-11",
+      "source": "assessment-questions.json · quiz-17"
+    },
+    {
+      "id": "quiz-18",
+      "type": "question",
+      "title": "أي مؤشر يقيس جودة التدريب أكثر من مجرد عد الساعات؟",
+      "description": "جودة الممارسة تقاس بما تم فهمه وتحليله وتصحيحه، لا بالوقت وحده.",
+      "lessonId": "lesson-11",
+      "source": "assessment-questions.json · quiz-18"
+    },
+    {
+      "id": "quiz-19",
+      "type": "question",
+      "title": "هل يجوز لقطعة أن تمر عبر قطعة أخرى أثناء حركتها؟",
+      "description": "القطع الخطية لا تتجاوز القطع الواقعة في مسارها، بينما الحصان يقفز.",
+      "lessonId": "lesson-01",
+      "source": "assessment-questions.json · quiz-19"
+    },
+    {
+      "id": "quiz-20",
+      "type": "question",
+      "title": "ما الشرط الأساسي للكش مات؟",
+      "description": "لا يكفي وجود كش؛ يجب أيضًا ألا تتاح أي استجابة قانونية.",
+      "lessonId": "lesson-02",
+      "source": "assessment-questions.json · quiz-20"
+    },
+    {
+      "id": "quiz-21",
+      "type": "question",
+      "title": "هل اكتشاف النمط التكتيكي يثبت نجاح التركيبة؟",
+      "description": "التعرف على النمط يولد مرشحًا، لكنه لا يغني عن الحساب والتحقق.",
+      "lessonId": "lesson-03",
+      "source": "assessment-questions.json · quiz-21"
+    },
+    {
+      "id": "quiz-22",
+      "type": "question",
+      "title": "ماذا تفعل إذا لم تستطع حسم نهاية فرع حسابي؟",
+      "description": "الأمانة التحليلية تقتضي تمييز ما تم إثباته مما لا يزال غير محسوم.",
+      "lessonId": "lesson-04",
+      "source": "assessment-questions.json · quiz-22"
+    },
+    {
+      "id": "quiz-23",
+      "type": "question",
+      "title": "لماذا لا يكفي تقييم المحرك وحده لبناء الذخيرة؟",
+      "description": "التقييم الآلي لا يستبدل تفسير الخطط والبنية والأفكار العملية.",
+      "lessonId": "lesson-07",
+      "source": "assessment-questions.json · quiz-23"
+    },
+    {
+      "id": "quiz-24",
+      "type": "question",
+      "title": "ما الذي ينبغي فحصه قبل دفع بيدق مار؟",
+      "description": "دفع البيدق دون فحص مربعاته وموارد الخصم قد يمنح الخصم فرصة للحصار أو الإيقاف.",
+      "lessonId": "lesson-09",
+      "source": "assessment-questions.json · quiz-24"
+    },
+    {
+      "id": "quiz-25",
+      "type": "question",
+      "title": "ما فائدة تصنيف الأخطاء عبر عدة مباريات؟",
+      "description": "تكرار فئة خطأ عبر مباريات متعددة يساعد على اكتشاف مشكلة تدريبية متكررة.",
+      "lessonId": "lesson-11",
+      "source": "assessment-questions.json · quiz-25"
+    },
+    {
+      "id": "reflection-1",
+      "type": "task",
+      "title": "فحص قانونية الرد على الكش",
+      "description": "اكتب خطوات مرتبة لفحص ما إذا كان الرد على كش قانونيًا. ميّز بين تحريك الملك وأسر المهاجم وحجب الهجوم، واذكر لماذا لا يصلح الحجب أمام الحصان.",
+      "courseId": "course-1",
+      "source": "practice-tasks.json · reflection-1"
+    },
+    {
+      "id": "reflection-2",
+      "type": "task",
+      "title": "بناء قائمة النقلات المرشحة",
+      "description": "صف منهجًا عمليًا لتوليد المرشحات ثم اختبارها. وضّح كيف تفحص الكشات والأسرات والتهديدات، وكيف تختبر أفضل رد للخصم، وكيف تسجل عدم اليقين.",
+      "courseId": "course-2",
+      "source": "practice-tasks.json · reflection-2"
+    },
+    {
+      "id": "reflection-3",
+      "type": "task",
+      "title": "صياغة خطة مرتبطة بعناصر الوضعية",
+      "description": "أنشئ قالبًا لخطة شطرنج دون افتراض وضعية محددة: ما الهدف؟ ما العنصر الذي يدعم الخطة؟ ما وسيلة التنفيذ؟ وما رد الخصم الذي قد يغيرها؟",
+      "courseId": "course-3",
+      "source": "practice-tasks.json · reflection-3"
+    },
+    {
+      "id": "reflection-4",
+      "type": "task",
+      "title": "بطاقة افتتاح قابلة للمراجعة",
+      "description": "صمم بطاقة توثيق لخط افتتاحي تعرفه من مصدر موثوق. سجّل الفكرة والخطط والبنية والكسر النموذجي والمصدر والترخيص. لا تكتب نقلات غير متحقق منها.",
+      "courseId": "course-4",
+      "source": "practice-tasks.json · reflection-4"
+    },
+    {
+      "id": "reflection-5",
+      "type": "task",
+      "title": "منهج تقييم نهاية",
+      "description": "اكتب قائمة فحص عامة لتقييم نهاية: نشاط الملك، نشاط القطع، أهداف البيادق، المربعات الحرجة، إمكانات التقدم، وموارد الدفاع. لا تصدر حكم فوز دون تحليل وضعية قانونية موثقة.",
+      "courseId": "course-5",
+      "source": "practice-tasks.json · reflection-5"
+    },
+    {
+      "id": "reflection-6",
+      "type": "task",
+      "title": "تحليل خطأ متكرر",
+      "description": "صمم سجلًا لمراجعة خطأ من مباراة سابقة: ما القرار؟ ما الفكرة التي اعتمدت عليها؟ ما المعلومة التي فاتتك؟ ما السبب الجذري؟ وما تمرين المتابعة الذي سيختبر التحسن؟",
+      "courseId": "course-6",
+      "source": "practice-tasks.json · reflection-6"
+    }
+  ],
+  "edges": [
+    {
+      "from": "course-1",
+      "to": "lesson-01",
+      "relation": "تضم الدورة هذا الدرس"
+    },
+    {
+      "from": "lesson-01",
+      "to": "concept:الرقعة والإحداثيات",
+      "relation": "موضوع الدرس"
+    },
+    {
+      "from": "course-1",
+      "to": "lesson-02",
+      "relation": "تضم الدورة هذا الدرس"
+    },
+    {
+      "from": "lesson-02",
+      "to": "concept:الكش والكش مات والتعادل",
+      "relation": "موضوع الدرس"
+    },
+    {
+      "from": "course-2",
+      "to": "lesson-03",
+      "relation": "تضم الدورة هذا الدرس"
+    },
+    {
+      "from": "lesson-03",
+      "to": "concept:الشوكة والتثبيت والكشف",
+      "relation": "موضوع الدرس"
+    },
+    {
+      "from": "course-2",
+      "to": "lesson-04",
+      "relation": "تضم الدورة هذا الدرس"
+    },
+    {
+      "from": "lesson-04",
+      "to": "concept:توليد النقلات المرشحة",
+      "relation": "موضوع الدرس"
+    },
+    {
+      "from": "course-3",
+      "to": "lesson-05",
+      "relation": "تضم الدورة هذا الدرس"
+    },
+    {
+      "from": "lesson-05",
+      "to": "concept:عناصر التقييم",
+      "relation": "موضوع الدرس"
+    },
+    {
+      "from": "course-3",
+      "to": "lesson-06",
+      "relation": "تضم الدورة هذا الدرس"
+    },
+    {
+      "from": "lesson-06",
+      "to": "concept:تحويل الميزة إلى خطة",
+      "relation": "موضوع الدرس"
+    },
+    {
+      "from": "course-4",
+      "to": "lesson-07",
+      "relation": "تضم الدورة هذا الدرس"
+    },
+    {
+      "from": "lesson-07",
+      "to": "concept:بناء ذخيرة افتتاحية شخصية",
+      "relation": "موضوع الدرس"
+    },
+    {
+      "from": "course-4",
+      "to": "lesson-08",
+      "relation": "تضم الدورة هذا الدرس"
+    },
+    {
+      "from": "lesson-08",
+      "to": "concept:مراجعة الخطوط وتحديثها",
+      "relation": "موضوع الدرس"
+    },
+    {
+      "from": "course-5",
+      "to": "lesson-09",
+      "relation": "تضم الدورة هذا الدرس"
+    },
+    {
+      "from": "lesson-09",
+      "to": "concept:نشاط الملك والمعارضة",
+      "relation": "موضوع الدرس"
+    },
+    {
+      "from": "course-5",
+      "to": "lesson-10",
+      "relation": "تضم الدورة هذا الدرس"
+    },
+    {
+      "from": "lesson-10",
+      "to": "concept:نشاط القلعة والدفاع",
+      "relation": "موضوع الدرس"
+    },
+    {
+      "from": "course-6",
+      "to": "lesson-11",
+      "relation": "تضم الدورة هذا الدرس"
+    },
+    {
+      "from": "lesson-11",
+      "to": "concept:مراجعة المباراة وتصنيف الأخطاء",
+      "relation": "موضوع الدرس"
+    },
+    {
+      "from": "course-6",
+      "to": "lesson-12",
+      "relation": "تضم الدورة هذا الدرس"
+    },
+    {
+      "from": "lesson-12",
+      "to": "concept:تصميم خطة تدريب قابلة للقياس",
+      "relation": "موضوع الدرس"
+    },
+    {
+      "from": "lesson-01",
+      "to": "quiz-01",
+      "relation": "سؤال مرتبط بالدرس"
+    },
+    {
+      "from": "lesson-01",
+      "to": "quiz-02",
+      "relation": "سؤال مرتبط بالدرس"
+    },
+    {
+      "from": "lesson-02",
+      "to": "quiz-03",
+      "relation": "سؤال مرتبط بالدرس"
+    },
+    {
+      "from": "lesson-02",
+      "to": "quiz-04",
+      "relation": "سؤال مرتبط بالدرس"
+    },
+    {
+      "from": "lesson-03",
+      "to": "quiz-05",
+      "relation": "سؤال مرتبط بالدرس"
+    },
+    {
+      "from": "lesson-03",
+      "to": "quiz-06",
+      "relation": "سؤال مرتبط بالدرس"
+    },
+    {
+      "from": "lesson-04",
+      "to": "quiz-07",
+      "relation": "سؤال مرتبط بالدرس"
+    },
+    {
+      "from": "lesson-04",
+      "to": "quiz-08",
+      "relation": "سؤال مرتبط بالدرس"
+    },
+    {
+      "from": "lesson-05",
+      "to": "quiz-09",
+      "relation": "سؤال مرتبط بالدرس"
+    },
+    {
+      "from": "lesson-05",
+      "to": "quiz-10",
+      "relation": "سؤال مرتبط بالدرس"
+    },
+    {
+      "from": "lesson-05",
+      "to": "quiz-11",
+      "relation": "سؤال مرتبط بالدرس"
+    },
+    {
+      "from": "lesson-05",
+      "to": "quiz-12",
+      "relation": "سؤال مرتبط بالدرس"
+    },
+    {
+      "from": "lesson-07",
+      "to": "quiz-13",
+      "relation": "سؤال مرتبط بالدرس"
+    },
+    {
+      "from": "lesson-07",
+      "to": "quiz-14",
+      "relation": "سؤال مرتبط بالدرس"
+    },
+    {
+      "from": "lesson-09",
+      "to": "quiz-15",
+      "relation": "سؤال مرتبط بالدرس"
+    },
+    {
+      "from": "lesson-09",
+      "to": "quiz-16",
+      "relation": "سؤال مرتبط بالدرس"
+    },
+    {
+      "from": "lesson-11",
+      "to": "quiz-17",
+      "relation": "سؤال مرتبط بالدرس"
+    },
+    {
+      "from": "lesson-11",
+      "to": "quiz-18",
+      "relation": "سؤال مرتبط بالدرس"
+    },
+    {
+      "from": "lesson-01",
+      "to": "quiz-19",
+      "relation": "سؤال مرتبط بالدرس"
+    },
+    {
+      "from": "lesson-02",
+      "to": "quiz-20",
+      "relation": "سؤال مرتبط بالدرس"
+    },
+    {
+      "from": "lesson-03",
+      "to": "quiz-21",
+      "relation": "سؤال مرتبط بالدرس"
+    },
+    {
+      "from": "lesson-04",
+      "to": "quiz-22",
+      "relation": "سؤال مرتبط بالدرس"
+    },
+    {
+      "from": "lesson-07",
+      "to": "quiz-23",
+      "relation": "سؤال مرتبط بالدرس"
+    },
+    {
+      "from": "lesson-09",
+      "to": "quiz-24",
+      "relation": "سؤال مرتبط بالدرس"
+    },
+    {
+      "from": "lesson-11",
+      "to": "quiz-25",
+      "relation": "سؤال مرتبط بالدرس"
+    },
+    {
+      "from": "course-1",
+      "to": "reflection-1",
+      "relation": "تمرين ضمن الدورة"
+    },
+    {
+      "from": "course-2",
+      "to": "reflection-2",
+      "relation": "تمرين ضمن الدورة"
+    },
+    {
+      "from": "course-3",
+      "to": "reflection-3",
+      "relation": "تمرين ضمن الدورة"
+    },
+    {
+      "from": "course-4",
+      "to": "reflection-4",
+      "relation": "تمرين ضمن الدورة"
+    },
+    {
+      "from": "course-5",
+      "to": "reflection-5",
+      "relation": "تمرين ضمن الدورة"
+    },
+    {
+      "from": "course-6",
+      "to": "reflection-6",
+      "relation": "تمرين ضمن الدورة"
+    }
+  ]
+}

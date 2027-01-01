@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-preview="shatranj">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080e1c"><meta name="robots" content="noindex,nofollow">
+<title>مصنع الكتب الرقمية | موسوعة الشطرنج</title>
+<meta name="description" content="مساحة تأليف كتب شطرنج رقمية من فصول الموسوعة مع فهرس وغلاف وتصدير للطباعة PDF.">
+<link rel="stylesheet" href="../style.css"><link rel="stylesheet" href="./preview.css"><link rel="stylesheet" href="./book-studio.css">
+</head>
+<body class="sp-preview sp-book-studio">
+<header class="sp-top">
+<a class="sp-brand" href="./index.html"><span class="sp-brand-mark">♞</span><span><b>موسوعة الشطرنج</b><small>DIGITAL BOOK STUDIO</small></span></a>
+<nav class="sp-nav" aria-label="التنقل الرئيسي"><a href="./index.html">الرئيسية</a><a href="./search.html">البحث الشامل</a><a href="./knowledge.html">المسار المعرفي</a><a href="./board-lab.html">محرر الرقعة</a><a href="./knowledge-graph.html">مركز المعرفة</a></nav>
+<div class="sp-actions"><span class="sp-live"><i></i> مختبر التأليف</span><a class="sp-return" href="../">الموقع الحالي ↗</a></div>
+</header>
+<main class="bs-main">
+<section class="bs-hero"><div><span class="sp-kicker">FROM KNOWLEDGE TO BOOKS</span><h1>مصنع الكتب <em>الرقمية</em></h1><p>حوّل مواد الموسوعة إلى مؤلَّف منظم: اختر الفصول، رتّبها، أضف موادك الخاصة، جهّز الغلاف والفهرس، ثم اطبع نسخة PDF.</p><div class="bs-hero-meta"><span>✦ تأليف متعدد الفصول</span><span>✦ مواد عربية أصلية قابلة للتحرير</span><span>✦ حفظ محلي وإخراج عربي RTL</span></div></div><div class="bs-hero-art" aria-hidden="true"><div class="bs-book-cover"><small>موسوعة الشطرنج</small><strong>فن<br>الشطرنج</strong><span>دليل معرفي تفاعلي</span><b>♞</b></div><i></i></div></section>
+<section class="bs-workspace">
+<aside class="bs-library">
+<div class="bs-panel-head"><div><span class="sp-kicker">CONTENT LIBRARY</span><h2>مكتبة الفصول والمواد الأصلية</h2></div><b id="bs-library-count">جارٍ التحميل</b></div>
+<label class="bs-search"><span>⌕</span><input id="bs-search" type="search" placeholder="ابحث في الموسوعة ومواد المؤلف..." aria-label="البحث في فهرس الموسوعة"></label>
+<div class="bs-filters"><button type="button" class="active" data-group="all">الكل</button><button type="button" data-group="available">متاح للتأليف</button><button type="button" data-group="missing">يحتاج محتوى</button></div>
+<div id="bs-library-list" class="bs-library-list" aria-live="polite"><p class="bs-loading">جارٍ تحميل فهرس الموسوعة...</p></div>
+</aside>
+<section class="bs-editor">
+<div class="bs-panel-head"><div><span class="sp-kicker">BOOK COMPOSITION</span><h2>تكوين الكتاب</h2></div><span class="bs-save-state" id="bs-save-state">لم يُحفظ بعد</span></div>
+<div class="bs-project-manager" aria-label="إدارة مشاريع الكتب">
+<label for="bs-project-select">المشروع الحالي</label>
+<select id="bs-project-select" aria-label="اختيار مشروع كتاب"></select>
+<div class="bs-project-actions">
+<button id="bs-project-new" class="bs-secondary" type="button">＋ مشروع جديد</button>
+<button id="bs-project-duplicate" class="bs-secondary" type="button">نسخ المشروع</button>
+<button id="bs-project-delete" class="bs-secondary" type="button">حذف المشروع</button><button id="bs-project-backup" class="bs-secondary" type="button">نسخ احتياطي لكل الكتب</button><label class="bs-project-restore bs-secondary">استعادة مكتبة الكتب<input id="bs-project-restore-file" type="file" accept="application/json,.json"></label>
+</div>
+<p id="bs-project-status" class="bs-project-status" role="status">تُحفظ المشاريع محليًا على هذا الجهاز.</p>
+</div>
+<div class="bs-metadata">
+<label>عنوان الكتاب<input id="bs-title" value="فن الشطرنج: من المبادئ إلى الإتقان"></label>
+<label>العنوان الفرعي<input id="bs-subtitle" value="رحلة معرفية وتطبيقية في عالم الشطرنج"></label>
+<div class="bs-meta-grid"><label>اسم المؤلف<input id="bs-author" value="موسوعة الشطرنج"></label><label>الطبعة<input id="bs-edition" value="الطبعة التجريبية الأولى"></label></div>
+<label>نبذة الغلاف<textarea id="bs-description" rows="2">كتاب معرفي يجمع موضوعات الشطرنج المختارة في بناء متدرج يسهل دراسته والرجوع إليه.</textarea></label>
+<div class="bs-publication-grid">
+<label>السلسلة<input id="bs-series" maxlength="160" placeholder="مثال: مكتبة الشطرنج العربية"></label>
+<label>رقم المجلد<input id="bs-volume" maxlength="40" placeholder="المجلد الأول"></label>
+<label>المحرر العلمي<input id="bs-editor" maxlength="160" placeholder="اسم المحرر (اختياري)"></label>
+<label>لغة الكتاب<input id="bs-language" value="العربية" maxlength="60"></label>
+<label>تاريخ الإصدار<input id="bs-date" type="date"></label>
+<label>حالة الحقوق<input id="bs-rights" value="مواد أصلية ومسودات قيد المراجعة" maxlength="220"></label>
+<div class="bs-publication-extra"><label>الإهداء<textarea id="bs-dedication" rows="2" maxlength="3000" placeholder="إهداء الكتاب (اختياري)"></textarea></label><label>المقدمة<textarea id="bs-introduction" rows="4" maxlength="12000" placeholder="مقدمة الكتاب وأهدافه ومنهجه"></textarea></label><label>الخاتمة<textarea id="bs-conclusion" rows="4" maxlength="12000" placeholder="خاتمة الكتاب وأهم النتائج"></textarea></label><label>ملاحظات داخلية للمؤلف<textarea id="bs-editor-notes" rows="3" maxlength="6000" placeholder="ملاحظات لا تظهر في النسخة المطبوعة"></textarea></label></div><label class="bs-bibliography">المراجع والمصادر<textarea id="bs-references" rows="4" placeholder="مرجع في كل سطر: المؤلف — العنوان — الناشر/الرابط — سنة النشر"></textarea><small>أدرج فقط المراجع التي تحققت منها، وميّز بين المصدر الأصلي والمادة التي حررتها.</small></label>
+</div>
+</div>
+<div class="bs-chapter-head"><h3>فصول الكتاب <span id="bs-chapter-count">0</span></h3><button id="bs-add-custom" class="bs-secondary" type="button">＋ إضافة فصل خاص</button></div>
+<div id="bs-chapters" class="bs-chapters"><div class="bs-empty">ابدأ بإضافة الفصول من مكتبة الموسوعة.</div></div>
+<div class="bs-actions"><button id="bs-save" class="bs-secondary" type="button">حفظ المشروع</button><button id="bs-export" class="bs-secondary" type="button">تصدير ملف المشروع</button><label class="bs-import bs-secondary">استيراد مشروع<input id="bs-import-file" type="file" accept="application/json,.json"></label><button id="bs-print" class="bs-primary" type="button">إنشاء نسخة PDF ↗</button></div>
+<section class="bs-preflight"><div><h3>فحص جاهزية الكتاب</h3><p>تحقق من البيانات والفصول والمصادر والحقوق قبل الطباعة.</p></div><button id="bs-preflight" class="bs-secondary" type="button">تشغيل الفحص</button><div id="bs-preflight-report" class="bs-preflight-report" aria-live="polite"></div></section>
+<p class="bs-note" id="bs-note" role="status">تُحفظ مسودة التأليف محليًا في هذا المتصفح. زر PDF يفتح نافذة الطباعة؛ اختر «حفظ بتنسيق PDF» من جهازك.</p>
+</section>
+</section>
+<section class="bs-roadmap"><div><span class="sp-kicker">EDITORIAL PIPELINE</span><h2>من الفصل إلى إصدار قابل للنشر</h2></div><div class="bs-pipeline"><article><b>01</b><strong>الانتقاء</strong><p>اختيار المواد المتاحة أو إضافة فصل خاص.</p></article><article><b>02</b><strong>التحرير</strong><p>تحديد العنوان وترتيب الفصول وإعداد بيانات الكتاب.</p></article><article><b>03</b><strong>الإخراج</strong><p>غلاف وفهرس وترقيم وتنسيق للطباعة.</p></article><article><b>04</b><strong>الإصدار</strong><p>حفظ PDF أو الاحتفاظ بملف مشروع قابل للاستكمال.</p></article></div></section>
+</main>
+<dialog id="bs-chapter-dialog" class="bs-dialog"><form id="bs-chapter-form"><div class="bs-panel-head"><div><span class="sp-kicker">CHAPTER EDITOR</span><h2 id="bs-dialog-title">إضافة فصل</h2></div><button id="bs-dialog-close" type="button" class="bs-secondary">إغلاق</button></div><label>عنوان الفصل<input id="bs-chapter-title" required maxlength="180"></label><div class="bs-chapter-review-grid"><label>الحالة التحريرية<select id="bs-chapter-status"><option value="draft">مسودة</option><option value="review">قيد المراجعة</option><option value="approved">مراجع ومعتمد داخليًا</option></select></label><label>المراجع العلمي<input id="bs-chapter-reviewer" maxlength="120" placeholder="اسم المراجع أو صفته"></label></div><label>ملاحظة المراجعة<textarea id="bs-chapter-review-note" rows="3" maxlength="3000" placeholder="ملاحظات علمية أو تحريرية أو تصحيحات مطلوبة"></textarea></label><label>مصدر الفصل / مرجع المادة<input id="bs-chapter-source" maxlength="500" placeholder="رابط أو مرجع أو وصف مصدر المادة"></label><label>بيان الحقوق والترخيص<input id="bs-chapter-rights" maxlength="500" placeholder="أصلي، مرخص، بإذن، يحتاج إلى تحقق..."></label><section class="bs-history-panel"><strong>سجل التحرير والمراجعات</strong><div id="bs-chapter-history" aria-live="polite"><p>يظهر سجل الفصل هنا.</p></div></section><label>محتوى الفصل<textarea id="bs-chapter-body" required rows="12"></textarea><small>تنسيق اختياري: # عنوان، ## عنوان فرعي، - قائمة، **نص بارز**، *نص مائل*، `كود`.</small></label><label>وضعية شطرنج اختيارية (FEN)<input id="bs-chapter-fen" dir="ltr" spellcheck="false" placeholder="rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1"><small>أدخل FEN صحيحًا لإدراج رقعة توضيحية داخل الفصل المطبوع.</small></label><label>استيراد مباراة PGN<textarea id="bs-chapter-pgn" dir="ltr" rows="5" spellcheck="false" placeholder='[Event "Example"]&#10;[White "Player A"]&#10;[Black "Player B"]&#10;&#10;1. e4 e5 2. Nf3 Nc6 *'></textarea><small>يمكن تحويل مباراة PGN صحيحة إلى فصل يتضمن بيانات اللاعبين وتسلسل النقلات.</small></label><div class="bs-pgn-actions"><button id="bs-import-pgn" class="bs-secondary" type="button">تحويل المباراة الأولى إلى فصل</button><button id="bs-import-all-pgn" class="bs-secondary" type="button">استيراد كل المباريات كفصول</button></div><div class="bs-actions"><button type="submit" class="bs-primary">حفظ الفصل</button><button id="bs-dialog-cancel" type="button" class="bs-secondary">إلغاء</button></div></form></dialog><div id="bs-print-root" aria-hidden="true"></div>
+<footer class="sp-footer"><a class="sp-brand" href="./index.html"><span class="sp-brand-mark">♞</span><span><b>موسوعة الشطرنج</b><small>THINK · LEARN · MASTER</small></span></a><p>أداة تجريبية مستقلة ضمن نسخة المعاينة.</p><a href="./index.html">العودة للمعاينة ↑</a></footer>
+<script src="../engine.js" defer></script><script src="../pgnlib.js" defer></script><script src="./book-studio.js" defer></script>
+</body></html>
