@@ -357,7 +357,7 @@ jobs:
           set +e
           "$LYCHEE" --no-progress --verbose --format markdown --output lychee-links.md \
             --max-concurrency 8 --timeout 30 --max-retries 3 --accept '200..=299' \
-            --remap 'https://samisaleh875-ai.github.io http://127.0.0.1:8099' \
+            --remap 'https://samisaleh875-ai.github.io/shatranj http://127.0.0.1:8099/shatranj' \
             --include '^http://127\.0\.0\.1:8099/' \
             --exclude '^http://127\.0\.0\.1:8099/rawabti/' \
             "${PAGES[@]}"
@@ -384,7 +384,7 @@ jobs:
           mapfile -t PAGES < <(cd out && find . -name '*.html' -print | sed 's|^\./|http://127.0.0.1:8099/shatranj/|' | sort)
           "$LYCHEE" --no-progress --format markdown --output lychee-external.md \
             --max-concurrency 12 --timeout 30 --max-retries 2 --accept '200..=299,403,429' \
-            --remap 'https://samisaleh875-ai.github.io http://127.0.0.1:8099' \
+            --remap 'https://samisaleh875-ai.github.io/shatranj http://127.0.0.1:8099/shatranj' \
             --exclude '^http://127\.0\.0\.1:8099/' \
             "${PAGES[@]}"
       - name: فحص الوصول — Pa11y CI على الصفحات الأساسية
