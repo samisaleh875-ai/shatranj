@@ -5,6 +5,7 @@ import vm from 'node:vm';
 vm.runInThisContext(fs.readFileSync(new URL('../engine.js', import.meta.url), 'utf8'), { filename: 'engine.js' });
 vm.runInThisContext(fs.readFileSync(new URL('../pgnlib.js', import.meta.url), 'utf8'), { filename: 'pgnlib.js' });
 const P = globalThis.PGNLib;
+const C = globalThis.Chess;
 assert.ok(P, 'PGN library must expose globalThis.PGNLib');
 
 const valid = P.load({ moves: '1. e4 d5 2. exd5' });
