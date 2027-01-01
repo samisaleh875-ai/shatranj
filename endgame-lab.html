@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head><base href="./preview/">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#070b16"><meta name="robots" content="noindex,nofollow">
+<title>مختبر النهايات | موسوعة الشطرنج</title>
+<link rel="stylesheet" href="./preview.css"><link rel="stylesheet" href="./endgame-lab.css">
+</head>
+<body class="sp-preview eg-page">
+<a class="sp-skip" href="../endgame-lab.html#eg-main">انتقل إلى المحتوى</a>
+<header class="sp-top">
+<a class="sp-brand" href="../index.html"><span class="sp-brand-mark">♞</span><span><b>موسوعة الشطرنج</b><small>ENDGAME TRAINING LAB</small></span></a>
+<nav class="sp-nav" aria-label="التنقل الرئيسي"><a href="../index.html">الرئيسية</a><a href="../knowledge.html">المسار المعرفي</a><a href="../board-lab.html">محرر الرقعة</a><a href="../book-studio.html">مصنع الكتب</a></nav>
+<div class="sp-actions"><span class="sp-live"><i></i> تدريب تفاعلي</span><a class="sp-return" href="../index.html">العودة ↗</a></div>
+</header>
+<main id="eg-main" class="eg-wrap">
+<section class="eg-hero"><div><span class="sp-kicker">THE ENDGAME LAB / PRACTICE BY DOING</span><h1>النهاية ليست آخر اللعبة…<br><em>بل اختبار الفهم.</em></h1><p>تدرّب على تحويل التفوق إلى فوز، وتعلّم دور الملك والبيدق المار والمعارضة والترقية. اختر تمرينًا أو حمّل وضعية FEN خاصة بك.</p><div class="eg-hero-stats"><span><b id="eg-solved-count">٠</b><small>تمارين أُنجزت</small></span><span><b>٣</b><small>تمارين تأسيسية</small></span><span><b>محلي</b><small>حفظ على جهازك</small></span></div></div><div class="eg-hero-mark" aria-hidden="true">♔</div></section>
+<section class="eg-layout">
+<aside class="eg-panel eg-side"><div class="eg-panel-head"><div><span class="sp-kicker">TRAINING SET</span><h2>اختر تمرينًا</h2></div><span class="eg-count" id="eg-puzzle-count">٣</span></div><div id="eg-puzzle-list" class="eg-puzzle-list"></div>
+<div class="eg-divider"></div><div class="eg-panel-head"><div><span class="sp-kicker">CUSTOM POSITION</span><h2>وضعية خاصة</h2></div></div>
+<label class="eg-label" for="eg-fen">ألصق FEN لوضعية تريد التدرب عليها</label><textarea id="eg-fen" rows="3" spellcheck="false" dir="ltr">8/8/8/4k3/8/4P3/4K3/8 w - - 0 1</textarea>
+<div class="eg-actions"><button id="eg-load-fen" class="sp-btn sp-btn-primary" type="button">تحميل الوضعية</button><button id="eg-copy-fen" class="sp-btn sp-btn-quiet" type="button">نسخ FEN</button></div>
+<p class="eg-small">الوضعية الخاصة للتجربة الحرة؛ لا تُحتسب ضمن نتائج التمارين. يتحقق المختبر من بنية FEN وقانونية النقلات، لكنه لا يحكم وحده على كون الوضعية ممكنة تاريخيًا.</p>
+</aside>
+<section class="eg-main-panel">
+<div class="eg-board-head"><div><span class="sp-kicker" id="eg-mode">ENDGAME EXERCISE</span><h2 id="eg-title">المعارضة في نهاية ملك وبيدق</h2><p id="eg-subtitle">الأبيض يلعب — ابحث عن أفضل خطوة.</p></div><button id="eg-flip" class="eg-flip" type="button" aria-pressed="false">⇅ قلب الرقعة</button></div>
+<div class="eg-play-area"><div class="eg-board-shell"><div class="eg-coords eg-files-top" id="eg-files-top"></div><div class="eg-board-row"><div class="eg-ranks" id="eg-ranks-left"></div><div id="eg-board" class="eg-board" role="group" aria-label="رقعة شطرنج تفاعلية"></div><div class="eg-ranks eg-ranks-right" id="eg-ranks-right"></div></div><div class="eg-coords eg-files-bottom" id="eg-files-bottom"></div></div>
+<div class="eg-status"><div class="eg-turn"><span class="eg-turn-dot"></span><b id="eg-turn">الدور للأبيض</b></div><p id="eg-feedback" aria-live="polite">اختر القطعة ثم المربع الذي تريد نقلها إليه.</p><div class="eg-status-actions"><button id="eg-hint" type="button">تلميح</button><button id="eg-solution" type="button">إظهار الحل</button><button id="eg-reset" type="button">إعادة الوضعية</button></div></div></div>
+<div class="eg-bottom"><div class="eg-history"><div class="eg-subhead"><h3>سجل النقلات</h3><span id="eg-move-count">٠ نقلات</span></div><div id="eg-moves" class="eg-moves">لم تُلعب نقلات بعد.</div></div><div class="eg-concept"><span class="sp-kicker">ENDGAME CONCEPT</span><h3 id="eg-concept-title">المعارضة</h3><p id="eg-explanation">في نهايات الملك والبيدق، قد تحدد خطوة الملك وحدها إمكانية التقدم أو منع الخصم.</p></div></div>
+</section></section>
+<section class="eg-notes"><article><b>كيف تستخدم المختبر؟</b><p>اختر تمرينًا، حدّد قطعة ثم مربعًا قانونيًا. سيقارن المختبر أول نقلة بالحل المعتمد ويعرض شرحًا موجزًا. يمكنك إعادة المحاولة أو إظهار الحل.</p></article><article><b>حدود التقييم</b><p>التمارين الثلاثة أمثلة تعليمية تأسيسية وليست قاعدة بيانات شاملة للنهايات. الوضعية المخصصة تسمح بالتدرب على النقلات القانونية، دون تقييم محركي لجودة كل نقلة.</p></article><article><b>خصوصية التقدم</b><p>عدد التمارين المكتملة محفوظ محليًا في المتصفح على هذا الجهاز، ولا يُرسل إلى خادم أو حساب.</p></article></section>
+</main>
+<footer class="sp-footer"><a href="../index.html">العودة إلى واجهة المعاينة ↑</a><p>مختبر مستقل ضمن النسخة التجريبية — لا يغيّر الموقع المنشور.</p></footer>
+<script src="../engine.js"></script><script src="./endgame-lab.js" defer></script>
+</body></html>

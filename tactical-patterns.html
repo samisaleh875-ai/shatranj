@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head><base href="./preview/">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#080d1b">
+<title>موسوعة الأنماط التكتيكية | معاينة موسوعة الشطرنج</title>
+<link rel="stylesheet" href="../style.css"><link rel="stylesheet" href="./preview.css">
+<style>
+:root{color-scheme:dark}body{background:#080d1b;color:#eef2fa;font-family:inherit}.t-wrap{width:min(1120px,92%);margin:3rem auto}.t-head{padding:2rem;border:1px solid #b99a50;border-radius:22px;background:linear-gradient(130deg,#111d35,#0b1020)}.t-k{color:#d9b96b;letter-spacing:.12em}.t-head h1{font-size:clamp(2rem,5vw,3.5rem);margin:.6rem 0}.t-head p{max-width:720px;line-height:1.9;color:#c5cede}.t-controls{display:flex;gap:.7rem;flex-wrap:wrap;margin:1.4rem 0}.t-controls input,.t-controls select{background:#111b30;color:#fff;border:1px solid #34435e;border-radius:12px;padding:.85rem;min-width:220px}.t-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1rem}.t-card{border:1px solid #293852;border-radius:16px;padding:1.1rem;background:#10192b}.t-card small{color:#d9b96b}.t-card h2{font-size:1.15rem;margin:.45rem 0}.t-card p{line-height:1.8;color:#c7d0df;margin:.35rem 0}.t-card .en{direction:ltr;text-align:right;color:#93a7c4}.t-count{color:#c6d0df}.t-note{margin-top:2rem;padding:1rem;border-right:3px solid #c5a45c;background:#10192b;line-height:1.9;color:#d3dbea}.t-back{display:inline-block;margin-top:1.5rem;color:#e6c779}
+</style></head>
+<body><main class="t-wrap">
+<header class="t-head"><span class="t-k">TACTICAL KNOWLEDGE BASE · 001</span><h1>موسوعة الأنماط التكتيكية</h1><p>مرجع تعليمي منظّم لفهم الأفكار التكتيكية المتكررة في الشطرنج. ابحث بالعربية أو الإنجليزية، وصفِّ الأنماط حسب طبيعتها، ثم استخدم التعريف لتتعرف إلى الفكرة قبل محاولة اكتشافها على الرقعة.</p></header>
+<div class="t-controls"><input id="q" type="search" placeholder="ابحث عن نمط أو فكرة…" aria-label="البحث في الأنماط"><select id="kind" aria-label="تصنيف الأنماط"><option value="all">كل التصنيفات</option><option value="attack">الهجوم والتهديد</option><option value="defense">الدفاع والتقييد</option><option value="geometry">هندسة القطع</option><option value="conversion">التحويل والمكاسب</option></select></div>
+<p class="t-count" id="count" aria-live="polite"></p><section class="t-grid" id="grid" aria-label="الأنماط التكتيكية"></section>
+<aside class="t-note"><b>منهج الاستخدام:</b> وجود نمط تكتيكي لا يعني أن النقلة متاحة دائمًا؛ يجب فحص كش الملك، والقطع المعلّقة، والردود الإجبارية، وسلامة الملك، وتسلسل النقلات قبل اعتماد أي فكرة. هذه بطاقات تعريفية وليست تحليلًا لوضعية محددة.</aside>
+<a class="t-back" href="../index.html">← العودة إلى مركز الموسوعة</a>
+</main>
+<script>
+const patterns=[
+["الشوكة","Fork","attack","قطعة واحدة تهاجم هدفين أو أكثر في الوقت نفسه، فتجبر الخصم غالبًا على اختيار ما يمكن إنقاذه.","راقب خصوصًا شوكات الحصان والملك والوزير."],
+["التثبيت","Pin","defense","تقييد قطعة لأنها إذا تحركت كشفت قطعة أهم خلفها، أو عرّضت الملك للكش.","ميّز بين التثبيت المطلق والنسبي."],
+["السيخ","Skewer","attack","هجوم على قطعة ثمينة تجبرها على الابتعاد، لتصبح القطعة الأقل قيمة خلفها معرضة للأخذ.","يشبه التثبيت مع اختلاف ترتيب قيمة الهدفين."],
+["الهجوم المكتشف","Discovered Attack","attack","تحريك قطعة يفتح خط هجوم لقطعة كانت خلفها، وقد ينشأ تهديد مزدوج.","افحص الخط الذي كان محجوبًا قبل التحريك."],
+["الكش المكتشف","Discovered Check","attack","هجوم مكتشف يكون فيه الهدف المكشوف هو ملك الخصم؛ وقد يسمح بتحريك القطعة المتقدمة لخلق تهديد آخر.","الكش يفرض ردًا قانونيًا قبل أي تهديد آخر."],
+["الكش المزدوج","Double Check","attack","يتعرض الملك للكش من قطعتين في نقلة واحدة، ولذلك يكون التعامل معه عادة بتحريك الملك.","تحقق من مصدرَي الكش بعد النقلة."],
+["إزالة المدافع","Removing the Defender","conversion","التخلص من قطعة تؤدي وظيفة دفاعية أساسية، فيصبح الهدف الذي تحميه قابلًا للهجوم.","حدّد وظيفة المدافع قبل محاولة إزالته."],
+["الإغراء","Decoy","attack","جذب قطعة أو ملك إلى مربع محدد كي يصبح عرضة لفكرة تكتيكية لاحقة.","المربع المستهدف جزء أساسي من الفكرة."],
+["الاستدراج","Deflection","attack","إبعاد قطعة عن مربع أو خط أو مهمة دفاعية كانت تؤديها.","اسأل: ما المهمة التي سيتركها المدافع؟"],
+["الإعاقة","Interference","geometry","قطع التواصل بين قطعتين للخصم، غالبًا بإدخال قطعة في خط دفاع أو هجوم.","تظهر الفكرة في الأعمدة والصفوف والأقطار."],
+["التحميل الزائد","Overloading","defense","تكليف قطعة بالدفاع عن أكثر من هدف أو مربع، بما يجعلها عاجزة عن أداء كل المهام عند ظهور تهديد جديد.","ابحث عن مدافع وحيد أمام تهديدين."],
+["القطعة المعلّقة","Hanging Piece","conversion","قطعة غير محمية أو لا تملك حماية كافية، ويمكن أن تصبح هدفًا مباشرًا.","افحص القطع غير المحمية بعد كل نقلة."],
+["الهجوم الوسيط"," zwischenzug / Zwischenzug","attack","إدخال نقلة إجبارية أو ذات تهديد قوي قبل تنفيذ الأخذ أو الاسترداد المتوقع.","لا تتسرع في الأخذ التلقائي؛ افحص النقلات البينية."],
+["النقلة الهادئة","Quiet Move","attack","نقلة لا تتضمن أخذًا أو كشًا مباشرًا، لكنها تنشئ تهديدًا حاسمًا أو تحسّن شروط التكتيك.","قوة النقلة في التهديد الذي تخلقه."],
+["شبكة مات","Mating Net","attack","تنسيق القطع لتضييق مربعات هروب الملك تدريجيًا حتى يصبح التهديد بالمات حاسمًا.","قيّم مربعات الهروب وخطوط الدفاع."],
+["المات الخلفي","Back-Rank Mate","attack","مات على الصف الخلفي عندما تمنع بيادق الملك أو قطعه طريق الهروب.","افحص منافذ الهروب ووسائل صنعها."],
+["المات الخانق","Smothered Mate","attack","مات ينفذه الحصان عندما تحجب قطع الملك نفسه مربعات هروبه.","النمط يعتمد على انعدام مربعات الهروب."],
+["التضحية","Sacrifice","conversion","التنازل المقصود عن مادة مقابل مكسب ملموس مثل هجوم أو مبادرة أو بنية أفضل أو تعويض طويل الأمد.","لا تسمّ كل فقد للمادة تضحية سليمة؛ قيّم التعويض."],
+["التضحية التبادلية","Exchange Sacrifice","conversion","التنازل عن رخ مقابل قطعة خفيفة للحصول على تعويض استراتيجي أو تكتيكي.","التعويض قد يكون نشاطًا أو مربعات أو هجومًا."],
+["فتح الخط","Opening a Line","geometry","إزالة عائق أو التضحية به لفتح عمود أو قطر أو صف أمام قطعة نشطة.","حدّد القطعة التي ستستفيد من الخط المفتوح."],
+["إغلاق الخط","Closing a Line","defense","منع تأثير قطعة بعيدة عبر سد العمود أو الصف أو القطر الذي تعتمد عليه.","قد يكون السد دفاعًا أو تقييدًا."],
+["قطع الملك","Cutting Off the King","geometry","التحكم في صف أو عمود أو قطر لمنع الملك من الوصول إلى منطقة أو بيدق مهم.","شائع في النهايات وتحويل البيادق."],
+["المربع الحاسم","Critical Square","geometry","مربع يؤدي احتلاله أو السيطرة عليه إلى تغيير نتيجة خطة أو نهاية أو هجوم.","اربط قيمة المربع بهدف الموقف لا باسمه."],
+["مطاردة الملك","King Hunt","attack","سلسلة نقلات منسقة تدفع ملك الخصم إلى مربعات مكشوفة مع استمرار التهديدات.","الأولوية للتنسيق والنقلات الإجبارية."],
+["تصفية المدافعين","Defensive Clearance","conversion","تبادل أو إبعاد قطع دفاعية لفتح الطريق أمام هدف أو تهديد.","قارن الوضع قبل التصفية وبعدها."],
+["إخلاء مربع","Clearance","geometry","إخلاء مربع أو خط من قطعة صديقة كي تتمكن قطعة أخرى من استخدامه.","قد يكون الإخلاء بالنقلة أو بالتضحية."],
+["حجب الكش","Blocking a Check","defense","وضع قطعة بين الملك والقطعة التي تكشفه عندما تسمح قواعد الوضع بذلك.","ليس الحجب ممكنًا أمام كل أنواع الكش."],
+["تكرار التهديد","Repetition of Threats","attack","استخدام تهديدات متتابعة لإجبار الخصم على ردود محددة ثم استغلال ضعف نتج عنها.","احسب رد الخصم بعد كل تهديد."],
+["الترقية مع تهديد","Promotion with Tempo","conversion","ترقية بيدق مع خلق تهديد إضافي أو إجبار الخصم على رد يتيح مكسبًا آخر.","افحص كش الترقية والتهديدات المتزامنة."],
+["مطاردة القطعة","Trapping a Piece","conversion","تقليص مربعات هروب قطعة حتى تصبح محاصرة أو تخسر material عند محاولة الخروج.","احسب مربعات الهروب لا الهجمات الحالية فقط."],
+["التبادل على مربع محمي","Protected Exchange","conversion","تنفيذ تبادل أو أخذ تكتيكي مع الاعتماد على حماية المربع أو قطعة الاسترداد.","احسب تسلسل الأخذ كاملًا قبل التنفيذ."]
+];
+const labels={attack:"الهجوم والتهديد",defense:"الدفاع والتقييد",geometry:"هندسة القطع",conversion:"التحويل والمكاسب"};
+const grid=document.getElementById("grid"),q=document.getElementById("q"),kind=document.getElementById("kind"),count=document.getElementById("count");
+function render(){const term=q.value.trim().toLocaleLowerCase();const rows=patterns.filter(p=>(kind.value==="all"||p[2]===kind.value)&&p.join(" ").toLocaleLowerCase().includes(term));grid.replaceChildren();for(const p of rows){const card=document.createElement("article");card.className="t-card";const tag=document.createElement("small");tag.textContent=labels[p[2]];const h=document.createElement("h2");h.textContent=p[0];const en=document.createElement("p");en.className="en";en.textContent=p[1];const d=document.createElement("p");d.textContent=p[3];const tip=document.createElement("p");tip.textContent="مفتاح الملاحظة: "+p[4];card.append(tag,h,en,d,tip);grid.append(card)}count.textContent="عدد الأنماط المعروضة: "+rows.length+" من "+patterns.length}
+q.addEventListener("input",render);kind.addEventListener("change",render);render();
+</script></body></html>

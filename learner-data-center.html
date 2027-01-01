@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head><base href="./preview/">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101c32"><title>مركز بيانات المتعلم | موسوعة الشطرنج</title>
+<link rel="stylesheet" href="./learner-data-center.css">
+</head>
+<body>
+<main class="ldc-shell">
+<header class="ldc-head"><a class="ldc-back" href="../command-center.html">← مركز القيادة</a><p class="ldc-kicker">LOCAL LEARNING DATA · PREVIEW</p><h1>مركز بيانات المتعلّم</h1><p class="ldc-lead">نسخة احتياطية موحّدة لسجلات التعلّم والتدريب والمراجعة، مع استعادة محكومة قبل أي تغيير.</p><div class="ldc-privacy"><span aria-hidden="true">◆</span> البيانات تبقى داخل هذا المتصفح. لا توجد مزامنة أو عملية رفع إلى خادم.</div></header>
+<section class="ldc-grid" aria-label="ملخص البيانات">
+<article class="ldc-card"><span>مصادر البيانات</span><strong id="ldc-sources">—</strong><small>مفاتيح محلية معروفة</small></article>
+<article class="ldc-card"><span>السجلات المقروءة</span><strong id="ldc-records">—</strong><small>المصفوفات والكائنات الصالحة</small></article>
+<article class="ldc-card"><span>حالة التخزين</span><strong id="ldc-health">—</strong><small>قراءة فقط قبل الاستعادة</small></article>
+</section>
+<section class="ldc-panel"><div class="ldc-panel-head"><div><p class="ldc-kicker">BACKUP</p><h2>إنشاء نسخة احتياطية</h2></div><span class="ldc-step">01</span></div><p>تتضمن النسخة مفاتيح التقدم والاختبارات والتدريب ومراجعات المباريات والخطة الأسبوعية والمراجعة المتباعدة ودفتر المباريات ومخطط الدراسة. تُحفظ القيم الخام كما هي للمحافظة على إمكانية استعادتها.</p><button id="ldc-export" class="ldc-primary" type="button">تصدير نسخة JSON كاملة</button><p id="ldc-export-status" class="ldc-status" role="status"></p></section>
+<section class="ldc-panel"><div class="ldc-panel-head"><div><p class="ldc-kicker">RESTORE</p><h2>استعادة نسخة احتياطية</h2></div><span class="ldc-step">02</span></div><p>اختر ملفًا صادرًا من هذا المركز. ستُفحص البنية والحجم ومفاتيح التخزين أولًا، ثم تُعرض معاينة. لا تتغير البيانات قبل ضغط زر الاستعادة النهائي.</p><label class="ldc-file">اختيار ملف النسخة الاحتياطية<input id="ldc-file" type="file" accept=".json,application/json"></label><div id="ldc-preview" class="ldc-preview" hidden><h3>معاينة الاستعادة</h3><div id="ldc-preview-list"></div><div class="ldc-warning">سيتم حفظ لقطة احتياطية تلقائية للحالة الحالية قبل الكتابة. ستُستبدل المفاتيح الثمانية المعروفة فقط؛ المفاتيح الأخرى لن تُمس.</div><div class="ldc-actions"><button id="ldc-restore" class="ldc-primary" type="button">تأكيد الاستعادة</button><button id="ldc-cancel" class="ldc-secondary" type="button">إلغاء</button></div></div><p id="ldc-restore-status" class="ldc-status" role="status" aria-live="polite"></p></section>
+<section class="ldc-panel ldc-panel-muted"><h2>حدود وضمانات</h2><ul><li>النسخة محلية ولا تنقل البيانات إلى حساب أو خادم.</li><li>الاستعادة لا تدمج سجلات متعارضة؛ إنها تستبدل المفاتيح المعروفة بعد موافقتك الصريحة.</li><li>تُحفظ لقطة من الحالة الحالية قبل الاستعادة، ويُحاول النظام التراجع إذا فشلت كتابة أحد المفاتيح.</li><li>النسخ الاحتياطي لا يضمن نقل بيانات المتصفح المحذوفة سابقًا أو بيانات مخزنة في متصفح/جهاز آخر.</li></ul></section>
+<footer class="ldc-footer"><a href="../learner-dashboard.html">لوحة المتعلّم</a><a href="../personal-knowledge.html">مركز المعرفة الشخصية</a><a href="../study-journal.html">دفتر المباريات</a></footer>
+</main><script src="./learner-data-center.js" defer></script></body></html>

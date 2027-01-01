@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head><base href="./preview/">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><meta name="preview-id" content="SHAT-PRV-001">
+<meta name="description" content="مرجع تقني لفهم محركات الشطرنج والتحليل الحاسوبي: البحث والتقييم والشبكات العصبية وقواعد النهايات ومنهجية مراجعة النقلات.">
+<title>مرجع التحليل الحاسوبي ومحركات الشطرنج | SHAT-PRV-001</title>
+<link rel="stylesheet" href="../style.css"><link rel="stylesheet" href="./preview.css"><link rel="stylesheet" href="./catalog.css">
+<style>
+:root{color-scheme:dark}.cc-wrap{max-width:1180px;margin:auto;padding:clamp(18px,4vw,52px)}.cc-back{display:inline-flex;margin:8px 0 18px;color:#e6c982;text-decoration:none}.cc-hero{position:relative;overflow:hidden;padding:clamp(24px,5vw,52px);border:1px solid #b99a5a66;border-radius:26px;background:radial-gradient(circle at 12% 10%,#3a75a344,transparent 34%),linear-gradient(130deg,#142d4a,#091321 75%);box-shadow:0 22px 70px #0004}.cc-kicker{font-size:.76rem;letter-spacing:.13em;color:#e3c579}.cc-hero h1{font-size:clamp(2rem,5vw,3.5rem);line-height:1.25;margin:14px 0}.cc-hero h1 em{font-style:normal;color:#e5c779}.cc-hero p{max-width:850px;line-height:2;color:#d4deea}.cc-pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}.cc-pills span,.cc-tag{border:1px solid #8295ad66;border-radius:999px;padding:7px 11px;font-size:.8rem;color:#dce5ef}.cc-section{margin:34px 0}.cc-head{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:16px}.cc-head h2{font-size:clamp(1.35rem,3vw,2rem);margin:5px 0}.cc-head p{margin:0;line-height:1.8;opacity:.78}.cc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:13px}.cc-card{border:1px solid #71839b66;border-radius:17px;padding:19px;background:linear-gradient(145deg,#17283dce,#0b1422e8)}.cc-card h3{margin:8px 0;font-size:1.08rem;color:#f0d28a}.cc-card p,.cc-card li{line-height:1.85;color:#d2dce8}.cc-num{font:700 .76rem ui-monospace;color:#8fb6d8;letter-spacing:.1em}.cc-timeline{display:grid;gap:12px}.cc-event{display:grid;grid-template-columns:125px 1fr;gap:16px;padding:17px;border-right:3px solid #c8a65e;border-radius:12px;background:#14243a99}.cc-event time{font-weight:800;color:#e4c579}.cc-event h3{margin:0 0 5px}.cc-event p{margin:0;line-height:1.8;opacity:.82}.cc-table-wrap{overflow-x:auto;border:1px solid #65778d66;border-radius:15px}.cc-table{width:100%;border-collapse:collapse;min-width:650px}.cc-table th,.cc-table td{padding:13px;text-align:right;border-bottom:1px solid #65778d55;line-height:1.7}.cc-table th{color:#e8ca80;background:#1a2b40}.cc-table td{background:#101d2d}.cc-callout{padding:18px;border:1px solid #b99a5a66;border-radius:15px;background:#b99a5a12;line-height:1.9}.cc-controls{display:flex;gap:9px;flex-wrap:wrap;margin:15px 0}.cc-controls input{flex:1;min-width:220px;padding:12px;border:1px solid #72849a;border-radius:11px;background:#0b1727;color:inherit;font:inherit}.cc-controls button{border:1px solid #71839b;border-radius:999px;background:transparent;color:inherit;padding:9px 13px;cursor:pointer}.cc-controls button[aria-pressed=true]{background:#d5b66e;color:#111827}.cc-concept[hidden]{display:none}.cc-step{display:flex;gap:12px;align-items:flex-start;padding:14px 0;border-bottom:1px solid #65778d44}.cc-step b{flex:0 0 34px;height:34px;display:grid;place-items:center;border-radius:10px;background:#d5b66e;color:#101827}.cc-step p{margin:0;line-height:1.85}.cc-sources a{display:block;color:#e5c77e;margin:10px 0;overflow-wrap:anywhere}.cc-foot{opacity:.7;font-size:.88rem;line-height:1.8}
+@media(max-width:620px){.cc-event{grid-template-columns:1fr;gap:5px}.cc-hero{border-radius:18px}.cc-wrap{padding:16px}}
+</style></head>
+<body class="sp-preview"><main class="cc-wrap">
+<a class="cc-back" href="../index.html">← العودة إلى بوابة المعاينة</a>
+<header class="cc-hero"><span class="cc-kicker">COMPUTER CHESS · ENGINEERING & ANALYSIS</span><h1>عقل المحرّك<br><em>كيف يرى الحاسوب الشطرنج؟</em></h1><p>مرجع تقني يشرح كيف تنتقل الوضعية من رقعة إلى تمثيل رقمي، وكيف يبحث المحرك في شجرة النقلات ويقيّم المواقف، ولماذا لا تكفي أفضلية رقمية وحدها لفهم القرار الشطرنجي. يجمع الأساس الخوارزمي، وتطور المحركات، وأدوات التحليل، ومنهجية استخدام النتائج بوعي.</p><div class="cc-pills"><span>البحث والتقييم</span><span>Alpha–Beta</span><span>الشبكات العصبية</span><span>قواعد النهايات</span><span>منهجية التحليل</span></div></header>
+
+<section class="cc-section"><div class="cc-head"><div><span class="cc-kicker">01 / THE ENGINE PIPELINE</span><h2>من الوضعية إلى النقلة</h2><p>المحرك ليس «حدسًا آليًا»؛ إنه منظومة مراحل مترابطة.</p></div></div>
+<div class="cc-grid">
+<article class="cc-card"><span class="cc-num">STAGE 01</span><h3>تمثيل الوضعية</h3><p>تحويل الرقعة إلى بنية بيانات دقيقة: مواقع القطع، صاحب الدور، حقوق التبييت، مربع الأخذ بالتجاوز، وسياق العدادات اللازمة لتحديد الحالة.</p></article>
+<article class="cc-card"><span class="cc-num">STAGE 02</span><h3>توليد النقلات القانونية</h3><p>توليد النقلات الممكنة وفق القواعد، ثم استبعاد ما يترك ملك اللاعب تحت الكش. سلامة هذه الطبقة شرط لكل ما يليها.</p></article>
+<article class="cc-card"><span class="cc-num">STAGE 03</span><h3>البحث في شجرة النقلات</h3><p>استكشاف تتابعات متبادلة بين الطرفين، مع تقنيات لتقليل الفروع غير الواعدة وإعادة استخدام نتائج وضعيات تكررت عبر مسارات مختلفة.</p></article>
+<article class="cc-card"><span class="cc-num">STAGE 04</span><h3>تقييم الموقف</h3><p>تقدير عناصر مثل المادة، وأمان الملك، ونشاط القطع، وبنية البيادق، والمربعات المهمة. التقييم ليس حكمًا مطلقًا خارج سياق البحث.</p></article>
+<article class="cc-card"><span class="cc-num">STAGE 05</span><h3>اختيار المرشح</h3><p>ترتيب النقلات والبحث الأعمق ثم إخراج أفضل مرشح بحسب النموذج والوقت والموارد المتاحة، مع معلومات عن العمق والتقييم والخط الرئيسي.</p></article>
+<article class="cc-card"><span class="cc-num">STAGE 06</span><h3>عرض النتائج</h3><p>تحويل المخرجات إلى لوحة تحليل: أفضل نقلة، بدائل، تغير التقييم، وخطوط رئيسية. واجهة العرض قد تختصر تفاصيل مهمة من عملية البحث.</p></article>
+</div></section>
+
+<section class="cc-section"><div class="cc-head"><div><span class="cc-kicker">02 / SEARCH & EVALUATION</span><h2>المفاهيم التي تصنع قوة المحرك</h2><p>ابحث عن المصطلح أو صفِّ البطاقات حسب المجال.</p></div></div>
+<div class="cc-controls"><input id="cc-search" type="search" placeholder="ابحث: ألفا بيتا، تقييم، عمق..." aria-label="البحث في مفاهيم المحركات"><button data-filter="all" aria-pressed="true">الكل</button><button data-filter="search" aria-pressed="false">البحث</button><button data-filter="eval" aria-pressed="false">التقييم</button><button data-filter="data" aria-pressed="false">البيانات</button></div>
+<div class="cc-grid" id="cc-concepts">
+<article class="cc-card cc-concept" data-kind="search"><span class="cc-num">SEARCH / 01</span><h3>Minimax</h3><p>إطار لاتخاذ القرار في لعبة تناوبية: يفترض أن كل طرف يختار ما يخدمه، فيبحث اللاعب عن أفضل نتيجة له مع افتراض الرد الأقوى من الخصم.</p></article>
+<article class="cc-card cc-concept" data-kind="search"><span class="cc-num">SEARCH / 02</span><h3>Alpha–Beta Pruning</h3><p>تقنية تستبعد فروعًا ثبت أنها لن تحسن القرار ضمن حدود البحث الحالية. لا تغيّر نتيجة Minimax المثالية عند تطبيقها الصحيح، لكنها تقلل عدد العقد التي يلزم فحصها.</p></article>
+<article class="cc-card cc-concept" data-kind="search"><span class="cc-num">SEARCH / 03</span><h3>Iterative Deepening</h3><p>إجراء البحث على أعماق متزايدة؛ نتائج العمق السابق تساعد على ترتيب النقلات في العمق التالي، كما تمنح المحرك إجابة قابلة للاستخدام عند انتهاء الوقت.</p></article>
+<article class="cc-card cc-concept" data-kind="search"><span class="cc-num">SEARCH / 04</span><h3>Quiescence Search</h3><p>يمد البحث في المواقف التكتيكية غير المستقرة، غالبًا عبر فحص الأخذ والكشات والردود الحاسمة، لتجنب تقييم وضعية قبل انتهاء التبادلات الإجبارية.</p></article>
+<article class="cc-card cc-concept" data-kind="search"><span class="cc-num">SEARCH / 05</span><h3>Transposition Table</h3><p>ذاكرة للنتائج السابقة مرتبطة ببصمة الوضعية. تفيد عندما تصل اللعبة إلى الوضعية نفسها عبر ترتيب نقلات مختلف، وتدعم ترتيب البحث وتجنب الحساب المكرر.</p></article>
+<article class="cc-card cc-concept" data-kind="eval"><span class="cc-num">EVALUATION / 01</span><h3>التقييم الساكن</h3><p>تقدير الوضعية دون مواصلة بحث كامل. قد يجمع عوامل مادية وتموضعية وهيكلية، وتختلف طريقة تمثيلها وأوزانها بين المحركات وإصداراتها.</p></article>
+<article class="cc-card cc-concept" data-kind="eval"><span class="cc-num">EVALUATION / 02</span><h3>التقييم الشبكي العصبي</h3><p>تستخدم بعض المحركات شبكات عصبية لتقدير الوضعيات أو دعم البحث. هذا لا يعني أن كل محرك يعمل بالطريقة نفسها أو أن الشبكة تستبدل كل مكونات البحث.</p></article>
+<article class="cc-card cc-concept" data-kind="eval"><span class="cc-num">EVALUATION / 03</span><h3>التقييم العددي</h3><p>رقم التقييم نسبي إلى منظور أحد اللونين وبحسب اصطلاح المحرك. لا تخلط بين قيمة البيادق التقديرية واحتمال الفوز، ولا تقارن أرقام محركين دون فهم إعداداتهما.</p></article>
+<article class="cc-card cc-concept" data-kind="data"><span class="cc-num">DATA / 01</span><h3>FEN</h3><p>صيغة نصية لوصف وضعية واحدة، وتتضمن توزيع القطع والدور وحقوق التبييت والأخذ بالتجاوز وعدادي نصف النقلة ورقم النقلة.</p></article>
+<article class="cc-card cc-concept" data-kind="data"><span class="cc-num">DATA / 02</span><h3>PGN</h3><p>صيغة شائعة لتبادل سجلات المباريات، تتضمن بيانات تعريفية ونقلات وقد تتضمن تعليقات وتنوعات. جودة البيانات ومصدرها مهمان قبل التحليل.</p></article>
+<article class="cc-card cc-concept" data-kind="data"><span class="cc-num">DATA / 03</span><h3>Tablebases</h3><p>قواعد نهايات محسوبة مسبقًا توفر نتيجة اللعب الأمثل في نطاق محدد من القطع. تختلف التغطية والصيغ، ولا ينبغي تعميمها خارج حدودها.</p></article>
+</div><p id="cc-count" class="cc-foot" aria-live="polite"></p></section>
+
+<section class="cc-section"><div class="cc-head"><div><span class="cc-kicker">03 / ARCHITECTURE SHIFT</span><h2>مدرستان بارزتان في تطور المحركات</h2><p>هذا تبسيط تعليمي؛ الأنظمة الحديثة قد تمزج أكثر من فكرة.</p></div></div>
+<div class="cc-table-wrap"><table class="cc-table"><thead><tr><th>المحور</th><th>بحث تقليدي موجّه</th><th>تعلم عميق / بحث عصبي</th></tr></thead><tbody>
+<tr><td>مصدر المعرفة</td><td>عوامل تقييم وهندسة يضبطها المطورون، مع بيانات وأدوات مساعدة بحسب المحرك.</td><td>شبكة تتعلم تمثيلات وأنماطًا من التدريب، وقد تتعلم باللعب الذاتي.</td></tr>
+<tr><td>البحث</td><td>بحث شجري عالي الكفاءة، مثل Alpha–Beta مع تحسينات ترتيب وتقليص.</td><td>قد يستخدم بحث الشجرة مع توجيه احتمالي/قيمي من الشبكة، مثل MCTS في AlphaZero.</td></tr>
+<tr><td>نقطة القوة</td><td>حساب تكتيكي عميق وكفاءة عالية في استكشاف النقلات.</td><td>تقييم نمطي متعلم وقدرة على اكتشاف توازنات وخطط غير مألوفة.</td></tr>
+<tr><td>تنبيه المقارنة</td><td>الأداء يتأثر بالعتاد والإعدادات والزمن وإصدار البرنامج.</td><td>لا يصح تعميم نتيجة تجربة واحدة على كل المحركات العصبية أو كل الإصدارات.</td></tr>
+</tbody></table></div>
+<div class="cc-callout"><b>مثال تاريخي مهم:</b> قدّم Deep Blue نموذجًا بارزًا للحوسبة المتوازية والعتاد المتخصص والبحث واسع النطاق. أما AlphaZero فأظهر نهجًا مختلفًا يعتمد التعلم المعزز واللعب الذاتي مع بحث موجّه بشبكة عصبية. لا تختزل تاريخ المحركات في ثنائية واحدة؛ فقد تطورت الأنظمة عبر مسارات متداخلة.</div></section>
+
+<section class="cc-section"><div class="cc-head"><div><span class="cc-kicker">04 / MILESTONES</span><h2>محطات في تاريخ الشطرنج الحاسوبي</h2></div></div>
+<div class="cc-timeline">
+<article class="cc-event"><time>1949–1950</time><div><h3>كلود شانون يؤسس إطارًا نظريًا</h3><p>طرح أفكارًا أساسية لبرمجة الشطرنج، منها تقسيم أساليب اللعب وتمثيل البحث والتقييم.</p></div></article>
+<article class="cc-event"><time>1988</time><div><h3>Deep Thought يلفت الأنظار</h3><p>سجل البرنامج إنجازات بارزة ضد لاعبين كبار، ومهّد العمل عليه لتطوير مشروع Deep Blue.</p></div></article>
+<article class="cc-event"><time>1996</time><div><h3>Deep Blue يفوز بمباراة في لقاء 1996</h3><p>فاز في مباراة ضمن التحدي، لكن كاسباروف فاز بالمواجهة الكاملة. تمييز نتيجة مباراة عن نتيجة اللقاء ضروري تاريخيًا.</p></div></article>
+<article class="cc-event"><time>1997</time><div><h3>Deep Blue يفوز بالمواجهة</h3><p>مثّل انتصاره على بطل العالم نقطة تحول رمزية في تاريخ الذكاء الاصطناعي والشطرنج الحاسوبي.</p></div></article>
+<article class="cc-event"><time>2017–2018</time><div><h3>AlphaZero ينشر نتائج الشطرنج</h3><p>عرضت أبحاث DeepMind نظامًا تعلم اللعب الذاتي واستخدم شبكة عصبية مع بحث شجري موجّه.</p></div></article>
+<article class="cc-event"><time>العصر الحديث</time><div><h3>تطور مستمر ومجتمع مفتوح</h3><p>تتقدم المحركات عبر تحسين الخوارزميات والتقييم والعتاد والاختبارات المجتمعية، ولا تمثل لقطة ترتيب واحدة حكمًا دائمًا على القوة.</p></div></article>
+</div></section>
+
+<section class="cc-section"><div class="cc-head"><div><span class="cc-kicker">05 / HUMAN ANALYST WORKFLOW</span><h2>منهجية تحليل مباراة دون أن تصبح تابعًا للمحرك</h2><p>اجعل المحرك أداة اختبار بعد تكوين فهمك الأولي.</p></div></div>
+<div class="cc-card">
+<div class="cc-step"><b>1</b><p><strong>سجّل انطباعك أولًا:</strong> ما الخطة؟ ما التهديد؟ ما أسوأ قطعة؟ وما النقلات المرشحة؟ لا تبدأ بنسخ السطر الأول.</p></div>
+<div class="cc-step"><b>2</b><p><strong>حدّد لحظات القرار:</strong> ركّز على التحولات في طبيعة الموقف، والقرارات التي غيّرت التوازن، لا على كل نقلة بالقدر نفسه.</p></div>
+<div class="cc-step"><b>3</b><p><strong>شغّل التحليل بإعدادات واضحة:</strong> سجّل اسم المحرك وإصداره والوقت أو العمق والعتاد إن كانت المقارنة مهمة.</p></div>
+<div class="cc-step"><b>4</b><p><strong>افهم الفكرة قبل حفظ النقلة:</strong> افحص الخط الرئيسي والبدائل والردود الدفاعية، واسأل لماذا تفشل الخطة الطبيعية.</p></div>
+<div class="cc-step"><b>5</b><p><strong>اختبر التقييم:</strong> أعد تشغيل التحليل من وضعية مستقرة، وراقب ثبات أفضل نقلة وتغير التقييم مع زيادة الموارد.</p></div>
+<div class="cc-step"><b>6</b><p><strong>حوّل النتيجة إلى درس:</strong> صنّف السبب: تكتيك، حساب، استراتيجية، إدارة وقت، أو معرفة افتتاحية. اكتب قاعدة عملية ومثالًا مضادًا.</p></div>
+</div></section>
+
+<section class="cc-section"><div class="cc-head"><div><span class="cc-kicker">06 / LIMITS & RESPONSIBLE USE</span><h2>ما الذي لا يخبرك به المحرك وحده؟</h2></div></div>
+<div class="cc-grid">
+<article class="cc-card"><h3>الرقم ليس شرحًا</h3><p>التقييم لا يشرح تلقائيًا الخطة البشرية أو سبب صعوبة الدفاع عمليًا.</p></article>
+<article class="cc-card"><h3>العمق ليس ضمانًا مطلقًا</h3><p>قد تتغير النتيجة مع الوقت والعتاد وترتيب النقلات وإعدادات البحث.</p></article>
+<article class="cc-card"><h3>البيانات قد تكون خاطئة</h3><p>وضعية FEN ناقصة أو PGN غير دقيق قد ينتج تحليلًا صحيحًا لمدخل خاطئ.</p></article>
+<article class="cc-card"><h3>المحركات تختلف</h3><p>اختلاف التقييم لا يعني بالضرورة وجود خطأ؛ افحص المنهج والإصدار والموارد.</p></article>
+<article class="cc-card"><h3>النهايات لها نطاق</h3><p>قواعد النهايات لا تغطي كل وضعية، ويجب التحقق من عدد القطع والصيغة المستخدمة.</p></article>
+<article class="cc-card"><h3>التعلم يحتاج تفسيرًا</h3><p>أفضل مراجعة هي التي تحوّل اكتشاف المحرك إلى مفهوم يمكن تذكره وتطبيقه.</p></article>
+</div></section>
+
+<section class="cc-section cc-sources"><div class="cc-head"><div><span class="cc-kicker">07 / READING & SOURCES</span><h2>مراجع للقراءة المتعمقة</h2><p>روابط بحثية ومؤسسية لدعم المفاهيم والتسلسل التاريخي.</p></div></div>
+<a href="https://archive.computerhistory.org/projects/chess/related_materials/text/5-3%20and%205-4.Deep_blue_computer_chess_and_massively_parallel_systems/5-3%20and%205-4.Deep_blue_computer_chess_and_massively_parallel_systems.062303041.pdf" target="_blank" rel="noopener noreferrer">Computer History Museum Archive — Deep Blue: Computer Chess and Massively Parallel Systems</a>
+<a href="https://s3data.computerhistory.org/chess/deep-blue-system-overview.hsu-campbell-hoane.1995.acm.062303042.pdf" target="_blank" rel="noopener noreferrer">Feng-hsiung Hsu وآخرون — Deep Blue System Overview (1995)</a>
+<a href="https://storage.googleapis.com/deepmind-media/DeepMind.com/Blog/alphazero-shedding-new-light-on-chess-shogi-and-go/alphazero_preprint.pdf" target="_blank" rel="noopener noreferrer">Silver وآخرون — A general reinforcement learning algorithm that masters chess, shogi, and Go through self-play (AlphaZero)</a>
+<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9704706/" target="_blank" rel="noopener noreferrer">Acquisition of chess knowledge in AlphaZero — دراسة علمية منشورة</a>
+<a href="https://stockfishchess.org/" target="_blank" rel="noopener noreferrer">Stockfish — الموقع الرسمي للمحرك مفتوح المصدر</a>
+</section>
+<p class="cc-foot">ملاحظة تحريرية: هذا مرجع تعليمي، وليس مواصفة تنفيذية لمحرك بعينه. تختلف التفاصيل الداخلية باختلاف المشروع والإصدار والإعدادات. أُعدّ المحتوى للمعاينة المستقلة SHAT-PRV-001.</p>
+</main>
+<script>
+(()=>{'use strict';const cards=[...document.querySelectorAll('.cc-concept')],q=document.getElementById('cc-search'),buttons=[...document.querySelectorAll('[data-filter]')],count=document.getElementById('cc-count');let filter='all';function update(){const term=q.value.trim().toLocaleLowerCase();let n=0;cards.forEach(c=>{const ok=(filter==='all'||c.dataset.kind===filter)&&c.textContent.toLocaleLowerCase().includes(term);c.hidden=!ok;if(ok)n++});count.textContent='المفاهيم الظاهرة: '+n+' من '+cards.length;}q.addEventListener('input',update);buttons.forEach(b=>b.addEventListener('click',()=>{filter=b.dataset.filter;buttons.forEach(x=>x.setAttribute('aria-pressed',String(x===b)));update()}));update()})();
+</script></body></html>
