@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><meta name="preview-id" content="SHAT-PRV-001">
+<title>مختبر التحليل الرجعي | معاينة موسوعة الشطرنج</title>
+<style>
+:root{color-scheme:dark;--bg:#080e1b;--panel:#111d30;--line:#2b3d58;--gold:#d9b96f;--ink:#eef3fb;--muted:#aebbd0;--blue:#8bb8e8}*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 85% 0,#18304b 0,transparent 34%),var(--bg);color:var(--ink);font:16px/1.8 system-ui,"Segoe UI",sans-serif}.wrap{width:min(1120px,92%);margin:auto;padding:24px 0 60px}.top{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}.top a,.link{color:var(--gold);text-decoration:none}.hero{margin:22px 0;padding:clamp(22px,4vw,42px);border:1px solid #9a804b;border-radius:24px;background:linear-gradient(125deg,#182d49,#101a2c 70%)}.eyebrow{color:var(--gold);font-size:.8rem;letter-spacing:.12em}.hero h1{font-size:clamp(2rem,5vw,3.2rem);line-height:1.25;margin:.35em 0}.hero p{max-width:850px;color:#c6d2e3}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:20px;min-width:0}.panel h2{font-size:1.2rem;margin:0 0 12px;color:#f1d48c}.wide{grid-column:1/-1}.field{display:grid;gap:5px;margin:10px 0}.field label{color:#d5deeb;font-size:.92rem}.field input,.field textarea,.field select{width:100%;border:1px solid #40516b;background:#0b1525;color:var(--ink);border-radius:10px;padding:11px 12px;font:inherit;min-width:0}.field textarea{min-height:95px;resize:vertical}.actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:14px}button{border:1px solid #536781;background:#1a2b44;color:var(--ink);border-radius:10px;padding:10px 15px;font:inherit;cursor:pointer}button.primary{background:var(--gold);color:#111827;border-color:var(--gold);font-weight:700}button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(--blue);outline-offset:2px}.check{display:flex;gap:10px;align-items:flex-start;padding:7px 0;border-bottom:1px solid #29384d}.check input{margin-top:8px;accent-color:var(--gold)}.muted{color:var(--muted);font-size:.9rem}.status{color:var(--gold);min-height:1.6em}.meter{height:9px;background:#25364d;border-radius:9px;overflow:hidden}.meter span{display:block;height:100%;width:0;background:linear-gradient(90deg,#719cc8,var(--gold));transition:width .2s}.note{border-right:3px solid var(--gold);padding:10px 14px;background:#0c1728;border-radius:8px;color:#d5deeb}.footer{margin-top:20px;color:var(--muted);font-size:.86rem}@media(max-width:700px){.grid{grid-template-columns:1fr}.wide{grid-column:auto}.wrap{width:min(100% - 28px,1120px)}.panel{padding:16px}}
+</style></head>
+<body><main class="wrap">
+<div class="top"><a href="./index.html">← العودة إلى بوابة المعاينة</a><span class="muted">SHAT-PRV-001 · مختبر معرفي متخصص</span></div>
+<header class="hero"><span class="eyebrow">RETROGRADE ANALYSIS WORKBENCH</span><h1>مختبر التحليل الرجعي</h1><p>اقرأ الوضعية من الحاضر إلى الماضي: ما النقلة الأخيرة الممكنة؟ ما الحقوق التي ما زالت قائمة؟ وهل تسمح آثار الوضعية بتاريخ قانوني متسق؟ هذا مسار متخصص في منطق الوصول إلى الوضعية، وليس محلل نقلات أو محركًا يثبت قانونية FEN تلقائيًا.</p></header>
+<div class="grid">
+<section class="panel"><h2>بطاقة المسألة</h2>
+<div class="field"><label for="title">عنوان المسألة أو مرجعها</label><input id="title" placeholder="مثال: من لعب النقلة الأخيرة؟"></div>
+<div class="field"><label for="fen">الوضعية الحالية (FEN إن توفرت)</label><input id="fen" dir="ltr" placeholder="ضع FEN كما هو، دون تعديل"></div>
+<div class="field"><label for="source">المصدر / رابط المسألة / المؤلف</label><input id="source" placeholder="مرجع موثوق أو رابط المصدر"></div>
+<div class="field"><label for="task">المطلوب إثباته</label><textarea id="task" placeholder="مثال: تحديد آخر نقلة ممكنة، أو التحقق من حق التبييت، أو تفسير حالة الأخذ بالتجاوز."></textarea></div>
+</section>
+<section class="panel"><h2>قرائن الوضعية</h2><p class="muted">سجّل الوقائع الظاهرة قبل بناء أي استنتاج.</p>
+<div class="field"><label for="checks">الكشوف والقطع المهددة</label><textarea id="checks" placeholder="من في كش؟ وهل يمكن أن يكون الوضع قد نشأ بعد نقلة قانونية؟"></textarea></div>
+<div class="field"><label for="pawns">آثار البيادق والترقيات</label><textarea id="pawns" placeholder="مواضع البيادق، أعمدة مغلقة، قطع مفقودة، ترقيات محتملة..."></textarea></div>
+<div class="field"><label for="rights">حقوق التبييت والأخذ بالتجاوز</label><textarea id="rights" placeholder="ما الذي يثبته سجل النقلات؟ وما الذي لا يمكن استنتاجه من FEN وحده؟"></textarea></div>
+</section>
+<section class="panel"><h2>فرضيات النقلة الأخيرة</h2>
+<div class="field"><label for="candidate">المرشح الأول للنقلة الأخيرة</label><textarea id="candidate" placeholder="القطعة، المربع الأصلي والنهائي، ولماذا تبدو ممكنة."></textarea></div>
+<div class="field"><label for="alternatives">بدائل أخرى</label><textarea id="alternatives" placeholder="اكتب كل بديل مستقلًا مع شروطه."></textarea></div>
+<div class="field"><label for="constraints">قيود تمنع بعض الاحتمالات</label><textarea id="constraints" placeholder="مثل: لا يجوز أن يكون الملك قد بقي في كش، أو أن تكون نقلة بيدق عكس اتجاهه."></textarea></div>
+</section>
+<section class="panel"><h2>اختبار الاتساق المنطقي</h2>
+<div class="field"><label for="proof">سلسلة الاستدلال</label><textarea id="proof" placeholder="1) حقيقة ثابتة. 2) ما تفرضه على النقلة السابقة. 3) استبعاد البدائل. 4) النتيجة."></textarea></div>
+<div class="field"><label for="contradiction">التناقض الذي تم كشفه أو حله</label><textarea id="contradiction" placeholder="ما الفرضية التي تؤدي إلى وضعية مستحيلة؟"></textarea></div>
+<div class="field"><label for="conclusion">النتيجة الحالية</label><select id="conclusion"><option>لم تُحسم بعد</option><option>وجدت نقلة أخيرة مرشحة</option><option>استُبعدت فرضية محددة</option><option>ثبت تناقض في المعطيات</option><option>يلزم تحقق خارجي متخصص</option></select></div>
+<div class="field"><label for="confidence">درجة الثقة وسببها</label><textarea id="confidence" placeholder="لا ترفع الثقة إلا مع استبعاد البدائل والتحقق من القواعد."></textarea></div>
+</section>
+<section class="panel wide"><h2>قائمة فحص قبل اعتماد الحل</h2><div id="checks-list">
+<label class="check"><input type="checkbox"> تحققت من صياغة FEN ومصدرها دون افتراض أنها قانونية.</label>
+<label class="check"><input type="checkbox"> راجعت سلامة الملكين وحالة الكش في الوضعية الحالية.</label>
+<label class="check"><input type="checkbox"> اختبرت اتجاهات حركة البيادق وإمكانات الترقيات.</label>
+<label class="check"><input type="checkbox"> فصلت بين الحقوق التي تظهر في FEN والحقوق التي تحتاج سجل نقلات.</label>
+<label class="check"><input type="checkbox"> اختبرت كل مرشح للنقلة الأخيرة ضد القيود المعروفة.</label>
+<label class="check"><input type="checkbox"> وثقت المصدر والافتراضات وحدود النتيجة.</label>
+</div><p class="muted" id="progress">اكتمال الفحص: 0 من 6</p><div class="meter"><span id="bar"></span></div>
+<div class="actions"><button class="primary" id="save">حفظ ملف المسألة محليًا</button><button id="export">تصدير ملف JSON</button><button id="clear">مسح النموذج</button></div><p class="status" id="status" role="status" aria-live="polite"></p></section>
+<section class="panel wide"><h2>مفاتيح منهجية سريعة</h2>
+<div class="note"><b>FEN ليس سجلًا تاريخيًا كاملًا:</b> يصف الوضعية وبيانات منها اللاعب الذي عليه الدور وحقوق التبييت ومربع الأخذ بالتجاوز ونصف النقلة ورقم النقلة؛ لكنه لا يروي وحده كيف وصلت القطع إلى هذه الحالة.</div>
+<ul><li><b>التبييت:</b> وجود الملك والقلعة في موضعي البداية لا يثبت بقاء حق التبييت؛ فقد يكون أحدهما تحرك ثم عاد.</li><li><b>الأخذ بالتجاوز:</b> يعتمد على النقلة السابقة مباشرة، لذلك لا يكفي وجود بيدق مجاور وحده.</li><li><b>الكش:</b> لا يمكن أن تكون النقلة القانونية قد تركت ملك اللاعب الذي نقل في كش.</li><li><b>القطع المفقودة:</b> قارنها بعدد البيادق التي وصلت إلى صف الترقية قبل افتراض أسر غير ممكن.</li><li><b>البرهان:</b> النتيجة القوية تستبعد البدائل، ولا تكتفي بعرض قصة تبدو معقولة.</li></ul>
+</section>
+</div>
+<p class="footer">الخصوصية: لا تُحفظ البيانات إلا عند الضغط على زر الحفظ، وتبقى في تخزين المتصفح المحلي. التصدير ينشئ ملف JSON على جهازك. الأداة دفتر استدلال تعليمي ولا تنفذ تحققًا آليًا من قانونية الوضعيات أو النقلات.</p>
+</main>
+<script>
+(()=>{"use strict";
+const ids=["title","fen","source","task","checks","pawns","rights","candidate","alternatives","constraints","proof","contradiction","conclusion","confidence"],checks=[...document.querySelectorAll("#checks-list input")],status=document.getElementById("status"),key="shat-prv-retrograde-lab-v1";
+function data(){return {schema:"shatranj-retrograde-case-v1",updatedAt:new Date().toISOString(),fields:Object.fromEntries(ids.map(id=>[id,document.getElementById(id).value])),checks:checks.map(x=>x.checked)}}
+function apply(d){if(!d||!d.fields)return;ids.forEach(id=>{if(typeof d.fields[id]==="string")document.getElementById(id).value=d.fields[id]});checks.forEach((x,i)=>x.checked=!!d.checks?.[i]);paint()}
+function paint(){const n=checks.filter(x=>x.checked).length;document.getElementById("progress").textContent="اكتمال الفحص: "+n+" من "+checks.length;document.getElementById("bar").style.width=(n/checks.length*100)+"%"}
+checks.forEach(x=>x.addEventListener("change",paint));
+document.getElementById("save").addEventListener("click",()=>{try{localStorage.setItem(key,JSON.stringify(data()));status.textContent="حُفظ ملف المسألة محليًا على هذا الجهاز."}catch(e){status.textContent="تعذر الحفظ المحلي في هذا المتصفح."}});
+document.getElementById("export").addEventListener("click",()=>{const blob=new Blob([JSON.stringify(data(),null,2)],{type:"application/json"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="chess-retrograde-case.json";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);status.textContent="تم تجهيز ملف JSON للتصدير."});
+document.getElementById("clear").addEventListener("click",()=>{ids.forEach(id=>document.getElementById(id).value="");checks.forEach(x=>x.checked=false);try{localStorage.removeItem(key)}catch(e){}paint();status.textContent="تم مسح النموذج والنسخة المحلية."});
+try{const raw=localStorage.getItem(key);if(raw)apply(JSON.parse(raw))}catch(e){status.textContent="تعذر استعادة الحفظ المحلي السابق."}paint();
+})();
+</script></body></html>

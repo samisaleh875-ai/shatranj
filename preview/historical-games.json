@@ -1,0 +1,78 @@
+{
+  "schema": "shatranj-historical-games-v1",
+  "edition": "SHAT-PRV-001",
+  "notice": "مجموعة انتقائية تعليمية. النقلات مأخوذة من سجلات مباريات منشورة ومربوطة بمصادرها؛ الشروح وأسئلة الدراسة عربية أصلية. قد تختلف شروط إعادة استخدام سجلات المباريات من مصدر إلى آخر، لذا يظهر ترخيص كل مصدر عند توفره. راجع PGN في المختبر قبل اعتماد أي سجل.",
+  "games": [
+    {
+      "id": "ny1924-tartakower-marshall",
+      "white": "Savielly Tartakower",
+      "black": "Frank James Marshall",
+      "whiteAr": "سافيلي تارتاكوير",
+      "blackAr": "فرانك مارشال",
+      "event": "New York International Masters",
+      "site": "New York",
+      "date": "1924.04.05",
+      "round": "14",
+      "result": "1-0",
+      "title": "تارتاكوير × مارشال — هجوم وقرار استراتيجي",
+      "theme": "الهجوم واللعب الموضعي",
+      "summary": "تُظهر المباراة كيف يمكن لبناء وضعية نشطة وتنسيق القطع أن يتحولا إلى ضغط هجومي متواصل. يصف سجل الجولة المباراة بأنها فوز لتارتاكوير بأسلوب افتتاحي حديث ولعب موضعي دقيق.",
+      "studyQuestions": [
+        "ما التغيير الذي أحدثه فتح المركز في نشاط القطع؟",
+        "كيف تغيّر دور القطع الثقيلة مع تقدم المباراة؟",
+        "ما العلامات التي تدل على انتقال الأفضلية الموضعية إلى هجوم مباشر؟"
+      ],
+      "source": "https://en.chessbase.com/post/new-york-1924-round-14-capablanca-wins-against-dr-lasker",
+      "sourceLabel": "ChessBase — New York 1924, Round 14",
+      "pgn": "[Event \"New York International Masters\"]\n[Site \"New York\"]\n[Date \"1924.04.05\"]\n[Round \"14\"]\n[White \"Savielly Tartakower\"]\n[Black \"Frank James Marshall\"]\n[Result \"1-0\"]\n\n1. Nf3 Nf6 2. c4 g6 3. b3 Bg7 4. Bb2 O-O 5. g3 c5 6. Bg2 Nc6 7. O-O e6 8. d4 cxd4 9. Nxd4 d5 10. cxd5 exd5 11. Nd2 Re8 12. N2f3 Bg4 13. Nxc6 bxc6 14. Ne5 Bd7 15. Nxd7 Nxd7 16. Bxg7 Kxg7 17. Rc1 Qf6 18. e3 Rad8 19. Rc2 Re6 20. Qd2 Rd6 21. Rd1 Ne5 22. Qd4 R8d7 23. Rdc1 Kg8 24. f4 Ng4 25. Qxf6 Rxf6 26. Bh3 h5 27. Rxc6 Rxc6 28. Rxc6 d4 29. Bxg4 hxg4 30. Kf2 dxe3+ 31. Kxe3 Re7+ 32. Kd3 Rd7+ 33. Kc2 Kg7 34. b4 Re7 35. Kb3 Re2 36. Rc2 Re3+ 37. Kc4 Ra3 38. b5 Ra4+ 39. Kb3 Re4 40. Rc7 Re3+ 41. Kb4 Re4+ 42. Kb3 Re3 43. Rc3 Re1 44. Rc2 Kf6 45. Kb4 Ke6 46. Ka5 Re4 47. a4 Kd7 48. Rc6 Kd8 49. Rf6 Ke8 50. Rd6 Re2 51. Ka6 Rxh2 52. Kxa7 Ra2 53. Rd4 Ra3 54. b6 Rxg3 55. b7 Rb3 56. b8=Q+ Rxb8 57. Kxb8 f5 58. a5 g5 59. a6 g3 60. a7 gxf4 61. a8=Q 1-0"
+    },
+    {
+      "id": "ny1924-lasker-alekhine",
+      "white": "Emanuel Lasker",
+      "black": "Alexander Alekhine",
+      "whiteAr": "إيمانويل لاسكر",
+      "blackAr": "ألكسندر أليخين",
+      "event": "New York International Masters",
+      "site": "New York",
+      "date": "1924.04.11",
+      "round": "18",
+      "result": "1/2-1/2",
+      "title": "لاسكر × أليخين — توازن استراتيجي",
+      "theme": "البنية والتنسيق",
+      "summary": "تعادل في الجولة 18 من بطولة نيويورك 1924. يتيح السجل دراسة تطور البنية، وتنسيق القطع، وكيفية الوصول إلى نهاية متوازنة بعد تبادل الوزيرين.",
+      "studyQuestions": [
+        "ما أثر تبادل الوزيرين في طبيعة الموقف؟",
+        "كيف ساهمت بنية البيادق في تحديد خطة الطرفين؟",
+        "ما الذي يجعل نهاية القطع الخفيفة والرخ متوازنة؟"
+      ],
+      "source": "https://en.chessbase.com/newsroom/post/new-york-1924-round-18-capablanca-defends-marshall-attacks",
+      "sourceLabel": "ChessBase — New York 1924, Round 18",
+      "pgn": "[Event \"New York International Masters\"]\n[Site \"New York\"]\n[Date \"1924.04.11\"]\n[Round \"18\"]\n[White \"Emanuel Lasker\"]\n[Black \"Alexander Alekhine\"]\n[Result \"1/2-1/2\"]\n\n1. Nf3 Nf6 2. d4 g6 3. Bf4 c5 4. c3 b6 5. Nbd2 cxd4 6. cxd4 Bb7 7. e3 Bg7 8. Bd3 O-O 9. O-O Nc6 10. h3 d6 11. Qe2 a6 12. Rfd1 Qb8 13. Bh2 Qa7 14. a3 Rac8 15. Rac1 b5 16. b4 Nd7 17. Nb3 Nb6 18. Rc2 Na4 19. Rdc1 Qa8 20. h4 Na7 21. h5 Be4 22. Ne1 Bxd3 23. Nxd3 Rxc2 24. Rxc2 Rc8 25. hxg6 hxg6 26. Na5 Nb6 27. Ne1 Qe4 28. Bg3 Rxc2 29. Qxc2 Qxc2 30. Nxc2 Kf8 1/2-1/2"
+    },
+    {
+      "id": "hav1921-capablanca-lasker-g5",
+      "white": "José Raúl Capablanca",
+      "black": "Emanuel Lasker",
+      "whiteAr": "خوسيه راؤول كابابلانكا",
+      "blackAr": "إيمانويل لاسكر",
+      "event": "World Chess Championship Match",
+      "site": "Havana",
+      "date": "1921",
+      "round": "5",
+      "result": "1-0",
+      "title": "كابابلانكا × لاسكر — المباراة الخامسة من لقاء بطولة العالم 1921",
+      "theme": "تنسيق القطع والهجوم على الملك",
+      "summary": "مباراة حاسمة في بداية اللقاء؛ انتقل فيها الصراع من افتتاح جامبيت الوزير المرفوض إلى هجوم مباشر على الملك. تُظهر النهاية أهمية استمرار الضغط وضرورة إعادة تقييم الموقف بعد كل نقلة، لا الاكتفاء بالتفوق المادي.",
+      "studyQuestions": [
+        "ما أثر نقلات الوزير المبكرة في توازن التطوير؟",
+        "كيف تغيّر دور الرخين بعد فتح خطوط الملك؟",
+        "لماذا كانت نقلة الملك الأخيرة في المباراة حاسمة؟",
+        "أين كان على الأسود البحث عن دفاع أدق قبل الوصول إلى الوضعية الأخيرة؟"
+      ],
+      "source": "https://mansubat.com/games/1921-capablanca-lasker-worldchamp1921-r5",
+      "sourceLabel": "Mansubat — Capablanca vs Lasker, Havana 1921, Game 5",
+      "sourceLicense": "CC BY-SA 4.0 — تُنسب بيانات المباراة إلى المصدر، وأي إعادة توزيع لمحتوى الصفحة تخضع لشروط الترخيص المذكورة لدى المصدر.",
+      "pgn": "[Event \"World Chess Championship Match\"]\n[Site \"Havana\"]\n[Date \"1921.??.??\"]\n[Round \"5\"]\n[White \"Jose Raul Capablanca\"]\n[Black \"Emanuel Lasker\"]\n[Result \"1-0\"]\n[Opening \"Queen's Gambit Declined: Orthodox Defense\"]\n\n1. d4 d5 2. Nf3 Nf6 3. c4 e6 4. Bg5 Nbd7 5. e3 Be7 6. Nc3 O-O 7. Rc1 b6 8. cxd5 exd5 9. Qa4 c5 10. Qc6 Rb8 11. Nxd5 Bb7 12. Nxe7+ Qxe7 13. Qa4 Rbc8 14. Qa3 Qe6 15. Bxf6 Qxf6 16. Ba6 Bxf3 17. Bxc8 Rxc8 18. gxf3 Qxf3 19. Rg1 Re8 20. Qd3 g6 21. Kf1 Re4 22. Qd1 Qh3+ 23. Rg2 Nf6 24. Kg1 cxd4 25. Rc4 dxe3 26. Rxe4 Nxe4 27. Qd8+ Kg7 28. Qd4+ Nf6 29. fxe3 Qe6 30. Rf2 g5 31. h4 gxh4 32. Qxh4 Ng4 33. Qg5+ Kf8 34. Rf5 h5 35. Qd8+ Kg7 36. Qg5+ Kf8 37. Qd8+ Kg7 38. Qg5+ Kf8 39. b3 Qd6 40. Qf4 Qd1+ 41. Qf1 Qd2 42. Rxh5 Nxe3 43. Qf3 Qd4 44. Qa8+ Ke7 45. Qb7+ Kf8 46. Qb8+ 1-0"
+    }
+  ]
+}

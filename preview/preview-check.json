@@ -1,0 +1,212 @@
+{
+  "checked_at": "2026-12-30",
+  "branch": "preview/encyclopedia-complete",
+  "scope": "Static repository-source audit plus targeted source corrections and regression assertions; browser execution, responsive rendering, accessibility tree inspection, print preview, and live deployment were not performed.",
+  "preview_pages": 17,
+  "local_html_asset_references": {
+    "checked": "all 239 local href/src references in 17 preview HTML pages",
+    "broken": 0
+  },
+  "internal_anchors": {
+    "checked": "all local fragment references across the 17 preview HTML pages",
+    "broken": 0
+  },
+  "duplicate_html_ids": 0,
+  "catalog": {
+    "html_path_references_checked": 553,
+    "missing_paths": 0,
+    "book_studio_included": true,
+    "search_catalog_navigation_fixed": true,
+    "endgame_lab_included": true
+  },
+  "book_studio": {
+    "files": [
+      "preview/book-studio.html",
+      "preview/book-studio.css",
+      "preview/book-studio.js"
+    ],
+    "search_index_items": 543,
+    "rich_content_records": 84,
+    "duplicate_ids": 0,
+    "missing_js_element_ids": 0,
+    "features": [
+      "source-page extraction with rich-content fallback",
+      "chapter editor and reordering",
+      "Markdown content formatting",
+      "FEN diagram insertion",
+      "local draft storage",
+      "JSON project import/export",
+      "cover and contents page",
+      "print-to-PDF with page numbering and source path attribution",
+      "single PGN game import into current chapter",
+      "bulk import of every valid PGN game as separate chapters"
+    ],
+    "limits": [
+      "browser print dialog rather than a dedicated PDF engine",
+      "one FEN diagram per chapter",
+      "source extraction depends on same-origin fetch",
+      "browser QA not performed",
+      "single-PGN import action imports the first game; bulk import action imports every valid game as separate chapters"
+    ],
+    "import_validation": {
+      "file_size_limit": "5 MiB",
+      "chapter_limit": 200,
+      "chapter_title_limit_characters": 240,
+      "chapter_body_limit_characters": 200000,
+      "source_path_limit_characters": 500,
+      "fen_limit_characters": 120,
+      "metadata_field_limit_characters": 1000,
+      "behavior": "Validate the complete project before changing metadata or chapters; reject malformed or oversized projects without replacing the existing draft. Local draft restoration also filters chapters through the same validation.",
+      "runtime_checks": {
+        "valid chapter without FEN": "passed",
+        "valid chapter with valid FEN": "passed",
+        "invalid FEN rejected": "passed",
+        "blank title rejected": "passed",
+        "body exceeding 200000 characters rejected": "passed",
+        "syntax validation": "book-studio.js compiled successfully",
+        "browser import workflow": "not executed; requires browser File API and UI"
+      }
+    },
+    "fen_validation": {
+      "strict_checks": [
+        "exactly one king per side",
+        "castling rights require the matching king and rook on their home squares",
+        "en-passant target rank must match side to move",
+        "en-passant target square must be empty and the just-moved pawn must be present",
+        "non-negative halfmove and positive fullmove counters"
+      ],
+      "runtime_checks": {
+        "standard initial position": "passed",
+        "valid en-passant position": "passed",
+        "missing king rejected": "passed",
+        "castling right without rook rejected": "passed",
+        "wrong en-passant rank rejected": "passed",
+        "en-passant without moved pawn rejected": "passed",
+        "negative halfmove rejected": "passed",
+        "invalid board width rejected": "passed"
+      }
+    }
+  },
+  "stability_fixes": [
+    "achievement weekly challenge undefined variable",
+    "opening trainer null parent at root",
+    "tournament format changes after rounds exist",
+    "knockout draw handling",
+    "tournament localStorage exception handling",
+    "strict FEN parsing and Chess960 castling overlap restoration",
+    "board-lab explicit promotion choice",
+    "PGN SAN capture marker validation",
+    "Stockfish UCI info parsing in PGN study (word-boundary, depth, score, PV, and bestmove whitespace patterns)",
+    "Player dashboard backup date validation regex",
+    "PGN batch report duplicate block-scoped const declaration (worst move list) corrected; previously prevented the entire PGN study script from parsing",
+    "Swiss pairing now searches for low-rematch pairings across eligible bye candidates and avoids a repeated bye while an un-rested player is available.",
+    "Book Studio project import now applies size/schema/content limits and validates all chapters atomically before replacing the current draft.",
+    "Live Arena return-to-live now keeps the pause control label synchronized and explicitly tells the player when the timed game remains paused after reviewing earlier moves.",
+    "Site gate now captures same-origin HTTP 4xx/5xx responses and failed same-origin requests in each viewport report, promoting them to explicit failures with URLs.",
+    "Book Studio FEN diagram validation now checks king counts, castling-piece consistency, en-passant rank/occupancy/pawn consistency, and move counters before accepting imported or edited chapter diagrams.",
+    "PGN SAN parser now rejects invalid pawn disambiguation: quiet pawn moves cannot include an origin file/rank, pawn captures must include the origin file, and pawn SAN cannot include an origin rank.",
+    "Tournament roster is now locked against adding new players after the first round is created; existing player details remain editable, while roster expansion requires a new tournament to avoid incomplete pairings and standings.",
+    "Added an interactive endgame training lab with three curated exercises (promotion, passed-pawn support, and king activity), legal-move highlighting, move application through the chess rules engine, hints, solution reveal, reset, board flip, FEN loading/copy, and local solved-exercise tracking."
+  ],
+  "isolation": {
+    "main_modified": false,
+    "live_site_modified": false,
+    "pages_settings_modified": false,
+    "dns_modified": false,
+    "workflows_modified": false,
+    "preview_published": false
+  },
+  "pgn_study": {
+    "multiple_games_supported": true,
+    "game_selector_present": true,
+    "missing_static_element_ids": 0,
+    "duplicate_ids": 0,
+    "stockfish_output_parsing": "Corrected regular expressions for depth, score, principal variation, and bestmove tokenization."
+  },
+  "engine_hardening": {
+    "parse_fen": "Strict six-field validation; eight ranks of eight files; valid piece symbols; exactly one king per side; active color; castling field; en-passant rank; non-negative halfmove and positive fullmove counters.",
+    "chess960_castling": "Legal-move simulation clears both castling origins before placing destinations, covering rook-stays and rook-lands-on-king-origin cases.",
+    "board_lab_promotion": "Promotion choice exposes queen, rook, bishop, and knight instead of silently selecting the first generated move.",
+    "pgn_san": "Capture marker x must agree with whether the destination is occupied or the move is en passant.",
+    "test_files": [
+      "scripts/test-chess-engine.mjs",
+      "scripts/test-pgnlib.mjs"
+    ],
+    "runtime_tests": "Embedded JavaScript runtime checks passed for initial legal move count and perft depth 3 (8,902), strict FEN cases, Chess960 overlap cases, SAN capture markers, repetition-key en-passant normalization, threefold/fivefold detection, and independent 50/75-move threshold positions. Standalone Node test files were not executed as Node scripts."
+  },
+  "pgn_rules": {
+    "repetition_identity": "The en-passant target is included in a position key only when a legal en-passant capture exists, preventing false repetition mismatches.",
+    "draw_thresholds": "PGNLib.status reports fifty (100 halfmoves), seventyFive (150 halfmoves), threefold, and fivefold repetition flags.",
+    "test_coverage": [
+      "uncapturable en-passant target ignored in repetition key",
+      "legal en-passant target retained in repetition key",
+      "threefold and fivefold repetition detection",
+      "threefold detected at third occurrence without premature fivefold flag",
+      "50-move and 75-move thresholds tested against independent positions with 100 and 150 halfmoves, respectively",
+      "reject quiet pawn SAN with an origin-file prefix",
+      "reject pawn captures without an origin file",
+      "reject pawn captures containing an origin rank"
+    ],
+    "runtime_verification": "Passed in the embedded JavaScript runtime after the regression fixture correction; standalone Node script remains unexecuted. Additional embedded-runtime checks passed for valid pawn moves/captures and three invalid pawn-SAN forms."
+  },
+  "player_dashboard_backup": "Corrected ISO date validation so valid YYYY-MM-DD session dates are accepted during backup import.",
+  "preview_javascript_syntax": {
+    "files_checked": 18,
+    "passed": 18,
+    "failed": 0,
+    "method": "All 18 JavaScript files under preview/ compiled successfully with the JavaScript Function constructor; syntax validation only, not browser execution."
+  },
+  "swiss_pairing": {
+    "strategy": "Bounded backtracking (120,000 nodes) minimizes repeat opponents, prioritizes players without a prior bye, and permits a repeated bye only when no eligible alternative is found.",
+    "test_file": "scripts/test-swiss-pairing.mjs",
+    "browser_test": "Not performed"
+  },
+  "site_gate": {
+    "http_validation": "Captures same-origin response status >=400 and same-origin request failures per tested viewport; external-origin failures remain console warnings and are not counted as site-local HTTP failures.",
+    "browser_execution": "Not run in this environment; the gate requires /usr/bin/google-chrome and a Node runtime with WebSocket support."
+  },
+  "test_execution": {
+    "swiss_pairing_regression": "Passed in embedded JavaScript runtime after removing only the console.log statement; all pairing assertions executed.",
+    "site_gate_syntax": "Passed compile-only validation after stripping the Node shebang and import declarations; site-gate browser runtime was not executed.",
+    "standalone_node_suites": "Chess engine and PGN standalone test scripts contain ES module imports and were not executed as Node scripts in this environment."
+  },
+  "tournament_roster": {
+    "after_rounds_created": "new players rejected with an explanatory message",
+    "existing_player_edits": "allowed",
+    "browser_interaction_test": "not performed"
+  },
+  "endgame_lab": {
+    "files": [
+      "preview/endgame-lab.html",
+      "preview/endgame-lab.css",
+      "preview/endgame-lab.js"
+    ],
+    "exercises": 3,
+    "features": [
+      "legal move selection and execution using engine.js",
+      "legal destination highlighting",
+      "exercise-specific first-move feedback",
+      "hints and solution reveal",
+      "reset and board orientation flip",
+      "custom FEN loading and copying",
+      "local solved-exercise progress",
+      "responsive board layout and accessible square buttons",
+      "live FEN field updates after each move, allowing the resulting position to be copied or reused"
+    ],
+    "runtime_checks": {
+      "promotion FEN and a7a8q solution": "passed",
+      "passed-pawn FEN and b6b7 solution": "passed",
+      "king-activity FEN and e2d3 solution": "passed",
+      "all exercise solution moves generated by legal move engine": "passed",
+      "all referenced HTML element IDs exist": "passed",
+      "new page local asset references": "passed",
+      "browser interaction and visual QA": "not performed",
+      "FEN serialization and parse round-trip after each of the three exercise solutions": "passed"
+    },
+    "limits": [
+      "The three exercises are a small foundational set, not a comprehensive endgame course.",
+      "Custom FEN mode validates the engine's FEN structure and legal moves but does not evaluate strategic quality.",
+      "Progress is stored locally in the current browser only."
+    ]
+  }
+}
