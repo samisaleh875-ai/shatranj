@@ -40,6 +40,70 @@ jobs:
           copied = 0
           skipped = 0
 
+          PROMOTED_PAGES = {
+              "achievements.html", "assessment-lab.html", "board-lab.html", "challenge-center.html",
+              "chess-atlas.html", "chess-composition-studio.html", "chess-formats-atlas.html", "chess-history-atlas.html",
+              "chess-rules.html", "command-center.html", "computer-chess-lab.html", "course-lab.html",
+              "creator-studio.html", "data-audit.html", "endgame-atlas.html", "endgame-encyclopedia.html",
+              "endgame-lab.html", "historical-games.html", "knowledge-graph.html", "knowledge.html",
+              "learner-activity.html", "learner-dashboard.html", "learner-data-center.html", "learning-paths.html",
+              "learning-toolkit.html", "live-arena.html", "model-games-atlas.html", "opening-encyclopedia.html",
+              "opening-path.html", "opening-strategy-atlas.html", "personal-knowledge.html", "pgn-study.html",
+              "player-dashboard.html", "practice-lab.html", "repertoire.html", "retrograde-analysis-lab.html",
+              "revision-center.html", "strategy-atlas.html", "strategy-structures.html", "study-journal.html",
+              "study-planner.html", "tactical-patterns.html", "tactics-atlas.html", "tournament-center.html",
+              "tournament-prep-lab.html", "training.html", "worksheet-library.html", "world-champions.html",
+          }
+          REPLACEMENTS = {
+              "PRIVATE PREVIEW": "PRIVATE WORKSPACE",
+              "معاينة موسوعة الشطرنج": "موسوعة الشطرنج",
+              "معاينة الشطرنج": "موسوعة الشطرنج",
+              "نسخة المعاينة المستقلة": "الموسوعة",
+              "نسخة المعاينة": "الموسوعة",
+              "النسخة التجريبية": "الموسوعة",
+              "وحدة تجريبية محلية": "وحدة محلية",
+              "أداة تجريبية": "أداة تدريبية",
+              "العودة إلى المعاينة": "العودة إلى الموسوعة",
+              "نسخة تجريبية مستقلة": "وحدة مستقلة",
+              "نسخة تجريبية": "وحدة تعليمية",
+              "نسخة معاينة": "وحدة تعليمية",
+              "مساحة المعاينة": "المساحة التعليمية",
+              "واجهة المعاينة": "واجهة الموسوعة",
+              "بوابة المعاينة": "بوابة الموسوعة",
+              "العودة للمعاينة": "العودة للموسوعة",
+              "معاينة مستقلة": "وحدة مستقلة",
+              "المعاينة المستقلة": "الوحدة المستقلة",
+              "ضمن المعاينة": "ضمن الموسوعة",
+              "ملفات المعاينة": "ملفات الموسوعة",
+              "بيانات المعاينة": "بيانات الموسوعة",
+              "في هذه المعاينة": "على هذا الجهاز",
+              "علامات محفوظة محليًا على جهازك في هذه المعاينة.": "علامات محفوظة محليًا على جهازك.",
+              "المسارات الستة الحالية تمثل محتوى الدروس المؤلف في نسخة المعاينة.": "المسارات الستة الحالية تمثل محتوى الدروس المؤلف في الموسوعة.",
+              "كل علاقة هنا مستخرجة من معرّفات موجودة في ملفات المعاينة.": "كل علاقة هنا مستخرجة من معرّفات موجودة في ملفات الموسوعة.",
+              "مكتبة دروس أصلية قابلة للمراجعة والتطوير ضمن نسخة معاينة موسوعة الشطرنج.": "مكتبة دروس أصلية قابلة للمراجعة والتطوير ضمن موسوعة الشطرنج.",
+              "أداة دراسة مستقلة ضمن نسخة المعاينة": "أداة دراسة مستقلة ضمن الموسوعة",
+              "مادة تعليمية أصلية ضمن نسخة المعاينة المستقلة": "مادة تعليمية أصلية ضمن الموسوعة",
+              "أُعدّ المحتوى للمعاينة المستقلة": "أُعدّ المحتوى التعليمي للموسوعة",
+              "لا يغيّر الموقع المنشور ولا يرسل بيانات المتعلّم إلى خادم.": "لا يغيّر ملفات الموسوعة ولا يرسل بيانات المتعلّم إلى خادم.",
+              "لا يغيّر الموقع المنشور": "لا يغيّر ملفات الموسوعة",
+              "لا يغير الموقع المنشور": "لا يغيّر ملفات الموسوعة",
+              "لا تعدّل الموقع المنشور": "لا تعدّل ملفات الموسوعة",
+              "لا تنشر أو تعدّل الموقع الأساسي": "لا تنشر تغييرات تلقائيًا على ملفات الموسوعة",
+              "مركز قيادة تجريبي": "مركز القيادة",
+              "مركز تجريبي محلي": "مركز محلي",
+              "أطلس معرفي تجريبي مستقل": "أطلس معرفي مستقل",
+              "نسخة مستقلة للمراجعة": "وحدة مستقلة للمراجعة",
+              "SHAT-PRV-001": "موسوعة الشطرنج",
+              "PREVIEW": "LIVE MODULE",
+          }
+
+          def clean_labels(content):
+              for old_text, new_text in REPLACEMENTS.items():
+                  content = content.replace(old_text, new_text)
+              content = re.sub(r"""<meta[^>]+name=["']preview-id["'][^>]*>\s*""", "", content, flags=re.I)
+              content = re.sub(r"""<meta[^>]+name=["']robots["'][^>]*>\s*""", "", content, flags=re.I)
+              return content
+
           if preview.exists():
               for source in sorted(preview.iterdir()):
                   if not source.is_file() or source.suffix.lower() not in {".html", ".css", ".js", ".json"}:
@@ -49,57 +113,16 @@ jobs:
                   name = "preview-hub.html" if source.name == "index.html" else source.name
                   target = root / name
                   if target.exists():
-                      # Preserve existing live pages and shared assets; never create duplicate lab copies.
+                      # The 48 promoted pages already exist at root; clean their live copy in-place in the build artifact.
+                      if source.suffix.lower() == ".html" and source.name in PROMOTED_PAGES:
+                          live_content = target.read_text(encoding="utf-8")
+                          target.write_text(clean_labels(live_content), encoding="utf-8")
+                      # Preserve the six richer legacy pages and all existing shared assets.
                       skipped += 1
                       continue
 
                   content = source.read_text(encoding="utf-8")
-                  # Convert preview-only labels into publication-ready encyclopedia wording.
-                  replacements = {
-                      "PRIVATE PREVIEW": "PRIVATE WORKSPACE",
-                      "معاينة موسوعة الشطرنج": "موسوعة الشطرنج",
-                      "معاينة الشطرنج": "موسوعة الشطرنج",
-                      "نسخة المعاينة المستقلة": "الموسوعة",
-                      "نسخة المعاينة": "الموسوعة",
-                      "النسخة التجريبية": "الموسوعة",
-                      "وحدة تجريبية محلية": "وحدة محلية",
-                      "أداة تجريبية": "أداة تدريبية",
-                      "العودة إلى المعاينة": "العودة إلى الموسوعة",
-                      "نسخة تجريبية مستقلة": "وحدة مستقلة",
-                      "نسخة تجريبية": "وحدة تعليمية",
-                      "نسخة معاينة": "وحدة تعليمية",
-                      "مساحة المعاينة": "المساحة التعليمية",
-                      "واجهة المعاينة": "واجهة الموسوعة",
-                      "بوابة المعاينة": "بوابة الموسوعة",
-                      "العودة للمعاينة": "العودة للموسوعة",
-                      "معاينة مستقلة": "وحدة مستقلة",
-                      "المعاينة المستقلة": "الوحدة المستقلة",
-                      "ضمن المعاينة": "ضمن الموسوعة",
-                      "ملفات المعاينة": "ملفات الموسوعة",
-                      "بيانات المعاينة": "بيانات الموسوعة",
-                      "في هذه المعاينة": "على هذا الجهاز",
-                      "علامات محفوظة محليًا على جهازك في هذه المعاينة.": "علامات محفوظة محليًا على جهازك.",
-                      "المسارات الستة الحالية تمثل محتوى الدروس المؤلف في نسخة المعاينة.": "المسارات الستة الحالية تمثل محتوى الدروس المؤلف في الموسوعة.",
-                      "كل علاقة هنا مستخرجة من معرّفات موجودة في ملفات المعاينة.": "كل علاقة هنا مستخرجة من معرّفات موجودة في ملفات الموسوعة.",
-                      "مكتبة دروس أصلية قابلة للمراجعة والتطوير ضمن نسخة معاينة موسوعة الشطرنج.": "مكتبة دروس أصلية قابلة للمراجعة والتطوير ضمن موسوعة الشطرنج.",
-                      "أداة دراسة مستقلة ضمن نسخة المعاينة": "أداة دراسة مستقلة ضمن الموسوعة",
-                      "مادة تعليمية أصلية ضمن نسخة المعاينة المستقلة": "مادة تعليمية أصلية ضمن الموسوعة",
-                      "أُعدّ المحتوى للمعاينة المستقلة": "أُعدّ المحتوى التعليمي للموسوعة",
-                      "لا يغيّر الموقع المنشور ولا يرسل بيانات المتعلّم إلى خادم.": "لا يغيّر ملفات الموسوعة ولا يرسل بيانات المتعلّم إلى خادم.",
-                      "لا يغيّر الموقع المنشور": "لا يغيّر ملفات الموسوعة",
-                      "لا يغير الموقع المنشور": "لا يغيّر ملفات الموسوعة",
-                      "لا تعدّل الموقع المنشور": "لا تعدّل ملفات الموسوعة",
-                      "لا تنشر أو تعدّل الموقع الأساسي": "لا تنشر تغييرات تلقائيًا على ملفات الموسوعة",
-                      "مركز قيادة تجريبي": "مركز القيادة",
-                      "مركز تجريبي محلي": "مركز محلي",
-                      "أطلس معرفي تجريبي مستقل": "أطلس معرفي مستقل",
-                      "نسخة مستقلة للمراجعة": "وحدة مستقلة للمراجعة",
-                      "SHAT-PRV-001": "موسوعة الشطرنج",
-                      "PREVIEW": "LIVE MODULE",
-                  }
-                  for old_text, new_text in replacements.items():
-                      content = content.replace(old_text, new_text)
-                  content = re.sub(r"""<meta[^>]+name=["']preview-id["'][^>]*>\s*""", "", content, flags=re.I)
+                  content = clean_labels(source.read_text(encoding="utf-8"))
                   # الصفحات المنقولة بقت جزء من الموقع: تتشال منها منع الفهرسة.
                   content = re.sub(r"""<meta[^>]+name=["']robots["'][^>]*>\s*""", "", content, flags=re.I)
                   # Pages are promoted from /preview/ to the site root: lift parent-relative references.
