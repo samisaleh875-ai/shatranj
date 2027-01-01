@@ -1,0 +1,14 @@
+{
+  "defaults": {
+    "timeout": 60000,
+    "chromeLaunchConfig": { "args": ["--no-sandbox", "--disable-dev-shm-usage"] }
+  },
+  "urls": [
+    "http://127.0.0.1:8099/shatranj/",
+    "http://127.0.0.1:8099/shatranj/pro.html",
+    "http://127.0.0.1:8099/shatranj/puzzles.html",
+    "http://127.0.0.1:8099/shatranj/encyclopedia/",
+    "http://127.0.0.1:8099/shatranj/download.html",
+    "http://127.0.0.1:8099/shatranj/en/"
+  ]
+}
