@@ -2311,3 +2311,31 @@ html[data-theme="dark"] body[data-page="encyclopedia"]{
   --chess-square-label-light:#041521;
   --chess-square-label-dark:#ffffff;
 }
+
+/* Accessible chess-piece tokens — ensure each side remains legible on both square tones.
+   The contrasting disc is part of the piece treatment, not a board-state change. */
+.board .pc{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  box-sizing:border-box;
+  width:82%;
+  height:82%;
+  min-width:0;
+  min-height:0;
+  border-radius:50%;
+  line-height:1;
+  font-size:clamp(1.05rem,3.2vw,1.65rem);
+  text-shadow:none!important;
+  transform:none;
+}
+.board .pc.w{
+  color:#ffffff!important;
+  background:#102033!important;
+  border:1px solid #f5d98c;
+}
+.board .pc.b{
+  color:#101820!important;
+  background:#fff4d6!important;
+  border:1px solid #101820;
+}
