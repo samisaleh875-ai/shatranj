@@ -6,8 +6,8 @@
 <meta name="theme-color" content="#0a171d">
 <meta name="robots" content="noindex,nofollow">
 <title>VIP Chess Engine | موسوعة الشطرنج</title>
-<link rel="stylesheet" href="/shatranj/style.css?v=20270102">
-<link rel="stylesheet" href="/shatranj/vip-engine.css?v=1">
+<link rel="stylesheet" href="style.css?v=20270102">
+<link rel="stylesheet" href="vip-engine.css?v=1">
 </head>
 <body class="vip-engine-page">
 <header class="ve-top">
@@ -43,9 +43,10 @@
       <div class="ve-foot" id="veMeta">Stockfish 18 Lite · يعمل داخل Web Worker</div>
     </div>
   </section>
-  <section class="ve-note"><b>تنبيه تقني:</b> تفعيل العضوية يحتاج نقطة تحقق API موثوقة على نطاق مسموح. GitHub Pages وحده لا يوفر صلاحيات عضوية خادمية، ولم نستخدم جسر API القديم لأنه يشير إلى نطاق Cloudflare مستبعد.</section>
+  <section class="ve-note"><b>إزاي بنتحقق من العضوية:</b> الصفحة بتسأل سيرفر الموسوعة (واجهة كلاود فلير) عن حسابك، والسيرفر هو اللي بيقرر إذا كان اشتراك VIP شغال. لو السيرفر مش راد أو مش قادر يتأكد، المحرك بيفضل مقفل. وملفات المحرك نفسها موجودة على الموقع للكل، فالقفل هنا على الواجهة مش على الملفات.</section>
 </main>
-<script src="/shatranj/vip-entitlement.js?v=1"></script>
-<script src="/shatranj/vip-engine.js?v=1" defer></script>
+<script src="/shatranj/api-bridge.js"></script>
+<script src="vip-entitlement.js?v=2"></script>
+<script src="vip-engine.js?v=1" defer></script>
 </body>
 </html>
