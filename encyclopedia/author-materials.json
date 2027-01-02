@@ -1,6 +1,6 @@
 {
   "schema": "shatranj-author-encyclopedia-materials",
-  "version": 5,
+  "version": 6,
   "language": "ar",
   "project": "موسوعة الشطرنج",
   "editorial_credit": "سامي صالح — موسوعة الشطرنج",
@@ -563,6 +563,166 @@
         "التحقق من FEN وPGN وقانونية النقلات",
         "مراجعة لغوية وحقوقية"
       ]
+    },
+    {
+      "id": "author-pawn-breaks",
+      "path": "/encyclopedia/author-pawn-breaks.html",
+      "title": "كسر البيادق: توقيت فتح المركز والأجنحة",
+      "category": "بنية البيادق والتخطيط",
+      "level": "متوسط",
+      "sections": [
+        "ما هو كسر البيادق؟",
+        "الاستعداد للكسر",
+        "الكسر في المركز",
+        "الكسر على الجناح",
+        "تقييم النتيجة بعد الكسر"
+      ],
+      "publication_gate": [
+        "مراجعة شطرنجية مستقلة",
+        "توثيق أمثلة المباريات والوضعيات",
+        "التحقق من FEN وPGN وقانونية النقلات",
+        "مراجعة لغوية وحقوقية"
+      ]
+    },
+    {
+      "id": "author-weak-squares",
+      "path": "/encyclopedia/author-weak-squares.html",
+      "title": "المربعات الضعيفة ونقاط الارتكاز",
+      "category": "التمركز والاستراتيجية",
+      "level": "متوسط",
+      "sections": [
+        "تعريف المربع الضعيف",
+        "نقطة الارتكاز",
+        "صناعة الضعف",
+        "منع نقاط ارتكاز الخصم",
+        "من المربع إلى خطة"
+      ],
+      "publication_gate": [
+        "مراجعة شطرنجية مستقلة",
+        "توثيق أمثلة المباريات والوضعيات",
+        "التحقق من FEN وPGN وقانونية النقلات",
+        "مراجعة لغوية وحقوقية"
+      ]
+    },
+    {
+      "id": "author-exchange-decisions",
+      "path": "/encyclopedia/author-exchange-decisions.html",
+      "title": "فن التبديلات: متى تبدّل وماذا تُبقي؟",
+      "category": "الاستراتيجية واتخاذ القرار",
+      "level": "متوسط متقدم",
+      "sections": [
+        "التبادل قرار بنيوي",
+        "تبادل القطعة النشطة",
+        "التبادل وتحسين البنية",
+        "التبديلات في النهايات",
+        "قائمة قرار من خمس نقاط"
+      ],
+      "publication_gate": [
+        "مراجعة شطرنجية مستقلة",
+        "توثيق أمثلة المباريات والوضعيات",
+        "التحقق من FEN وPGN وقانونية النقلات",
+        "مراجعة لغوية وحقوقية"
+      ]
+    },
+    {
+      "id": "author-initiative",
+      "path": "/encyclopedia/author-initiative.html",
+      "title": "المبادرة والإيقاع: من يفرض أسئلة المباراة؟",
+      "category": "الهجوم والدفاع",
+      "level": "متوسط متقدم",
+      "sections": [
+        "المبادرة ليست مجرد هجوم",
+        "الإيقاع والنقلة المفيدة",
+        "الحفاظ على المبادرة",
+        "الدفاع ضد المبادرة",
+        "متى تنتهي المبادرة؟"
+      ],
+      "publication_gate": [
+        "مراجعة شطرنجية مستقلة",
+        "توثيق أمثلة المباريات والوضعيات",
+        "التحقق من FEN وPGN وقانونية النقلات",
+        "مراجعة لغوية وحقوقية"
+      ]
+    },
+    {
+      "id": "author-queen-endgames",
+      "path": "/encyclopedia/author-queen-endgames.html",
+      "title": "نهايات الملكة: الشيكات الدائمة وتنسيق الملك",
+      "category": "النهايات",
+      "level": "متوسط متقدم",
+      "sections": [
+        "طبيعة نهاية الملكة",
+        "الشيكات الدائمة",
+        "تعاون الملك والملكة",
+        "البيادق المارة والتهديدات",
+        "متى تبدل الملكات؟"
+      ],
+      "publication_gate": [
+        "مراجعة شطرنجية مستقلة",
+        "توثيق أمثلة المباريات والوضعيات",
+        "التحقق من FEN وPGN وقانونية النقلات",
+        "مراجعة لغوية وحقوقية"
+      ]
+    },
+    {
+      "id": "author-opposite-bishops",
+      "path": "/encyclopedia/author-opposite-bishops.html",
+      "title": "الفيلان متعاكسا اللون: الهجوم والدفاع في النهايات",
+      "category": "النهايات",
+      "level": "متوسط متقدم",
+      "sections": [
+        "المفهوم الأساسي",
+        "قوة الحصار",
+        "فرص الهجوم",
+        "البيادق واللون",
+        "خطة الطرفين"
+      ],
+      "publication_gate": [
+        "مراجعة شطرنجية مستقلة",
+        "توثيق أمثلة المباريات والوضعيات",
+        "التحقق من FEN وPGN وقانونية النقلات",
+        "مراجعة لغوية وحقوقية"
+      ]
+    },
+    {
+      "id": "author-opening-repertoire",
+      "path": "/encyclopedia/author-opening-repertoire.html",
+      "title": "بناء ملف افتتاحي شخصي قابل للتطوير",
+      "category": "الافتتاحيات والتحضير",
+      "level": "جميع المستويات",
+      "sections": [
+        "اختيار افتتاحيات تناسب أسلوبك",
+        "هيكل ملف الافتتاح",
+        "الفكرة قبل النقلات",
+        "مراجعة الانحرافات",
+        "تحديث الملف"
+      ],
+      "publication_gate": [
+        "مراجعة شطرنجية مستقلة",
+        "توثيق أمثلة المباريات والوضعيات",
+        "التحقق من FEN وPGN وقانونية النقلات",
+        "مراجعة لغوية وحقوقية"
+      ]
+    },
+    {
+      "id": "author-postgame-analysis",
+      "path": "/encyclopedia/author-postgame-analysis.html",
+      "title": "تحليل المباراة بعد انتهائها: من الخطأ إلى خطة تدريب",
+      "category": "التدريب والتحليل",
+      "level": "جميع المستويات",
+      "sections": [
+        "حفظ سجل المباراة",
+        "التحليل الذاتي أولًا",
+        "تحديد لحظات التحول",
+        "استخدام المحرك",
+        "خطة تدريب قابلة للقياس"
+      ],
+      "publication_gate": [
+        "مراجعة شطرنجية مستقلة",
+        "توثيق أمثلة المباريات والوضعيات",
+        "التحقق من FEN وPGN وقانونية النقلات",
+        "مراجعة لغوية وحقوقية"
+      ]
     }
   ],
   "learning_paths": [
@@ -773,6 +933,52 @@
         {
           "step": 8,
           "material_id": "author-chess-psychology"
+        }
+      ]
+    },
+    {
+      "id": "opening-preparation",
+      "title": "المسار السادس: الافتتاحيات والتحضير الشخصي",
+      "level": "جميع المستويات",
+      "goal": "إنشاء ملف افتتاحي مفهوم وقابل للتحديث، وربط التحضير بتحليل المباريات.",
+      "materials": [
+        "author-opening-understanding",
+        "author-opening-file",
+        "author-opening-repertoire",
+        "author-champions-study",
+        "author-postgame-analysis",
+        "author-time-management"
+      ],
+      "outcomes": [
+        "شرح أفكار الافتتاح بدل حفظ النقلات فقط",
+        "توثيق الخطوط ومصادرها وتاريخ مراجعتها",
+        "التعامل مع الانحرافات عن الخط المحفوظ",
+        "تحويل مراجعة المباراة إلى تحديث للملف"
+      ],
+      "sequence": [
+        {
+          "step": 1,
+          "material_id": "author-opening-understanding"
+        },
+        {
+          "step": 2,
+          "material_id": "author-opening-file"
+        },
+        {
+          "step": 3,
+          "material_id": "author-opening-repertoire"
+        },
+        {
+          "step": 4,
+          "material_id": "author-champions-study"
+        },
+        {
+          "step": 5,
+          "material_id": "author-postgame-analysis"
+        },
+        {
+          "step": 6,
+          "material_id": "author-time-management"
         }
       ]
     }
