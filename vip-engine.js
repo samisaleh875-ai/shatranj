@@ -4,6 +4,7 @@ var $=function(id){return document.getElementById(id);};
 var statusEl=$('veStatus'),lock=$('veLock'),workspace=$('veWorkspace'),lockReason=$('veLockReason');
 var start=$('veStart'),stop=$('veStop'),reset=$('veReset'),fen=$('veFen'),depth=$('veDepth'),multi=$('veMulti'),lines=$('veLines'),progress=$('veProgress'),meta=$('veMeta');
 var worker=null,ready=false,running=false,uciReady=false,latest={},startedAt=0,initTimer=null;
+try{var incomingFen=new URLSearchParams(window.location.search).get('fen');if(incomingFen)fen.value=incomingFen;}catch(e){}
 function say(s){statusEl.textContent=s;}
 function escapeHtml(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
 function scoreText(info){if(info.mate!==undefined)return 'M'+info.mate;var n=Number(info.cp||0)/100;return (n>0?'+':'')+n.toFixed(2);}
