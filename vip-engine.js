@@ -27,7 +27,7 @@ function onMessage(e){
 }
 function init(){
  if(worker)return;
- try{worker=new Worker('/sf/stockfish-18-lite-single.js');worker.onmessage=onMessage;worker.onerror=function(){say('تعذّر تحميل المحرك أو ملف WASM. تحقق من مسار ملفات المحرك.');start.disabled=true;};worker.postMessage('uci');say('جارٍ تهيئة Stockfish 18 Lite…');}
+ try{worker=new Worker('sf/stockfish-18-lite-single.js');worker.onmessage=onMessage;worker.onerror=function(){say('تعذّر تحميل المحرك أو ملف WASM. تحقق من مسار ملفات المحرك.');start.disabled=true;};worker.postMessage('uci');say('جارٍ تهيئة Stockfish 18 Lite…');}
  catch(e){say('المتصفح لا يدعم تشغيل المحرك داخل Worker.');}
 }
 function validFen(value){var a=value.trim().split(/\s+/);if(a.length!==6)return false;if(a[1]!=='w'&&a[1]!=='b')return false;if(!/^(K?Q?k?q?|-)$/.test(a[2]))return false;if(!/^(\-|[a-h][36])$/.test(a[3]))return false;return a[0].split('/').length===8;}
