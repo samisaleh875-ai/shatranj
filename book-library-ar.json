@@ -680,6 +680,11 @@
       "path": "legends.html",
       "title": "الأدوار الأسطورية",
       "group": "المباريات الخالدة"
+    },
+    {
+      "path": "encyclopedia/calculation-method.html",
+      "title": "منهج الحساب واختيار النقلة",
+      "group": "الموسوعة"
     }
   ]
 }
