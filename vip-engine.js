@@ -11,7 +11,7 @@ function scoreText(info){if(info.mate!==undefined)return 'M'+info.mate;var n=Num
 function render(){
  var keys=Object.keys(latest).map(Number).sort(function(a,b){return a-b;});
  if(!keys.length)return;
- lines.innerHTML=keys.map(function(k){var x=latest[k];return '<article class="ve-line"><div class="ve-line-top"><span>الخط '+k+' · عمق '+(x.depth||'—')+'</span><span class="ve-score">'+escapeHtml(scoreText(x))+'</span></div><div class="ve-pv">'+escapeHtml(x.pv||'بانتظار النقلات…')+'</div></article>';}).join('');
+ lines.innerHTML=keys.map(function(k){var x=latest[k];return '<article class="ve-line"><div class="ve-line-top"><span>الخط '+k+' · عمق '+(x.depth||'—')+'</span><span class="ve-score">تقييم المحرك: '+escapeHtml(scoreText(x))+'</span></div><div class="ve-pv"><span class="ve-kicker">النقلات بترميز UCI</span><br>'+escapeHtml(x.pv||'بانتظار النقلات…')+'</div></article>';}).join('');
 }
 function parseInfo(line){
  var m=line.match(/\binfo\s+depth\s+(\d+)/);if(!m)return;
@@ -56,7 +56,40 @@ function validFen(value){
   if(!/^[KQkq]+$/.test(a[2]))return false;
   if(new Set(a[2]).size!==a[2].length)return false;
  }
- if(a[3]!=='-'&&!/^[a-h][36]$/.test(a[3]))return false;
+ if(a[3]!=='-'&&!new RegExp('^[a-h]'+(a[1]==='w'?'6':'3')+'
+ if(!/^\d+$/.test(a[4])||!/^\d+$/.test(a[5])||Number(a[5])<1)return false;
+ return true;
+}
+function run(){
+ var f=fen.value.trim();if(!validFen(f)){say('صيغة FEN غير مكتملة أو غير صالحة.');return;}
+ if(!ready){say('المحرك لم يصبح جاهزًا بعد.');return;}
+ latest={};lines.innerHTML='<p class="ve-empty">جارٍ تحليل الموقف…</p>';
+ worker.postMessage('stop');worker.postMessage('setoption name MultiPV value '+Math.max(1,Math.min(5,+multi.value||1)));
+ worker.postMessage('position fen '+f);worker.postMessage('go depth '+Math.max(1,Math.min(22,+depth.value||12)));
+ running=true;startedAt=Date.now();start.disabled=true;stop.disabled=false;progress.textContent='جارٍ البحث';say('تحليل نشط');
+}
+start.addEventListener('click',run);
+stop.addEventListener('click',function(){if(worker&&running)worker.postMessage('stop');running=false;start.disabled=false;stop.disabled=true;progress.textContent='تم الإيقاف';say('تم إيقاف التحليل');});
+reset.addEventListener('click',function(){fen.value='rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1';latest={};lines.innerHTML='<p class="ve-empty">ابدأ التحليل لعرض أفضل النقلات والتقييم.</p>';progress.textContent='جاهز';});
+$('veBackStudio').addEventListener('click',function(e){e.preventDefault();window.location.href='/shatranj/encyclopedia/chess-digital-studio.html?fen='+encodeURIComponent(fen.value.trim());});
+start.disabled=true;
+if(window.SCEntitlement&&typeof window.SCEntitlement.ready==='function'){
+ window.SCEntitlement.ready().then(function(s){
+  if(s&&s.isVip){lock.hidden=true;workspace.hidden=false;say('عضوية VIP مفعّلة');init();}
+  else{
+   lock.hidden=false;workspace.hidden=true;
+   if(s&&s.state==='unknown'){
+    say('خدمة التحقق غير متاحة');
+    if(lockReason)lockReason.textContent='تعذّر الاتصال بخدمة التحقق من العضوية. لن نفتح المحرك دون تأكيد موثوق لاشتراكك.';
+   }else{
+    say('VIP مطلوب');
+    if(lockReason)lockReason.textContent=s&&s.user?'حسابك الحالي لا يظهر اشتراك VIP نشطًا. راجع صفحة الاشتراك.':'سجّل الدخول أولًا، ثم أعد فتح المحرك بعد التحقق من اشتراك VIP.';
+   }
+  }
+ }).catch(function(){lock.hidden=false;workspace.hidden=true;say('تعذّر التحقق من العضوية');});
+}else{lock.hidden=false;workspace.hidden=true;say('نظام العضوية غير متاح');}
+window.addEventListener('beforeunload',function(){if(worker){try{worker.postMessage('quit');worker.terminate();}catch(e){}}});
+})();).test(a[3]))return false;
  if(!/^\d+$/.test(a[4])||!/^\d+$/.test(a[5])||Number(a[5])<1)return false;
  return true;
 }
