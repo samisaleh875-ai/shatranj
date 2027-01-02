@@ -15,7 +15,7 @@ permissions:
   id-token: write
 
 concurrency:
-  group: shatranj-gh-pages
+  group: shatranj-gh-pages-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
