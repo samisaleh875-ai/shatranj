@@ -10,3 +10,6 @@
 .ve-results-head{display:flex;justify-content:space-between;align-items:center;gap:12px}.ve-results-head h2{margin:5px 0 12px}.ve-results-head>span{font-variant-numeric:tabular-nums;color:#e0b552}.ve-lines{display:grid;gap:10px}.ve-line{border:1px solid rgba(255,255,255,.1);border-radius:12px;padding:12px;background:rgba(255,255,255,.025)}.ve-line-top{display:flex;justify-content:space-between;gap:12px;font-weight:900}.ve-score{color:#e0b552;direction:ltr;font-variant-numeric:tabular-nums}.ve-pv{direction:ltr;text-align:left;overflow-wrap:anywhere;color:#c8d7db;margin-top:8px;font: .9rem/1.7 ui-monospace,monospace}.ve-empty{color:var(--muted,#a9b9bd);text-align:center;padding:30px 8px}.ve-foot{border-top:1px solid rgba(255,255,255,.1);padding-top:12px;margin-top:16px;color:var(--muted,#a9b9bd);font-size:.85rem}.ve-note{margin-top:18px;font-size:.9rem}
 @media(max-width:760px){.ve-shell{padding:18px 12px 40px}.ve-hero{display:block}.ve-status{display:inline-block;margin-top:14px}.ve-workspace{grid-template-columns:1fr}.ve-settings{grid-template-columns:1fr 1fr}.ve-panel{padding:15px}.ve-top{padding:14px 12px}.ve-brand span{display:none}}
 @media(max-width:380px){.ve-settings{grid-template-columns:1fr}.ve-actions .ve-button{flex:1 1 100%}}
+
+
+.ve-workspace[hidden],.ve-lock[hidden],.ve-note[hidden]{display:none!important}
