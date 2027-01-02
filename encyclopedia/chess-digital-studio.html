@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#07111f">
+<meta name="description" content="استوديو شطرنج رقمي لتحرير الوضعيات بصيغة FEN، استكشاف الرقعة، قلب الاتجاه، وإدارة بيانات الوضعية محليًا.">
+<link rel="canonical" href="https://samisaleh875-ai.github.io/shatranj/encyclopedia/chess-digital-studio.html">
+<title>استوديو الشطرنج الرقمي | موسوعة الشطرنج</title>
+<style>
+:root{color-scheme:dark;--bg:#07111f;--panel:#0e1b2b;--panel2:#13263a;--line:#284158;--gold:#e8c477;--text:#edf3f7;--muted:#9eb0c1;--mint:#76d6bb;--sq1:#d8d2c2;--sq2:#54736c;--danger:#f1a2a2}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -10%,#1a3850 0,#0b1727 42%,var(--bg) 78%);color:var(--text);font-family:Tahoma,Arial,sans-serif;font-size:16px;line-height:1.7}.shell{width:min(1180px,calc(100% - 28px));margin:auto;padding:22px 0 50px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}.back{color:var(--gold);text-decoration:none}.live{display:flex;align-items:center;gap:8px;color:var(--mint);font-size:.88rem}.dot{width:8px;height:8px;border-radius:50%;background:var(--mint);box-shadow:0 0 12px var(--mint)}
+.hero{padding:24px clamp(18px,4vw,34px);border:1px solid #2b465c;border-radius:20px;background:linear-gradient(120deg,#10283bdf,#0b1828e8);box-shadow:0 18px 60px #0004;margin-bottom:18px}.eyebrow{color:var(--gold);font-size:.9rem;letter-spacing:.04em}.hero h1{font-size:clamp(1.7rem,4vw,2.55rem);line-height:1.35;margin:7px 0}.hero p{color:var(--muted);margin:8px 0 0;max-width:780px}
+.layout{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(300px,.9fr);gap:16px;align-items:start}.panel{background:#0e1b2bf2;border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:0 12px 40px #0003}.panel h2{font-size:1.1rem;margin:0 0 12px;color:var(--gold)}.board-wrap{max-width:650px;margin:auto}.board-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}.turn{font-size:.92rem;color:var(--muted)}.board{display:grid;grid-template-columns:repeat(8,1fr);width:100%;aspect-ratio:1;border:5px solid #b99453;border-radius:10px;overflow:hidden;box-shadow:0 16px 34px #0006;direction:ltr}.sq{position:relative;display:flex;align-items:center;justify-content:center;aspect-ratio:1;border:0;padding:0;cursor:pointer;font-family:"Arial Unicode MS",Arial,sans-serif;font-size:clamp(25px,5.2vw,55px);line-height:1;user-select:none}.sq.light{background:var(--sq1)}.sq.dark{background:var(--sq2)}.sq.selected{box-shadow:inset 0 0 0 4px #f5d16c}.sq .coord{position:absolute;font:10px Tahoma,Arial,sans-serif;opacity:.72;bottom:2px;left:4px;color:#101820}.sq.light .coord{color:#27323a}.sq.dark .coord{color:#f6f0df}.piece.white{color:#fff;text-shadow:0 1px 2px #15202b,0 0 3px #18202a}.piece.black{color:#111820;text-shadow:0 1px 1px #f1ead8,0 0 2px #f1ead8}
+.board-actions,.toolbar,.palette,.fields,.preset-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.btn,.tool,.preset{border:1px solid var(--line);background:#14283b;color:var(--text);border-radius:10px;padding:9px 13px;font:inherit;cursor:pointer}.btn.primary{background:var(--gold);border-color:var(--gold);color:#14202a;font-weight:700}.btn:hover,.tool:hover,.preset:hover{border-color:var(--gold)}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.tool.active{border-color:var(--gold);background:#3a3324;color:#ffe0a0}.piece-tool{font-size:1.5rem;min-width:43px;padding:5px 8px}.piece-tool.active{outline:2px solid var(--gold);background:#29384a}.hint{font-size:.87rem;color:var(--muted);margin-top:10px}
+label{display:block;color:var(--muted);font-size:.9rem;margin-bottom:5px}.field{min-width:0;flex:1}input,select,textarea{width:100%;border:1px solid var(--line);background:#091522;color:var(--text);border-radius:10px;padding:10px 12px;font:inherit}textarea{min-height:92px;resize:vertical;direction:ltr;text-align:left;font-family:Consolas,monospace;font-size:.9rem}.fen-row{display:flex;gap:8px;align-items:stretch}.fen-row input{direction:ltr;text-align:left;min-width:0}.status{font-size:.88rem;min-height:25px;color:var(--mint);margin-top:8px}.status.error{color:var(--danger)}
+.stat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}.stat{padding:10px;border:1px solid var(--line);border-radius:12px;background:#0a1725}.stat b{display:block;color:var(--gold);font-size:1.1rem}.stat span{color:var(--muted);font-size:.8rem}
+.note{border-right:3px solid var(--gold);padding:8px 12px;background:#18283a;border-radius:8px;color:var(--muted);font-size:.9rem;margin-top:14px}.footer{text-align:center;color:var(--muted);font-size:.86rem;margin-top:22px}
+@media(max-width:820px){.layout{grid-template-columns:1fr}.board-wrap{max-width:600px}.panel{padding:15px}}@media(max-width:480px){.shell{width:calc(100% - 16px);padding-top:12px}.hero{padding:18px;border-radius:15px}.panel{border-radius:14px;padding:12px}.sq{font-size:clamp(22px,8vw,39px)}.sq .coord{font-size:8px}.fen-row{flex-direction:column}.stat-grid{grid-template-columns:repeat(3,1fr)}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main class="shell">
+<div class="top"><a class="back" href="index.html">← فهرس الموسوعة</a><div class="live"><span class="dot"></span> استوديو محلي تفاعلي</div></div>
+<header class="hero"><div class="eyebrow">CHESS DIGITAL WORKSPACE · 01</div><h1>استوديو الشطرنج الرقمي</h1><p>مساحة عملية لبناء الوضعيات وفحصها بصريًا وإدارة تمثيلها بصيغة FEN. عدّل الرقعة، اختر القطع، اقلب الاتجاه، واستورد أو صدّر الوضعية دون إرسال بياناتك إلى خادم خارجي.</p></header>
+<div class="layout">
+<section class="panel">
+<div class="board-head"><h2>لوحة الوضعية</h2><span class="turn" id="turnLabel">الدور: الأبيض</span></div>
+<div class="board-wrap"><div class="board" id="board" role="group" aria-label="لوحة تحرير وضعية الشطرنج"></div></div>
+<div class="board-actions"><button class="btn" id="flip" type="button">قلب الرقعة ↻</button><button class="btn" id="clear" type="button">مسح القطع</button><button class="btn" id="initial" type="button">الوضع الابتدائي</button><button class="btn primary" id="copyFen" type="button">نسخ FEN</button></div>
+<p class="hint">اختر أداة قطعة ثم اضغط على أي مربع لوضعها. اختر أداة المسح لإزالة قطعة. إحداثيات الرقعة تتغير تلقائيًا عند قلبها.</p>
+</section>
+<aside class="panel">
+<h2>أدوات التحرير</h2>
+<label>اختيار القطعة</label>
+<div class="palette" id="palette">
+<button class="tool piece-tool active" data-piece="P" aria-label="بيدق أبيض" type="button">♙</button><button class="tool piece-tool" data-piece="N" aria-label="حصان أبيض" type="button">♘</button><button class="tool piece-tool" data-piece="B" aria-label="فيل أبيض" type="button">♗</button><button class="tool piece-tool" data-piece="R" aria-label="رخ أبيض" type="button">♖</button><button class="tool piece-tool" data-piece="Q" aria-label="وزير أبيض" type="button">♕</button><button class="tool piece-tool" data-piece="K" aria-label="ملك أبيض" type="button">♔</button>
+<button class="tool piece-tool" data-piece="p" aria-label="بيدق أسود" type="button">♟</button><button class="tool piece-tool" data-piece="n" aria-label="حصان أسود" type="button">♞</button><button class="tool piece-tool" data-piece="b" aria-label="فيل أسود" type="button">♝</button><button class="tool piece-tool" data-piece="r" aria-label="رخ أسود" type="button">♜</button><button class="tool piece-tool" data-piece="q" aria-label="وزير أسود" type="button">♛</button><button class="tool piece-tool" data-piece="k" aria-label="ملك أسود" type="button">♚</button><button class="tool piece-tool" data-piece="" aria-label="مسح المربع" type="button">⌫</button>
+</div>
+<div class="fields">
+<div class="field"><label for="side">الدور التالي</label><select id="side"><option value="w">الأبيض</option><option value="b">الأسود</option></select></div>
+<div class="field"><label for="castling">حقوق التبييت</label><input id="castling" value="KQkq" maxlength="4" dir="ltr"></div>
+</div>
+<div class="fields"><div class="field"><label for="ep">مربع الأخذ بالتجاوز</label><input id="ep" value="-" maxlength="2" dir="ltr"></div><div class="field"><label for="half">عداد نصف النقلات</label><input id="half" type="number" min="0" value="0" dir="ltr"></div><div class="field"><label for="full">رقم النقلة</label><input id="full" type="number" min="1" value="1" dir="ltr"></div></div>
+<h2 style="margin-top:18px">استيراد وتصدير FEN</h2>
+<label for="fen">سلسلة الوضعية</label><textarea id="fen" spellcheck="false">rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1</textarea>
+<div class="toolbar"><button class="btn primary" id="loadFen" type="button">تحميل الوضعية</button><button class="btn" id="refreshFen" type="button">تحديث FEN</button></div>
+<div class="status" id="status" role="status" aria-live="polite">الوضع الابتدائي جاهز.</div>
+<div class="preset-row"><button class="preset" data-preset="start" type="button">البداية</button><button class="preset" data-preset="kings" type="button">الملكان فقط</button><button class="preset" data-preset="rook" type="button">نهاية رخ مبسطة</button></div>
+<div class="stat-grid"><div class="stat"><b id="whiteCount">16</b><span>قطع بيضاء</span></div><div class="stat"><b id="blackCount">16</b><span>قطع سوداء</span></div><div class="stat"><b id="occupied">32</b><span>مربعات مشغولة</span></div></div>
+<div class="note">الأداة محرر وضعيات بصيغة FEN وليست محرك تحليل أو حكمًا على قانونية الوضعية. تتحقق من صياغة FEN وعدد الصفوف والرموز، لكنها لا تحسب النقلات القانونية أو الكش أو نتيجة المباراة.</div>
+</aside>
+</div>
+<div class="footer">موسوعة الشطرنج · استوديو الوضعيات الرقمي · معالجة محلية داخل المتصفح</div>
+</main>
+<script>
+(function(){
+'use strict';
+var start='rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1';
+var kings='8/8/8/8/8/4k3/8/4K3 w - - 0 1';
+var rook='8/8/8/8/4k3/8/4R3/4K3 w - - 0 1';
+var glyph={K:'♔',Q:'♕',R:'♖',B:'♗',N:'♘',P:'♙',k:'♚',q:'♛',r:'♜',b:'♝',n:'♞',p:'♟'};
+var board=Array(64).fill(''),flipped=false,selected='P';
+var el=id=>document.getElementById(id);
+function parseFen(fen){
+var parts=fen.trim().split(/\s+/);if(parts.length!==6)throw Error('يجب أن تتكون FEN من ستة حقول.');
+var rows=parts[0].split('/');if(rows.length!==8)throw Error('يجب أن تحتوي الرقعة على ثمانية صفوف.');
+var cells=[];
+rows.forEach(function(row,ri){var line=[];for(var i=0;i<row.length;i++){var ch=row[i];if(/[1-8]/.test(ch)){for(var n=0;n<Number(ch);n++)line.push('');}else if(/[prnbqkPRNBQK]/.test(ch)){line.push(ch);}else throw Error('رمز غير صالح في الصف '+(8-ri)+'.');}if(line.length!==8)throw Error('الصف '+(8-ri)+' لا يحتوي على ثمانية مربعات.');cells=cells.concat(line);});
+if(parts[1]!=='w'&&parts[1]!=='b')throw Error('حقل الدور يجب أن يكون w أو b.');
+if(parts[2]!=='-'&&!/^(?=.{1,4}$)(?!.*(.).*\1)[KQkq]+$/.test(parts[2]))throw Error('حقوق التبييت غير صحيحة.');
+if(parts[3]!=='-'&&!/^[a-h][36]$/.test(parts[3]))throw Error('مربع الأخذ بالتجاوز غير صحيح.');
+if(!/^\d+$/.test(parts[4])||!/^\d+$/.test(parts[5])||Number(parts[5])<1)throw Error('عداد النقلات غير صحيح.');
+return {cells:cells,parts:parts};
+}
+function compress(){var out=[];for(var r=0;r<8;r++){var row='',empty=0;for(var c=0;c<8;c++){var p=board[r*8+c];if(!p)empty++;else{if(empty){row+=empty;empty=0;}row+=p;}}if(empty)row+=empty;out.push(row);}return out.join('/');}
+function currentFen(){return compress()+' '+el('side').value+' '+(el('castling').value.trim()||'-')+' '+(el('ep').value.trim()||'-')+' '+Math.max(0,Number(el('half').value)||0)+' '+Math.max(1,Number(el('full').value)||1);}
+function setStatus(msg,bad){el('status').textContent=msg;el('status').className='status'+(bad?' error':'');}
+function syncFen(){el('fen').value=currentFen();var w=0,b=0;board.forEach(function(p){if(p){if(p===p.toUpperCase())w++;else b++;}});el('whiteCount').textContent=w;el('blackCount').textContent=b;el('occupied').textContent=w+b;el('turnLabel').textContent='الدور: '+(el('side').value==='w'?'الأبيض':'الأسود');}
+function render(){
+var root=el('board');root.innerHTML='';for(var view=0;view<64;view++){var row=Math.floor(view/8),col=view%8;var actual=flipped?(7-row)*8+(7-col):row*8+col;var file='abcdefgh'[actual%8],rank=8-Math.floor(actual/8);var sq=document.createElement('button');sq.type='button';sq.className='sq '+((Math.floor(actual/8)+actual%8)%2===0?'light':'dark');sq.setAttribute('aria-label','المربع '+file+rank+(board[actual]?'، '+(board[actual]===board[actual].toUpperCase()?'قطعة بيضاء':'قطعة سوداء'):' فارغ'));var p=board[actual];if(p){var span=document.createElement('span');span.className='piece '+(p===p.toUpperCase()?'white':'black');span.textContent=glyph[p];sq.appendChild(span);}if(col===0||row===7){var coord=document.createElement('span');coord.className='coord';coord.textContent=col===0?rank:file;sq.appendChild(coord);}sq.addEventListener('click',(function(index){return function(){board[index]=selected;render();syncFen();setStatus(selected?'تم تعديل المربع.':'تم مسح المربع.');};})(actual));root.appendChild(sq);}
+}
+function load(fen){try{var data=parseFen(fen);board=data.cells;el('side').value=data.parts[1];el('castling').value=data.parts[2];el('ep').value=data.parts[3];el('half').value=data.parts[4];el('full').value=data.parts[5];render();syncFen();setStatus('تم تحميل FEN بنجاح.');return true;}catch(e){setStatus(e.message,true);return false;}}
+Array.prototype.forEach.call(document.querySelectorAll('[data-piece]'),function(b){b.addEventListener('click',function(){selected=b.getAttribute('data-piece');document.querySelectorAll('[data-piece]').forEach(x=>x.classList.toggle('active',x===b));setStatus(selected?'أداة القطعة محددة.':'أداة مسح المربعات محددة.');});});
+el('flip').addEventListener('click',function(){flipped=!flipped;render();setStatus(flipped?'تم قلب اتجاه الرقعة.':'تمت إعادة اتجاه الرقعة.');});
+el('clear').addEventListener('click',function(){board=Array(64).fill('');render();syncFen();setStatus('تم مسح الرقعة.');});
+el('initial').addEventListener('click',function(){load(start);});
+el('loadFen').addEventListener('click',function(){load(el('fen').value);});
+el('refreshFen').addEventListener('click',function(){syncFen();setStatus('تم تحديث سلسلة FEN من الرقعة.');});
+['side','castling','ep','half','full'].forEach(id=>el(id).addEventListener('change',syncFen));
+el('copyFen').addEventListener('click',function(){syncFen();var value=el('fen').value;if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(value).then(()=>setStatus('تم نسخ FEN إلى الحافظة.')).catch(()=>{el('fen').select();setStatus('تعذر النسخ التلقائي؛ حدد النص وانسخه يدويًا.',true);});}else{el('fen').select();setStatus('حدد النص وانسخه يدويًا.');}});
+document.querySelectorAll('[data-preset]').forEach(function(b){b.addEventListener('click',function(){var key=b.getAttribute('data-preset');load(key==='start'?start:key==='kings'?kings:rook);});});
+load(start);
+})();
+</script>
+</body>
+</html>
