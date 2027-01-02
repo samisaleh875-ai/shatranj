@@ -1,6 +1,6 @@
 {
   "schema": "shatranj-author-encyclopedia-materials",
-  "version": 23,
+  "version": 24,
   "language": "ar",
   "project": "موسوعة الشطرنج",
   "editorial_credit": "سامي صالح — موسوعة الشطرنج",
@@ -4042,6 +4042,576 @@
         "مراجعة شطرنجية مستقلة",
         "توثيق أمثلة المباريات والوضعيات عند إضافتها",
         "التحقق من FEN وPGN وقانونية النقلات",
+        "مراجعة لغوية وحقوقية"
+      ]
+    },
+    {
+      "id": "author-endgame-rook-pawn-wall",
+      "path": "/encyclopedia/advanced-study-materials-wave-3.html#endgame-rook-pawn-wall",
+      "title": "حاجز البيادق في نهاية الرخ",
+      "category": "النهايات",
+      "level": "متقدم",
+      "sections": [
+        "تقييم الوضعية والهدف الفني",
+        "تنسيق الملك والقطعة والبيادق",
+        "حساب الموارد الإجبارية",
+        "التحقق من حدود القاعدة"
+      ],
+      "publication_gate": [
+        "مراجعة شطرنجية مستقلة",
+        "توثيق الوضعيات والأمثلة",
+        "التحقق من قانونية النقلات",
+        "مراجعة لغوية وحقوقية"
+      ]
+    },
+    {
+      "id": "author-rook-king-separation",
+      "path": "/encyclopedia/advanced-study-materials-wave-3.html#rook-king-separation",
+      "title": "فصل الملك عن الرخ في النهايات",
+      "category": "النهايات",
+      "level": "متقدم",
+      "sections": [
+        "تقييم الوضعية والهدف الفني",
+        "تنسيق الملك والقطعة والبيادق",
+        "حساب الموارد الإجبارية",
+        "التحقق من حدود القاعدة"
+      ],
+      "publication_gate": [
+        "مراجعة شطرنجية مستقلة",
+        "توثيق الوضعيات والأمثلة",
+        "التحقق من قانونية النقلات",
+        "مراجعة لغوية وحقوقية"
+      ]
+    },
+    {
+      "id": "author-rook-side-checks",
+      "path": "/encyclopedia/advanced-study-materials-wave-3.html#rook-side-checks",
+      "title": "الكش الجانبي في نهاية الرخ",
+      "category": "النهايات",
+      "level": "متوسط متقدم",
+      "sections": [
+        "تقييم الوضعية والهدف الفني",
+        "تنسيق الملك والقطعة والبيادق",
+        "حساب الموارد الإجبارية",
+        "التحقق من حدود القاعدة"
+      ],
+      "publication_gate": [
+        "مراجعة شطرنجية مستقلة",
+        "توثيق الوضعيات والأمثلة",
+        "التحقق من قانونية النقلات",
+        "مراجعة لغوية وحقوقية"
+      ]
+    },
+    {
+      "id": "author-bishop-pawns-both-wings",
+      "path": "/encyclopedia/advanced-study-materials-wave-3.html#bishop-pawns-both-wings",
+      "title": "الفيل والبيادق على الجناحين",
+      "category": "النهايات",
+      "level": "متقدم",
+      "sections": [
+        "تقييم الوضعية والهدف الفني",
+        "تنسيق الملك والقطعة والبيادق",
+        "حساب الموارد الإجبارية",
+        "التحقق من حدود القاعدة"
+      ],
+      "publication_gate": [
+        "مراجعة شطرنجية مستقلة",
+        "توثيق الوضعيات والأمثلة",
+        "التحقق من قانونية النقلات",
+        "مراجعة لغوية وحقوقية"
+      ]
+    },
+    {
+      "id": "author-knight-pawn-race",
+      "path": "/encyclopedia/advanced-study-materials-wave-3.html#knight-pawn-race",
+      "title": "سباق الحصان والبيادق",
+      "category": "النهايات",
+      "level": "متقدم",
+      "sections": [
+        "تقييم الوضعية والهدف الفني",
+        "تنسيق الملك والقطعة والبيادق",
+        "حساب الموارد الإجبارية",
+        "التحقق من حدود القاعدة"
+      ],
+      "publication_gate": [
+        "مراجعة شطرنجية مستقلة",
+        "توثيق الوضعيات والأمثلة",
+        "التحقق من قانونية النقلات",
+        "مراجعة لغوية وحقوقية"
+      ]
+    },
+    {
+      "id": "author-queen-checking-distance",
+      "path": "/encyclopedia/advanced-study-materials-wave-3.html#queen-checking-distance",
+      "title": "مسافة الكش الآمن في نهاية الوزير",
+      "category": "النهايات",
+      "level": "متقدم",
+      "sections": [
+        "تقييم الوضعية والهدف الفني",
+        "تنسيق الملك والقطعة والبيادق",
+        "حساب الموارد الإجبارية",
+        "التحقق من حدود القاعدة"
+      ],
+      "publication_gate": [
+        "مراجعة شطرنجية مستقلة",
+        "توثيق الوضعيات والأمثلة",
+        "التحقق من قانونية النقلات",
+        "مراجعة لغوية وحقوقية"
+      ]
+    },
+    {
+      "id": "author-pawn-break-preparation",
+      "path": "/encyclopedia/advanced-study-materials-wave-3.html#pawn-break-preparation",
+      "title": "التحضير للكسر البيادقي",
+      "category": "الاستراتيجية",
+      "level": "متوسط",
+      "sections": [
+        "قراءة البنية وتحديد الاختلال",
+        "اختيار الخطة والهدف القابل للقياس",
+        "توقيت التحول أو التبديل",
+        "مراجعة الخطة أمام أفضل رد"
+      ],
+      "publication_gate": [
+        "مراجعة شطرنجية مستقلة",
+        "توثيق الوضعيات والأمثلة",
+        "التحقق من قانونية النقلات",
+        "مراجعة لغوية وحقوقية"
+      ]
+    },
+    {
+      "id": "author-pawn-majority-fixation",
+      "path": "/encyclopedia/advanced-study-materials-wave-3.html#pawn-majority-fixation",
+      "title": "تثبيت أغلبية البيادق",
+      "category": "الاستراتيجية",
+      "level": "متوسط متقدم",
+      "sections": [
+        "قراءة البنية وتحديد الاختلال",
+        "اختيار الخطة والهدف القابل للقياس",
+        "توقيت التحول أو التبديل",
+        "مراجعة الخطة أمام أفضل رد"
+      ],
+      "publication_gate": [
+        "مراجعة شطرنجية مستقلة",
+        "توثيق الوضعيات والأمثلة",
+        "التحقق من قانونية النقلات",
+        "مراجعة لغوية وحقوقية"
+      ]
+    },
+    {
+      "id": "author-central-file-contestation",
+      "path": "/encyclopedia/advanced-study-materials-wave-3.html#central-file-contestation",
+      "title": "الصراع على العمود المركزي",
+      "category": "الاستراتيجية",
+      "level": "متوسط",
+      "sections": [
+        "قراءة البنية وتحديد الاختلال",
+        "اختيار الخطة والهدف القابل للقياس",
+        "توقيت التحول أو التبديل",
+        "مراجعة الخطة أمام أفضل رد"
+      ],
+      "publication_gate": [
+        "مراجعة شطرنجية مستقلة",
+        "توثيق الوضعيات والأمثلة",
+        "التحقق من قانونية النقلات",
+        "مراجعة لغوية وحقوقية"
+      ]
+    },
+    {
+      "id": "author-piece-restriction-tradeoff",
+      "path": "/encyclopedia/advanced-study-materials-wave-3.html#piece-restriction-tradeoff",
+      "title": "مقايضة تقييد القطع بالنشاط",
+      "category": "الاستراتيجية",
+      "level": "متقدم",
+      "sections": [
+        "قراءة البنية وتحديد الاختلال",
+        "اختيار الخطة والهدف القابل للقياس",
+        "توقيت التحول أو التبديل",
+        "مراجعة الخطة أمام أفضل رد"
+      ],
+      "publication_gate": [
+        "مراجعة شطرنجية مستقلة",
+        "توثيق الوضعيات والأمثلة",
+        "التحقق من قانونية النقلات",
+        "مراجعة لغوية وحقوقية"
+      ]
+    },
+    {
+      "id": "author-king-centralization-middlegame",
+      "path": "/encyclopedia/advanced-study-materials-wave-3.html#king-centralization-middlegame",
+      "title": "مركزية الملك في وسط اللعب",
+      "category": "الاستراتيجية",
+      "level": "متوسط",
+      "sections": [
+        "قراءة البنية وتحديد الاختلال",
+        "اختيار الخطة والهدف القابل للقياس",
+        "توقيت التحول أو التبديل",
+        "مراجعة الخطة أمام أفضل رد"
+      ],
+      "publication_gate": [
+        "مراجعة شطرنجية مستقلة",
+        "توثيق الوضعيات والأمثلة",
+        "التحقق من قانونية النقلات",
+        "مراجعة لغوية وحقوقية"
+      ]
+    },
+    {
+      "id": "author-bishop-pair-blockade",
+      "path": "/encyclopedia/advanced-study-materials-wave-3.html#bishop-pair-blockade",
+      "title": "مواجهة أفضلية الفيلين بالحصر",
+      "category": "الاستراتيجية",
+      "level": "متقدم",
+      "sections": [
+        "قراءة البنية وتحديد الاختلال",
+        "اختيار الخطة والهدف القابل للقياس",
+        "توقيت التحول أو التبديل",
+        "مراجعة الخطة أمام أفضل رد"
+      ],
+      "publication_gate": [
+        "مراجعة شطرنجية مستقلة",
+        "توثيق الوضعيات والأمثلة",
+        "التحقق من قانونية النقلات",
+        "مراجعة لغوية وحقوقية"
+      ]
+    },
+    {
+      "id": "author-knight-route-planning",
+      "path": "/encyclopedia/advanced-study-materials-wave-3.html#knight-route-planning",
+      "title": "تخطيط مسار الحصان",
+      "category": "الاستراتيجية",
+      "level": "متوسط",
+      "sections": [
+        "قراءة البنية وتحديد الاختلال",
+        "اختيار الخطة والهدف القابل للقياس",
+        "توقيت التحول أو التبديل",
+        "مراجعة الخطة أمام أفضل رد"
+      ],
+      "publication_gate": [
+        "مراجعة شطرنجية مستقلة",
+        "توثيق الوضعيات والأمثلة",
+        "التحقق من قانونية النقلات",
+        "مراجعة لغوية وحقوقية"
+      ]
+    },
+    {
+      "id": "author-rook-battery-formation",
+      "path": "/encyclopedia/advanced-study-materials-wave-3.html#rook-battery-formation",
+      "title": "تكوين بطارية الرخين",
+      "category": "الهجوم والدفاع",
+      "level": "متوسط متقدم",
+      "sections": [
+        "تحديد التهديدات ومربعات الملك",
+        "تنسيق القطع وفتح الخطوط",
+        "حساب الردود الإجبارية",
+        "اختيار الدفاع أو استمرار الهجوم"
+      ],
+      "publication_gate": [
+        "مراجعة شطرنجية مستقلة",
+        "توثيق الوضعيات والأمثلة",
+        "التحقق من قانونية النقلات",
+        "مراجعة لغوية وحقوقية"
+      ]
+    },
+    {
+      "id": "author-queen-battery-diagonal",
+      "path": "/encyclopedia/advanced-study-materials-wave-3.html#queen-battery-diagonal",
+      "title": "بطارية الوزير على القطر",
+      "category": "الهجوم والدفاع",
+      "level": "متوسط",
+      "sections": [
+        "تحديد التهديدات ومربعات الملك",
+        "تنسيق القطع وفتح الخطوط",
+        "حساب الردود الإجبارية",
+        "اختيار الدفاع أو استمرار الهجوم"
+      ],
+      "publication_gate": [
+        "مراجعة شطرنجية مستقلة",
+        "توثيق الوضعيات والأمثلة",
+        "التحقق من قانونية النقلات",
+        "مراجعة لغوية وحقوقية"
+      ]
+    },
+    {
+      "id": "author-attack-opening-lines",
+      "path": "/encyclopedia/advanced-study-materials-wave-3.html#attack-opening-lines",
+      "title": "فتح الخطوط عند الهجوم",
+      "category": "الهجوم والدفاع",
+      "level": "متوسط متقدم",
+      "sections": [
+        "تحديد التهديدات ومربعات الملك",
+        "تنسيق القطع وفتح الخطوط",
+        "حساب الردود الإجبارية",
+        "اختيار الدفاع أو استمرار الهجوم"
+      ],
+      "publication_gate": [
+        "مراجعة شطرنجية مستقلة",
+        "توثيق الوضعيات والأمثلة",
+        "التحقق من قانونية النقلات",
+        "مراجعة لغوية وحقوقية"
+      ]
+    },
+    {
+      "id": "author-defense-by-counterattack",
+      "path": "/encyclopedia/advanced-study-materials-wave-3.html#defense-by-counterattack",
+      "title": "الدفاع بالهجوم المضاد",
+      "category": "الهجوم والدفاع",
+      "level": "متقدم",
+      "sections": [
+        "تحديد التهديدات ومربعات الملك",
+        "تنسيق القطع وفتح الخطوط",
+        "حساب الردود الإجبارية",
+        "اختيار الدفاع أو استمرار الهجوم"
+      ],
+      "publication_gate": [
+        "مراجعة شطرنجية مستقلة",
+        "توثيق الوضعيات والأمثلة",
+        "التحقق من قانونية النقلات",
+        "مراجعة لغوية وحقوقية"
+      ]
+    },
+    {
+      "id": "author-king-safety-flight-square",
+      "path": "/encyclopedia/advanced-study-materials-wave-3.html#king-safety-flight-square",
+      "title": "مربعات الهروب وأمان الملك",
+      "category": "الهجوم والدفاع",
+      "level": "متوسط",
+      "sections": [
+        "تحديد التهديدات ومربعات الملك",
+        "تنسيق القطع وفتح الخطوط",
+        "حساب الردود الإجبارية",
+        "اختيار الدفاع أو استمرار الهجوم"
+      ],
+      "publication_gate": [
+        "مراجعة شطرنجية مستقلة",
+        "توثيق الوضعيات والأمثلة",
+        "التحقق من قانونية النقلات",
+        "مراجعة لغوية وحقوقية"
+      ]
+    },
+    {
+      "id": "author-tactical-overload-versus-pinning",
+      "path": "/encyclopedia/advanced-study-materials-wave-3.html#tactical-overload-versus-pinning",
+      "title": "التمييز بين الإثقال والتثبيت",
+      "category": "التكتيك",
+      "level": "متوسط",
+      "sections": [
+        "التعرف إلى النمط وشروطه",
+        "توليد النقلات المرشحة",
+        "حساب أقوى رد",
+        "فحص النتيجة بعد التسلسل"
+      ],
+      "publication_gate": [
+        "مراجعة شطرنجية مستقلة",
+        "توثيق الوضعيات والأمثلة",
+        "التحقق من قانونية النقلات",
+        "مراجعة لغوية وحقوقية"
+      ]
+    },
+    {
+      "id": "author-xray-attack-principles",
+      "path": "/encyclopedia/advanced-study-materials-wave-3.html#xray-attack-principles",
+      "title": "الهجوم بالأشعة السينية",
+      "category": "التكتيك",
+      "level": "متوسط",
+      "sections": [
+        "التعرف إلى النمط وشروطه",
+        "توليد النقلات المرشحة",
+        "حساب أقوى رد",
+        "فحص النتيجة بعد التسلسل"
+      ],
+      "publication_gate": [
+        "مراجعة شطرنجية مستقلة",
+        "توثيق الوضعيات والأمثلة",
+        "التحقق من قانونية النقلات",
+        "مراجعة لغوية وحقوقية"
+      ]
+    },
+    {
+      "id": "author-zwischenzug-candidate-test",
+      "path": "/encyclopedia/advanced-study-materials-wave-3.html#zwischenzug-candidate-test",
+      "title": "اختبار صلاحية النقلة الوسيطة",
+      "category": "التكتيك",
+      "level": "متقدم",
+      "sections": [
+        "التعرف إلى النمط وشروطه",
+        "توليد النقلات المرشحة",
+        "حساب أقوى رد",
+        "فحص النتيجة بعد التسلسل"
+      ],
+      "publication_gate": [
+        "مراجعة شطرنجية مستقلة",
+        "توثيق الوضعيات والأمثلة",
+        "التحقق من قانونية النقلات",
+        "مراجعة لغوية وحقوقية"
+      ]
+    },
+    {
+      "id": "author-stalemate-net-construction",
+      "path": "/encyclopedia/advanced-study-materials-wave-3.html#stalemate-net-construction",
+      "title": "بناء شبكة الجمود",
+      "category": "النهايات",
+      "level": "متقدم",
+      "sections": [
+        "تقييم الوضعية والهدف الفني",
+        "تنسيق الملك والقطعة والبيادق",
+        "حساب الموارد الإجبارية",
+        "التحقق من حدود القاعدة"
+      ],
+      "publication_gate": [
+        "مراجعة شطرنجية مستقلة",
+        "توثيق الوضعيات والأمثلة",
+        "التحقق من قانونية النقلات",
+        "مراجعة لغوية وحقوقية"
+      ]
+    },
+    {
+      "id": "author-opening-preparation-repertoire-map",
+      "path": "/encyclopedia/advanced-study-materials-wave-3.html#opening-preparation-repertoire-map",
+      "title": "خريطة ملف الافتتاحيات",
+      "category": "الافتتاحيات",
+      "level": "متوسط",
+      "sections": [
+        "فهم الفكرة والبنية",
+        "ترتيب النقلات وتطوير القطع",
+        "إعداد بدائل عملية",
+        "مراجعة الخطوط والانتقالات"
+      ],
+      "publication_gate": [
+        "مراجعة شطرنجية مستقلة",
+        "توثيق الوضعيات والأمثلة",
+        "التحقق من قانونية النقلات",
+        "مراجعة لغوية وحقوقية"
+      ]
+    },
+    {
+      "id": "author-opening-memory-testing",
+      "path": "/encyclopedia/advanced-study-materials-wave-3.html#opening-memory-testing",
+      "title": "اختبار ذاكرة الافتتاحيات",
+      "category": "التدريب والتحضير",
+      "level": "جميع المستويات",
+      "sections": [
+        "تحديد هدف التدريب",
+        "اختيار تمرين مناسب",
+        "تسجيل الأداء والأخطاء",
+        "تعديل الخطة وفق النتائج"
+      ],
+      "publication_gate": [
+        "مراجعة شطرنجية مستقلة",
+        "توثيق الوضعيات والأمثلة",
+        "التحقق من قانونية النقلات",
+        "مراجعة لغوية وحقوقية"
+      ]
+    },
+    {
+      "id": "author-engine-analysis-blunder-triage",
+      "path": "/encyclopedia/advanced-study-materials-wave-3.html#engine-analysis-blunder-triage",
+      "title": "فرز أخطاء تحليل المحرك",
+      "category": "الشطرنج الرقمي",
+      "level": "متوسط متقدم",
+      "sections": [
+        "تحديد المصدر والبيانات",
+        "فحص الاتساق والصحة",
+        "تسجيل الإعدادات",
+        "إعادة الاختبار"
+      ],
+      "publication_gate": [
+        "مراجعة شطرنجية مستقلة",
+        "توثيق الوضعيات والأمثلة",
+        "التحقق من قانونية النقلات",
+        "مراجعة لغوية وحقوقية"
+      ]
+    },
+    {
+      "id": "author-chess-game-time-stamp-audit",
+      "path": "/encyclopedia/advanced-study-materials-wave-3.html#chess-game-time-stamp-audit",
+      "title": "تدقيق بيانات المباراة الزمنية",
+      "category": "الشطرنج الرقمي",
+      "level": "متوسط",
+      "sections": [
+        "تحديد المصدر والبيانات",
+        "فحص الاتساق والصحة",
+        "تسجيل الإعدادات",
+        "إعادة الاختبار"
+      ],
+      "publication_gate": [
+        "مراجعة شطرنجية مستقلة",
+        "توثيق الوضعيات والأمثلة",
+        "التحقق من قانونية النقلات",
+        "مراجعة لغوية وحقوقية"
+      ]
+    },
+    {
+      "id": "author-training-position-selection",
+      "path": "/encyclopedia/advanced-study-materials-wave-3.html#training-position-selection",
+      "title": "اختيار الوضعيات للتدريب",
+      "category": "التعليم والتأليف",
+      "level": "متوسط",
+      "sections": [
+        "تحديد ناتج التعلم",
+        "بناء شرح متدرج",
+        "تصميم تطبيق واضح",
+        "قياس الفهم والتغذية الراجعة"
+      ],
+      "publication_gate": [
+        "مراجعة شطرنجية مستقلة",
+        "توثيق الوضعيات والأمثلة",
+        "التحقق من قانونية النقلات",
+        "مراجعة لغوية وحقوقية"
+      ]
+    },
+    {
+      "id": "author-chess-lesson-feedback-loop",
+      "path": "/encyclopedia/advanced-study-materials-wave-3.html#chess-lesson-feedback-loop",
+      "title": "حلقة التغذية الراجعة في درس الشطرنج",
+      "category": "التعليم والتأليف",
+      "level": "جميع المستويات",
+      "sections": [
+        "تحديد ناتج التعلم",
+        "بناء شرح متدرج",
+        "تصميم تطبيق واضح",
+        "قياس الفهم والتغذية الراجعة"
+      ],
+      "publication_gate": [
+        "مراجعة شطرنجية مستقلة",
+        "توثيق الوضعيات والأمثلة",
+        "التحقق من قانونية النقلات",
+        "مراجعة لغوية وحقوقية"
+      ]
+    },
+    {
+      "id": "author-tournament-energy-management",
+      "path": "/encyclopedia/advanced-study-materials-wave-3.html#tournament-energy-management",
+      "title": "إدارة الجهد خلال البطولة",
+      "category": "التدريب والتحضير",
+      "level": "جميع المستويات",
+      "sections": [
+        "تحديد هدف التدريب",
+        "اختيار تمرين مناسب",
+        "تسجيل الأداء والأخطاء",
+        "تعديل الخطة وفق النتائج"
+      ],
+      "publication_gate": [
+        "مراجعة شطرنجية مستقلة",
+        "توثيق الوضعيات والأمثلة",
+        "التحقق من قانونية النقلات",
+        "مراجعة لغوية وحقوقية"
+      ]
+    },
+    {
+      "id": "author-opponent-preparation-uncertainty",
+      "path": "/encyclopedia/advanced-study-materials-wave-3.html#opponent-preparation-uncertainty",
+      "title": "التحضير لخصم مجهول الأسلوب",
+      "category": "التدريب والتحضير",
+      "level": "متقدم",
+      "sections": [
+        "تحديد هدف التدريب",
+        "اختيار تمرين مناسب",
+        "تسجيل الأداء والأخطاء",
+        "تعديل الخطة وفق النتائج"
+      ],
+      "publication_gate": [
+        "مراجعة شطرنجية مستقلة",
+        "توثيق الوضعيات والأمثلة",
+        "التحقق من قانونية النقلات",
         "مراجعة لغوية وحقوقية"
       ]
     }
