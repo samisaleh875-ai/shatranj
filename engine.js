@@ -327,6 +327,34 @@
     this.targets = [];
     this.build();
     var self = this;
+    this._keyHandler = function (event) {
+      var cell = event.target && event.target.closest ? event.target.closest('.sq') : null;
+      if (!cell || !self.el.contains(cell)) return;
+      var current = parseInt(cell.dataset.sq, 10);
+      if (!isFinite(current)) return;
+      var visual = self.flip ? 63 - current : current;
+      var row = Math.floor(visual / 8), col = visual % 8;
+      var nextRow = row, nextCol = col;
+      if (event.key === 'ArrowUp') nextRow--;
+      else if (event.key === 'ArrowDown') nextRow++;
+      else if (event.key === 'ArrowLeft') nextCol--;
+      else if (event.key === 'ArrowRight') nextCol++;
+      else if (event.key === 'Enter' || event.key === ' ') {
+        event.preventDefault();
+        cell.click();
+        return;
+      } else return;
+      event.preventDefault();
+      if (nextRow < 0 || nextRow > 7 || nextCol < 0 || nextCol > 7) return;
+      var nextVisual = nextRow * 8 + nextCol;
+      var nextIndex = self.flip ? 63 - nextVisual : nextVisual;
+      var nextCell = self.squares[nextIndex];
+      if (!nextCell) return;
+      cell.tabIndex = -1;
+      nextCell.tabIndex = 0;
+      nextCell.focus();
+    };
+    this.el.addEventListener('keydown', this._keyHandler);
     this._resize = function () { self.fit(); };
     global.addEventListener('resize', this._resize);
     this.fit();
@@ -335,8 +363,8 @@
      لكن this.squares بيفضل مفهرس برقم المربع الحقيقي عشان الرسم يشتغل زي ما هو. */
   Board.prototype.build = function () {
     this.el.innerHTML = '';
-    this.el.setAttribute('role', 'grid');
-    this.el.setAttribute('aria-label', 'Chessboard');
+    this.el.setAttribute('role', 'group');
+    this.el.setAttribute('aria-label', 'Chessboard. Use arrow keys to move between squares, then Enter or Space to select a square.');
     this.squares = new Array(64);
     for (var j = 0; j < 64; j++) {
       var i = this.flip ? (63 - j) : j;
@@ -345,8 +373,8 @@
       var vrow = Math.floor(j / 8), vcol = j % 8;
       d.className = 'sq ' + ((f + r) % 2 === 0 ? 'light' : 'dark');
       d.dataset.sq = String(i);
-      d.setAttribute('role', 'gridcell');
-      d.setAttribute('tabindex', '-1');
+      d.setAttribute('role', 'button');
+      d.setAttribute('tabindex', j === 0 ? '0' : '-1');
       d.setAttribute('aria-label', sqName(i));
       if (vrow === 7) {
         var cf = document.createElement('span');
