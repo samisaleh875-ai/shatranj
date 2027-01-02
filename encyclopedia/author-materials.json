@@ -1,6 +1,6 @@
 {
   "schema": "shatranj-author-encyclopedia-materials",
-  "version": 21,
+  "version": 22,
   "language": "ar",
   "project": "موسوعة الشطرنج",
   "editorial_credit": "سامي صالح — موسوعة الشطرنج",
@@ -2781,6 +2781,318 @@
         "التحقق من قانونية أي نقلات أو وضعيات تضاف لاحقًا",
         "توثيق المصادر وحقوق إعادة الاستخدام",
         "مراجعة لغوية وتحريرية"
+      ]
+    },
+    {
+      "id": "author-central-breakthrough",
+      "path": "/encyclopedia/author-central-breakthrough.html",
+      "title": "الاختراق المركزي: التوقيت وفتح الخطوط",
+      "category": "الاستراتيجية والتكتيك",
+      "level": "متوسط متقدم",
+      "publication_gate": [
+        "مراجعة شطرنجية مستقلة",
+        "التحقق من قانونية الأمثلة",
+        "توثيق المصادر وحقوق الاستخدام",
+        "مراجعة لغوية"
+      ]
+    },
+    {
+      "id": "author-minor-piece-coordination",
+      "path": "/encyclopedia/author-minor-piece-coordination.html",
+      "title": "تنسيق القطع الخفيفة: الفيل والحصان في الخطة",
+      "category": "التمركز والاستراتيجية",
+      "level": "متوسط",
+      "publication_gate": [
+        "مراجعة شطرنجية مستقلة",
+        "التحقق من قانونية الأمثلة",
+        "توثيق المصادر وحقوق الاستخدام",
+        "مراجعة لغوية"
+      ]
+    },
+    {
+      "id": "author-rook-activity",
+      "path": "/encyclopedia/author-rook-activity.html",
+      "title": "نشاط الرخ: الأعمدة والصفوف السابعة",
+      "category": "الاستراتيجية والقطع الثقيلة",
+      "level": "متوسط",
+      "publication_gate": [
+        "مراجعة شطرنجية مستقلة",
+        "التحقق من قانونية الأمثلة",
+        "توثيق المصادر وحقوق الاستخدام",
+        "مراجعة لغوية"
+      ]
+    },
+    {
+      "id": "author-defensive-resource",
+      "path": "/encyclopedia/author-defensive-resource.html",
+      "title": "الموارد الدفاعية الخفية: النقلة البينية والتضاد",
+      "category": "التكتيك والدفاع",
+      "level": "متوسط متقدم",
+      "publication_gate": [
+        "مراجعة شطرنجية مستقلة",
+        "التحقق من قانونية الأمثلة",
+        "توثيق المصادر وحقوق الاستخدام",
+        "مراجعة لغوية"
+      ]
+    },
+    {
+      "id": "author-pawn-break-timing",
+      "path": "/encyclopedia/author-pawn-break-timing.html",
+      "title": "توقيت الكسر البيادقي: متى تفتح المركز؟",
+      "category": "بنية البيادق",
+      "level": "متوسط",
+      "publication_gate": [
+        "مراجعة شطرنجية مستقلة",
+        "التحقق من قانونية الأمثلة",
+        "توثيق المصادر وحقوق الاستخدام",
+        "مراجعة لغوية"
+      ]
+    },
+    {
+      "id": "author-opposite-colored-bishops",
+      "path": "/encyclopedia/author-opposite-colored-bishops.html",
+      "title": "الفيلان متعاكسا اللون: موارد الهجوم والدفاع",
+      "category": "النهايات",
+      "level": "متوسط متقدم",
+      "publication_gate": [
+        "مراجعة شطرنجية مستقلة",
+        "التحقق من قانونية الأمثلة",
+        "توثيق المصادر وحقوق الاستخدام",
+        "مراجعة لغوية"
+      ]
+    },
+    {
+      "id": "author-rook-pawn-race",
+      "path": "/encyclopedia/author-rook-pawn-race.html",
+      "title": "سباق رخ وبيدق ضد رخ وبيدق",
+      "category": "النهايات",
+      "level": "متقدم",
+      "publication_gate": [
+        "مراجعة شطرنجية مستقلة",
+        "التحقق من قانونية الأمثلة",
+        "توثيق المصادر وحقوق الاستخدام",
+        "مراجعة لغوية"
+      ]
+    },
+    {
+      "id": "author-chess-analysis-workflow",
+      "path": "/encyclopedia/author-chess-analysis-workflow.html",
+      "title": "منهج تحليل المباراة: قبل المحرك وبعده",
+      "category": "التدريب والتحليل",
+      "level": "جميع المستويات",
+      "publication_gate": [
+        "مراجعة شطرنجية مستقلة",
+        "التحقق من قانونية الأمثلة",
+        "توثيق المصادر وحقوق الاستخدام",
+        "مراجعة لغوية"
+      ]
+    },
+    {
+      "id": "author-queen-pawn-structures",
+      "path": "/encyclopedia/author-queen-pawn-structures.html",
+      "title": "هياكل بيادق الوزير: الخطط النموذجية والتحولات",
+      "category": "بنية البيادق",
+      "level": "متوسط",
+      "publication_gate": [
+        "مراجعة شطرنجية مستقلة",
+        "التحقق من قانونية الأمثلة",
+        "توثيق المصادر وحقوق الاستخدام",
+        "مراجعة لغوية"
+      ]
+    },
+    {
+      "id": "author-kingside-attack",
+      "path": "/encyclopedia/author-kingside-attack.html",
+      "title": "الهجوم على جناح الملك: شروط البناء والتنفيذ",
+      "category": "الهجوم والتخطيط",
+      "level": "متوسط متقدم",
+      "publication_gate": [
+        "مراجعة شطرنجية مستقلة",
+        "التحقق من قانونية الأمثلة",
+        "توثيق المصادر وحقوق الاستخدام",
+        "مراجعة لغوية"
+      ]
+    },
+    {
+      "id": "author-queenside-majority",
+      "path": "/encyclopedia/author-queenside-majority.html",
+      "title": "الأغلبية البيادقية في جناح الوزير: خلق بيدق مار",
+      "category": "النهايات وبنية البيادق",
+      "level": "متوسط",
+      "publication_gate": [
+        "مراجعة شطرنجية مستقلة",
+        "التحقق من قانونية الأمثلة",
+        "توثيق المصادر وحقوق الاستخدام",
+        "مراجعة لغوية"
+      ]
+    },
+    {
+      "id": "author-rook-endgame-cutoff",
+      "path": "/encyclopedia/author-rook-endgame-cutoff.html",
+      "title": "قطع الملك في نهاية الرخ: متى يكون فعالًا؟",
+      "category": "النهايات",
+      "level": "متوسط متقدم",
+      "publication_gate": [
+        "مراجعة شطرنجية مستقلة",
+        "التحقق من قانونية الأمثلة",
+        "توثيق المصادر وحقوق الاستخدام",
+        "مراجعة لغوية"
+      ]
+    },
+    {
+      "id": "author-minor-piece-endgame",
+      "path": "/encyclopedia/author-minor-piece-endgame.html",
+      "title": "نهايات القطع الخفيفة: نشاط الملك والبيادق",
+      "category": "النهايات",
+      "level": "متوسط",
+      "publication_gate": [
+        "مراجعة شطرنجية مستقلة",
+        "التحقق من قانونية الأمثلة",
+        "توثيق المصادر وحقوق الاستخدام",
+        "مراجعة لغوية"
+      ]
+    },
+    {
+      "id": "author-opening-center-types",
+      "path": "/encyclopedia/author-opening-center-types.html",
+      "title": "أنواع المراكز الافتتاحية: مفتوح ومغلق ومتحول",
+      "category": "الافتتاحيات والاستراتيجية",
+      "level": "متوسط",
+      "publication_gate": [
+        "مراجعة شطرنجية مستقلة",
+        "التحقق من قانونية الأمثلة",
+        "توثيق المصادر وحقوق الاستخدام",
+        "مراجعة لغوية"
+      ]
+    },
+    {
+      "id": "author-chess-clock-formats",
+      "path": "/encyclopedia/author-chess-clock-formats.html",
+      "title": "أنظمة الوقت والإضافة: أثرها في القرار",
+      "category": "التدريب والتحضير",
+      "level": "جميع المستويات",
+      "publication_gate": [
+        "مراجعة شطرنجية مستقلة",
+        "التحقق من قانونية الأمثلة",
+        "توثيق المصادر وحقوق الاستخدام",
+        "مراجعة لغوية"
+      ]
+    },
+    {
+      "id": "author-chess-annotation-symbols",
+      "path": "/encyclopedia/author-chess-annotation-symbols.html",
+      "title": "رموز التعليق الشطرنجي: التقييم وحدود الدلالة",
+      "category": "الثقافة الشطرنجية",
+      "level": "مبتدئ إلى متوسط",
+      "publication_gate": [
+        "مراجعة شطرنجية مستقلة",
+        "التحقق من قانونية الأمثلة",
+        "توثيق المصادر وحقوق الاستخدام",
+        "مراجعة لغوية"
+      ]
+    },
+    {
+      "id": "author-pawn-endgame-triangulation",
+      "path": "/encyclopedia/author-pawn-endgame-triangulation.html",
+      "title": "المثلثة في نهايات البيادق: كسب الدور الحاسم",
+      "category": "النهايات",
+      "level": "متوسط متقدم",
+      "publication_gate": [
+        "مراجعة شطرنجية مستقلة",
+        "التحقق من قانونية الأمثلة",
+        "توثيق المصادر وحقوق الاستخدام",
+        "مراجعة لغوية"
+      ]
+    },
+    {
+      "id": "author-rook-endgame-active-defense",
+      "path": "/encyclopedia/author-rook-endgame-active-defense.html",
+      "title": "الدفاع النشط في نهايات الرخ",
+      "category": "النهايات والدفاع",
+      "level": "متوسط متقدم",
+      "publication_gate": [
+        "مراجعة شطرنجية مستقلة",
+        "التحقق من قانونية الأمثلة",
+        "توثيق المصادر وحقوق الاستخدام",
+        "مراجعة لغوية"
+      ]
+    },
+    {
+      "id": "author-bishop-pair-endgame",
+      "path": "/encyclopedia/author-bishop-pair-endgame.html",
+      "title": "زوج الفيلين في النهايات: القوة والقيود",
+      "category": "النهايات والتمركز",
+      "level": "متوسط متقدم",
+      "publication_gate": [
+        "مراجعة شطرنجية مستقلة",
+        "التحقق من قانونية الأمثلة",
+        "توثيق المصادر وحقوق الاستخدام",
+        "مراجعة لغوية"
+      ]
+    },
+    {
+      "id": "author-knight-vs-bishop-structures",
+      "path": "/encyclopedia/author-knight-vs-bishop-structures.html",
+      "title": "الحصان ضد الفيل: قراءة بنية البيادق",
+      "category": "التمركز والاستراتيجية",
+      "level": "متوسط",
+      "publication_gate": [
+        "مراجعة شطرنجية مستقلة",
+        "التحقق من قانونية الأمثلة",
+        "توثيق المصادر وحقوق الاستخدام",
+        "مراجعة لغوية"
+      ]
+    },
+    {
+      "id": "author-opening-move-order",
+      "path": "/encyclopedia/author-opening-move-order.html",
+      "title": "ترتيب النقلات في الافتتاح: المرونة والمخاطر",
+      "category": "الافتتاحيات",
+      "level": "متوسط متقدم",
+      "publication_gate": [
+        "مراجعة شطرنجية مستقلة",
+        "التحقق من قانونية الأمثلة",
+        "توثيق المصادر وحقوق الاستخدام",
+        "مراجعة لغوية"
+      ]
+    },
+    {
+      "id": "author-chess-training-cycle",
+      "path": "/encyclopedia/author-chess-training-cycle.html",
+      "title": "دورة تدريب أسبوعية: قياس المهارة وتحسينها",
+      "category": "التدريب والتحضير",
+      "level": "جميع المستويات",
+      "publication_gate": [
+        "مراجعة شطرنجية مستقلة",
+        "التحقق من قانونية الأمثلة",
+        "توثيق المصادر وحقوق الاستخدام",
+        "مراجعة لغوية"
+      ]
+    },
+    {
+      "id": "author-chess-puzzle-design",
+      "path": "/encyclopedia/author-chess-puzzle-design.html",
+      "title": "تصميم المسائل الشطرنجية: الهدف والتدرج والتحقق",
+      "category": "التعليم والتأليف",
+      "level": "متوسط متقدم",
+      "publication_gate": [
+        "مراجعة شطرنجية مستقلة",
+        "التحقق من قانونية الأمثلة",
+        "توثيق المصادر وحقوق الاستخدام",
+        "مراجعة لغوية"
+      ]
+    },
+    {
+      "id": "author-chess-engine-evaluation",
+      "path": "/encyclopedia/author-chess-engine-evaluation.html",
+      "title": "قراءة تقييم المحرك: الأرقام والسياق وحدود الدقة",
+      "category": "الشطرنج الرقمي",
+      "level": "متوسط متقدم",
+      "publication_gate": [
+        "مراجعة شطرنجية مستقلة",
+        "التحقق من قانونية الأمثلة",
+        "توثيق المصادر وحقوق الاستخدام",
+        "مراجعة لغوية"
       ]
     }
   ],
