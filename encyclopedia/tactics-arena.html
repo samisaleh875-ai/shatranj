@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#07111f">
+<meta name="description" content="قاعة تكتيك تفاعلية لتدريب عين اللاعب على الشوكة والتثبيت والكشف والهجوم المزدوج والتضحية بالإبعاد.">
+<link rel="canonical" href="https://samisaleh875-ai.github.io/shatranj/encyclopedia/tactics-arena.html">
+<title>قاعة التكتيك | عالم الشطرنج الرقمي</title>
+<style>
+:root{color-scheme:dark;--bg:#07111f;--panel:#0e1b2b;--panel2:#13283d;--line:#29445c;--gold:#e8c477;--text:#edf3f7;--muted:#9eb0c1;--mint:#76d6bb;--bad:#f0a1a1}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% -10%,#1a3850 0,#0b1727 43%,var(--bg) 80%);color:var(--text);font:16px/1.8 Tahoma,Arial,sans-serif}.shell{width:min(1050px,calc(100% - 28px));margin:auto;padding:20px 0 48px}a{color:var(--gold)}.top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}.hero{margin:22px 0;padding:clamp(20px,4vw,38px);border:1px solid #36516a;border-radius:22px;background:linear-gradient(120deg,#10283bdf,#0b1828e8);box-shadow:0 20px 60px #0005}.eyebrow{color:var(--gold);font-size:.82rem;letter-spacing:.12em}.hero h1{font-size:clamp(1.8rem,4vw,3rem);margin:6px 0;line-height:1.35}.hero p{color:var(--muted);margin:0;max-width:720px}.layout{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:16px;align-items:start}.panel{border:1px solid var(--line);border-radius:18px;background:#0e1b2bf2;box-shadow:0 12px 38px #0003;padding:20px}.panel h2{color:var(--gold);font-size:1.12rem;margin:0 0 12px}.meta{display:flex;justify-content:space-between;gap:12px;color:var(--muted);font-size:.9rem}.track{height:7px;background:#1d344a;border-radius:20px;overflow:hidden;margin:12px 0 20px}.track span{display:block;height:100%;width:0;background:linear-gradient(90deg,#9d7b43,var(--gold));transition:width .25s}.question{font-size:1.2rem;margin:12px 0 18px}.choices{display:grid;gap:10px}.choice{width:100%;text-align:right;padding:13px 15px;border-radius:12px;border:1px solid #35516a;background:#10243a;color:var(--text);font:inherit;cursor:pointer}.choice:hover:not(:disabled){border-color:var(--gold);background:#17314a}.choice:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid white;outline-offset:3px}.choice:disabled{cursor:default;opacity:1}.choice.correct{border-color:var(--mint);background:#12382f}.choice.wrong{border-color:var(--bad);background:#3b2027}.feedback{min-height:70px;margin-top:14px;padding:12px;border-radius:12px;background:#0a1928;border:1px solid var(--line);color:var(--muted)}.feedback strong{color:var(--gold)}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}button.action{border:1px solid var(--gold);background:var(--gold);color:#14202a;border-radius:10px;padding:9px 16px;font:inherit;font-weight:700;cursor:pointer}button.action.secondary{background:transparent;color:var(--gold)}.side-stat{display:grid;gap:10px}.stat{padding:13px;border-radius:12px;background:#10243a;border:1px solid var(--line)}.stat strong{display:block;color:var(--gold);font-size:1.4rem}.stat small{color:var(--muted)}.result{text-align:center;padding:22px 8px}.result .score{font-size:3rem;color:var(--gold);font-weight:700}.hidden{display:none}.note{color:var(--muted);font-size:.88rem;margin-top:18px}@media(max-width:760px){.layout{grid-template-columns:1fr}.side-stat{grid-template-columns:repeat(3,minmax(0,1fr))}.stat strong{font-size:1.15rem}}@media(max-width:460px){.side-stat{grid-template-columns:1fr 1fr}.panel{padding:15px}.question{font-size:1.08rem}}@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body><main class="shell">
+<header class="top"><a href="digital-universe.html">← العودة إلى العالم الرقمي</a><a href="index.html">فهرس الموسوعة</a></header>
+<section class="hero"><div class="eyebrow">TACTICAL TRAINING CHAMBER</div><h1>قاعة التكتيك</h1><p>تدرّب على اكتشاف الفكرة قبل حساب النقلات. اقرأ الموقف، حدّد العلاقة بين القطع، ثم اختر المبدأ التكتيكي الأنسب. هذا تدريب مفاهيمي وليس تحليلًا آليًا لوضعية محددة.</p></section>
+<div class="layout">
+<section class="panel" aria-live="polite">
+<div id="play">
+<div class="meta"><span id="counter">السؤال 1 من 6</span><span id="topic">مبادئ تكتيكية</span></div><div class="track"><span id="progress"></span></div>
+<h2 id="heading">اختبر رؤيتك التكتيكية</h2><p class="question" id="question"></p><div class="choices" id="choices"></div><div class="feedback" id="feedback" role="status" aria-live="polite">اختر إجابة واحدة لعرض التفسير.</div>
+<div class="actions"><button class="action" id="next" disabled>السؤال التالي</button></div>
+</div>
+<div id="finish" class="result hidden"><div class="eyebrow">SESSION COMPLETE</div><h2>اكتملت الجولة</h2><div class="score" id="score">0 / 6</div><p id="summary"></p><button class="action" id="again">إعادة التدريب</button></div>
+</section>
+<aside class="panel"><h2>مؤشرات الجولة</h2><div class="side-stat"><div class="stat"><strong id="points">0</strong><small>الإجابات الصحيحة</small></div><div class="stat"><strong id="answered">0</strong><small>تمت الإجابة</small></div><div class="stat"><strong id="accuracy">—</strong><small>الدقة الحالية</small></div></div><p class="note">تذكير: ابحث عن النقلات الإجبارية أولًا، ثم افحص القطع غير المحمية والملك والتهديدات المتبادلة.</p></aside>
+</div>
+</main>
+<script>
+(()=>{'use strict';
+const data=[
+{topic:'الشوكة',q:'ما الوصف الأدق للشوكة التكتيكية؟',a:['قطعة واحدة تهاجم هدفين أو أكثر في الوقت نفسه','تثبيت قطعة أمام الملك','فتح عمود للرخ دون تهديد مباشر','تبديل قطعتين متساويتين'],c:0,e:'الشوكة هجوم مزدوج؛ غالبًا تعجز القطع المهددة عن تفادي الخسارة معًا، خصوصًا عندما تكون إحدى الضربات كشًّا.'},
+{topic:'التثبيت',q:'متى تكون القطعة مثبتة تثبيتًا مطلقًا؟',a:['عندما تكون محمية بقطعتين','عندما تتحرك في اتجاه الملك فتعرّض ملكها لكشّ','عندما تكون على مربع مركزي','عندما تهاجم قطعة أعلى قيمة'],c:1,e:'التثبيت المطلق يمنع تحريك القطعة لأن ذلك يكشف الملك مباشرة. أما التثبيت النسبي فيعرّض خلفها هدفًا مهمًا دون أن يكون الملك.'},
+{topic:'الهجوم المكتشف',q:'ما جوهر الهجوم المكتشف؟',a:['تحريك قطعة تفتح خط هجوم لقطعة خلفها','نقل الملك إلى مربع آمن','تبديل الفيل بالحصان','تحريك بيدق إلى الصف السادس'],c:0,e:'تتحرك القطعة الأمامية فتفتح خطًا لقطعة بعيدة؛ وقد تنشأ تهديدات متزامنة من القطعتين.'},
+{topic:'الإبعاد',q:'ما الهدف الأساسي من تكتيك الإبعاد؟',a:['زيادة عدد البيادق','إبعاد مدافع أو قطعة عن مربع أو مهمة حاسمة','إجبار الخصم على التبييت','تكرار النقلات'],c:1,e:'تُجبر قطعة على ترك وظيفة دفاعية أو مربع مهم، فيصبح الهدف الذي كانت تحميه عرضة للهجوم.'},
+{topic:'التحميل الزائد',q:'متى توصف القطعة المدافعة بأنها محمّلة فوق طاقتها؟',a:['عندما تهاجم أكثر من قطعة','عندما تتولى حماية أهداف أكثر مما تستطيع الدفاع عنه','عندما تكون في زاوية الرقعة','عندما تكون محاصرة ببيدق'],c:1,e:'المدافع المحمّل يحرس أكثر من هدف حاسم؛ استغلال ذلك قد يؤدي إلى سقوط أحد الأهداف بعد إجباره على اختيار ما يدافع عنه.'},
+{topic:'النقلة البينية',q:'ما المقصود بالنقلة البينية (Zwischenzug)؟',a:['تنفيذ نقلة هادئة بين نقلتين متوقعتين','إدخال تهديد أقوى أو كشّ قبل الاستجابة المتوقعة','تكرار النقلة نفسها','التبديل الفوري لكل القطع'],c:1,e:'بدل تنفيذ الرد المتوقع مباشرة، تُدرج نقلة ذات تهديد أقوى تغيّر ترتيب الحساب وتفرض على الخصم معالجة خطر جديد.'}
+];
+let at=0,score=0,locked=false;
+const $=id=>document.getElementById(id);
+function updateStats(){$('points').textContent=score;$('answered').textContent=at+(locked?1:0);const n=at+(locked?1:0);$('accuracy').textContent=n?Math.round(score/n*100)+'٪':'—'}
+function render(){locked=false;const x=data[at];$('play').classList.remove('hidden');$('finish').classList.add('hidden');$('counter').textContent='السؤال '+(at+1)+' من '+data.length;$('topic').textContent=x.topic;$('progress').style.width=(at/data.length*100)+'%';$('question').textContent=x.q;$('feedback').textContent='اختر إجابة واحدة لعرض التفسير.';$('next').disabled=true;$('next').textContent=at===data.length-1?'عرض النتيجة':'السؤال التالي';$('choices').innerHTML='';x.a.forEach((v,i)=>{const b=document.createElement('button');b.type='button';b.className='choice';b.textContent=(i+1)+'. '+v;b.addEventListener('click',()=>answer(i));$('choices').appendChild(b)});updateStats()}
+function answer(n){if(locked)return;locked=true;const x=data[at],buttons=[...$('choices').querySelectorAll('button')];buttons.forEach((b,i)=>{b.disabled=true;if(i===x.c)b.classList.add('correct');if(i===n&&n!==x.c)b.classList.add('wrong')});if(n===x.c)score++;$('feedback').innerHTML='<strong>'+(n===x.c?'إجابة صحيحة':'ليست الإجابة الصحيحة')+'</strong><br>'+x.e;$('next').disabled=false;updateStats()}
+function finish(){$('play').classList.add('hidden');$('finish').classList.remove('hidden');$('score').textContent=score+' / '+data.length;$('summary').textContent=score===data.length?'ممتاز؛ تعرفت إلى جميع المبادئ في هذه الجولة.':score>=4?'أداء جيد؛ راجع تفسير السؤالين اللذين أخطأت فيهما.':'أعد الجولة وركّز على تعريف كل فكرة ومتى تظهر عمليًا.';$('progress').style.width='100%'}
+$('next').addEventListener('click',()=>{if(!locked)return;if(at<data.length-1){at++;render()}else finish()});
+$('again').addEventListener('click',()=>{at=0;score=0;render()});
+render();
+})();
+</script></body></html>
