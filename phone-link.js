@@ -1,7 +1,10 @@
 /* phone-link.js — ربط رقم الموبايل بالحساب، وتنبيه رقم فودافون كاش في صفحة الاشتراك.
-   بيشتغل على صفحتين: /account (خانة الرقم في إعدادات الحساب) و/vip (تنبيه فوق الفورم). */
+   بيشتغل على صفحتين: /account (خانة الرقم في إعدادات الحساب) و/vip (تنبيه فوق الفورم).
+   حماية من أي تكرار: كل جزء بيتنفّذ مرة واحدة بس. */
 (function () {
   'use strict';
+
+  var phoneDone = false;
 
   function el(tag, cls, text) {
     var e = document.createElement(tag);
@@ -20,13 +23,15 @@
   }
 
   /* صفحة الحساب: خانة رقم الموبايل */
-  function phoneForm() {
+  function phoneForm(attempt) {
+    if (phoneDone) return;
     var root = document.getElementById('acRoot');
-    if (!root || document.getElementById('acPhoneForm')) return;
+    if (!root) return;
+    if (document.getElementById('acPhoneForm')) { phoneDone = true; return; }
     var SC = window.SCAuth;
     if (!SC) return;
     if (!SC.user) {
-      if (SC.ready && typeof SC.ready.then === 'function') { SC.ready.then(phoneForm); }
+      if ((attempt || 0) < 15) setTimeout(function () { phoneForm((attempt || 0) + 1); }, 400);
       return;
     }
     var heads = root.querySelectorAll('h2');
@@ -34,7 +39,11 @@
     for (var i = 0; i < heads.length; i++) {
       if (heads[i].textContent.indexOf('إعدادات الحساب') !== -1) { card = heads[i].parentNode; break; }
     }
-    if (!card) return;
+    if (!card) {
+      if ((attempt || 0) < 15) setTimeout(function () { phoneForm((attempt || 0) + 1); }, 400);
+      return;
+    }
+    phoneDone = true;
 
     var f = el('form');
     f.id = 'acPhoneForm';
@@ -84,7 +93,10 @@
     card.appendChild(f);
   }
 
-  function boot() { vipNote(); phoneForm(); }
+  function boot() {
+    vipNote();
+    phoneForm(0);
+  }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
   else boot();
   setTimeout(boot, 1500);
