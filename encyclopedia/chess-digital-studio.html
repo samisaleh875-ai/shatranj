@@ -47,7 +47,7 @@ label{display:block;color:var(--muted);font-size:.9rem;margin-bottom:5px}.field{
 <div class="fields"><div class="field"><label for="ep">مربع الأخذ بالتجاوز</label><input id="ep" value="-" maxlength="2" dir="ltr"></div><div class="field"><label for="half">عداد نصف النقلات</label><input id="half" type="number" min="0" value="0" dir="ltr"></div><div class="field"><label for="full">رقم النقلة</label><input id="full" type="number" min="1" value="1" dir="ltr"></div></div>
 <h2 style="margin-top:18px">استيراد وتصدير FEN</h2>
 <label for="fen">سلسلة الوضعية</label><textarea id="fen" spellcheck="false">rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1</textarea>
-<div class="toolbar"><button class="btn primary" id="loadFen" type="button">تحميل الوضعية</button><button class="btn" id="refreshFen" type="button">تحديث FEN</button></div>
+<div class="toolbar"><button class="btn primary" id="loadFen" type="button">تحميل الوضعية</button><button class="btn" id="refreshFen" type="button">تحديث FEN</button><button class="btn" id="analyzeFen" type="button">تحليل الوضعية بالمحرك ↗</button></div>
 <div class="status" id="status" role="status" aria-live="polite">الوضع الابتدائي جاهز.</div>
 <div class="preset-row"><button class="preset" data-preset="start" type="button">البداية</button><button class="preset" data-preset="kings" type="button">الملكان فقط</button><button class="preset" data-preset="rook" type="button">نهاية رخ مبسطة</button></div>
 <div class="stat-grid"><div class="stat"><b id="whiteCount">16</b><span>قطع بيضاء</span></div><div class="stat"><b id="blackCount">16</b><span>قطع سوداء</span></div><div class="stat"><b id="occupied">32</b><span>مربعات مشغولة</span></div></div>
@@ -90,6 +90,7 @@ el('clear').addEventListener('click',function(){board=Array(64).fill('');render(
 el('initial').addEventListener('click',function(){load(start);});
 el('loadFen').addEventListener('click',function(){load(el('fen').value);});
 el('refreshFen').addEventListener('click',function(){syncFen();setStatus('تم تحديث سلسلة FEN من الرقعة.');});
+el('analyzeFen').addEventListener('click',function(){syncFen();var value=el('fen').value;window.location.href='../vip-engine.html?fen='+encodeURIComponent(value);});
 ['side','castling','ep','half','full'].forEach(id=>el(id).addEventListener('change',syncFen));
 el('copyFen').addEventListener('click',function(){syncFen();var value=el('fen').value;if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(value).then(()=>setStatus('تم نسخ FEN إلى الحافظة.')).catch(()=>{el('fen').select();setStatus('تعذر النسخ التلقائي؛ حدد النص وانسخه يدويًا.',true);});}else{el('fen').select();setStatus('حدد النص وانسخه يدويًا.');}});
 document.querySelectorAll('[data-preset]').forEach(function(b){b.addEventListener('click',function(){var key=b.getAttribute('data-preset');load(key==='start'?start:key==='kings'?kings:rook);});});
