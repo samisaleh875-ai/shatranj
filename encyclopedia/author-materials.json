@@ -8,7 +8,7 @@
   "items": [
     {
       "id": "author-attack-engineering",
-      "path": "/encyclopedia/author-attack-engineering",
+      "path": "/encyclopedia/author-attack-engineering.html",
       "title": "هندسة الهجوم على الملك",
       "category": "الهجوم والدفاع",
       "level": "متوسط",
@@ -27,7 +27,7 @@
     },
     {
       "id": "author-defense-pressure",
-      "path": "/encyclopedia/author-defense-pressure",
+      "path": "/encyclopedia/author-defense-pressure.html",
       "title": "فن الدفاع تحت الضغط",
       "category": "الهجوم والدفاع",
       "level": "متوسط",
@@ -46,7 +46,7 @@
     },
     {
       "id": "author-positional-sacrifice",
-      "path": "/encyclopedia/author-positional-sacrifice",
+      "path": "/encyclopedia/author-positional-sacrifice.html",
       "title": "التضحية الموضعية وفهم التعويض",
       "category": "الاستراتيجية والتكتيك",
       "level": "متوسط متقدم",
@@ -65,7 +65,7 @@
     },
     {
       "id": "author-convert-advantage",
-      "path": "/encyclopedia/author-convert-advantage",
+      "path": "/encyclopedia/author-convert-advantage.html",
       "title": "تحويل الميزة إلى فوز",
       "category": "الاستراتيجية",
       "level": "متوسط متقدم",
@@ -84,7 +84,7 @@
     },
     {
       "id": "author-imbalances",
-      "path": "/encyclopedia/author-imbalances",
+      "path": "/encyclopedia/author-imbalances.html",
       "title": "المواقف غير المتوازنة",
       "category": "الاستراتيجية",
       "level": "متوسط متقدم",
@@ -103,7 +103,7 @@
     },
     {
       "id": "author-strategic-transitions",
-      "path": "/encyclopedia/author-strategic-transitions",
+      "path": "/encyclopedia/author-strategic-transitions.html",
       "title": "التحولات الاستراتيجية داخل المباراة",
       "category": "الاستراتيجية",
       "level": "متقدم",
@@ -122,7 +122,7 @@
     },
     {
       "id": "author-commentary-method",
-      "path": "/encyclopedia/author-commentary-method",
+      "path": "/encyclopedia/author-commentary-method.html",
       "title": "فن التعليق على المباريات",
       "category": "صناعة المعرفة الشطرنجية",
       "level": "متوسط متقدم",
@@ -141,7 +141,7 @@
     },
     {
       "id": "author-champions-study",
-      "path": "/encyclopedia/author-champions-study",
+      "path": "/encyclopedia/author-champions-study.html",
       "title": "دراسة مباريات الأبطال بطريقة منهجية",
       "category": "صناعة المعرفة الشطرنجية",
       "level": "جميع المستويات",
@@ -160,7 +160,7 @@
     },
     {
       "id": "author-composition-design",
-      "path": "/encyclopedia/author-composition-design",
+      "path": "/encyclopedia/author-composition-design.html",
       "title": "تركيب المسائل الشطرنجية وصناعة التحديات",
       "category": "صناعة المعرفة الشطرنجية",
       "level": "متوسط متقدم",
@@ -179,7 +179,7 @@
     },
     {
       "id": "author-opening-file",
-      "path": "/encyclopedia/author-opening-file",
+      "path": "/encyclopedia/author-opening-file.html",
       "title": "بناء ملف افتتاحي شخصي",
       "category": "التدريب والتحضير",
       "level": "متوسط",
@@ -198,7 +198,7 @@
     },
     {
       "id": "author-critical-decisions",
-      "path": "/encyclopedia/author-critical-decisions",
+      "path": "/encyclopedia/author-critical-decisions.html",
       "title": "إدارة القرارات في اللحظات الحرجة",
       "category": "التدريب والتحضير",
       "level": "متوسط متقدم",
@@ -217,7 +217,7 @@
     },
     {
       "id": "author-training-lab",
-      "path": "/encyclopedia/author-training-lab",
+      "path": "/encyclopedia/author-training-lab.html",
       "title": "مختبر التدريب والتحليل الشخصي",
       "category": "التدريب والتحضير",
       "level": "جميع المستويات",
