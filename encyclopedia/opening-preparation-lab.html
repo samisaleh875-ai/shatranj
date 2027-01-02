@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#081629">
+<title>مختبر التحضير الافتتاحي | موسوعة الشطرنج</title>
+<meta name="description" content="مساحة عملية لتنظيم دراسة الافتتاحيات وبناء مذكرة تحضير ومراجعة الخطط والأفكار الشطرنجية.">
+<link rel="canonical" href="https://samisaleh875-ai.github.io/shatranj/encyclopedia/opening-preparation-lab.html">
+<style>
+:root{color-scheme:dark;--bg:#071426;--panel:#10243b;--panel2:#142c47;--gold:#d8b66a;--text:#f2f5fa;--muted:#aab9ca;--line:#29415c;--good:#9bd5b2}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 85% 0%,#193657 0,transparent 42%),var(--bg);color:var(--text);font-family:Tahoma,Arial,sans-serif;line-height:1.8}
+main{width:min(1100px,94%);margin:34px auto 60px}.top{display:flex;justify-content:space-between;gap:16px;align-items:center;flex-wrap:wrap}
+a{color:var(--gold)}.eyebrow{color:var(--gold);font-size:.9rem}.hero{padding:26px 0 18px}.hero h1{font-size:clamp(1.8rem,4vw,3rem);line-height:1.35;margin:6px 0}.hero p{color:var(--muted);max-width:760px;margin:8px 0}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.panel{background:linear-gradient(145deg,var(--panel),#0c1c30);border:1px solid var(--line);border-radius:18px;padding:20px;min-width:0}.panel h2{font-size:1.2rem;margin:0 0 12px;color:var(--gold)}
+label{display:block;color:var(--muted);font-size:.92rem;margin:10px 0 4px}input,select,textarea{width:100%;border:1px solid #38516d;border-radius:10px;background:#071629;color:var(--text);padding:11px 12px;font:inherit;min-width:0}textarea{min-height:105px;resize:vertical}
+button{border:1px solid var(--gold);background:var(--gold);color:#172235;padding:9px 15px;border-radius:10px;font:inherit;font-weight:700;cursor:pointer;margin:6px 4px 0 0}button.secondary{background:transparent;color:var(--gold)}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.list{display:grid;gap:10px;margin-top:12px}.item{border:1px solid var(--line);background:var(--panel2);border-radius:12px;padding:12px}.item strong{color:var(--gold)}.item p{margin:4px 0;color:var(--muted);white-space:pre-wrap;overflow-wrap:anywhere}.empty{color:var(--muted);padding:12px;border:1px dashed var(--line);border-radius:10px}
+.note{color:var(--muted);font-size:.88rem}.status{min-height:1.6em;color:var(--good);font-size:.92rem}.footer{margin-top:18px;color:var(--muted);font-size:.9rem}
+@media(max-width:720px){main{margin-top:18px}.grid{grid-template-columns:1fr}.panel{padding:16px}.top{align-items:flex-start}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<main>
+<header class="top"><a href="index.html">← العودة إلى فهرس الموسوعة</a><span class="eyebrow">أدوات الدراسة الرقمية</span></header>
+<section class="hero"><div class="eyebrow">OPENING PREPARATION WORKBENCH</div><h1>مختبر التحضير الافتتاحي</h1><p>حوّل دراسة الافتتاح من حفظ نقلات متفرقة إلى ملف تحضير منظم: اختر النظام، دوّن الفكرة والخطة، سجّل الخط الرئيسي، ثم راجع ما تعلمته قبل المباراة.</p></section>
+<div class="grid">
+<section class="panel">
+<h2>إنشاء بطاقة تحضير</h2>
+<label for="opening">اسم الافتتاح أو النظام</label><input id="opening" maxlength="100" placeholder="مثال: الدفاع الفرنسي — نظام التقدم">
+<label for="side">اللون الذي تدرسه</label><select id="side"><option value="الأبيض">الأبيض</option><option value="الأسود">الأسود</option><option value="كلا الجانبين">كلا الجانبين</option></select>
+<label for="moves">الخط الرئيسي (PGN أو SAN)</label><textarea id="moves" placeholder="1. e4 e6 2. d4 d5 3. e5"></textarea>
+<label for="idea">الفكرة والخطة النموذجية</label><textarea id="idea" placeholder="ما الهدف من ترتيب النقلات؟ ما المربعات والقطع المهمة؟"></textarea>
+<label for="response">ردّك على الخيارات الشائعة</label><textarea id="response" placeholder="اكتب الفروع المهمة وخطة التعامل معها."></textarea>
+<div class="actions"><button id="save">حفظ البطاقة</button><button class="secondary" id="clear">مسح الحقول</button></div><p class="status" id="formStatus" role="status" aria-live="polite"></p>
+</section>
+<section class="panel">
+<h2>مراجعة سريعة قبل اللعب</h2>
+<p class="note">استخدم القائمة لتقييم جاهزية التحضير، ولا تعتبر اكتمالها ضمانًا لصحة كل فرع.</p>
+<div id="checks">
+<label><input type="checkbox" value="فهمت الفكرة الاستراتيجية" class="check"> فهمت الفكرة الاستراتيجية</label>
+<label><input type="checkbox" value="راجعت النقلات الإجبارية" class="check"> راجعت النقلات الإجبارية</label>
+<label><input type="checkbox" value="حددت الخطط النموذجية" class="check"> حددت الخطط النموذجية</label>
+<label><input type="checkbox" value="راجعت أفخاخ الطرفين" class="check"> راجعت الأفخاخ المحتملة للطرفين</label>
+<label><input type="checkbox" value="تحققت من مصدر الخط" class="check"> تحققت من مصدر الخط ومراجعته</label>
+</div>
+<div class="actions"><button class="secondary" id="resetChecks">إعادة ضبط القائمة</button></div><p class="status" id="checkStatus" role="status" aria-live="polite"></p>
+</section>
+<section class="panel" style="grid-column:1/-1">
+<h2>مكتبة بطاقاتك المحفوظة</h2><p class="note">تُحفظ البطاقات محليًا في هذا المتصفح فقط، ولا تُرسل إلى خادم. استخدم التصدير للاحتفاظ بنسخة احتياطية.</p>
+<div class="actions"><button class="secondary" id="export">تصدير نسخة JSON</button><button class="secondary" id="importBtn">استيراد نسخة JSON</button><input id="importFile" type="file" accept="application/json,.json" hidden><button class="secondary" id="deleteAll">حذف كل البطاقات</button></div>
+<div id="cards" class="list" aria-live="polite"><div class="empty">لا توجد بطاقات محفوظة بعد.</div></div><p class="status" id="libraryStatus" role="status" aria-live="polite"></p>
+</section>
+</div>
+<p class="footer">هذه الأداة لتنظيم الملاحظات والتحضير الشخصي، وليست محرك تحليل شطرنجيًا ولا تتحقق من قانونية النقلات أو صحة فروع PGN تلقائيًا.</p>
+</main>
+<script>
+(()=>{'use strict';
+const KEY='shatranj-opening-preparation-v1';
+const $=id=>document.getElementById(id);
+const read=()=>{try{const v=JSON.parse(localStorage.getItem(KEY)||'[]');return Array.isArray(v)?v:[]}catch{return[]}};
+const write=items=>localStorage.setItem(KEY,JSON.stringify(items));
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function render(){const items=read();$('cards').innerHTML=items.length?items.map((x,i)=>'<article class="item"><strong>'+esc(x.opening)+'</strong> — '+esc(x.side)+'<p><b>الخط:</b> '+esc(x.moves||'—')+'</p><p><b>الفكرة:</b> '+esc(x.idea||'—')+'</p><p><b>الردود:</b> '+esc(x.response||'—')+'</p><button class="secondary" data-delete="'+i+'">حذف البطاقة</button></article>').join(''):'<div class="empty">لا توجد بطاقات محفوظة بعد.</div>'}
+$('save').addEventListener('click',()=>{const opening=$('opening').value.trim();if(!opening){$('formStatus').textContent='اكتب اسم الافتتاح أولًا.';return}const items=read();items.unshift({opening,side:$('side').value,moves:$('moves').value.trim(),idea:$('idea').value.trim(),response:$('response').value.trim(),createdAt:new Date().toISOString()});try{write(items);render();$('formStatus').textContent='حُفظت البطاقة على هذا الجهاز.'}catch{$('formStatus').textContent='تعذر الحفظ؛ تحقق من مساحة التخزين في المتصفح.'}});
+$('clear').addEventListener('click',()=>{['opening','moves','idea','response'].forEach(id=>$(id).value='');$('side').value='الأبيض';$('formStatus').textContent='تم مسح الحقول.'});
+$('cards').addEventListener('click',e=>{const b=e.target.closest('[data-delete]');if(!b)return;const items=read();items.splice(Number(b.dataset.delete),1);write(items);render();$('libraryStatus').textContent='حُذفت البطاقة.'});
+$('deleteAll').addEventListener('click',()=>{if(!read().length){$('libraryStatus').textContent='المكتبة فارغة بالفعل.';return}if(confirm('هل تريد حذف جميع البطاقات المحفوظة في هذا المتصفح؟')){write([]);render();$('libraryStatus').textContent='حُذفت جميع البطاقات.'}});
+$('export').addEventListener('click',()=>{const blob=new Blob([JSON.stringify(read(),null,2)],{type:'application/json'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='chess-opening-notes.json';a.click();URL.revokeObjectURL(url);$('libraryStatus').textContent='تم تجهيز ملف التصدير.'});
+$('importBtn').addEventListener('click',()=>$('importFile').click());
+$('importFile').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;try{const data=JSON.parse(await f.text());if(!Array.isArray(data)||data.some(x=>!x||typeof x.opening!=='string'))throw Error();write([...data,...read()]);render();$('libraryStatus').textContent='تم استيراد البطاقات.'}catch{$('libraryStatus').textContent='الملف غير صالح أو لا يطابق بنية النسخة الاحتياطية.'}e.target.value=''});
+$('resetChecks').addEventListener('click',()=>{$$('.check').forEach(x=>x.checked=false);$('checkStatus').textContent='أُعيد ضبط القائمة.'});
+function $$(selector){return [...document.querySelectorAll(selector)]}
+render();
+})();
+</script>
+</body></html>
