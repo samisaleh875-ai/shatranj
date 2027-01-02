@@ -1,7 +1,7 @@
 (function(){
 'use strict';
 var $=function(id){return document.getElementById(id);};
-var statusEl=$('veStatus'),lock=$('veLock'),workspace=$('veWorkspace');
+var statusEl=$('veStatus'),lock=$('veLock'),workspace=$('veWorkspace'),lockReason=$('veLockReason');
 var start=$('veStart'),stop=$('veStop'),reset=$('veReset'),fen=$('veFen'),depth=$('veDepth'),multi=$('veMulti'),lines=$('veLines'),progress=$('veProgress'),meta=$('veMeta');
 var worker=null,ready=false,running=false,uciReady=false,latest={},startedAt=0;
 function say(s){statusEl.textContent=s;}
@@ -74,7 +74,16 @@ start.disabled=true;
 if(window.SCEntitlement&&typeof window.SCEntitlement.ready==='function'){
  window.SCEntitlement.ready().then(function(s){
   if(s&&s.isVip){lock.hidden=true;workspace.hidden=false;say('عضوية VIP مفعّلة');init();}
-  else{lock.hidden=false;workspace.hidden=true;say(s&&s.state==='unknown'?'تعذّر التحقق من العضوية':'VIP مطلوب');}
+  else{
+   lock.hidden=false;workspace.hidden=true;
+   if(s&&s.state==='unknown'){
+    say('خدمة التحقق غير متاحة');
+    if(lockReason)lockReason.textContent='تعذّر الاتصال بخدمة التحقق من العضوية. لن نفتح المحرك دون تأكيد موثوق لاشتراكك.';
+   }else{
+    say('VIP مطلوب');
+    if(lockReason)lockReason.textContent=s&&s.user?'حسابك الحالي لا يظهر اشتراك VIP نشطًا. راجع صفحة الاشتراك.':'سجّل الدخول أولًا، ثم أعد فتح المحرك بعد التحقق من اشتراك VIP.';
+   }
+  }
  }).catch(function(){lock.hidden=false;workspace.hidden=true;say('تعذّر التحقق من العضوية');});
 }else{lock.hidden=false;workspace.hidden=true;say('نظام العضوية غير متاح');}
 window.addEventListener('beforeunload',function(){if(worker){try{worker.postMessage('quit');worker.terminate();}catch(e){}}});
