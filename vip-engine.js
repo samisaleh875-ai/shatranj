@@ -3,7 +3,7 @@
 var $=function(id){return document.getElementById(id);};
 var statusEl=$('veStatus'),lock=$('veLock'),workspace=$('veWorkspace'),lockReason=$('veLockReason');
 var start=$('veStart'),stop=$('veStop'),reset=$('veReset'),fen=$('veFen'),depth=$('veDepth'),multi=$('veMulti'),lines=$('veLines'),progress=$('veProgress'),meta=$('veMeta');
-var worker=null,ready=false,running=false,latest={},startedAt=0,initTimer=null,stoppedByUser=false;
+var worker=null,ready=false,running=false,latest={},startedAt=0,initTimer=null,stoppedByUser=false,resetPending=false;
 var startFen='rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1';
 try{var incomingFen=new URLSearchParams(window.location.search).get('fen');if(incomingFen)fen.value=incomingFen;}catch(e){}
 function say(s){statusEl.textContent=s;}
@@ -61,6 +61,7 @@ function onMessage(e){
   progress.textContent=stoppedByUser?'توقف التحليل':'اكتمل التحليل';
   say(stoppedByUser?'تم إيقاف التحليل.':'اكتمل التحليل.');
   stoppedByUser=false;
+  if(resetPending){resetPending=false;applyReset();return;}
   meta.textContent+=' · إجمالي الزمن: '+((Date.now()-startedAt)/1000).toFixed(1)+' ثانية · Stockfish 18 Lite';
  }
 }
@@ -129,11 +130,20 @@ start.addEventListener('click',run);
 stop.addEventListener('click',function(){
  if(worker&&running){stoppedByUser=true;worker.postMessage('stop');stop.disabled=true;progress.textContent='جارٍ إيقاف البحث…';say('جارٍ إيقاف التحليل…');}
 });
-reset.addEventListener('click',function(){
- if(worker&&running){stoppedByUser=true;worker.postMessage('stop');}
+function applyReset(){
  fen.value=startFen;latest={};
  lines.innerHTML='<p class="ve-empty">ابدأ التحليل لعرض أفضل النقلات والتقييم.</p>';
  progress.textContent='جاهز';meta.textContent='Stockfish 18 Lite · يعمل داخل Web Worker';
+ reset.disabled=false;start.disabled=!ready;stop.disabled=true;
+ say(ready?'تمت إعادة الوضع الابتدائي.':'المحرك غير جاهز.');
+}
+reset.addEventListener('click',function(){
+ if(worker&&running){
+  resetPending=true;stoppedByUser=true;reset.disabled=true;
+  worker.postMessage('stop');progress.textContent='جارٍ إيقاف البحث قبل إعادة الضبط…';
+  say('جارٍ إنهاء التحليل الحالي بأمان…');return;
+ }
+ applyReset();
 });
 $('veBackStudio').addEventListener('click',function(e){
  e.preventDefault();
