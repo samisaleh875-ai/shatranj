@@ -30,7 +30,35 @@ function init(){
  try{worker=new Worker('sf/stockfish-18-lite-single.js');worker.onmessage=onMessage;worker.onerror=function(){say('تعذّر تحميل المحرك أو ملف WASM. تحقق من مسار ملفات المحرك.');start.disabled=true;};worker.postMessage('uci');say('جارٍ تهيئة Stockfish 18 Lite…');}
  catch(e){say('المتصفح لا يدعم تشغيل المحرك داخل Worker.');}
 }
-function validFen(value){var a=value.trim().split(/\s+/);if(a.length!==6)return false;if(a[1]!=='w'&&a[1]!=='b')return false;if(!/^(K?Q?k?q?|-)$/.test(a[2]))return false;if(!/^(\-|[a-h][36])$/.test(a[3]))return false;return a[0].split('/').length===8;}
+function validFen(value){
+ var a=String(value||'').trim().split(/\s+/);
+ if(a.length!==6)return false;
+ var ranks=a[0].split('/');
+ if(ranks.length!==8)return false;
+ var wk=0,bk=0;
+ for(var r=0;r<8;r++){
+  var sum=0,rank=ranks[r];
+  for(var i=0;i<rank.length;i++){
+   var ch=rank.charAt(i);
+   if(/[1-8]/.test(ch)){sum+=Number(ch);continue;}
+   if(!/[prnbqkPRNBQK]/.test(ch))return false;
+   sum++;
+   if(ch==='K')wk++;
+   if(ch==='k')bk++;
+   if((ch==='P'||ch==='p')&&(r===0||r===7))return false;
+  }
+  if(sum!==8)return false;
+ }
+ if(wk!==1||bk!==1)return false;
+ if(a[1]!=='w'&&a[1]!=='b')return false;
+ if(a[2]!=='-'){
+  if(!/^[KQkq]+$/.test(a[2]))return false;
+  if(new Set(a[2]).size!==a[2].length)return false;
+ }
+ if(a[3]!=='-'&&!/^[a-h][36]$/.test(a[3]))return false;
+ if(!/^\d+$/.test(a[4])||!/^\d+$/.test(a[5])||Number(a[5])<1)return false;
+ return true;
+}
 function run(){
  var f=fen.value.trim();if(!validFen(f)){say('صيغة FEN غير مكتملة أو غير صالحة.');return;}
  if(!ready){say('المحرك لم يصبح جاهزًا بعد.');return;}
