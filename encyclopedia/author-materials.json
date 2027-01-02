@@ -1,6 +1,6 @@
 {
   "schema": "shatranj-author-encyclopedia-materials",
-  "version": 4,
+  "version": 5,
   "language": "ar",
   "project": "موسوعة الشطرنج",
   "editorial_credit": "سامي صالح — موسوعة الشطرنج",
@@ -562,6 +562,218 @@
         "توثيق أمثلة المباريات والوضعيات",
         "التحقق من FEN وPGN وقانونية النقلات",
         "مراجعة لغوية وحقوقية"
+      ]
+    }
+  ],
+  "learning_paths": [
+    {
+      "id": "foundations",
+      "title": "المسار الأول: بناء الأساس الاستراتيجي",
+      "level": "مبتدئ إلى متوسط",
+      "goal": "فهم نشاط القطع وبنية البيادق والنهايات وإدارة التفكير.",
+      "materials": [
+        "author-bishop-knight",
+        "author-open-files",
+        "author-pawn-endgames",
+        "author-time-management"
+      ],
+      "outcomes": [
+        "تمييز القطعة النشطة من القطعة المحدودة",
+        "تقييم بنية البيادق ومربعات الارتكاز",
+        "فهم دور الملك في نهايات البيادق",
+        "استخدام قائمة فحص قبل النقلة"
+      ],
+      "sequence": [
+        {
+          "step": 1,
+          "material_id": "author-bishop-knight"
+        },
+        {
+          "step": 2,
+          "material_id": "author-open-files"
+        },
+        {
+          "step": 3,
+          "material_id": "author-pawn-endgames"
+        },
+        {
+          "step": 4,
+          "material_id": "author-time-management"
+        }
+      ]
+    },
+    {
+      "id": "middlegame",
+      "title": "المسار الثاني: إتقان وسط المباراة",
+      "level": "متوسط",
+      "goal": "ربط التمركز بالخطة والتهديدات والوقاية.",
+      "materials": [
+        "author-prophylaxis",
+        "author-imbalances",
+        "author-positional-play",
+        "author-pawn-structures",
+        "author-attack-engineering",
+        "author-defense-pressure"
+      ],
+      "outcomes": [
+        "تحديد خطة الخصم قبل تنفيذ خطتك",
+        "اختيار القطعة المناسبة لطبيعة الموقف",
+        "بناء هجوم قائم على شروط موضوعية",
+        "الدفاع النشط وتبديل القطع الخطرة"
+      ],
+      "sequence": [
+        {
+          "step": 1,
+          "material_id": "author-prophylaxis"
+        },
+        {
+          "step": 2,
+          "material_id": "author-imbalances"
+        },
+        {
+          "step": 3,
+          "material_id": "author-positional-play"
+        },
+        {
+          "step": 4,
+          "material_id": "author-pawn-structures"
+        },
+        {
+          "step": 5,
+          "material_id": "author-attack-engineering"
+        },
+        {
+          "step": 6,
+          "material_id": "author-defense-pressure"
+        }
+      ]
+    },
+    {
+      "id": "calculation",
+      "title": "المسار الثالث: الحساب والتكتيك",
+      "level": "متوسط إلى متقدم",
+      "goal": "تحسين اختيار النقلات المرشحة والحساب المنضبط وتحليل التعويض.",
+      "materials": [
+        "author-calculation-method",
+        "author-critical-decisions",
+        "author-positional-sacrifice",
+        "author-engine-analysis"
+      ],
+      "outcomes": [
+        "توليد مرشحين منطقيين",
+        "حساب الرد الأقوى للخصم",
+        "تقييم التعويض عن المادة",
+        "استخدام المحرك للتحقق لا لاستبدال التفكير"
+      ],
+      "sequence": [
+        {
+          "step": 1,
+          "material_id": "author-calculation-method"
+        },
+        {
+          "step": 2,
+          "material_id": "author-critical-decisions"
+        },
+        {
+          "step": 3,
+          "material_id": "author-positional-sacrifice"
+        },
+        {
+          "step": 4,
+          "material_id": "author-engine-analysis"
+        }
+      ]
+    },
+    {
+      "id": "endgames",
+      "title": "المسار الرابع: إتقان النهايات",
+      "level": "متوسط إلى متقدم",
+      "goal": "بناء معرفة عملية بالنهايات وتحويل الأفضلية.",
+      "materials": [
+        "author-endgame-principles",
+        "author-pawn-endgames",
+        "author-rook-endgames",
+        "author-convert-advantage"
+      ],
+      "outcomes": [
+        "تنشيط الملك والرخ وفق متطلبات الوضعية",
+        "تمييز فرص التقدم والدفاع",
+        "تقييم النهايات الناتجة عن التبديلات",
+        "تحويل الأفضلية دون منح لعب مضاد"
+      ],
+      "sequence": [
+        {
+          "step": 1,
+          "material_id": "author-endgame-principles"
+        },
+        {
+          "step": 2,
+          "material_id": "author-pawn-endgames"
+        },
+        {
+          "step": 3,
+          "material_id": "author-rook-endgames"
+        },
+        {
+          "step": 4,
+          "material_id": "author-convert-advantage"
+        }
+      ]
+    },
+    {
+      "id": "advanced",
+      "title": "المسار الخامس: الدراسة المتقدمة وصناعة المعرفة",
+      "level": "متقدم",
+      "goal": "تطوير التحليل الشخصي والتحضير والتعليق والتدريس.",
+      "materials": [
+        "author-champions-study",
+        "author-commentary-method",
+        "author-training-lab",
+        "author-tournament-preparation",
+        "author-chess-teaching",
+        "author-digital-chess-lab",
+        "author-chess-ethics",
+        "author-chess-psychology"
+      ],
+      "outcomes": [
+        "تحليل مباراة موثقة دون تعميم متسرع",
+        "كتابة تعليق يفرق بين الحقيقة والتقييم",
+        "إنشاء سجل تدريب قابل للمراجعة",
+        "التحضير للمنافسات وتطبيق النزاهة"
+      ],
+      "sequence": [
+        {
+          "step": 1,
+          "material_id": "author-champions-study"
+        },
+        {
+          "step": 2,
+          "material_id": "author-commentary-method"
+        },
+        {
+          "step": 3,
+          "material_id": "author-training-lab"
+        },
+        {
+          "step": 4,
+          "material_id": "author-tournament-preparation"
+        },
+        {
+          "step": 5,
+          "material_id": "author-chess-teaching"
+        },
+        {
+          "step": 6,
+          "material_id": "author-digital-chess-lab"
+        },
+        {
+          "step": 7,
+          "material_id": "author-chess-ethics"
+        },
+        {
+          "step": 8,
+          "material_id": "author-chess-psychology"
+        }
       ]
     }
   ]
