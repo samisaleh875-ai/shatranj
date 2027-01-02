@@ -67,7 +67,7 @@ function onMessage(e){
 }
 function failWorker(message){
  if(initTimer){clearTimeout(initTimer);initTimer=null;}
- ready=false;running=false;start.disabled=true;stop.disabled=true;
+ ready=false;running=false;resetPending=false;start.disabled=true;stop.disabled=true;reset.disabled=false;
  say(message);
  if(worker){try{worker.terminate();}catch(e){}}
  worker=null;
