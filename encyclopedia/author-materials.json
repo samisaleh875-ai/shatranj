@@ -1,6 +1,6 @@
 {
   "schema": "shatranj-author-encyclopedia-materials",
-  "version": 6,
+  "version": 7,
   "language": "ar",
   "project": "موسوعة الشطرنج",
   "editorial_credit": "سامي صالح — موسوعة الشطرنج",
@@ -723,6 +723,166 @@
         "التحقق من FEN وPGN وقانونية النقلات",
         "مراجعة لغوية وحقوقية"
       ]
+    },
+    {
+      "id": "author-forcing-moves",
+      "path": "/encyclopedia/author-forcing-moves.html",
+      "title": "النقلات الإجبارية: الشيك والأخذ والتهديد",
+      "category": "الحساب والتكتيك",
+      "level": "مبتدئ متقدم",
+      "sections": [
+        "المحور 1",
+        "المحور 2",
+        "المحور 3",
+        "المحور 4",
+        "المحور 5"
+      ],
+      "publication_gate": [
+        "مراجعة شطرنجية مستقلة",
+        "توثيق أمثلة المباريات والوضعيات",
+        "التحقق من FEN وPGN وقانونية النقلات",
+        "مراجعة لغوية وحقوقية"
+      ]
+    },
+    {
+      "id": "author-candidate-moves",
+      "path": "/encyclopedia/author-candidate-moves.html",
+      "title": "اختيار النقلات المرشحة وبناء شجرة الحساب",
+      "category": "الحساب والتكتيك",
+      "level": "متوسط",
+      "sections": [
+        "المحور 1",
+        "المحور 2",
+        "المحور 3",
+        "المحور 4",
+        "المحور 5"
+      ],
+      "publication_gate": [
+        "مراجعة شطرنجية مستقلة",
+        "توثيق أمثلة المباريات والوضعيات",
+        "التحقق من FEN وPGN وقانونية النقلات",
+        "مراجعة لغوية وحقوقية"
+      ]
+    },
+    {
+      "id": "author-passed-pawns",
+      "path": "/encyclopedia/author-passed-pawns.html",
+      "title": "البيادق المارة: الإنشاء والدعم والإيقاف",
+      "category": "النهايات وبنية البيادق",
+      "level": "متوسط",
+      "sections": [
+        "المحور 1",
+        "المحور 2",
+        "المحور 3",
+        "المحور 4",
+        "المحور 5"
+      ],
+      "publication_gate": [
+        "مراجعة شطرنجية مستقلة",
+        "توثيق أمثلة المباريات والوضعيات",
+        "التحقق من FEN وPGN وقانونية النقلات",
+        "مراجعة لغوية وحقوقية"
+      ]
+    },
+    {
+      "id": "author-knight-endgames",
+      "path": "/encyclopedia/author-knight-endgames.html",
+      "title": "نهايات الحصان: المربعات والبيادق والملك",
+      "category": "النهايات",
+      "level": "متوسط",
+      "sections": [
+        "المحور 1",
+        "المحور 2",
+        "المحور 3",
+        "المحور 4",
+        "المحور 5"
+      ],
+      "publication_gate": [
+        "مراجعة شطرنجية مستقلة",
+        "توثيق أمثلة المباريات والوضعيات",
+        "التحقق من FEN وPGN وقانونية النقلات",
+        "مراجعة لغوية وحقوقية"
+      ]
+    },
+    {
+      "id": "author-bishop-endgames",
+      "path": "/encyclopedia/author-bishop-endgames.html",
+      "title": "نهايات الفيل: اللون الثابت والقطر والبيادق",
+      "category": "النهايات",
+      "level": "متوسط",
+      "sections": [
+        "المحور 1",
+        "المحور 2",
+        "المحور 3",
+        "المحور 4",
+        "المحور 5"
+      ],
+      "publication_gate": [
+        "مراجعة شطرنجية مستقلة",
+        "توثيق أمثلة المباريات والوضعيات",
+        "التحقق من FEN وPGN وقانونية النقلات",
+        "مراجعة لغوية وحقوقية"
+      ]
+    },
+    {
+      "id": "author-zugzwang",
+      "path": "/encyclopedia/author-zugzwang.html",
+      "title": "الزُّوغزفانغ: عندما تصبح النقلة عبئًا",
+      "category": "النهايات والاستراتيجية",
+      "level": "متقدم",
+      "sections": [
+        "المحور 1",
+        "المحور 2",
+        "المحور 3",
+        "المحور 4",
+        "المحور 5"
+      ],
+      "publication_gate": [
+        "مراجعة شطرنجية مستقلة",
+        "توثيق أمثلة المباريات والوضعيات",
+        "التحقق من FEN وPGN وقانونية النقلات",
+        "مراجعة لغوية وحقوقية"
+      ]
+    },
+    {
+      "id": "author-king-attack",
+      "path": "/encyclopedia/author-king-attack.html",
+      "title": "الهجوم على الملك: شروط البناء وقرار التحويل",
+      "category": "الهجوم والتخطيط",
+      "level": "متوسط متقدم",
+      "sections": [
+        "المحور 1",
+        "المحور 2",
+        "المحور 3",
+        "المحور 4",
+        "المحور 5"
+      ],
+      "publication_gate": [
+        "مراجعة شطرنجية مستقلة",
+        "توثيق أمثلة المباريات والوضعيات",
+        "التحقق من FEN وPGN وقانونية النقلات",
+        "مراجعة لغوية وحقوقية"
+      ]
+    },
+    {
+      "id": "author-defensive-technique",
+      "path": "/encyclopedia/author-defensive-technique.html",
+      "title": "فن الدفاع النشط: التبسيط والموارد المضادة",
+      "category": "الدفاع والاستراتيجية",
+      "level": "متوسط متقدم",
+      "sections": [
+        "المحور 1",
+        "المحور 2",
+        "المحور 3",
+        "المحور 4",
+        "المحور 5"
+      ],
+      "publication_gate": [
+        "مراجعة شطرنجية مستقلة",
+        "توثيق أمثلة المباريات والوضعيات",
+        "التحقق من FEN وPGN وقانونية النقلات",
+        "مراجعة لغوية وحقوقية"
+      ]
     }
   ],
   "learning_paths": [
@@ -979,6 +1139,53 @@
         {
           "step": 6,
           "material_id": "author-time-management"
+        }
+      ]
+    },
+    {
+      "id": "calculation-and-practical-endgames",
+      "title": "المسار السابع: الحساب والنهايات العملية",
+      "level": "متوسط إلى متقدم",
+      "goal": "تطوير الحساب المنظم وربطه بفهم النهايات والقرارات العملية.",
+      "materials": [
+        "author-candidate-moves",
+        "author-forcing-moves",
+        "author-passed-pawns",
+        "author-knight-endgames",
+        "author-bishop-endgames",
+        "author-zugzwang"
+      ],
+      "outcomes": [
+        "بناء قائمة نقلات مرشحة",
+        "حساب النقلات الإجبارية وردود الخصم",
+        "تقييم البيادق المارة ومصادر إيقافها",
+        "تمييز خصائص نهايات الحصان والفيل",
+        "التعرف على الزوغزفانغ وصناعته"
+      ],
+      "sequence": [
+        {
+          "step": 1,
+          "material_id": "author-candidate-moves"
+        },
+        {
+          "step": 2,
+          "material_id": "author-forcing-moves"
+        },
+        {
+          "step": 3,
+          "material_id": "author-passed-pawns"
+        },
+        {
+          "step": 4,
+          "material_id": "author-knight-endgames"
+        },
+        {
+          "step": 5,
+          "material_id": "author-bishop-endgames"
+        },
+        {
+          "step": 6,
+          "material_id": "author-zugzwang"
         }
       ]
     }
