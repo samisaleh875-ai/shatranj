@@ -94,7 +94,8 @@ el('analyzeFen').addEventListener('click',function(){syncFen();var value=el('fen
 ['side','castling','ep','half','full'].forEach(id=>el(id).addEventListener('change',syncFen));
 el('copyFen').addEventListener('click',function(){syncFen();var value=el('fen').value;if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(value).then(()=>setStatus('تم نسخ FEN إلى الحافظة.')).catch(()=>{el('fen').select();setStatus('تعذر النسخ التلقائي؛ حدد النص وانسخه يدويًا.',true);});}else{el('fen').select();setStatus('حدد النص وانسخه يدويًا.');}});
 document.querySelectorAll('[data-preset]').forEach(function(b){b.addEventListener('click',function(){var key=b.getAttribute('data-preset');load(key==='start'?start:key==='kings'?kings:rook);});});
-load(start);
+var returnFen=null;try{returnFen=new URLSearchParams(window.location.search).get('fen');}catch(e){}
+load(returnFen||start);
 })();
 </script>
 </body>
