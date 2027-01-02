@@ -3,7 +3,7 @@
 var $=function(id){return document.getElementById(id);};
 var statusEl=$('veStatus'),lock=$('veLock'),workspace=$('veWorkspace'),lockReason=$('veLockReason');
 var start=$('veStart'),stop=$('veStop'),reset=$('veReset'),fen=$('veFen'),depth=$('veDepth'),multi=$('veMulti'),lines=$('veLines'),progress=$('veProgress'),meta=$('veMeta');
-var worker=null,ready=false,running=false,uciReady=false,latest={},startedAt=0;
+var worker=null,ready=false,running=false,uciReady=false,latest={},startedAt=0,initTimer=null;
 function say(s){statusEl.textContent=s;}
 function escapeHtml(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
 function scoreText(info){if(info.mate!==undefined)return 'M'+info.mate;var n=Number(info.cp||0)/100;return (n>0?'+':'')+n.toFixed(2);}
@@ -21,13 +21,13 @@ function parseInfo(line){
 function onMessage(e){
  var line=typeof e.data==='string'?e.data:String(e.data||'');
  if(line==='uciok'){uciReady=true;worker.postMessage('setoption name Threads value 1');worker.postMessage('setoption name Hash value 64');worker.postMessage('isready');}
- else if(line==='readyok'){ready=true;say('المحرك جاهز');start.disabled=false;}
+ else if(line==='readyok'){ready=true;if(initTimer){clearTimeout(initTimer);initTimer=null;}say('المحرك جاهز');start.disabled=false;}
  else if(line.indexOf('info depth ')===0){parseInfo(line);var d=line.match(/\bdepth\s+(\d+)/);if(d)progress.textContent='عمق '+d[1];}
  else if(line.indexOf('bestmove ')===0){running=false;start.disabled=false;stop.disabled=true;progress.textContent='اكتمل التحليل';meta.textContent='زمن التحليل: '+((Date.now()-startedAt)/1000).toFixed(1)+' ثانية · Stockfish 18 Lite';}
 }
 function init(){
  if(worker)return;
- try{worker=new Worker('sf/stockfish-18-lite-single.js');worker.onmessage=onMessage;worker.onerror=function(){say('تعذّر تحميل المحرك أو ملف WASM. تحقق من مسار ملفات المحرك.');start.disabled=true;};worker.postMessage('uci');say('جارٍ تهيئة Stockfish 18 Lite…');}
+ try{worker=new Worker('sf/stockfish-18-lite-single.js');worker.onmessage=onMessage;worker.onerror=function(){if(initTimer){clearTimeout(initTimer);initTimer=null;}ready=false;running=false;start.disabled=true;stop.disabled=true;say('تعذّر تحميل المحرك أو ملف WASM. أعد تحميل الصفحة بعد التحقق من اتصالك.');try{worker.terminate();}catch(e){}worker=null;};worker.postMessage('uci');say('جارٍ تهيئة Stockfish 18 Lite…');initTimer=setTimeout(function(){if(!ready&&worker){say('استغرق تهيئة المحرك أكثر من 30 ثانية. أعد تحميل الصفحة وحاول مجددًا.');try{worker.terminate();}catch(e){}worker=null;ready=false;start.disabled=true;stop.disabled=true;initTimer=null;}},30000);}
  catch(e){say('المتصفح لا يدعم تشغيل المحرك داخل Worker.');}
 }
 function validFen(value){
