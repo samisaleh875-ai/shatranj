@@ -13,13 +13,14 @@ html{-webkit-text-size-adjust:100%}
 body{
   margin:0; background:linear-gradient(180deg,#040711 0%,#070d1c 55%,#040711 100%);
   color:var(--ink);
-  font-family:"Cairo","Segoe UI","Noto Sans Arabic",Tahoma,Arial,sans-serif;
-  font-size:1.125rem; line-height:1.75; letter-spacing:0;
+  font-family:"IBM Plex Sans Arabic","Cairo","Noto Sans Arabic","Segoe UI",Tahoma,Arial,sans-serif;
+  font-weight:400; font-synthesis:none;
+  font-size:1.125rem; line-height:1.85; letter-spacing:0;
 }
 img,svg{max-width:100%}
 a{color:var(--gold); text-decoration:none}
 a:hover{text-decoration:underline}
-h1,h2,h3{line-height:1.35; margin:0 0 .5em}
+h1,h2,h3{font-family:"IBM Plex Sans Arabic","Cairo","Noto Sans Arabic",sans-serif;font-weight:700;line-height:1.42;letter-spacing:0;margin:0 0 .5em}
 h1{font-size:clamp(1.7rem,6vw,2.6rem)}
 h2{font-size:clamp(1.3rem,4.6vw,1.8rem)}
 h3{font-size:clamp(1.05rem,3.6vw,1.25rem)}

@@ -685,6 +685,21 @@
       "path": "encyclopedia/calculation-method.html",
       "title": "منهج الحساب واختيار النقلة",
       "group": "الموسوعة"
+    },
+    {
+      "path": "encyclopedia/author-worst-placed-piece.html",
+      "title": "القطعة الأسوأ: التشخيص وإعادة التموضع",
+      "group": "الموسوعة"
+    },
+    {
+      "path": "encyclopedia/author-piece-maneuvering.html",
+      "title": "المناورة بالقطع: بناء التحسين خطوةً خطوة",
+      "group": "الموسوعة"
+    },
+    {
+      "path": "encyclopedia/author-critical-squares.html",
+      "title": "المربعات الحرجة: السيطرة التي تصنع الخطة",
+      "group": "الموسوعة"
     }
   ]
 }
