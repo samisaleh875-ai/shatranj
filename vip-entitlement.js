@@ -48,21 +48,37 @@
   function applyUser(u) {
     user = u || null;
     if (!u) { state = 'free'; return; }
-    state = u.vip ? 'vip' : 'free';
+    if (typeof u.vip !== 'boolean') { state = 'unknown'; user = null; return; }
+    state = u.vip === true ? 'vip' : 'free';
   }
 
   function detect() {
     if (readyPromise) return readyPromise;
     /* لو auth.js حمّل المستخدم قبلنا، نستخدمه من غير طلب تاني */
-    if (global.SCAuth && global.SCAuth.user) {
+    if (global.SCAuth && global.SCAuth.user && typeof global.SCAuth.user.vip === 'boolean') {
       applyUser(global.SCAuth.user);
       readyPromise = Promise.resolve(status());
       return readyPromise;
     }
     readyPromise = fetch('/api/me', { credentials: 'same-origin', cache: 'no-store', headers: { 'x-requested-with': 'sc' } })
-      .then(function (r) { return r.json(); })
-      .then(function (d) { applyUser(d && d.user ? d.user : null); return status(); })
-      .catch(function () { state = 'unknown'; return status(); });
+      .then(function (r) {
+        if (!r || r.status !== 200) throw new Error('membership_api_http_error');
+        return r.json();
+      })
+      .then(function (d) {
+        if (!d || typeof d !== 'object' || Array.isArray(d) || !Object.prototype.hasOwnProperty.call(d, 'user')) {
+          throw new Error('membership_api_invalid_response');
+        }
+        if (d.user === null) { applyUser(null); return status(); }
+        if (!d.user || typeof d.user.vip !== 'boolean') {
+          state = 'unknown';
+          user = null;
+          return status();
+        }
+        applyUser(d.user);
+        return status();
+      })
+      .catch(function () { state = 'unknown'; user = null; return status(); });
     return readyPromise;
   }
 
